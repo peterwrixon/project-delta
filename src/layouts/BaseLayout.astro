@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import {
+  RELEASE_VERSION,
+  MODEL_VERSION,
+  SITE_URL,
+  withBase,
+  withSiteUrl,
+} from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const ogImageUrl = withSiteUrl('/charts/pb2_fig_course_funding_split.png');
+const faviconUrl = withBase('/favicon.svg');
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Peter Wrixon" />
+    <link rel="canonical" href={SITE_URL} />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+
+    <!-- OpenGraph (LinkedIn, Bluesky, Parliamentary & Academic Sharing) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Project DELTA" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Project DELTA Model v0.4.1 lifetime course funding split per completer across 14 UK higher education subject groups"
+    />
+
+    <!-- Twitter / Bluesky Summary Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="theme-color" content="#12436D" />
+  </head>
+  <body>
+    <a class="skip-link" href={withBase('#main-content')}>Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href={withBase('/')}>
+          <span class="brand-mark" aria-hidden="true">&#916;</span>
+          <span class="brand-wordmark">Project DELTA</span>
+          <span class="brand-tag">{RELEASE_VERSION} · Model {MODEL_VERSION}</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href={withBase('#policy-briefs')}>Policy Briefs</a></li>
+            <li><a class="nav-link" href={withBase('#key-evidence')}>Key Evidence</a></li>
+            <li><a class="nav-link" href={withBase('#full-library')}>Full Papers &amp; Code</a></li>
+            <li><a class="nav-link" href={withBase('#cite-contact')}>Cite &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+  </body>
+</html>

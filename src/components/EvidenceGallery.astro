@@ -1,0 +1,1027 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { MODEL_VERSION, getPublicFileSizeLabel, withBase } from '../config';
+
+const specPath = path.join(process.cwd(), 'public', 'charts', 'pp2_charts_spec.json');
+const chartsSpec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
+const chartSpecSize = getPublicFileSizeLabel('charts/pp2_charts_spec.json');
+
+const twoPocketsNodes = [
+  {
+    step: 1,
+    shortTitle: 'Layer 1: Accounting Unity',
+    badge: 'PES (2025) 09',
+    accent: 'navy',
+    headline: '2.45% floating rate · 0.00pp DfE–ONS gap',
+    summary:
+      'Binds prospective student loan interest to HM Treasury\'s floating 2.45% nominal financial instruments discount rate, ending conflicting departmental and national-accounts costings.',
+    metrics: [
+      { label: 'HM Treasury nominal PES rate', value: '2.45%' },
+      { label: 'DfE FReM RAB to ONS D.99 wedge', value: '0.00pp' },
+      { label: 'Surviving full-repayer RAB charge', value: '0.00%' },
+    ],
+    detail:
+      'Enforces FReM 2025–26 Chapter 8 Table 8.2 IFRS 9 Interpretation 4. Routine annual PES resets on a pre-legislated floating contract score strictly as zero-PSNB balance-sheet revaluations (ONS Methodological Guide Section 5.4; ESA 2010 paragraph 6.61).',
+  },
+  {
+    step: 2,
+    shortTitle: 'Pocket 1: Student Living & Public Housing',
+    badge: 'S.11001 SPTSA',
+    accent: 'teal',
+    headline: 'Mean debt £45,190 → £35,239 · Write-offs £6.57bn → £4.33bn',
+    summary:
+      'Abolishes parental means-testing at age 18 with universal living, 19°C utility, and £350 Starter Pack grants, paired with 1.02 million non-profit public housing beds funded by a smaller Housing Loan.',
+    metrics: [
+      { label: 'National inclusive 40-week rent', value: '£127.50/wk' },
+      { label: 'London inclusive 40-week rent', value: '£172.50/wk' },
+      { label: 'Layer 2 mean graduation debt', value: '£35,239' },
+    ],
+    detail:
+      'Replaces commercial rents (£190 to £462 per week) that convert student loans into private landlord equity. Unplaced students in Years 1 to 9 receive automatic year-end loan credits wiping excess private rent, with zero compulsory purchase orders.',
+  },
+  {
+    step: 3,
+    shortTitle: 'Causal Bridge: Reinvested Headroom',
+    badge: 'Exchequer Saving',
+    accent: 'orange',
+    headline: '£2.24bn (£2.2bn) write-off saving per cohort',
+    summary:
+      'Cutting unnecessary rent borrowing reduces lifetime Exchequer loan write-offs by £2.24 billion per cohort—generating self-contained fiscal headroom inside the Higher Education settlement.',
+    metrics: [
+      { label: 'Pocket 1 RAB write-off saving', value: '£2.24bn / cohort' },
+      { label: 'Layer 0 Plan 5 DfE RAB outlay', value: '£6.57bn / cohort' },
+      { label: 'Layer 2 post-housing RAB outlay', value: '£4.33bn / cohort' },
+    ],
+    detail:
+      'Because non-profit Housing Loans slash non-tuition borrowing, Exchequer impairment falls sharply—releasing the funding needed to stabilise universities without imposing fresh general tax hikes on non-graduates.',
+  },
+  {
+    step: 4,
+    shortTitle: 'Pocket 2: Choice B University Solvency',
+    badge: 'Net TRAC 100%',
+    accent: 'pink',
+    headline: '£2.77bn direct grants · £0 domestic deficit · £38,925 mean debt',
+    summary:
+      'Reinvests Pocket 1 headroom into £2.77 billion of Direct University Teaching Grants and subject-tiered yardstick fee ceilings, covering 100% of audited Net TRAC costs across all 14 subject groups.',
+    metrics: [
+      { label: 'Direct University Teaching Grants', value: '£2.77bn / cohort' },
+      { label: 'Final Layer 3 mean graduation debt', value: '£38,925 (−£6,300)' },
+      { label: 'Clinical Nursing / Allied Health fees', value: '£4,500 / £5,500' },
+    ],
+    detail:
+      'Eliminates England\'s £1.7 billion domestic teaching deficit immediately, makes January 2027 30-credit technical LLE modules viable from Day 1, and leaves £0.7 billion NHS LSF grants and £1.8 billion DHSC clinical tariffs completely untouched.',
+  },
+];
+
+const clientSpecPayload = {
+  pb2_course_funding_split: chartsSpec.figures.pb2_course_funding_split,
+  pb2a_figure_2: chartsSpec.figures.pb2a_figure_2,
+  figure_5: chartsSpec.figures.figure_5,
+};
+
+const tabs = [
+  { id: 'course-funding', label: 'Lifetime Course Funding (14 Subjects)' },
+  { id: 'fairness-relief', label: 'Who Really Pays & Family Relief' },
+  { id: 'two-pockets', label: 'The Two Separate Pockets' },
+  { id: 'debt-fiscal', label: '50-Year Debt Paydown & Surpluses' },
+];
+---
+
+<section id="key-evidence" class="section section-tinted" aria-labelledby="evidence-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Key Evidence · Interactive Model {MODEL_VERSION} Charts</span>
+      <h2 id="evidence-heading" class="section-title">Audited Visual Evidence from Model {MODEL_VERSION}</h2>
+      <p class="section-lead">
+        Interactive charts rendered directly from locked Model {MODEL_VERSION} specifications using the UK Government Analysis Function accessible palette. Hover, tap, or click any bar, data point, or stage to inspect exact unrounded figures.
+      </p>
+    </div>
+
+    <div class="evidence-tabs" role="tablist" aria-label="Project DELTA key evidence charts">
+      {tabs.map((tab, index) => (
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id={`tab-${tab.id}`}
+          aria-controls={`panel-${tab.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? '0' : '-1'}
+          data-tab-target={tab.id}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- PANEL 1: LIFETIME COURSE FUNDING (14 SUBJECTS) -->
+    <div
+      id="panel-course-funding"
+      class="evidence-panel"
+      role="tabpanel"
+      aria-labelledby="tab-course-funding"
+    >
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">
+          Lifetime Course Funding Split per Completer Across 14 Subject Groups
+        </h3>
+        <span class="evidence-source-tag">Model {MODEL_VERSION} · Tables 3B and 3D</span>
+      </div>
+
+      <p class="chart-interact-hint">
+        Hover or tap any subject bar for the exact breakdown of Direct University Grants, Living &amp; Utility Grants, Loan Write-Off Subsidy, and Student Repayment. Click legend items to isolate components.
+      </p>
+
+      <div class="chart-frame chart-frame-interactive">
+        <div class="chart-canvas-wrap chart-canvas-tall">
+          <canvas
+            id="chart-course-funding"
+            role="img"
+            aria-label={chartsSpec.figures.pb2_course_funding_split.alt_text}
+          ></canvas>
+        </div>
+      </div>
+
+      <p class="chart-takeaway">
+        Separating upfront non-repayable grants (direct university teaching grants plus universal living, 19°C utility, and £350 Starter Pack grants) from expected loan write-off subsidies and expected graduate repayments shows how Choice B funds 100% of audited Net TRAC teaching costs across all 14 subjects while halving Clinical Nursing and Allied Health graduation debt.
+      </p>
+      <p class="chart-rounding-note">
+        ONS presentation and rounding note: Constant 2026 prices. End-of-bar total labels are rounded to the nearest £1,000 while tooltips show exact unrounded cohort-mean sums; individual repayments vary under 9% income-contingent terms with up to 92% downside protection for lower earners. Exact statutory anchors (£4,500 Nursing fee, £5,500 Allied Health fee, 2.45% nominal PES rate) appear in DELTA v0.4.1 Locked Tables (Tables 3B and 3D).
+      </p>
+
+      <div class="chart-links">
+        <a href={withBase('/charts/pb2_fig_course_funding_split.png')} target="_blank" rel="noopener noreferrer">
+          Open static 300 DPI print PNG &#8599;
+        </a>
+        <a href={withBase('/charts/pp2_charts_spec.json')} target="_blank" rel="noopener noreferrer">
+          Download synced Chart.js JSON spec ({chartSpecSize}) &#8599;
+        </a>
+      </div>
+    </div>
+
+    <!-- PANEL 2: WHO REALLY PAYS & FAMILY RELIEF -->
+    <div
+      id="panel-fairness-relief"
+      class="evidence-panel"
+      role="tabpanel"
+      aria-labelledby="tab-fairness-relief"
+      hidden
+    >
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">
+          Who Really Pays for Higher Education and Concrete Local Family Relief
+        </h3>
+        <span class="evidence-source-tag">Model {MODEL_VERSION} · Tables 3, 3B and 3C</span>
+      </div>
+
+      <p class="chart-interact-hint">
+        Hover or tap bars in either panel to inspect exact progressive tax shares, graduate self-funding percentages, and before-and-after household debt and cashflow relief.
+      </p>
+
+      <div class="dual-chart-grid">
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel A: Who Really Pays for Higher Education (%)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas
+              id="chart-fairness-a"
+              role="img"
+              aria-label="Horizontal bar chart comparing 67.1% non-graduate adult headcount against 53.5% graduate and 46.5% non-graduate shares of core household taxes, and 81.8% graduate self-funding of core higher education costs."
+            ></canvas>
+          </div>
+          <div class="chart-inline-callout">
+            <strong>Tax incidence protection:</strong> 80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ and B), rising above 98% if Higher Education is funded standalone via the £6.1 billion three-measure option (zero PAYE, Employee NICs, VAT, or family-home Inheritance Tax rises).
+          </div>
+        </div>
+
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel B: Concrete Relief for Local Families (£)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas
+              id="chart-fairness-b"
+              role="img"
+              aria-label="Horizontal bar chart showing £23,700 Clinical Nursing graduation debt cut, £13,500 three-year saving for squeezed-middle parents earning £55,000, £7,500 three-year away-from-home Housing Loan saving, and £6,300 typical student graduation debt cut."
+            ></canvas>
+          </div>
+          <div class="chart-inline-callout chart-inline-callout-teal">
+            <strong>Immediate household relief:</strong> Abolishing parental means-testing at age 18 saves £55,000 families £4,500 per year (£13,500 over three years), while clinical trainees save £500 to £590 per year on free public-hall laundry.
+          </div>
+        </div>
+      </div>
+
+      <p class="chart-takeaway">
+        Panel A separates adult headcount (67% non-graduate) from progressive tax incidence (graduates pay 53.5% of core household taxes versus 46.5% for non-graduates) and shows 81.8% graduate self-funding of core higher education costs. Panel B summarises direct cashflow and debt relief, from £13,500 in three-year savings for £55,000 parents to a £23,700 debt reduction for Clinical Nursing trainees.
+      </p>
+      <p class="chart-rounding-note">
+        ONS presentation and rounding note: Constant 2026 prices. Complementary tax shares retain one decimal place (53.5% and 46.5%) so paired components sum strictly to 100%. Bar labels display rounded prose figures (£23,700 Nursing debt cut; £6,300 typical debt cut) while interactive tooltips report exact unrounded Model {MODEL_VERSION} values (£23,683 and £6,265).
+      </p>
+
+      <div class="chart-links">
+        <a href={withBase('/charts/pb2a_fig2_fairness_and_family_relief.png')} target="_blank" rel="noopener noreferrer">
+          Open static 300 DPI print PNG &#8599;
+        </a>
+        <a href={withBase('/charts/pp2_charts_spec.json')} target="_blank" rel="noopener noreferrer">
+          Download synced Chart.js JSON spec ({chartSpecSize}) &#8599;
+        </a>
+      </div>
+    </div>
+
+    <!-- PANEL 3: THE TWO SEPARATE POCKETS (INTERACTIVE SYSTEM MAP) -->
+    <div
+      id="panel-two-pockets"
+      class="evidence-panel"
+      role="tabpanel"
+      aria-labelledby="tab-two-pockets"
+      hidden
+    >
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">
+          Conceptual System Map: The Two Separate Pockets Architecture
+        </h3>
+        <span class="evidence-source-tag">Model {MODEL_VERSION} · Tables 3, 3B, 4 and 1A</span>
+      </div>
+
+      <p class="chart-interact-hint">
+        Select or hover any stage in the causal loop below to inspect its exact locked Model {MODEL_VERSION} figures, statutory anchors, and accounting treatment.
+      </p>
+
+      <div class="chart-frame chart-frame-interactive">
+        <div class="pockets-flow" role="group" aria-label="Four-stage Two Separate Pockets causal architecture">
+          {twoPocketsNodes.map((node, idx) => (
+            <div class="pockets-stage-wrap">
+              <button
+                type="button"
+                class={`pocket-node pocket-node-${node.accent} ${idx === 0 ? 'is-active' : ''}`}
+                data-pocket-step={node.step}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="pocket-step-row">
+                  <span class="pocket-step-num">Step {node.step}</span>
+                  <span class="pocket-step-badge">{node.badge}</span>
+                </span>
+                <span class="pocket-node-title">{node.shortTitle}</span>
+                <span class="pocket-node-headline">{node.headline}</span>
+              </button>
+              {idx < twoPocketsNodes.length - 1 && (
+                <span class="pocket-arrow" aria-hidden="true">&#8594;</span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div class="pockets-loop-caption" aria-hidden="true">
+          Self-contained causal loop: Layer 1 alignment + Pocket 1 housing savings finance Pocket 2 university solvency without fresh general tax hikes
+        </div>
+
+        {twoPocketsNodes.map((node, idx) => (
+          <div
+            class={`pocket-detail-panel pocket-detail-${node.accent}`}
+            data-pocket-detail={node.step}
+            hidden={idx !== 0}
+          >
+            <div class="pocket-detail-top">
+              <h4 class="pocket-detail-title">
+                Step {node.step} — {node.shortTitle}
+              </h4>
+              <span class="pocket-detail-badge">{node.badge}</span>
+            </div>
+            <p class="pocket-detail-summary">{node.summary}</p>
+            <div class="pocket-metrics-row">
+              {node.metrics.map((metric) => (
+                <div class="pocket-metric-chip">
+                  <span class="pocket-metric-label">{metric.label}</span>
+                  <span class="pocket-metric-value">{metric.value}</span>
+                </div>
+              ))}
+            </div>
+            <p class="pocket-detail-extra">{node.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="chart-takeaway">
+        Layer 1 binds prospective loan interest to HM Treasury's 2.45% nominal PES (2025) 09 discount rate, collapsing the DfE to ONS subsidy gap to 0.00 percentage points. Pocket 1 replaces commercial rents with self-funded non-profit public housing (£127.50 per week nationally; £172.50 per week in London), cutting Exchequer write-offs by £2.2 billion per cohort and freeing Pocket 2 to eliminate England's domestic teaching deficit.
+      </p>
+      <p class="chart-rounding-note">
+        ONS presentation and rounding note: Constant 2026 prices. Statutory anchors are preserved exactly (2.45% nominal PES discount rate, £127.50 per week national rent, £172.50 per week London rent, £4,500 Nursing fee, £5,500 Allied Health fee). Macro cohort figures display exact locked values (£2.24 billion Pocket 1 RAB saving; £2.77 billion Choice B direct university grants) alongside £0.1 billion rounded prose equivalents.
+      </p>
+
+      <div class="chart-links">
+        <a href={withBase('/charts/pp2_fig0_two_pockets.png')} target="_blank" rel="noopener noreferrer">
+          Open static 300 DPI print PNG &#8599;
+        </a>
+        <a href={withBase('/charts/pp2_charts_spec.json')} target="_blank" rel="noopener noreferrer">
+          Download synced Chart.js JSON spec ({chartSpecSize}) &#8599;
+        </a>
+      </div>
+    </div>
+
+    <!-- PANEL 4: 50-YEAR DEBT PAYDOWN & SURPLUSES -->
+    <div
+      id="panel-debt-fiscal"
+      class="evidence-panel"
+      role="tabpanel"
+      aria-labelledby="tab-debt-fiscal"
+      hidden
+    >
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">
+          50-Year Public Housing Debt Paydown and Year 5 Consolidated Budget Surpluses
+        </h3>
+        <span class="evidence-source-tag">Model {MODEL_VERSION} · Tables 4 and 1A</span>
+      </div>
+
+      <p class="chart-interact-hint">
+        Hover or tap points on the 50-year PWLB trajectory or portfolio bars to inspect exact borrowing impacts, ONS sign conventions, and OBR headroom alignment.
+      </p>
+
+      <div class="dual-chart-grid">
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel A: SPTSA Closing PWLB Debt Stock (£bn)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas
+              id="chart-debt-a"
+              role="img"
+              aria-label="Line chart showing SPTSA closing PWLB debt rising from £3.0 billion in Year 1 to a £75.2 billion peak in Year 10, falling to £50.8 billion in Year 25, and amortising to £0.0 billion by Year 50."
+            ></canvas>
+          </div>
+          <div class="chart-inline-callout">
+            <strong>Self-amortising capital asset:</strong> Student Housing Loan rental income retires 100% of the £84.72 billion capital programme (1.02 million beds) to £0.0 billion debt by Year 50, leaving an unencumbered public housing trust.
+          </div>
+        </div>
+
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel B: Year 5 Consolidated PSCBD incl. Barnett (£bn)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas
+              id="chart-debt-b"
+              role="img"
+              aria-label="Bar chart showing Year 5 consolidated post-tax current budget balances including 19.86% UK Barnett consequentials: £2.1 billion surplus under Portfolio A+, £0.9 billion surplus under Portfolio B, and £1.3 billion gap under England-only Portfolio A."
+            ></canvas>
+          </div>
+          <div class="chart-inline-callout chart-inline-callout-teal">
+            <strong>ONS sign convention:</strong> Negative values denote current-budget surpluses (reducing borrowing). Standalone Higher Education (£5.3bn Year 5 PSCBD) can also be funded independently via the £6.1bn three-measure option.
+          </div>
+        </div>
+      </div>
+
+      <p class="chart-takeaway">
+        The 1.02 million bed non-profit public housing trust (S.11001) peaks at £75.2 billion in standalone PWLB debt in Year 10 and amortises to £0.0 billion by Year 50 from student Housing Loan rents alone. Inside the three-pillar Project DELTA budget, Portfolios A+ (£30.7 billion) and B (£29.6 billion) deliver Year 5 current-budget surpluses of £2.1 billion and £0.9 billion after explicit 19.86% UK Barnett consequentials.
+      </p>
+      <p class="chart-rounding-note">
+        ONS presentation and rounding note: Constant 2026 prices, CBG 2026–27 control basis. Sign convention follows ONS borrowing impact (negative values denote current-budget surpluses). Bar callouts display Table 1A rounded figures (£2.1 billion and £0.9 billion surpluses) while hover tooltips also report exact Model {MODEL_VERSION} values (−£2.05 billion and −£0.95 billion), anchored to OBR October 2026 headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule).
+      </p>
+
+      <div class="chart-links">
+        <a href={withBase('/charts/pp2_fig5_debt_and_fiscal.png')} target="_blank" rel="noopener noreferrer">
+          Open static 300 DPI print PNG &#8599;
+        </a>
+        <a href={withBase('/charts/pp2_charts_spec.json')} target="_blank" rel="noopener noreferrer">
+          Download synced Chart.js JSON spec ({chartSpecSize}) &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script
+    id="delta-charts-spec"
+    type="application/json"
+    set:html={JSON.stringify(clientSpecPayload)}
+  ></script>
+</section>
+
+<script>
+  import Chart from 'chart.js/auto';
+
+  const specEl = document.getElementById('delta-charts-spec');
+  const SPEC = specEl ? JSON.parse(specEl.textContent || '{}') : null;
+
+  const FONT_FAMILY = 'Arial, "Liberation Sans", system-ui, -apple-system, sans-serif';
+  Chart.defaults.font.family = FONT_FAMILY;
+  Chart.defaults.color = '#1A1F24';
+
+  const fmtGBP = (val) => `£${Math.round(val).toLocaleString('en-GB')}`;
+  const fmtPct = (val) => `${Number(val).toFixed(1)}%`;
+
+  const tooltipDefaults = {
+    backgroundColor: '#0C2F4D',
+    titleColor: '#FFFFFF',
+    bodyColor: '#F4F7FA',
+    footerColor: '#CBE7E5',
+    borderColor: '#28A197',
+    borderWidth: 1,
+    padding: 12,
+    cornerRadius: 4,
+    titleFont: { family: FONT_FAMILY, size: 13, weight: 'bold' },
+    bodyFont: { family: FONT_FAMILY, size: 12.5 },
+    footerFont: { family: FONT_FAMILY, size: 12, weight: 'bold' },
+    displayColors: true,
+    boxPadding: 5,
+  };
+
+  // Plugin to draw crisp ONS-style end-of-bar total labels on horizontal stacked charts
+  const stackedTotalLabelPlugin = {
+    id: 'stackedTotalLabels',
+    afterDatasetsDraw(chart, _args, pluginOptions) {
+      const labels = pluginOptions?.labels;
+      if (!labels || !labels.length) return;
+      const { ctx, scales } = chart;
+      const xScale = scales.x;
+      const yScale = scales.y;
+      if (!xScale || !yScale) return;
+
+      ctx.save();
+      ctx.font = `700 11.5px ${FONT_FAMILY}`;
+      ctx.fillStyle = '#12436D';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      const totals = pluginOptions.totals || [];
+      totals.forEach((totalVal, index) => {
+        // Sum only currently visible datasets so toggling legend updates totals accurately
+        let visibleSum = 0;
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          if (chart.isDatasetVisible(dsIdx)) {
+            visibleSum += Number(ds.data[index] || 0);
+          }
+        });
+        if (visibleSum <= 0) return;
+        const xPos = xScale.getPixelForValue(visibleSum) + 6;
+        const yPos = yScale.getPixelForValue(index);
+        const allVisible = chart.data.datasets.every((_d, i) => chart.isDatasetVisible(i));
+        const text = allVisible ? labels[index] : `£${Math.round(visibleSum / 1000)}k`;
+        ctx.fillText(text, xPos, yPos);
+      });
+      ctx.restore();
+    },
+  };
+
+  // Plugin to draw crisp value labels on Panel B horizontal bars or vertical bars
+  const simpleBarLabelPlugin = {
+    id: 'simpleBarLabels',
+    afterDatasetsDraw(chart, _args, pluginOptions) {
+      const items = pluginOptions?.labels;
+      if (!items || !items.length) return;
+      const { ctx } = chart;
+      const meta = chart.getDatasetMeta(0);
+      if (!meta || !meta.data) return;
+
+      ctx.save();
+      ctx.font = `700 12px ${FONT_FAMILY}`;
+      ctx.fillStyle = '#12436D';
+
+      const isHorizontal = chart.options.indexAxis === 'y';
+      meta.data.forEach((bar, i) => {
+        const text = items[i];
+        if (!text) return;
+        if (isHorizontal) {
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bar.x + 8, bar.y);
+        } else {
+          const val = Number(chart.data.datasets[0].data[i] || 0);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = val < 0 ? 'top' : 'bottom';
+          const offset = val < 0 ? 7 : -7;
+          ctx.fillText(text, bar.x, bar.y + offset);
+        }
+      });
+      ctx.restore();
+    },
+  };
+
+  const chartInstances = {};
+
+  function buildCourseFundingChart() {
+    if (chartInstances.courseFunding || !SPEC?.pb2_course_funding_split) return;
+    const canvas = document.getElementById('chart-course-funding');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+
+    const fig = SPEC.pb2_course_funding_split;
+    const subjects = fig.exact_data.subjects;
+    const rounded = fig.rounded_display_labels;
+    const totals = subjects.map((s) => s.total_course_funding_gbp);
+    const totalLabels = rounded.map((r) => r.total_k.replace(' total', ''));
+
+    chartInstances.courseFunding = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: subjects.map((s) => s.label),
+        datasets: [
+          {
+            label: 'Non-Repayable Grants (£)',
+            data: subjects.map((s) => s.non_repayable_grants_gbp),
+            backgroundColor: '#28A197',
+            hoverBackgroundColor: '#1E827A',
+            borderRadius: 2,
+          },
+          {
+            label: 'Expected Loan Write-Off Subsidy (£)',
+            data: subjects.map((s) => s.loan_writeoff_rab_gbp),
+            backgroundColor: '#F46A25',
+            hoverBackgroundColor: '#D95616',
+            borderRadius: 2,
+          },
+          {
+            label: 'Expected Student Loan Repayment (£)',
+            data: subjects.map((s) => s.expected_student_repaid_gbp),
+            backgroundColor: '#12436D',
+            hoverBackgroundColor: '#0C2F4D',
+            borderRadius: 2,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { right: 48, top: 4, bottom: 4 } },
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            stacked: true,
+            min: 0,
+            max: 150000,
+            grid: { color: '#E2E8F0' },
+            border: { color: '#94A3B8' },
+            ticks: {
+              stepSize: 25000,
+              callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
+              font: { size: 11.5 },
+            },
+            title: {
+              display: true,
+              text: 'Total lifetime course funding per completer (£, constant 2026 prices)',
+              font: { size: 12, weight: 'bold' },
+              color: '#12436D',
+              padding: { top: 8 },
+            },
+          },
+          y: {
+            stacked: true,
+            grid: { display: false },
+            border: { color: '#94A3B8' },
+            ticks: {
+              autoSkip: false,
+              font: { size: 11.5, weight: 'bold' },
+              color: '#1A1F24',
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: {
+              usePointStyle: true,
+              pointStyle: 'rectRounded',
+              padding: 16,
+              font: { size: 12, weight: 'bold' },
+            },
+          },
+          tooltip: {
+            ...tooltipDefaults,
+            callbacks: {
+              title: (items) => {
+                const s = subjects[items[0].dataIndex];
+                return `${s.label} — ${s.study_yrs} yrs (${s.lease_weeks}-week lease)`;
+              },
+              label: (ctx) => {
+                const s = subjects[ctx.dataIndex];
+                const share = ((Number(ctx.raw) / s.total_course_funding_gbp) * 100).toFixed(1);
+                return ` ${ctx.dataset.label.replace(' (£)', '')}: ${fmtGBP(ctx.raw)} (${share}%)`;
+              },
+              afterBody: (items) => {
+                const s = subjects[items[0].dataIndex];
+                return [
+                  '',
+                  `  Grants split: Direct Uni ${fmtGBP(s.direct_uni_grant_gbp)} + Living/Utility/Starter ${fmtGBP(s.living_utility_starter_gbp)}`,
+                ];
+              },
+              footer: (items) => {
+                const s = subjects[items[0].dataIndex];
+                return `Total lifetime funding: ${fmtGBP(s.total_course_funding_gbp)}`;
+              },
+            },
+          },
+          stackedTotalLabels: {
+            labels: totalLabels,
+            totals,
+          },
+        },
+      },
+      plugins: [stackedTotalLabelPlugin],
+    });
+  }
+
+  function buildFairnessCharts() {
+    if (!SPEC?.pb2a_figure_2) return;
+    const fig = SPEC.pb2a_figure_2;
+    const exact = fig.exact_data;
+
+    if (!chartInstances.fairnessA) {
+      const canvasA = document.getElementById('chart-fairness-a');
+      if (canvasA instanceof HTMLCanvasElement) {
+        chartInstances.fairnessA = new Chart(canvasA, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Non-Graduate Adult\nHeadcount',
+              'Core Household\nTax Share',
+              'Graduate Self-Funding\nof Core HE Costs',
+            ],
+            datasets: [
+              {
+                label: 'Non-Graduate Headcount (%)',
+                data: [exact.non_grat_adult_headcount_pct, 0, 0],
+                backgroundColor: '#3D3D3D',
+                borderRadius: 2,
+              },
+              {
+                label: 'Graduate Tax Share (%)',
+                data: [0, exact.grat_core_tax_share_pct, 0],
+                backgroundColor: '#12436D',
+                borderRadius: 2,
+              },
+              {
+                label: 'Non-Graduate Tax Share (%)',
+                data: [0, exact.non_grat_core_tax_share_pct, 0],
+                backgroundColor: '#F46A25',
+                borderRadius: 2,
+              },
+              {
+                label: 'Graduate Self-Funding (%)',
+                data: [0, 0, exact.grad_self_funding_share_pct],
+                backgroundColor: '#28A197',
+                borderRadius: 2,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: {
+                stacked: true,
+                min: 0,
+                max: 100,
+                grid: { color: '#E2E8F0' },
+                ticks: { callback: (v) => `${v}%`, stepSize: 20, font: { size: 11 } },
+              },
+              y: {
+                stacked: true,
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11.5, weight: 'bold' },
+                  callback: function (value) {
+                    const label = this.getLabelForValue(value);
+                    return label.split('\n');
+                  },
+                },
+              },
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  usePointStyle: true,
+                  pointStyle: 'rectRounded',
+                  boxWidth: 10,
+                  padding: 10,
+                  font: { size: 11 },
+                },
+              },
+              tooltip: {
+                ...tooltipDefaults,
+                filter: (item) => Number(item.raw) > 0,
+                callbacks: {
+                  title: (items) => items[0].label.replace(/\n/g, ' '),
+                  label: (ctx) => ` ${ctx.dataset.label.replace(' (%)', '')}: ${fmtPct(ctx.raw)}`,
+                  footer: (items) => {
+                    const idx = items[0].dataIndex;
+                    if (idx === 0) return 'Adult population share without a degree (67% display)';
+                    if (idx === 1) return 'Progressive Income Tax & NICs bands sum strictly to 100%';
+                    return `Statistical non-graduate average: £${exact.non_grat_per_adult_gbp}/adult (+£${exact.non_grat_delta_vs_plan5_gbp} vs Plan 5)`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+    }
+
+    if (!chartInstances.fairnessB) {
+      const canvasB = document.getElementById('chart-fairness-b');
+      if (canvasB instanceof HTMLCanvasElement) {
+        const reliefNotes = [
+          `Plan 5 £45,190 → £21,507 (−${fmtGBP(exact.nursing_debt_cut_gbp)} exact), plus £500–£590/yr free laundry`,
+          'Parental means-test abolished at age 18 (£4,500/yr × 3 years for £55,000 family)',
+          'Non-profit public Housing Loan (£127.50/wk) vs £190/wk regional commercial rent',
+          `Plan 5 £45,190 → £38,925 (−${fmtGBP(exact.typical_student_debt_cut_gbp)} exact mean cohort cut)`,
+        ];
+
+        chartInstances.fairnessB = new Chart(canvasB, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Clinical Nursing\nDebt Cut',
+              'Squeezed-Middle\nParents (3-Yr)',
+              'Away Housing\nLoan Saving (3-Yr)',
+              'Typical Student\nDebt Cut',
+            ],
+            datasets: [
+              {
+                label: 'Household Cashflow or Debt Relief (£)',
+                data: [
+                  exact.nursing_debt_cut_gbp,
+                  exact.parents_3yr_cashflow_saving_gbp,
+                  exact.away_housing_3yr_saving_gbp,
+                  exact.typical_student_debt_cut_gbp,
+                ],
+                backgroundColor: ['#801650', '#12436D', '#F46A25', '#28A197'],
+                borderRadius: 3,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 62 } },
+            scales: {
+              x: {
+                min: 0,
+                max: 27000,
+                grid: { color: '#E2E8F0' },
+                ticks: {
+                  stepSize: 5000,
+                  callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
+                  font: { size: 11 },
+                },
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11.5, weight: 'bold' },
+                  callback: function (value) {
+                    const label = this.getLabelForValue(value);
+                    return label.split('\n');
+                  },
+                },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipDefaults,
+                callbacks: {
+                  title: (items) => items[0].label.replace(/\n/g, ' '),
+                  label: (ctx) => ` Exact Model v0.4.1 relief: ${fmtGBP(ctx.raw)}`,
+                  footer: (items) => reliefNotes[items[0].dataIndex],
+                },
+              },
+              simpleBarLabels: {
+                labels: ['£23,700', '£13,500', '£7,500', '£6,300'],
+              },
+            },
+          },
+          plugins: [simpleBarLabelPlugin],
+        });
+      }
+    }
+  }
+
+  function buildDebtFiscalCharts() {
+    if (!SPEC?.figure_5) return;
+    const fig = SPEC.figure_5;
+    const exact = fig.exact_data;
+
+    if (!chartInstances.debtA) {
+      const canvasA = document.getElementById('chart-debt-a');
+      if (canvasA instanceof HTMLCanvasElement) {
+        const milestoneNotes = [
+          'Year 1: 150,000 initial beds active (voluntary hall transfers + Option T3)',
+          'Year 5: Construction ramp mid-point toward 1.02m non-profit beds',
+          'Year 10: Peak standalone PWLB debt (£75.2bn) once all 1.02m beds complete',
+          'Year 15: Net debt falling steadily from student Housing Loan rental receipts',
+          'Year 20: Self-amortisation well underway with zero general taxation subsidy',
+          'Year 25: Over one-third of peak debt retired alongside lifecycle sinking fund',
+          'Year 50: £0.0bn debt — 1.02m public housing beds fully owned debt-free',
+        ];
+
+        chartInstances.debtA = new Chart(canvasA, {
+          type: 'line',
+          data: {
+            labels: exact.years.map((y) => `Year ${y}`),
+            datasets: [
+              {
+                label: 'SPTSA Closing PWLB Debt (£bn)',
+                data: exact.pwlb_debt_bn,
+                borderColor: '#12436D',
+                backgroundColor: 'rgba(18, 67, 109, 0.12)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.22,
+                pointRadius: exact.years.map((y) => (y === 10 || y === 50 ? 6 : 4)),
+                pointHoverRadius: 8,
+                pointBackgroundColor: exact.years.map((y) =>
+                  y === 10 ? '#F46A25' : y === 50 ? '#28A197' : '#12436D'
+                ),
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11.5, weight: 'bold' } },
+              },
+              y: {
+                min: 0,
+                max: 85,
+                grid: { color: '#E2E8F0' },
+                ticks: {
+                  stepSize: 20,
+                  callback: (v) => `£${v}bn`,
+                  font: { size: 11 },
+                },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipDefaults,
+                callbacks: {
+                  title: (items) => `SPTSA Public Housing Trust — ${items[0].label}`,
+                  label: (ctx) => ` Closing PWLB debt stock: £${Number(ctx.raw).toFixed(1)} billion`,
+                  footer: (items) => milestoneNotes[items[0].dataIndex],
+                },
+              },
+            },
+          },
+        });
+      }
+    }
+
+    if (!chartInstances.debtB) {
+      const canvasB = document.getElementById('chart-debt-b');
+      if (canvasB instanceof HTMLCanvasElement) {
+        const portfolioNotes = [
+          'UK Lead (£30.7bn tax yield): £2.05bn exact Year 5 current-budget surplus after UK Barnett',
+          'UK Co-Lead (£29.6bn tax yield): £0.95bn exact Year 5 current-budget surplus after UK Barnett',
+          'England-Only (£27.5bn tax yield): £1.34bn exact gap once 19.86% UK Barnett is added',
+        ];
+
+        chartInstances.debtB = new Chart(canvasB, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Portfolio A+\n(UK Lead, £30.7bn)',
+              'Portfolio B\n(Co-Lead, £29.6bn)',
+              'Portfolio A\n(England-Only, £27.5bn)',
+            ],
+            datasets: [
+              {
+                label: 'Year 5 Post-Tax PSCBD incl. Barnett (£bn)',
+                data: exact.yr5_pscbd_incl_barnett_exact_bn,
+                backgroundColor: ['#28A197', '#12436D', '#F46A25'],
+                borderRadius: 3,
+                maxBarThickness: 64,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 20, bottom: 18 } },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11, weight: 'bold' },
+                  callback: function (value) {
+                    const label = this.getLabelForValue(value);
+                    return label.split('\n');
+                  },
+                },
+              },
+              y: {
+                min: -3.0,
+                max: 2.2,
+                grid: {
+                  color: (ctx) => (ctx.tick.value === 0 ? '#12436D' : '#E2E8F0'),
+                  lineWidth: (ctx) => (ctx.tick.value === 0 ? 2 : 1),
+                },
+                ticks: {
+                  stepSize: 1.0,
+                  callback: (v) =>
+                    v === 0 ? '£0.0bn' : v > 0 ? `+£${v.toFixed(1)}bn` : `−£${Math.abs(v).toFixed(1)}bn`,
+                  font: { size: 11 },
+                },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipDefaults,
+                callbacks: {
+                  title: (items) => items[0].label.replace(/\n/g, ' '),
+                  label: (ctx) => {
+                    const val = Number(ctx.raw);
+                    const status = val < 0 ? 'Current-budget surplus' : 'Current-budget deficit';
+                    return ` ${status}: £${Math.abs(val).toFixed(2)}bn (ONS sign: ${val > 0 ? '+' : '−'}£${Math.abs(val).toFixed(2)}bn)`;
+                  },
+                  footer: (items) => portfolioNotes[items[0].dataIndex],
+                },
+              },
+              simpleBarLabels: {
+                labels: ['£2.1bn surplus', '£0.9bn surplus', '£1.3bn gap'],
+              },
+            },
+          },
+          plugins: [simpleBarLabelPlugin],
+        });
+      }
+    }
+  }
+
+  function ensureChartsForTab(tabId) {
+    if (tabId === 'course-funding') {
+      buildCourseFundingChart();
+      chartInstances.courseFunding?.resize();
+    } else if (tabId === 'fairness-relief') {
+      buildFairnessCharts();
+      chartInstances.fairnessA?.resize();
+      chartInstances.fairnessB?.resize();
+    } else if (tabId === 'debt-fiscal') {
+      buildDebtFiscalCharts();
+      chartInstances.debtA?.resize();
+      chartInstances.debtB?.resize();
+    }
+  }
+
+  // Initialise active default tab chart immediately
+  ensureChartsForTab('course-funding');
+
+  // Wire WAI-ARIA tabs + lazy chart initialisation on tab switch
+  const tabButtons = Array.from(document.querySelectorAll('[role="tab"][data-tab-target]'));
+  function activateTab(selectedBtn, moveFocus) {
+    const targetId = selectedBtn.getAttribute('data-tab-target');
+    tabButtons.forEach((btn) => {
+      const isActive = btn === selectedBtn;
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) panel.hidden = !isActive;
+    });
+    if (moveFocus) selectedBtn.focus();
+    if (targetId) {
+      requestAnimationFrame(() => ensureChartsForTab(targetId));
+    }
+  }
+
+  tabButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn, false));
+    btn.addEventListener('keydown', (event) => {
+      let nextIdx = null;
+      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+      if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      if (event.key === 'Home') nextIdx = 0;
+      if (event.key === 'End') nextIdx = tabButtons.length - 1;
+      if (nextIdx !== null) {
+        event.preventDefault();
+        activateTab(tabButtons[nextIdx], true);
+      }
+    });
+  });
+
+  // Interactive Two Separate Pockets Architecture stage selector (click, keyboard, and hover)
+  const pocketBtns = Array.from(document.querySelectorAll('[data-pocket-step]'));
+  const pocketPanels = Array.from(document.querySelectorAll('[data-pocket-detail]'));
+  function activatePocketStep(step) {
+    pocketBtns.forEach((b) => {
+      const match = b.getAttribute('data-pocket-step') === String(step);
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+    pocketPanels.forEach((p) => {
+      p.hidden = p.getAttribute('data-pocket-detail') !== String(step);
+    });
+  }
+
+  pocketBtns.forEach((b) => {
+    const step = b.getAttribute('data-pocket-step');
+    b.addEventListener('click', () => activatePocketStep(step));
+    b.addEventListener('mouseenter', () => activatePocketStep(step));
+    b.addEventListener('focus', () => activatePocketStep(step));
+  });
+</script>
