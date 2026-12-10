@@ -94,7 +94,7 @@ const tabs = [
       <span class="section-kicker">Key Evidence · Interactive Model {MODEL_VERSION} Charts</span>
       <h2 id="evidence-heading" class="section-title">Audited Visual Evidence from Model {MODEL_VERSION}</h2>
       <p class="section-lead">
-        Interactive charts rendered directly from locked Model {MODEL_VERSION} specifications using the UK Government Analysis Function accessible palette. Hover, tap, or click any bar, data point, or stage to inspect exact unrounded figures.
+        Interactive charts rendered directly from reconciled Model {MODEL_VERSION} specifications using the UK Government Analysis Function accessible palette. Hover, tap, or click any bar, data point, or stage to inspect exact unrounded figures.
       </p>
     </div>
 
@@ -147,7 +147,7 @@ const tabs = [
         Separating upfront non-repayable grants (direct university teaching grants plus universal living, 19°C utility, and £350 Starter Pack grants) from expected loan write-off subsidies and expected graduate repayments shows how Choice B funds 100% of audited Net TRAC teaching costs across all 14 subjects while halving Clinical Nursing and Allied Health graduation debt.
       </p>
       <p class="chart-rounding-note">
-        ONS presentation and rounding note: Constant 2026 prices. End-of-bar total labels are rounded to the nearest £1,000 while tooltips show exact unrounded cohort-mean sums; individual repayments vary under 9% income-contingent terms with up to 92% downside protection for lower earners. Exact statutory anchors (£4,500 Nursing fee, £5,500 Allied Health fee, 2.45% nominal PES rate) appear in DELTA v0.4.1 Locked Tables (Tables 3B and 3D).
+        ONS presentation and rounding note: Constant 2026 prices. End-of-bar total labels are rounded to the nearest £1,000 while tooltips show exact unrounded cohort-mean sums; individual repayments vary under 9% income-contingent terms with up to 92% downside protection for lower earners. Exact statutory anchors (£4,500 Nursing fee, £5,500 Allied Health fee, 2.45% nominal PES rate) appear in the Model {MODEL_VERSION} reference tables (Tables 3B and 3D).
       </p>
 
       <div class="chart-links">
@@ -242,7 +242,7 @@ const tabs = [
       </div>
 
       <p class="chart-interact-hint">
-        Select or hover any stage in the causal loop below to inspect its exact locked Model {MODEL_VERSION} figures, statutory anchors, and accounting treatment.
+        Select or hover any stage in the causal loop below to inspect its exact reconciled Model {MODEL_VERSION} figures, statutory anchors, and accounting treatment.
       </p>
 
       <div class="chart-frame chart-frame-interactive">
@@ -303,7 +303,7 @@ const tabs = [
         Layer 1 binds prospective loan interest to HM Treasury's 2.45% nominal PES (2025) 09 discount rate, collapsing the DfE to ONS subsidy gap to 0.00 percentage points. Pocket 1 replaces commercial rents with self-funded non-profit public housing (£127.50 per week nationally; £172.50 per week in London), cutting Exchequer write-offs by £2.2 billion per cohort and freeing Pocket 2 to eliminate England's domestic teaching deficit.
       </p>
       <p class="chart-rounding-note">
-        ONS presentation and rounding note: Constant 2026 prices. Statutory anchors are preserved exactly (2.45% nominal PES discount rate, £127.50 per week national rent, £172.50 per week London rent, £4,500 Nursing fee, £5,500 Allied Health fee). Macro cohort figures display exact locked values (£2.24 billion Pocket 1 RAB saving; £2.77 billion Choice B direct university grants) alongside £0.1 billion rounded prose equivalents.
+        ONS presentation and rounding note: Constant 2026 prices. Statutory anchors are preserved exactly (2.45% nominal PES discount rate, £127.50 per week national rent, £172.50 per week London rent, £4,500 Nursing fee, £5,500 Allied Health fee). Macro cohort figures display exact reconciled values (£2.24 billion Pocket 1 RAB saving; £2.77 billion Choice B direct university grants) alongside £0.1 billion rounded prose equivalents.
       </p>
 
       <div class="chart-links">
@@ -492,6 +492,30 @@ const tabs = [
 
   const chartInstances = {};
 
+  function compactSubjectLabel(label) {
+    const mobileMap = {
+      'Medicine & Dentistry (5-Yr, 52-wk)': 'Medicine (5y)',
+      'Engineering (4-Yr MEng)': 'Eng. (4y MEng)',
+      'Phys., Math & Nat. Sci. (4-Yr)': 'Phys/Math (4y)',
+      'Nursing & Midwifery (3-Yr, 52-wk)': 'Nursing (3y)',
+      'Allied Health (3-Yr, 52-wk)': 'Allied Health',
+      'Engineering (3-Yr BEng/BSc)': 'Eng. (3y BEng)',
+      'Sciences & Biosciences (3-Yr)': 'Sciences (3y)',
+      'Creative Arts & Design (3-Yr)': 'Creative Arts',
+      'Humanities & Languages (3.1-Yr)': 'Humanities',
+      'Computing (3.1-Yr)': 'Computing',
+      'Business & Management (3-Yr)': 'Business',
+      'Social Sciences & Psych. (3-Yr)': 'Social Sci.',
+      'Economics (3-Yr)': 'Economics',
+      'Law (3-Yr)': 'Law (3y)',
+    };
+    return mobileMap[label] || label;
+  }
+
+  function isMobileViewport() {
+    return window.matchMedia('(max-width: 640px)').matches;
+  }
+
   function buildCourseFundingChart() {
     if (chartInstances.courseFunding || !SPEC?.pb2_course_funding_split) return;
     const canvas = document.getElementById('chart-course-funding');
@@ -502,11 +526,12 @@ const tabs = [
     const rounded = fig.rounded_display_labels;
     const totals = subjects.map((s) => s.total_course_funding_gbp);
     const totalLabels = rounded.map((r) => r.total_k.replace(' total', ''));
+    const mobile = isMobileViewport();
 
     chartInstances.courseFunding = new Chart(canvas, {
       type: 'bar',
       data: {
-        labels: subjects.map((s) => s.label),
+        labels: subjects.map((s) => (mobile ? compactSubjectLabel(s.label) : s.label)),
         datasets: [
           {
             label: 'Non-Repayable Grants (£)',
@@ -535,7 +560,7 @@ const tabs = [
         indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { right: 48, top: 4, bottom: 4 } },
+        layout: { padding: { right: mobile ? 38 : 48, top: 4, bottom: 4 } },
         interaction: { mode: 'index', intersect: false },
         scales: {
           x: {
@@ -545,14 +570,16 @@ const tabs = [
             grid: { color: '#E2E8F0' },
             border: { color: '#94A3B8' },
             ticks: {
-              stepSize: 25000,
+              stepSize: mobile ? 50000 : 25000,
               callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
-              font: { size: 11.5 },
+              font: { size: mobile ? 10.5 : 11.5 },
             },
             title: {
               display: true,
-              text: 'Total lifetime course funding per completer (£, constant 2026 prices)',
-              font: { size: 12, weight: 'bold' },
+              text: mobile
+                ? 'Lifetime funding per completer (£, 2026 prices)'
+                : 'Total lifetime course funding per completer (£, constant 2026 prices)',
+              font: { size: mobile ? 11 : 12, weight: 'bold' },
               color: '#12436D',
               padding: { top: 8 },
             },
@@ -563,7 +590,7 @@ const tabs = [
             border: { color: '#94A3B8' },
             ticks: {
               autoSkip: false,
-              font: { size: 11.5, weight: 'bold' },
+              font: { size: mobile ? 10.5 : 11.5, weight: 'bold' },
               color: '#1A1F24',
             },
           },
@@ -575,8 +602,8 @@ const tabs = [
             labels: {
               usePointStyle: true,
               pointStyle: 'rectRounded',
-              padding: 16,
-              font: { size: 12, weight: 'bold' },
+              padding: mobile ? 10 : 16,
+              font: { size: mobile ? 11 : 12, weight: 'bold' },
             },
           },
           tooltip: {
@@ -612,6 +639,28 @@ const tabs = [
       },
       plugins: [stackedTotalLabelPlugin],
     });
+
+    // Keep labels and tick density cleanly adapted across mobile/desktop viewport changes
+    const mq = window.matchMedia('(max-width: 640px)');
+    const syncCourseChartLayout = (ev) => {
+      const chart = chartInstances.courseFunding;
+      if (!chart) return;
+      const isNarrow = ev.matches;
+      chart.data.labels = subjects.map((s) => (isNarrow ? compactSubjectLabel(s.label) : s.label));
+      chart.options.layout.padding.right = isNarrow ? 38 : 48;
+      chart.options.scales.x.ticks.stepSize = isNarrow ? 50000 : 25000;
+      chart.options.scales.x.ticks.font.size = isNarrow ? 10.5 : 11.5;
+      chart.options.scales.x.title.text = isNarrow
+        ? 'Lifetime funding per completer (£, 2026 prices)'
+        : 'Total lifetime course funding per completer (£, constant 2026 prices)';
+      chart.options.scales.y.ticks.font.size = isNarrow ? 10.5 : 11.5;
+      chart.options.plugins.legend.labels.font.size = isNarrow ? 11 : 12;
+      chart.options.plugins.legend.labels.padding = isNarrow ? 10 : 16;
+      chart.update('none');
+    };
+    if (mq.addEventListener) {
+      mq.addEventListener('change', syncCourseChartLayout);
+    }
   }
 
   function buildFairnessCharts() {
