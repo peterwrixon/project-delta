@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you cite Project DELTA publications or use this launch pad repository, please cite the relevant Zenodo Concept DOI below."
+type: software
+title: "Project DELTA — Public Policy Launch Pad & Publication Archive"
+authors:
+  - family-names: "Wrixon"
+    given-names: "Peter"
+version: "3.0.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/peterwrixon/project-delta"
+url: "https://peterwrixon.github.io/project-delta/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25068905"
+    description: "Pillar 2 — Project DELTA Higher Education Suite (Release Edition v2.1, Model v0.4.1, Concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25107772"
+    description: "Pillar 3 — Project DELTA Mortgage Protection Suite (Release Edition v3.0, Model v0.5.0, Concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25068831"
+    description: "Project DELTA Fiscal Microsimulation Engine (Software Archive Concept DOI)"
+references:
+  - type: report
+    title: "Project DELTA Higher Education Suite — Release Edition v2.1 (Model v0.4.1)"
+    authors:
+      - family-names: "Wrixon"
+        given-names: "Peter"
+    year: 2026
+    doi: "10.5281/zenodo.25068905"
+    url: "https://doi.org/10.5281/zenodo.25068905"
+  - type: report
+    title: "Project DELTA Mortgage Protection Suite — Release Edition v3.0 (Model v0.5.0)"
+    authors:
+      - family-names: "Wrixon"
+        given-names: "Peter"
+    year: 2026
+    doi: "10.5281/zenodo.25107772"
+    url: "https://doi.org/10.5281/zenodo.25107772"

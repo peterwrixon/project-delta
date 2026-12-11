@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EvidenceGallery from '../../components/EvidenceGallery.astro';
+import CitationBox from '../../components/CitationBox.astro';
+import {
+  ASSURANCE_SUMMARY,
+  HARVARD_PUBLICATION_CITATION,
+  HARVARD_SOFTWARE_CITATION,
+  LOCKED_TABLES_URL,
+  MODEL_REPO_URL,
+  MODEL_VERSION,
+  OFS_DEADLINE_LABEL,
+  PORTFOLIO_B_TABLES_URL,
+  PUBLICATIONS_MANIFEST,
+  RELEASE_VERSION,
+  ZENODO_BADGE_URL,
+  ZENODO_DOI,
+  ZENODO_SOFTWARE_BADGE_URL,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  ZENODO_URL,
+  withBase,
+} from '../../config';
+
+const pageTitle =
+  'Project DELTA — From Crisis to Solvency: A Costed Settlement for Universities, Students and Taxpayers';
+const pageDescription =
+  'Pillar 2 (Higher Education & Student Finance, Model v0.4.1): Two-Pockets reform ending England\'s £1.7bn domestic teaching deficit, cutting mean graduate debt by £6,300 via self-funded non-profit public student housing, and funding standalone delivery with £0 extra tax on over 98% of households.';
+
+const rp2Docs = Object.fromEntries(
+  PUBLICATIONS_MANIFEST.pillars.rp2.documents.map((d) => [d.code, d])
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="higher-education"
+  canonicalPath="/higher-education/"
+  ogImagePath="/charts/pb2_fig_course_funding_split.png"
+  ogImageAlt="Project DELTA Model v0.4.1 lifetime course funding split per completer across 14 UK higher education subject groups"
+>
+  <!-- HERO -->
+  <section class="hero hero-teal" aria-labelledby="hero-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pillar 2: Higher Education &amp; Student Finance</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Pillar 2 · {RELEASE_VERSION} | Model {MODEL_VERSION} — {ASSURANCE_SUMMARY} | {OFS_DEADLINE_LABEL}
+      </div>
+
+      <h1 id="hero-heading" class="hero-title">
+        From Crisis to Solvency: A Costed Settlement for Universities, Students and Taxpayers
+      </h1>
+
+      <div class="hero-summary-group">
+        <p class="hero-summary">
+          In December 2026, watchdogs warned that 136 English universities face operating deficits and 73 at-risk institutions educate 394,000 students, while undergraduates absorb an average £500 monthly living shortfall. Project DELTA sets out a fully costed Two-Pockets settlement: aligning student loan interest to HM Treasury's 2.45% nominal discount rate, replacing private landlord rent extraction with 1.02 million self-funded non-profit public student beds, and reinvesting £2.2 billion per cohort in write-off savings to fund 100% of audited university teaching costs.
+        </p>
+        <p class="hero-summary">
+          Parliament can legislate Higher Education standalone through a £6.1 billion three-measure funding option (permanent 8% bank surcharge, LLP Employer NICs, and a 4% share-buyback levy) covering standalone Higher Education's £5.3 billion Year 5 current spend while leaving pensions, Capital Gains Tax, Digital Services Tax, and over 98% of UK households untouched.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-teal" href="#policy-briefs">
+          Choose Your 4-Page Brief &#8595;
+        </a>
+        <a
+          class="btn btn-secondary"
+          href={MODEL_REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Inspect Open-Source Model (GitHub) &#8599;
+        </a>
+        <a
+          class="doi-badge-link"
+          href={ZENODO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Zenodo Publication Concept DOI ${ZENODO_DOI}`}
+        >
+          <img class="doi-badge-img" src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} />
+        </a>
+      </div>
+
+      <!-- 4 KEY-NUMBER METRIC CARDS -->
+      <div class="metrics-grid" role="list" aria-label="Pillar 2 headline model outcomes">
+        <div class="metric-card" role="listitem">
+          <div class="metric-value">100%</div>
+          <div class="metric-label">Audited Teaching Costs Covered</div>
+          <p class="metric-detail">
+            Eliminates England's £1.7bn domestic teaching deficit across 136 deficit providers (£13,100 weighted Net TRAC), with £0 upfront grants on non-priority degrees.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">£6,300</div>
+          <div class="metric-label">Lower Mean Graduate Debt</div>
+          <p class="metric-detail">
+            Cuts typical debt from £45,200 (Plan 5) to £38,900, halves Nursing debt to £21,500, and saves £55,000-income parents £4,500 per year.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">£127.50/wk</div>
+          <div class="metric-label">Self-Funded Public Student Rent</div>
+          <p class="metric-detail">
+            Inclusive national rent (£172.50 London) across 1.02m non-profit beds funded by Housing Loans—not general tax—retiring to £0 debt by Year 50.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-orange" role="listitem">
+          <div class="metric-value">£0.0bn</div>
+          <div class="metric-label">Unverified Savings Assumed</div>
+          <p class="metric-detail">
+            Core £5.3bn standalone HE budget counts zero speculative 'invest-to-save' credits—fundable standalone with &gt;98% of households paying £0 extra direct tax (80%–84% under full DELTA).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-AUDIENCE POLICY BRIEF ROUTER -->
+  <section id="policy-briefs" class="section section-tinted" aria-labelledby="briefs-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">4-Page Decision Briefings</span>
+        <h2 id="briefs-heading" class="section-title">Choose Your Higher Education Policy Brief</h2>
+        <p class="section-lead">
+          All three briefs share an identical Page 1 spine and reconcile with zero seam to the Model {MODEL_VERSION} reference tables. Read the edition tailored to your scrutiny lens.
+        </p>
+      </div>
+
+      <div class="briefs-grid">
+        <!-- Card 1: PB-2A -->
+        <article class="brief-card">
+          <div class="brief-top">
+            <span class="brief-code">PB-2A</span>
+          </div>
+          <h3 class="brief-title">Parliamentarians &amp; Researchers</h3>
+          <p class="brief-audience">
+            MPs, Peers, Select Committees, Devolved Legislators and Parliamentary Researchers
+          </p>
+          <ul class="brief-points">
+            <li>Saves squeezed-middle parents (£55,000 income) £4,500 per year by ending parental means-testing at age 18.</li>
+            <li>Explains why over 98% of households pay £0 extra direct tax under standalone Higher Education funding (80% to 84% under full DELTA), paired with £700 million to £840 million recycled into adult Further Education.</li>
+            <li>Explicit 19.86% UK Barnett consequentials (£1.0 billion Year 5) with £0.00 devolved clawback.</li>
+          </ul>
+          <p class="brief-meta">{rp2Docs['PB-2A'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2A'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp2Docs['PB-2A'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-2A PDF <span class="brief-cta-meta">({rp2Docs['PB-2A'].size_label})</span>
+          </a>
+        </article>
+
+        <!-- Card 2: PB-2B -->
+        <article class="brief-card brief-card-priority">
+          <div class="brief-top">
+            <span class="brief-code">PB-2B</span>
+            <span class="priority-badge">Priority: 4 Feb 2027</span>
+          </div>
+          <h3 class="brief-title">Universities, OfS 2026.63 &amp; Student Unions</h3>
+          <p class="brief-audience">
+            Vice-Chancellors, Finance Directors, OfS 2026.63 Respondents, DfE, Clinical Colleges and Unions
+          </p>
+          <ul class="brief-points">
+            <li>Eliminates England's £1.7 billion domestic teaching deficit via subject-tiered Net TRAC funding (Choice B), £2.8 billion in Direct University Grants, £4,500 Nursing and £5,500 Allied Health fees, and up to 180,000 voluntary hall transfers.</li>
+            <li>Makes January 2027 Lifelong Learning Entitlement 30-credit technical modules viable from Day 1, backed by Five Anti-Inflation Guardrails.</li>
+            <li>One-page OfS 2026.63 consultation response map and Three-Point Statutory Student Credit-Portability Guarantee for 73 at-risk providers.</li>
+          </ul>
+          <p class="brief-meta">{rp2Docs['PB-2B'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2B'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp2Docs['PB-2B'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-2B PDF <span class="brief-cta-meta">({rp2Docs['PB-2B'].size_label})</span>
+          </a>
+        </article>
+
+        <!-- Card 3: PB-2C -->
+        <article class="brief-card brief-card-teal">
+          <div class="brief-top">
+            <span class="brief-code">PB-2C</span>
+          </div>
+          <h3 class="brief-title">HM Treasury, OBR, ONS &amp; Think Tanks</h3>
+          <p class="brief-audience">
+            HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG and GLA
+          </p>
+          <ul class="brief-points">
+            <li>Collapses the DfE FReM RAB to ONS D.99 wedge to 0.00 percentage points under floating 2.45% nominal PES (2025) 09 alignment.</li>
+            <li>Two-track ESA 2010 maintenance-loan reform, Living-Essentials Rails 1 and 2, and Split-Spec S.11001 SPTSA PIM consolidation.</li>
+            <li>Full 50-year CBG 2026–27 fiscal scorecard covering standalone £5.3 billion HE current spend and consolidated Portfolios A+ and B.</li>
+          </ul>
+          <p class="brief-meta">{rp2Docs['PB-2C'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2C'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp2Docs['PB-2C'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-2C PDF <span class="brief-cta-meta">({rp2Docs['PB-2C'].size_label})</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABBED INTERACTIVE VISUAL EVIDENCE GALLERY (PILLAR 2) -->
+  <EvidenceGallery />
+
+  <!-- TRUST BLOCK: 4 HONEST TRADE-OFFS & 4 HARD RED LINES -->
+  <section id="trust-guardrails" class="section section-white" aria-labelledby="trust-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Analytical Candour &amp; Statutory Guardrails</span>
+        <h2 id="trust-heading" class="section-title">Honest Trade-Offs and Non-Negotiable Red Lines</h2>
+        <p class="section-lead">
+          Serious fiscal reform names its constraints upfront. These four trade-offs and four red lines are hard-coded across every Pillar 2 brief, policy paper, and automated verification check.
+        </p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h3 class="trust-title">4 Honest Trade-Offs</h3>
+          <p class="trust-subtitle">
+            Real fiscal, accounting, and legislative frictions Parliament must weigh openly.
+          </p>
+          <ul class="trust-list">
+            <li>
+              <strong>Statistical non-graduate average rises £6 per year:</strong> Average non-graduate funding rises £6 above Plan 5 to £101 per adult per year—yet 80% to 84% of UK households pay £0 extra direct tax under three-pillar Portfolios A+ and B, rising over 98% if Parliament funds Higher Education standalone.
+            </li>
+            <li>
+              <strong>Temporary PSNFL rise of 1.78% to 2.19% of GDP (Years 5 to 10):</strong> Public Sector Net Financial Liabilities rise during construction because PSNFL counts public housing debt while excluding the physical housing stock backing it.
+            </li>
+            <li>
+              <strong>Backward-looking 2.45% PES rate lags live gilt yields:</strong> HM Treasury's 2.45% nominal discount rate lags late-2026 gilt yields (4.5% to 5.3%), so floating student loan interest will drift upward gradually as higher yields enter the rolling average.
+            </li>
+            <li>
+              <strong>Primary legislation needed for managed summer surplus:</strong> Unlocking up to 84 summer tourist nights requires primary legislation overriding restrictive local planning deeds and London's Section 25A Council Tax rule, plus Legislative Consent Motions in Scotland and Wales.
+            </li>
+          </ul>
+        </div>
+
+        <div class="trust-card trust-card-redlines">
+          <h3 class="trust-title">4 Hard Red Lines</h3>
+          <p class="trust-subtitle">
+            Strict design and accounting boundaries enforced across Model {MODEL_VERSION}.
+          </p>
+          <ul class="trust-list">
+            <li>
+              <strong>Zero estate recovery after death:</strong> No lifelong probate, posthumous recovery, or claims against graduate or family estates under any repayment tier.
+            </li>
+            <li>
+              <strong>Zero compulsory purchase orders (CPOs):</strong> Zero forced land seizures under LURA 2023; all 1.02 million public beds draw strictly from voluntary public land, voluntary university hall transfers, and voluntary commercial acquisitions.
+            </li>
+            <li>
+              <strong>£0.0 billion unverified Ledger 1 credits:</strong> Zero unverified future prevention, productivity, or private HMO-release savings are credited inside the core public finance budget (strict Dual-Ledger Firewall).
+            </li>
+            <li>
+              <strong>Zero double-counting of NHS LSF or DHSC tariffs:</strong> £0.7 billion in NHS Learning Support Fund student grants and £1.8 billion in DHSC clinical placement tariffs remain completely untouched and separate.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL LIBRARY & CITATION BOX -->
+  <section id="full-library" class="section section-tinted" aria-labelledby="library-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Complete Evidence Suite &amp; Reproducible Pipeline</span>
+        <h2 id="library-heading" class="section-title">Full Papers, Reference Tables and Open-Source Code</h2>
+        <p class="section-lead">
+          Inspect the full flagship Pillar 2 policy and research papers, audit the Model {MODEL_VERSION} reference tables, or re-run all automated verification checks locally from source.
+        </p>
+      </div>
+
+      <p class="pillar-context-note">
+        <strong>Two-Arm Programme Integration:</strong> Higher Education (Pillar 2) pairs directly with <a href={withBase('/mortgage-protection/')}>Preventative Mortgage Protection (Pillar 3, Model v0.5.0)</a> inside one reconciled UK fiscal envelope. Companion workstreams on Universal Credit (Pillar 1) and Consolidated UK Tax Portfolios (Pillar 4) are auditable inside the open-source repository.
+      </p>
+
+      <div class="table-scroll">
+        <table class="library-table">
+          <thead>
+            <tr>
+              <th scope="col">Document or Artefact</th>
+              <th scope="col">Scope and Audience</th>
+              <th scope="col">Format / Size</th>
+              <th scope="col">Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="doc-title">PP-2: Higher Education Policy Paper</span>
+                <span class="doc-sub">Flagship narrative policy paper ({rp2Docs['PP-2'].pages} pages, 7 charts)</span>
+              </td>
+              <td>
+                Full Two-Pockets mechanism walkthrough, Four-Group Impact Walkthrough, constituency personas, and OfS 2026.63 Annex.
+              </td>
+              <td class="doc-size">PDF · {rp2Docs['PP-2'].size_label}</td>
+              <td class="doc-action-cell">
+                <div class="action-links-stack">
+                  <a href={withBase(rp2Docs['PP-2'].local_path)} target="_blank" rel="noopener noreferrer">
+                    Read PDF &#8599;
+                  </a>
+                  <a href={rp2Docs['PP-2'].zenodo_url} target="_blank" rel="noopener noreferrer">
+                    Zenodo Mirror &#8599;
+                  </a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">RP-2: Higher Education Research Paper</span>
+                <span class="doc-sub">Technical research monograph ({rp2Docs['RP-2'].pages} pages)</span>
+              </td>
+              <td>
+                Full 75,000-borrower DfE LEO microsimulation specification, 14-subject Net TRAC tables, S.11001 engineering and encumbrance audit, legal draft parts, and risk register.
+              </td>
+              <td class="doc-size">PDF · {rp2Docs['RP-2'].size_label}</td>
+              <td class="doc-action-cell">
+                <div class="action-links-stack">
+                  <a href={withBase(rp2Docs['RP-2'].local_path)} target="_blank" rel="noopener noreferrer">
+                    Read PDF &#8599;
+                  </a>
+                  <a href={rp2Docs['RP-2'].zenodo_url} target="_blank" rel="noopener noreferrer">
+                    Zenodo Mirror &#8599;
+                  </a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">Reference Technical Tables (Model {MODEL_VERSION})</span>
+                <span class="doc-sub">Single Source of Truth markdown tables on GitHub</span>
+              </td>
+              <td>
+                Complete unrounded tables for Active UK Lead Portfolio A+ (Tables 1 to 4, 3A to 3D, F1, F2, F3) plus{' '}
+                <a href={PORTFOLIO_B_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                  Co-Lead Portfolio B tables &#8599;
+                </a>.
+              </td>
+              <td class="doc-size">Markdown · GitHub</td>
+              <td class="doc-action-cell">
+                <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                  View Reference Tables &#8599;
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">Open-Source Fiscal Model Repository</span>
+                <span class="doc-sub">Python RAP · 62/62 cross-pillar verification checks</span>
+              </td>
+              <td>
+                All Python microsimulation modules, YAML policy configurations, assumptions register, pytest assurance suite, and deterministic PDF builders.
+              </td>
+              <td class="doc-size">GitHub · MIT / CC BY 4.0</td>
+              <td class="doc-action-cell">
+                <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  Open Repository &#8599;
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <CitationBox
+        id="cite-contact"
+        heading="Cite Pillar 2 (Higher Education Suite)"
+        accent="teal"
+        primaryLabel="Primary Citation — 5-PDF Higher Education Policy Suite (For MPs, Universities, OfS and Policy Reference)"
+        primaryCitation={HARVARD_PUBLICATION_CITATION}
+        primaryDoi={ZENODO_DOI}
+        primaryDoiUrl={ZENODO_URL}
+        primaryBadgeUrl={ZENODO_BADGE_URL}
+        softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
+        softwareCitation={HARVARD_SOFTWARE_CITATION}
+        softwareDoi={ZENODO_SOFTWARE_DOI}
+        softwareDoiUrl={ZENODO_SOFTWARE_URL}
+        softwareBadgeUrl={ZENODO_SOFTWARE_BADGE_URL}
+      />
+    </div>
+  </section>
+</BaseLayout>

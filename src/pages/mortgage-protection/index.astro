@@ -1,0 +1,464 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MortgageEvidenceGallery from '../../components/MortgageEvidenceGallery.astro';
+import CitationBox from '../../components/CitationBox.astro';
+import {
+  HARVARD_PILLAR3_CITATION,
+  HARVARD_SOFTWARE_CITATION,
+  MODEL_REPO_URL,
+  PILLAR3_CHECKS_PASSING,
+  PILLAR3_LOCKED_TABLES_URL,
+  PILLAR3_MODEL_VERSION,
+  PILLAR3_RELEASE_VERSION,
+  PILLAR3_ZENODO_BADGE_URL,
+  PILLAR3_ZENODO_DOI,
+  PILLAR3_ZENODO_URL,
+  PUBLICATIONS_MANIFEST,
+  ZENODO_SOFTWARE_BADGE_URL,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  withBase,
+} from '../../config';
+
+const pageTitle =
+  'Project DELTA — Protecting Homes Before Crisis: Preventative Two-Tier Mortgage Protection (Pillar 3)';
+const pageDescription =
+  'Pillar 3 (Preventative Mortgage Protection, Model v0.5.0, DOI 10.5281/zenodo.25107772): A preventative two-tier mortgage bridge with earnings-linked repayment recovering 94.4% in present value at £90.7m/yr Managed OBC net cost (£776 per assisted family) and 30 months of continuous housing protection.';
+
+const rp3Docs = Object.fromEntries(
+  PUBLICATIONS_MANIFEST.pillars.rp3.documents.map((d) => [d.code, d])
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="mortgage-protection"
+  canonicalPath="/mortgage-protection/"
+  ogImagePath="/charts/pp3_fig6_incidence_vs_counterfactuals.png"
+  ogImageAlt="Project DELTA Model v0.5.0 RP-3 Option 2B unit cost (£776 per household) compared against Temporary Accommodation (£39,000) and UC LHA"
+>
+  <!-- HERO -->
+  <section class="hero hero-plum" aria-labelledby="mp-hero-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pillar 3: Preventative Mortgage Protection</span>
+      </nav>
+
+      <div class="hero-eyebrow hero-eyebrow-plum">
+        Pillar 3 · {PILLAR3_RELEASE_VERSION} | Model {PILLAR3_MODEL_VERSION} — {PILLAR3_CHECKS_PASSING} Automated Checks Passing | DOI {PILLAR3_ZENODO_DOI}
+      </div>
+
+      <h1 id="mp-hero-heading" class="hero-title">
+        Protecting Homes Before Crisis: Preventative Two-Tier Mortgage Protection
+      </h1>
+
+      <div class="hero-summary-group">
+        <p class="hero-summary">
+          Across the UK, 8.7 million mortgaged households face the steepest refinancing adjustment in a generation (6.5 million refinancing between 2026 and 2029 at 5.3% to 6.0% fixes; 76,080 homeowner accounts already in serious arrears), while Support for Mortgage Interest stalled at 14,234 loans and English councils spend £2.9 billion gross each year on Temporary Accommodation.
+        </p>
+        <p class="hero-summary">
+          RP-3 Option 2B sets out a preventative two-tier mortgage bridge with earnings-linked repayment: paying 100% of contractual capital and interest directly to the senior lender for up to 18 months after a 1-month wait, recovering 94.43% in present value (99.9% nominal) at £90.7 million per year all-in Managed OBC net cost (£776 per assisted family)—funded standalone via incremental HMRC tax-gap compliance with £0 extra direct tax on compliant households and businesses.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-plum" href="#download-suite">
+          Read Policy Briefs &amp; Papers &#8595;
+        </a>
+        <a
+          class="btn btn-secondary-plum"
+          href={withBase(rp3Docs['PB-3D'].local_path)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Start Here: Homeowner Brief PB-3D &#8599;
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary btn-small js-copy-citation"
+          data-copy-text={HARVARD_PILLAR3_CITATION}
+          data-default-label="Copy Harvard Citation"
+          data-status-target="mp-hero-copy-status"
+        >
+          Copy Harvard Citation
+        </button>
+        <a
+          class="doi-badge-link"
+          href={PILLAR3_ZENODO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Pillar 3 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+        >
+          <img class="doi-badge-img" src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} />
+        </a>
+        <span id="mp-hero-copy-status" class="copy-feedback" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- 4 TABULAR-NUMS METRIC CARDS -->
+      <div class="metrics-grid" role="list" aria-label="Pillar 3 headline model outcomes">
+        <div class="metric-card metric-card-plum" role="listitem">
+          <div class="metric-value">94.4%</div>
+          <div class="metric-label">Present-Value Repaid (99.9% Nominal)</div>
+          <p class="metric-detail">
+            Twin-engine HMRC RTI payroll + voluntary sale recovery across 116,797 steady-state annual Gate 1 claims (£599.8m gross outlay).
+          </p>
+        </div>
+
+        <div class="metric-card" role="listitem">
+          <div class="metric-value">£90.7m/yr</div>
+          <div class="metric-label">All-In Managed OBC Net Cost</div>
+          <p class="metric-detail">
+            £776 per assisted family (£95.3m Dual-Gate incl. refinancing shocks) — 50x lower than a £39,000 two-year family Temporary Accommodation stay.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">30 Months</div>
+          <div class="metric-label">Continuous Housing Protection</div>
+          <p class="metric-detail">
+            18 months of on-time Status 0 contractual payments stack sequentially with the 12-month Mortgage Charter repossession moratorium.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-orange" role="listitem">
+          <div class="metric-value">£0.0m</div>
+          <div class="metric-label">Unverified Savings in Ledger 1</div>
+          <p class="metric-detail">
+            Zero speculative Temporary Accommodation or SMI admin credits assumed; stopping just 1.99% of families from 2-yr TA offsets 100% of cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE PILLAR 3 DOWNLOAD SUITE GRID -->
+  <section id="download-suite" class="section section-tinted" aria-labelledby="mp-suite-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-plum">Complete Pillar 3 Publication Suite · DOI {PILLAR3_ZENODO_DOI}</span>
+        <h2 id="mp-suite-heading" class="section-title">Choose Your Mortgage Protection Briefing or Full Paper</h2>
+        <p class="section-lead">
+          All four 4-page briefs share a byte-identical Page 1 spine and reconcile verbatim to Policy Paper 3, Research Paper 3, and Model {PILLAR3_MODEL_VERSION} reference tables (Tables 5 through 5F).
+        </p>
+      </div>
+
+      <!-- 4-PAGE POLICY BRIEFS (2x2 GRID, PB-3D HIGHLIGHTED) -->
+      <div class="suite-grid-2" style="margin-bottom: 1.5rem;">
+        <!-- PB-3D (HIGHLIGHTED PUBLIC STARTING POINT) -->
+        <article class="brief-card brief-card-priority">
+          <div class="brief-top">
+            <span class="brief-code brief-code-plum">PB-3D</span>
+            <span class="priority-badge">Best Starting Point for Public Readers</span>
+          </div>
+          <h3 class="brief-title">A Better Mortgage Safety Net: Homeowner Proposal Brief</h3>
+          <p class="brief-audience brief-audience-plum">
+            {rp3Docs['PB-3D'].audience}
+          </p>
+          <p class="brief-desc">
+            Plain-English guide explaining how the repay-as-you-earn bridge protects your credit file within 48 hours, keeps £10,000 of your home equity untouched, caps interest at UK CPI inflation, and guarantees £0 switching fees when remortgaging.
+          </p>
+          <p class="brief-meta">{rp3Docs['PB-3D'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3D'].size_label})</p>
+          <a
+            class="btn btn-download-plum"
+            href={withBase(rp3Docs['PB-3D'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-3D Homeowner Brief <span class="brief-cta-meta">({rp3Docs['PB-3D'].size_label}) &#8599;</span>
+          </a>
+          <a class="brief-secondary-link" href={rp3Docs['PB-3D'].zenodo_url} target="_blank" rel="noopener noreferrer">
+            Canonical Zenodo PDF Mirror &#8599;
+          </a>
+        </article>
+
+        <!-- PB-3A -->
+        <article class="brief-card brief-card-plum">
+          <div class="brief-top">
+            <span class="brief-code brief-code-plum">PB-3A</span>
+          </div>
+          <h3 class="brief-title">Parliamentary, Constituency &amp; Local Government Briefing</h3>
+          <p class="brief-audience brief-audience-plum">
+            {rp3Docs['PB-3A'].audience}
+          </p>
+          <p class="brief-desc">
+            Constituency casework relief across UK nations and regions, Day-1 Urgent Interim Bridge for live court claims, One-Off Legacy Arrears Cure Window (36,200–47,600 rescued families), and council Temporary Accommodation counterfactuals.
+          </p>
+          <p class="brief-meta">{rp3Docs['PB-3A'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3A'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp3Docs['PB-3A'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-3A PDF <span class="brief-cta-meta">({rp3Docs['PB-3A'].size_label}) &#8599;</span>
+          </a>
+          <a class="brief-secondary-link" href={rp3Docs['PB-3A'].zenodo_url} target="_blank" rel="noopener noreferrer">
+            Canonical Zenodo PDF Mirror &#8599;
+          </a>
+        </article>
+
+        <!-- PB-3B -->
+        <article class="brief-card brief-card-plum">
+          <div class="brief-top">
+            <span class="brief-code brief-code-plum">PB-3B</span>
+          </div>
+          <h3 class="brief-title">Prudential Lending &amp; Regulatory Clearance Briefing</h3>
+          <p class="brief-audience brief-audience-plum">
+            {rp3Docs['PB-3B'].audience}
+          </p>
+          <p class="brief-desc">
+            Zero statutory super-priority preserving PRA Basel 3.1 risk weights, zero automatic IFRS 9 Stage 2 cliff during Months 1–6, RAO Art. 53A safe harbour, Help to Buy Junior-Ranking Rule, £0 UK-wide postponement, and 36-month SPV-isolated clawback.
+          </p>
+          <p class="brief-meta">{rp3Docs['PB-3B'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3B'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp3Docs['PB-3B'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-3B PDF <span class="brief-cta-meta">({rp3Docs['PB-3B'].size_label}) &#8599;</span>
+          </a>
+          <a class="brief-secondary-link" href={rp3Docs['PB-3B'].zenodo_url} target="_blank" rel="noopener noreferrer">
+            Canonical Zenodo PDF Mirror &#8599;
+          </a>
+        </article>
+
+        <!-- PB-3C -->
+        <article class="brief-card brief-card-plum">
+          <div class="brief-top">
+            <span class="brief-code brief-code-plum">PB-3C</span>
+          </div>
+          <h3 class="brief-title">Fiscal Rules, Public Accounting &amp; Green Book Delivery</h3>
+          <p class="brief-audience brief-audience-plum">
+            {rp3Docs['PB-3C'].audience}
+          </p>
+          <p class="brief-desc">
+            HM Treasury PES (2025) 09 FReM 2.45% valuation, CBG 2026–27 controls, Green Book +100% Managed OBC IT/admin contingencies (£90.7m/yr), correlated Joint Recession stress test (£139.5m/yr), and £0.0m Ledger 1 firewall.
+          </p>
+          <p class="brief-meta">{rp3Docs['PB-3C'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3C'].size_label})</p>
+          <a
+            class="btn btn-download"
+            href={withBase(rp3Docs['PB-3C'].local_path)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read PB-3C PDF <span class="brief-cta-meta">({rp3Docs['PB-3C'].size_label}) &#8599;</span>
+          </a>
+          <a class="brief-secondary-link" href={rp3Docs['PB-3C'].zenodo_url} target="_blank" rel="noopener noreferrer">
+            Canonical Zenodo PDF Mirror &#8599;
+          </a>
+        </article>
+      </div>
+
+      <!-- FULL PAPERS & MODEL v0.5.0 REFERENCE TABLES -->
+      <div class="table-scroll">
+        <table class="library-table">
+          <thead>
+            <tr>
+              <th scope="col">Full Publication or Data Pack</th>
+              <th scope="col">Scope and Coverage</th>
+              <th scope="col">Length / Size</th>
+              <th scope="col">Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="doc-title">PP-3: Mortgage Protection Policy Paper</span>
+                <span class="doc-sub">Executive flagship policy paper (with 8 embedded Analysis Function charts)</span>
+              </td>
+              <td>
+                Plain-English synthesis of the preventative two-tier bridge, Architecture C savings gate, why forced interest-only fails, Day-1 urgent bridge, and modular zero-tax-rise funding.
+              </td>
+              <td class="doc-size">{rp3Docs['PP-3'].pages} pages · {rp3Docs['PP-3'].size_label}</td>
+              <td class="doc-action-cell">
+                <div class="action-links-stack">
+                  <a href={withBase(rp3Docs['PP-3'].local_path)} target="_blank" rel="noopener noreferrer">Read PDF &#8599;</a>
+                  <a href={rp3Docs['PP-3'].zenodo_url} target="_blank" rel="noopener noreferrer">Zenodo Mirror &#8599;</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">RP-3: Mortgage Protection Research Paper</span>
+                <span class="doc-sub">Full technical, actuarial, prudential &amp; legal specification</span>
+              </td>
+              <td>
+                Stratified 10-decile Monte Carlo model (N = 40,000, CRN seed 20261211), Basel 3.1 / IFRS 9 / RMBS prudential clearance, 3-nation land registration statute, and risk register.
+              </td>
+              <td class="doc-size">{rp3Docs['RP-3'].pages} pages · {rp3Docs['RP-3'].size_label}</td>
+              <td class="doc-action-cell">
+                <div class="action-links-stack">
+                  <a href={withBase(rp3Docs['RP-3'].local_path)} target="_blank" rel="noopener noreferrer">Read PDF &#8599;</a>
+                  <a href={rp3Docs['RP-3'].zenodo_url} target="_blank" rel="noopener noreferrer">Zenodo Mirror &#8599;</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">Model {PILLAR3_MODEL_VERSION} Reference Tables (Tables 5 through 5F)</span>
+                <span class="doc-sub">Reconciled single-source markdown tables on GitHub</span>
+              </td>
+              <td>
+                Complete unrounded tables: Table 5 Dual-Ledger Scorecard, Table 5A 10-Decile Matrix, Table 5B Green Book IT/Admin OB, Table 5C Sensitivities &amp; Joint Recession, Table 5D Incidence, Table 5E F.4 Stock/Carry, and Table 5F Transitional Rescue.
+              </td>
+              <td class="doc-size">Markdown · GitHub</td>
+              <td class="doc-action-cell">
+                <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                  View Tables 5–5F &#8599;
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">Open-Source Model v0.5.0 Codebase</span>
+                <span class="doc-sub">Python RAP · {PILLAR3_CHECKS_PASSING} automated pytest checks passing</span>
+              </td>
+              <td>
+                Full Python mortgage microsimulation module, YAML parameter registry, chart generator, and deterministic verification suite.
+              </td>
+              <td class="doc-size">GitHub · MIT / CC BY 4.0</td>
+              <td class="doc-action-cell">
+                <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">Open Repository &#8599;</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VISUAL EXPLORER (ALL 8 PILLAR 3 FIGURES) -->
+  <MortgageEvidenceGallery />
+
+  <!-- STRUCTURED PLAIN-ENGLISH POLICY HIGHLIGHTS (ACCORDION) -->
+  <section id="policy-highlights" class="section section-white" aria-labelledby="highlights-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-plum">Plain-English Policy Architecture</span>
+        <h2 id="highlights-heading" class="section-title">How RP-3 Option 2B Works Under Scrutiny</h2>
+        <p class="section-lead">
+          Expand any section below for the concise engineering, prudential, legal, and fiscal mechanics underpinning Model {PILLAR3_MODEL_VERSION}.
+        </p>
+      </div>
+
+      <div class="accordion-stack">
+        <details class="policy-accordion" open>
+          <summary>1. How the Two-Tier Bridge Works (Months 1–18 + 12-Month Mortgage Charter = 30 Months)</summary>
+          <div class="accordion-body">
+            <p>
+              Participation is strictly voluntary via GOV.UK One Login using a neutral, cryptographically signed <strong>Lender Verification Token</strong> (48-hour mandatory lender issuance duty under amended FCA MCOB 13, backed by an automated Open Banking Direct Debit fallback so lenders cannot veto access).
+            </p>
+            <p>
+              After a 1-month wait, <strong>Tier 1 (Months 1–6)</strong> pays 100% of scheduled contractual capital and interest directly to the senior lender (with 100% of pre-enactment existing mortgages grandfathered, subject to the cliff-free Architecture C savings gate). For borrowers still out of work past Month 6, <strong>Tier 2 (Months 7–18)</strong> continues uninterrupted full capital and interest up to Regional P85—or uncapped where verifiable property equity covers cumulative advances above the £10,000 borrower equity floor.
+            </p>
+            <p>
+              Because contractual payments arrive 100% on time (Status 0) without modifying the senior mortgage contract for up to 18 months, a borrower's first missed payment cannot occur before Month 19. The voluntary <strong>12-month HM Treasury Mortgage Charter repossession moratorium</strong> (~97% UK market coverage, with optional primary-Act codification for the remaining 3%) stacks sequentially on top to deliver <strong>30 months (2.5 years)</strong> of continuous housing protection with £0 extra state lending.
+            </p>
+          </div>
+        </details>
+
+        <details class="policy-accordion">
+          <summary>2. Why Forced Interest-Only Is Rejected (£3,750–£6,242 Commercial Bank Interest Audit)</summary>
+          <div class="accordion-body">
+            <p>
+              A common fiscal-containment proposal is to force high-LTV borrowers onto interest-only payments after Month 6. Exact 30-year amortisation modelling proves this is a false economy: forcing 95% LTV First-Time Buyers onto interest-only across Months 7–18 saves taxpayers just <strong>£0.1 million per year</strong> nationwide—and even a blanket SMI-style interest-only switch across every claimant saves merely <strong>£6.6 million</strong>.
+            </p>
+            <p>
+              Yet halting principal paydown modifies the mortgage contract and leaves the borrower paying permanently higher bank instalments for the remaining 28.5 years. On a £280,000 UK home, a 12-month forced interest-only switch transfers <strong>£3,750 in pure extra lifetime interest</strong> (£7,190 extra cash) straight to the commercial bank; on a £466,000 London home, it hands the bank <strong>£6,242 in pure extra lifetime interest</strong> (£11,966 extra cash). Uninterrupted full capital and interest executes a clean 1-for-1 swap out of 5.88% commercial debt into CPI-capped 1.79%-mean earnings-linked sovereign debt, while the 36-month bank principal clawback shields taxpayers completely if prices crash.
+            </p>
+          </div>
+        </details>
+
+        <details class="policy-accordion">
+          <summary>3. Day-1 Urgent Interim Bridge &amp; 76,080 Legacy Arrears Cure Window</summary>
+          <div class="accordion-body">
+            <p>
+              Families already facing possession orders cannot wait 18–24 months for national Open Banking and HMRC RTI platform construction. Upon Royal Assent, the proposed Act immediately activates a <strong>Day-1 Urgent Interim Bridge</strong> covering live county court possession claims, Suspended Possession Orders, and bailiff warrants via manual lender verification.
+            </p>
+            <p>
+              Once the digital rails launch, a <strong>One-Off 12-Month Transitional Legacy Arrears Cure Window</strong> targets the Q3 2026 UK Finance stock of <strong>76,080 homeowner mortgages in serious arrears</strong> (47,840 moderate-to-high; 28,240 severe), rescuing <strong>36,196 households</strong> in the Central scenario (£53.3 million one-off net; £1,471 per rescued household) and <strong>47,608 households</strong> under Upper Stress (£70.5 million one-off net).
+            </p>
+          </div>
+        </details>
+
+        <details class="policy-accordion">
+          <summary>4. Prudential &amp; Legal Locks (Basel 3.1, £0 Switching, Help to Buy Junior Ranking, SPV Isolation)</summary>
+          <div class="accordion-body">
+            <ul>
+              <li><strong>PRA Basel 3.1 &amp; IFRS 9 Clearance:</strong> Primary statute explicitly excludes Crown super-priority, keeping senior lenders in first-charge position so Basel 3.1 residential risk weights remain unaffected, paired with a joint PRA Supervisory Statement confirming zero automatic IFRS 9 Stage 2 migration during Months 1–6.</li>
+              <li><strong>£0 UK-Wide Automatic Remortgage Postponement:</strong> Statutory subordinated charges across England &amp; Wales (LRA 2002 s. 48), Scotland (1970 Act s. 13), and Northern Ireland (2022 c. 28) postpone automatically for a £0 Crown fee on like-for-like rival-lender switches—eliminating mortgage-prisoner lock-in.</li>
+              <li><strong>Help to Buy / LIFT / Your First Home Junior-Ranking Rule:</strong> Existing shared-equity homeowners sit behind a statutory Junior-Ranking Rule so RP-3 never triggers equity-loan covenant breaches or blocks remortgaging.</li>
+              <li><strong>36-Month SPV-Isolated Bank Principal Clawback:</strong> If a mortgaged home is repossessed or sold in negative equity within 36 months, the senior bank rebates 100% of RP-3-funded principal amortisation via a bilateral corporate obligation outside securitised RMBS and covered-bond SPV pools.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="policy-accordion">
+          <summary>5. Zero-Tax-Rise Modular Funding &amp; Candid Scrutiny FAQ</summary>
+          <div class="accordion-body">
+            <p>
+              <strong>How is RP-3 funded?</strong> At £90.7 million per year steady-state Managed OBC net cost (£95.3 million Dual-Gate including 6,600 employed refinancing-shock claims, or 0.64% of OBR's £15.0 billion Stability Rule headroom), Pillar 3 can be funded completely standalone via <strong>Incremental HMRC Tax-Gap Compliance</strong>—imposing £0 extra direct tax on 100% of compliant households and businesses. Alternatively, it fits with huge margin inside Pillar 2's £800 million standalone surplus or consolidated Project DELTA Portfolios A+ and B.
+            </p>
+            <p>
+              <strong>Why not raise borrower interest to ~3.3%–3.5% so the scheme self-funds admin?</strong> Model v0.5.0 solves that exact self-financing spread sensitivity (~3.25%–3.45% nominal) and rejects it: exceeding the 2.5% CPI ceiling would recreate SMI's compounding debt trap and destroy voluntary take-up. Funding lean digital admin transparently through RDEL preserves the Zero Real Compounding Guarantee while keeping net Exchequer cost to £776 per assisted family.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BLOCK & CITATION BOX -->
+  <section class="section section-tinted" aria-labelledby="mp-trust-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-plum">Analytical Candour &amp; Hard Boundaries</span>
+        <h2 id="mp-trust-heading" class="section-title">Honest Trade-Offs and Four Hard Red Lines</h2>
+      </div>
+
+      <div class="trust-grid" style="margin-bottom: 2rem;">
+        <div class="trust-card">
+          <h3 class="trust-title">4 Honest Trade-Offs</h3>
+          <p class="trust-subtitle">Real fiscal, delivery, and legislative frictions Parliament must weigh openly.</p>
+          <ul class="trust-list">
+            <li><strong>One-off IT capital build (£40m base / £80m Managed OBC):</strong> Digital GOV.UK One Login, Open Banking AISP, 3-nation Land Registry, and HMRC RTI rails take 18–24 months to build—which is why the Day-1 Urgent Interim Bridge is mandatory at Royal Assent.</li>
+            <li><strong>Gross cash borrowing (PSND) rises during build-up:</strong> Although recoverable F.4 financial assets leave net PSNB at £90.7m/yr, steady-state gross loan disbursements (£599.8m/yr) sit on the public balance sheet as gross cash debt (PSND) until repaid over a 6-year median horizon.</li>
+            <li><strong>Primary legislation &amp; Sewel LCMs required:</strong> Delivering £0 automatic statutory remortgage postponement UK-wide requires primary legislation plus Scottish Parliament and Northern Ireland Assembly Legislative Consent Motions for devolved land registers.</li>
+            <li><strong>One-month wait excludes ultra-short gaps:</strong> Requiring a 30-day wait keeps net cost at £90.7m/yr (versus £102.1m at 0-day wait) while disbursing before a second missed payment occurs, but relies on households using their protected cash floor in Month 1.</li>
+          </ul>
+        </div>
+
+        <div class="trust-card trust-card-redlines">
+          <h3 class="trust-title">4 Hard Red Lines</h3>
+          <p class="trust-subtitle">Strict statutory and accounting boundaries enforced across Model {PILLAR3_MODEL_VERSION}.</p>
+          <ul class="trust-list">
+            <li><strong>Zero unverified prevention credits in Ledger 1:</strong> Primary fiscal scorecards credit strictly £0.0m in unverified Temporary Accommodation savings and £0.0m in unverified DWP SMI admin offsets.</li>
+            <li><strong>Zero mortgage-prisoner lock-in:</strong> Automatic £0 Crown-fee statutory remortgage postponement across England &amp; Wales, Scotland, and Northern Ireland lets recovered families switch to cheaper rival lenders freely.</li>
+            <li><strong>Zero bank negative-equity bailouts:</strong> The 36-month SPV-isolated clawback requires senior lenders to rebate 100% of RP-3-funded principal amortisation on negative-equity write-offs, holding residual lender exposure to 0.1% (£1/family).</li>
+            <li><strong>Zero real debt compounding:</strong> Floating 2.45% HM Treasury PES interest is capped annually at UK CPI inflation (1.79% nominal mean), preventing the 1.47x real balance snowballing that broke SMI.</li>
+          </ul>
+        </div>
+      </div>
+
+      <CitationBox
+        id="cite-contact"
+        heading="Cite Pillar 3 (Mortgage Protection Suite)"
+        accent="plum"
+        primaryLabel="Primary Citation — 6-PDF Mortgage Protection Policy Suite (Release Edition v3.0, Model v0.5.0)"
+        primaryCitation={HARVARD_PILLAR3_CITATION}
+        primaryDoi={PILLAR3_ZENODO_DOI}
+        primaryDoiUrl={PILLAR3_ZENODO_URL}
+        primaryBadgeUrl={PILLAR3_ZENODO_BADGE_URL}
+        softwareLabel="Reproducible Model & Code Archive — Technical Software Citation"
+        softwareCitation={HARVARD_SOFTWARE_CITATION}
+        softwareDoi={ZENODO_SOFTWARE_DOI}
+        softwareDoiUrl={ZENODO_SOFTWARE_URL}
+        softwareBadgeUrl={ZENODO_SOFTWARE_BADGE_URL}
+      />
+    </div>
+  </section>
+</BaseLayout>

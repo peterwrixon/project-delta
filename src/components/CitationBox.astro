@@ -1,0 +1,146 @@
+---
+interface Props {
+  id?: string;
+  heading?: string;
+  accent?: 'navy' | 'teal' | 'plum';
+  primaryLabel: string;
+  primaryCitation: string;
+  primaryDoi: string;
+  primaryDoiUrl: string;
+  primaryBadgeUrl: string;
+  softwareLabel?: string;
+  softwareCitation: string;
+  softwareDoi: string;
+  softwareDoiUrl: string;
+  softwareBadgeUrl: string;
+}
+
+const {
+  id = 'cite-contact',
+  heading = 'Cite This Publication Suite',
+  accent = 'navy',
+  primaryLabel,
+  primaryCitation,
+  primaryDoi,
+  primaryDoiUrl,
+  primaryBadgeUrl,
+  softwareLabel = 'Reproducible Model & Code Archive — Technical Software Citation',
+  softwareCitation,
+  softwareDoi,
+  softwareDoiUrl,
+  softwareBadgeUrl,
+} = Astro.props;
+
+const boxId = `cite-box-${id}`;
+---
+
+<div id={id} class={`citation-box citation-box-${accent}`} aria-labelledby={`${boxId}-heading`}>
+  <div class="citation-header">
+    <h3 id={`${boxId}-heading`} class="citation-heading">{heading}</h3>
+    <a
+      class="doi-badge-link"
+      href={primaryDoiUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Zenodo Publication Concept DOI ${primaryDoi}`}
+    >
+      <img class="doi-badge-img" src={primaryBadgeUrl} alt={`DOI ${primaryDoi}`} loading="lazy" />
+    </a>
+  </div>
+
+  <p class="citation-block-label">{primaryLabel}</p>
+  <p class="citation-text-box">{primaryCitation}</p>
+
+  <div class="citation-actions">
+    <button
+      type="button"
+      class="btn btn-primary btn-small js-copy-citation"
+      data-copy-text={primaryCitation}
+      data-default-label="Copy Harvard Citation"
+      data-status-target={`${boxId}-primary-status`}
+    >
+      Copy Harvard Citation
+    </button>
+    <a
+      class="btn btn-secondary btn-small"
+      href={primaryDoiUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View Zenodo Archive ({primaryDoi}) &#8599;
+    </a>
+    <span id={`${boxId}-primary-status`} class="copy-feedback" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="software-doi-row">
+    <div class="software-doi-info">
+      <p class="software-doi-title">{softwareLabel}</p>
+      <p class="software-doi-desc">{softwareCitation}</p>
+    </div>
+    <div class="software-doi-actions">
+      <a
+        class="doi-badge-link"
+        href={softwareDoiUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Zenodo Software Concept DOI ${softwareDoi}`}
+      >
+        <img class="doi-badge-img" src={softwareBadgeUrl} alt={`DOI ${softwareDoi}`} loading="lazy" />
+      </a>
+      <button
+        type="button"
+        class="btn btn-secondary btn-small js-copy-citation"
+        data-copy-text={softwareCitation}
+        data-default-label="Copy Model Citation"
+        data-status-target={`${boxId}-software-status`}
+      >
+        Copy Model Citation
+      </button>
+      <span id={`${boxId}-software-status`} class="copy-feedback" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <p class="licence-note">
+    Dual Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) for all policy briefs, research papers, charts, and reference tables; MIT Licence for all model source code, configuration files, and build scripts.
+  </p>
+</div>
+
+<script is:inline>
+  if (!window.__deltaCopyBound) {
+    window.__deltaCopyBound = true;
+    document.addEventListener('click', async (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('.js-copy-citation');
+      if (!(btn instanceof HTMLButtonElement)) return;
+
+      const text = btn.getAttribute('data-copy-text') || '';
+      const defaultLabel = btn.getAttribute('data-default-label') || 'Copy Citation';
+      const statusId = btn.getAttribute('data-status-target');
+      const statusEl = statusId ? document.getElementById(statusId) : null;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+        }
+        btn.textContent = 'Copied';
+        if (statusEl) statusEl.textContent = 'Citation copied to clipboard.';
+        window.setTimeout(() => {
+          btn.textContent = defaultLabel;
+          if (statusEl) statusEl.textContent = '';
+        }, 2600);
+      } catch (_err) {
+        if (statusEl) statusEl.textContent = 'Select and copy the citation text above.';
+      }
+    });
+  }
+</script>

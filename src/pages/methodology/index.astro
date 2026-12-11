@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  LOCKED_TABLES_URL,
+  MODEL_REPO_URL,
+  PILLAR3_LOCKED_TABLES_URL,
+  UC_REPO_URL,
+  ZENODO_SOFTWARE_BADGE_URL,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  withBase,
+} from '../../config';
+
+const pageTitle = 'Open Code, Methods & Verification Standards — Project DELTA';
+const pageDescription =
+  'Audit the Project DELTA Python Reproducible Analytical Pipeline (RAP), HM Treasury Green Book / Aqua Book / PES (2025) 09 standards, 62/62 automated verification suite, and GitHub source repositories.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="methodology"
+  canonicalPath="/methodology/"
+  ogImagePath="/charts/pp2_fig0_two_pockets.png"
+  ogImageAlt="Project DELTA reproducible analytical pipeline architecture"
+>
+  <section class="hero" aria-labelledby="methods-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Open Code &amp; Methods</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Reproducible Analytical Pipeline (RAP) · 62/62 Automated Pytest Invariants Passing
+      </div>
+      <h1 id="methods-heading" class="hero-title">Open Code, Public Accounting Standards &amp; Independent Audit</h1>
+      <p class="hero-summary">
+        Every chart, fiscal table, and headline statistic published across Project DELTA is computed deterministically from open-source Python modules and versioned YAML parameter registries—with zero hand-edited spreadsheets and zero hidden plugs.
+      </p>
+
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a class="btn btn-primary" href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">
+          Open delta-antigravity-engine (GitHub) &#8599;
+        </a>
+        <a class="btn btn-secondary" href={UC_REPO_URL} target="_blank" rel="noopener noreferrer">
+          Open DELTA_UC_Welfare_Modelling (GitHub) &#8599;
+        </a>
+        <a class="doi-badge-link" href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer">
+          <img class="doi-badge-img" src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="standards-list-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Whitehall Assurance Standards</span>
+        <h2 id="standards-list-heading" class="section-title">Methodological &amp; Accounting Frameworks</h2>
+      </div>
+
+      <div class="standards-grid" style="margin-bottom: 2rem;">
+        <div class="standard-card">
+          <h3 class="standard-card-title">HM Treasury PES (2025) 09 &amp; FReM</h3>
+          <p class="standard-card-body">
+            Financial-instrument loan valuations anchor to the 2.45% nominal PES (2025) 09 discount rate, enforcing FReM 2025–26 IFRS 9 Interpretation 4 and eliminating conflicting departmental vs ONS subsidy figures.
+          </p>
+        </div>
+        <div class="standard-card">
+          <h3 class="standard-card-title">HM Treasury Green Book (Oct 2026)</h3>
+          <p class="standard-card-body">
+            Capital builds, digital IT platforms, and delivery admin incorporate formal Managed OBC (+100% IT CapEx / +20% RDEL) and Unmitigated Upper (+200% / +41%) optimism bias buffers; real STPR (3.0%/2.5%) stays isolated in Economic CBA memos.
+          </p>
+        </div>
+        <div class="standard-card">
+          <h3 class="standard-card-title">ONS ESA 2010 &amp; CBG 2026–27</h3>
+          <p class="standard-card-body">
+            Strict accounting separation of RDEL, CDEL, RAME (D.99 loan impairments and P.51c depreciation), F.4 recoverable financial assets, S.11001 PNFC consolidation, and explicit 19.86% UK RDEL Barnett consequentials.
+          </p>
+        </div>
+        <div class="standard-card">
+          <h3 class="standard-card-title">HMG AQuA Book &amp; Duck Book RAP</h3>
+          <p class="standard-card-body">
+            Deterministic fixed-seed Monte Carlo cohorts (75,000-borrower DfE LEO cohort for Pillar 2; 40,000-borrower 10-decile cohort for Pillar 3) verified by 62/62 automated pytest accounting, calibration, and parity invariants.
+          </p>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <h3 class="trust-title">Reproduce Locally in 3 Minutes</h3>
+          <p class="trust-subtitle">
+            Clone the open-source Python engine and verify all 62 automated invariants (44 Pillar 2 / cross-pillar / T19 checks + 18 Pillar 3 checks) locally:
+          </p>
+          <pre class="repro-pre">git clone https://github.com/peterwrixon/delta-antigravity-engine.git
+cd delta-antigravity-engine
+python3 -m venv venv
+venv/bin/pip install -e ".[dev]"
+venv/bin/pytest -q</pre>
+        </div>
+
+        <div class="trust-card">
+          <h3 class="trust-title">Direct Reference Table Audits</h3>
+          <p class="trust-subtitle">
+            Inspect every unrounded model table directly on GitHub without installing Python:
+          </p>
+          <ul class="trust-list">
+            <li>
+              <strong>Pillar 2 — Higher Education (Model v0.4.1):</strong>{' '}
+              <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                DELTA_v0.4.1_Locked_Tables.md &#8599;
+              </a>{' '}
+              (14-subject Net TRAC, 4-layer waterfall, Table 3D lifetime split, S.11001 50-year schedule, and consolidated UK fiscal scorecards).
+            </li>
+            <li>
+              <strong>Pillar 3 — Mortgage Protection (Model v0.5.0):</strong>{' '}
+              <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                DELTA_v0.5.0_RP3_Tables.md &#8599;
+              </a>{' '}
+              (Tables 5 through 5F: dual-ledger scorecard, 10-decile matrix, Green Book IT/Admin OB, Joint Recession stress test, F.4 stock/carry memo, and legacy arrears rescue).
+            </li>
+            <li>
+              <strong>Zenodo Verification:</strong> Every published PDF in{' '}
+              <a href={withBase('/downloads/')}>Downloads &amp; Zenodo</a> is checked programmatically against Zenodo's live MD5 checksums.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <aside id="about-author" class="author-card" aria-labelledby="methods-author-heading">
+        <div class="author-card-header">
+          <h3 id="methods-author-heading" class="author-card-heading">About the Author</h3>
+          <span class="author-card-tag">Independent Public Policy Analysis</span>
+        </div>
+        <p class="author-card-bio">
+          Peter Wrixon is an independent UK public policy analyst and statistical modeller. He previously spent seven years in the UK Civil Service as a Senior Statistical Officer—first at the Department for Education (2018–2020), where he authored the 2018 to 2019 Student Loan Forecasts national statistics publication and delivered HMG AQuA Book quality assurance training, and subsequently at HM Treasury (2020–2025), developing ESA 2010 public-sector finance assurance pipelines and automated OBR capital stocks depreciation forecasts. He holds a First-Class MEng in Chemical Engineering with Process Control from Newcastle University. Project DELTA is strictly independent work built exclusively from publicly available data.
+        </p>
+        <div class="author-card-links">
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <span class="author-link-sep" aria-hidden="true">·</span>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

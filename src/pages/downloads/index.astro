@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  PUBLICATIONS_MANIFEST,
+  ZENODO_SOFTWARE_BADGE_URL,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  withBase,
+} from '../../config';
+
+const pageTitle = 'Downloads & Zenodo Archive — Project DELTA Publications';
+const pageDescription =
+  'Filterable publication archive of all Project DELTA PDFs, 4-page functional briefings, flagship policy papers, technical monographs, reference tables, and Zenodo DOI mirrors.';
+
+interface ArchiveItem {
+  pillar: 'rp2' | 'rp3';
+  pillarLabel: string;
+  docType: 'research' | 'policy' | 'brief' | 'data';
+  docTypeLabel: string;
+  code: string;
+  title: string;
+  audience: string;
+  pagesLabel: string;
+  modelVersion: string;
+  sizeLabel: string;
+  localHref: string | null;
+  externalHref: string;
+  externalLabel: string;
+  doi: string;
+}
+
+function classifyCode(code: string): { docType: ArchiveItem['docType']; label: string } {
+  if (code.startsWith('RP-')) return { docType: 'research', label: 'Research Paper' };
+  if (code.startsWith('PP-')) return { docType: 'policy', label: 'Policy Paper' };
+  return { docType: 'brief', label: '4-Page Brief' };
+}
+
+const items: ArchiveItem[] = [];
+
+for (const slug of ['rp2', 'rp3'] as const) {
+  const pillar = PUBLICATIONS_MANIFEST.pillars[slug];
+  const pillarLabel = slug === 'rp2' ? 'Higher Education (Pillar 2)' : 'Mortgage Protection (Pillar 3)';
+
+  for (const doc of pillar.documents) {
+    const cls = classifyCode(doc.code);
+    items.push({
+      pillar: slug,
+      pillarLabel,
+      docType: cls.docType,
+      docTypeLabel: cls.label,
+      code: doc.code,
+      title: doc.title,
+      audience: doc.audience,
+      pagesLabel: `${doc.pages} pages`,
+      modelVersion: pillar.model_version,
+      sizeLabel: doc.size_label,
+      localHref: withBase(doc.local_path),
+      externalHref: doc.zenodo_url,
+      externalLabel: `Zenodo PDF (${pillar.doi})`,
+      doi: pillar.doi,
+    });
+  }
+
+  items.push({
+    pillar: slug,
+    pillarLabel,
+    docType: 'data',
+    docTypeLabel: 'Data / Tables',
+    code: slug === 'rp2' ? 'Tables v0.4.1' : 'Tables 5–5F',
+    title:
+      slug === 'rp2'
+        ? 'Higher Education Reference Technical Tables (Model v0.4.1)'
+        : 'Mortgage Protection Reference Technical Tables (Model v0.5.0, Tables 5–5F)',
+    audience: 'Unrounded single-source markdown tables on GitHub',
+    pagesLabel: 'Markdown',
+    modelVersion: pillar.model_version,
+    sizeLabel: 'GitHub',
+    localHref: null,
+    externalHref: pillar.locked_tables_url,
+    externalLabel: 'View on GitHub',
+    doi: pillar.doi,
+  });
+
+  items.push({
+    pillar: slug,
+    pillarLabel,
+    docType: 'data',
+    docTypeLabel: 'Data / Tables',
+    code: slug === 'rp2' ? 'PP-2 JSON' : 'PP-3 JSON',
+    title:
+      slug === 'rp2'
+        ? 'Higher Education Chart.js v4 Specification (pp2_charts_spec.json)'
+        : 'Mortgage Protection Chart.js v4 Specification (pp3_charts_spec.json)',
+    audience: 'Exact machine-readable chart data and display labels synced from engine',
+    pagesLabel: 'JSON',
+    modelVersion: pillar.model_version,
+    sizeLabel: slug === 'rp2' ? '42 KB' : '28 KB',
+    localHref: withBase(slug === 'rp2' ? '/charts/pp2_charts_spec.json' : '/charts/pp3_charts_spec.json'),
+    externalHref: pillar.doi_url,
+    externalLabel: `Zenodo (${pillar.doi})`,
+    doi: pillar.doi,
+  });
+}
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="downloads"
+  canonicalPath="/downloads/"
+  ogImagePath="/charts/pb2_fig_course_funding_split.png"
+  ogImageAlt="Project DELTA complete downloads and Zenodo archival catalogue"
+>
+  <section class="hero" aria-labelledby="downloads-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Downloads &amp; Zenodo Archive</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Verified Publication Catalogue · 11 MD5-Verified PDFs · 2 Zenodo Publication Concept DOIs
+      </div>
+      <h1 id="downloads-heading" class="hero-title">Downloads &amp; Zenodo Archive</h1>
+      <p class="hero-summary">
+        Every PDF below is mirrored directly from its published Zenodo archival release and verified against Zenodo MD5 checksums. Filter by policy pillar or document type to open local copies or jump directly to the canonical Zenodo record.
+      </p>
+
+      <div class="arms-grid" style="margin-top: 1.5rem; margin-bottom: 0;">
+        <div class="roadmap-item roadmap-item-published-teal" style="padding: 1rem 1.15rem;">
+          <div class="arm-card-top" style="margin-bottom: 0.4rem;">
+            <span class="arm-pill arm-pill-teal">Pillar 2 · Higher Education · v0.4.1</span>
+            <a href={PUBLICATIONS_MANIFEST.pillars.rp2.doi_url} target="_blank" rel="noopener noreferrer">
+              <img src={PUBLICATIONS_MANIFEST.pillars.rp2.badge_url} alt={`DOI ${PUBLICATIONS_MANIFEST.pillars.rp2.doi}`} height="20" />
+            </a>
+          </div>
+          <p class="brief-meta" style="margin: 0;">
+            5 PDFs · Published {PUBLICATIONS_MANIFEST.pillars.rp2.publication_date} · {PUBLICATIONS_MANIFEST.pillars.rp2.checks_passing} checks passing · Concept DOI {PUBLICATIONS_MANIFEST.pillars.rp2.doi}
+          </p>
+        </div>
+
+        <div class="roadmap-item roadmap-item-published-plum" style="padding: 1rem 1.15rem;">
+          <div class="arm-card-top" style="margin-bottom: 0.4rem;">
+            <span class="arm-pill arm-pill-plum">Pillar 3 · Mortgage Protection · v0.5.0</span>
+            <a href={PUBLICATIONS_MANIFEST.pillars.rp3.doi_url} target="_blank" rel="noopener noreferrer">
+              <img src={PUBLICATIONS_MANIFEST.pillars.rp3.badge_url} alt={`DOI ${PUBLICATIONS_MANIFEST.pillars.rp3.doi}`} height="20" />
+            </a>
+          </div>
+          <p class="brief-meta" style="margin: 0;">
+            6 PDFs · Published {PUBLICATIONS_MANIFEST.pillars.rp3.publication_date} · {PUBLICATIONS_MANIFEST.pillars.rp3.checks_passing} checks passing · Concept DOI {PUBLICATIONS_MANIFEST.pillars.rp3.doi}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="catalogue-heading">
+    <div class="container">
+      <h2 id="catalogue-heading" class="section-title" style="margin-bottom: 1rem;">Filterable Publication Catalogue</h2>
+
+      <div class="filter-bar" role="region" aria-label="Filter publications">
+        <div class="filter-group" role="group" aria-label="Filter by policy pillar">
+          <span class="filter-label">Pillar:</span>
+          <button type="button" class="filter-chip" data-filter-pillar="all" aria-pressed="true">All Pillars</button>
+          <button type="button" class="filter-chip" data-filter-pillar="rp2" aria-pressed="false">Higher Education</button>
+          <button type="button" class="filter-chip" data-filter-pillar="rp3" aria-pressed="false">Mortgage Protection</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by document type">
+          <span class="filter-label">Type:</span>
+          <button type="button" class="filter-chip" data-filter-type="all" aria-pressed="true">All Types</button>
+          <button type="button" class="filter-chip" data-filter-type="research" aria-pressed="false">Research Paper</button>
+          <button type="button" class="filter-chip" data-filter-type="policy" aria-pressed="false">Policy Paper</button>
+          <button type="button" class="filter-chip" data-filter-type="brief" aria-pressed="false">4-Page Brief</button>
+          <button type="button" class="filter-chip" data-filter-type="data" aria-pressed="false">Data / Tables</button>
+        </div>
+
+        <span id="archive-count" class="filter-count" role="status" aria-live="polite">
+          Showing {items.length} of {items.length} artefacts
+        </span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="library-table" id="archive-table">
+          <thead>
+            <tr>
+              <th scope="col">Code &amp; Pillar</th>
+              <th scope="col">Title &amp; Audience</th>
+              <th scope="col">Type</th>
+              <th scope="col">Model</th>
+              <th scope="col">Pages / Size</th>
+              <th scope="col">Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item) => (
+              <tr data-pillar={item.pillar} data-type={item.docType}>
+                <td style="white-space: nowrap;">
+                  <span class={`brief-code ${item.pillar === 'rp3' ? 'brief-code-plum' : ''}`}>
+                    {item.code}
+                  </span>
+                  <span class="doc-sub" style="display: block; margin-top: 0.3rem;">
+                    {item.pillarLabel}
+                  </span>
+                </td>
+                <td>
+                  <span class="doc-title">{item.title}</span>
+                  <span class="doc-sub">{item.audience}</span>
+                </td>
+                <td class="doc-size">{item.docTypeLabel}</td>
+                <td class="doc-size">{item.modelVersion}</td>
+                <td class="doc-size">{item.pagesLabel} · {item.sizeLabel}</td>
+                <td class="doc-action-cell">
+                  <div class="action-links-stack">
+                    {item.localHref && (
+                      <a href={item.localHref} target="_blank" rel="noopener noreferrer">
+                        {item.docType === 'data' ? 'Open JSON ↗' : 'Read PDF ↗'}
+                      </a>
+                    )}
+                    <a href={item.externalHref} target="_blank" rel="noopener noreferrer">
+                      {item.externalLabel} &#8599;
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pillar-context-note">
+        <strong>Software Archive DOI:</strong> The underlying open-source Python microsimulation codebase is permanently archived on Zenodo under Software Concept DOI{' '}
+        <a href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer">{ZENODO_SOFTWARE_DOI} &#8599;</a>{' '}
+        <a href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer" style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">
+          <img src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} height="20" style="display: inline;" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      let activePillar = 'all';
+      let activeType = 'all';
+
+      const pillarBtns = Array.from(document.querySelectorAll('[data-filter-pillar]'));
+      const typeBtns = Array.from(document.querySelectorAll('[data-filter-type]'));
+      const rows = Array.from(document.querySelectorAll('#archive-table tbody tr'));
+      const countEl = document.getElementById('archive-count');
+
+      function applyFilters() {
+        let shown = 0;
+        rows.forEach((row) => {
+          const matchPillar = activePillar === 'all' || row.getAttribute('data-pillar') === activePillar;
+          const matchType = activeType === 'all' || row.getAttribute('data-type') === activeType;
+          const visible = matchPillar && matchType;
+          row.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `Showing ${shown} of ${rows.length} artefacts`;
+        }
+      }
+
+      pillarBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePillar = btn.getAttribute('data-filter-pillar') || 'all';
+          pillarBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyFilters();
+        });
+      });
+
+      typeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeType = btn.getAttribute('data-filter-type') || 'all';
+          typeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,1232 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { PILLAR3_MODEL_VERSION, getPublicFileSizeLabel, withBase } from '../config';
+
+const specPath = path.join(process.cwd(), 'public', 'charts', 'pp3_charts_spec.json');
+const spec = JSON.parse(fs.readFileSync(specPath, 'utf-8'));
+const specSize = getPublicFileSizeLabel('charts/pp3_charts_spec.json');
+
+const bridgeStages = [
+  {
+    step: 1,
+    shortTitle: '48-Hour Digital Onboarding',
+    badge: 'One Login + Token',
+    accent: 'navy',
+    headline: '1-month wait · Neutral Lender Verification Token · 60-day standstill',
+    summary:
+      'Voluntary opt-in via GOV.UK One Login using a neutral, cryptographically signed Lender Verification Token (48-hour statutory issuance duty + Open Banking Direct Debit fallback so no lender can veto).',
+    metrics: [
+      { label: 'Mandatory lender token issuance', value: '48 hours' },
+      { label: 'Immediate statutory standstill', value: '60 days' },
+      { label: 'Gate 1 steady-state claims', value: '116,797 / yr' },
+    ],
+    detail:
+      'Primary statute bans labelling the token an Arrears Code or Forbearance Flag, with an RAO Article 53A safe harbour confirming lender signposting is not regulated financial advice. Smooth Architecture C savings gate eliminates the £16,001 UC cliff.',
+  },
+  {
+    step: 2,
+    shortTitle: 'Months 1–6: Tier 1 Shock Absorber',
+    badge: '100% Full C&I',
+    accent: 'teal',
+    headline: '100% contractual capital & interest · Existing mortgages grandfathered',
+    summary:
+      'Pays 100% of scheduled contractual capital and interest directly to the senior mortgage lender ahead of the monthly due date, keeping credit files clean (Status 0) and stopping arrears before they begin.',
+    metrics: [
+      { label: 'Pre-enactment mortgages covered', value: '100% grandfathered' },
+      { label: 'Mean advance across paid spell', value: '£5,136 (6.6m)' },
+      { label: 'Gross annual Gate 1 outlay', value: '£599.8m / yr' },
+    ],
+    detail:
+      'Prospective Regional P85–P90 luxury boundary applies strictly to post-enactment newly originated jumbo loans. Because contractual instalments arrive on time with zero contract modification, PRA Basel 3.1 risk weights remain untouched.',
+  },
+  {
+    step: 3,
+    shortTitle: 'Months 7–18: Tier 2 Extended Bridge',
+    badge: 'Equity-Backed C&I',
+    accent: 'purple',
+    headline: 'Uninterrupted C&I to Month 18 · Month-6 MCOB 13 review',
+    summary:
+      'For the ~29% of shocked borrowers still out of work past Month 6, Tier 2 continues uninterrupted full contractual capital and interest up to Regional P85 (or uncapped where net equity covers advances above the £10,000 floor).',
+    metrics: [
+      { label: 'Forced interest-only switches', value: 'Zero (Voluntary only)' },
+      { label: 'Borrower equity floor', value: '£10,000 protected' },
+      { label: 'CPI-capped floating interest', value: '2.45% PES (1.79% mean)' },
+    ],
+    detail:
+      'Rejects forced interest-only switches that transfer £3,750 (UK) to £6,242 (London) in extra lifetime interest to commercial banks while saving taxpayers only £0.1m–£6.6m. Borrowers may still opt into voluntary Mortgage Charter forbearance at Month 6.',
+  },
+  {
+    step: 4,
+    shortTitle: 'Months 19–30: Mortgage Charter Stack',
+    badge: '30 Months Total',
+    accent: 'orange',
+    headline: '18m Status 0 bridge + 12m moratorium = 2.5 years of home stability',
+    summary:
+      'Because RP-3 keeps payments 100% on time (Status 0) through Month 18, a borrower\'s first missed payment cannot occur before Month 19—allowing the 12-month HM Treasury Mortgage Charter moratorium to stack sequentially.',
+    metrics: [
+      { label: 'Continuous home protection', value: '30 months (2.5 yrs)' },
+      { label: 'Mortgage Charter market cover', value: '~97% (+3% optional Act)' },
+      { label: 'Extra state lending in M19–30', value: '£0.0m' },
+    ],
+    detail:
+      'Alongside permanent steady-state flow, Royal Assent activates a Day-1 Urgent Interim Bridge for active court claims and a One-Off 12-Month Transitional Legacy Arrears Cure Window rescuing 36,196 to 47,608 pre-enactment arrears households (£53.3m to £70.5m net).',
+  },
+  {
+    step: 5,
+    shortTitle: '94.4% PV Twin-Engine Recovery',
+    badge: '99.9% Nominal',
+    accent: 'slate',
+    headline: 'HMRC RTI payroll (3%/6%, 11% grad cap) + voluntary sale + 36m clawback',
+    summary:
+      'Repaid seamlessly through progressive HMRC RTI deductions above £24,500 (throttled to 2% alongside 9% student loans) and voluntary property sale above the £10,000 non-recourse equity floor, with £0 UK-wide remortgage postponement.',
+    metrics: [
+      { label: 'Present-value recovery (PES 2.45%)', value: '94.43% (99.9% nom.)' },
+      { label: 'Managed OBC annual net cost', value: '£90.7m (£776 / family)' },
+      { label: 'Post-clawback lender exposure', value: '0.1% (£1 / family)' },
+    ],
+    detail:
+      'If a home is repossessed or sold in negative equity within 36 months, the senior lender rebates 100% of RP-3-funded principal amortisation via a clean bilateral SPV-isolated obligation—protecting taxpayers without impairing RMBS or covered bond pools.',
+  },
+];
+
+const tabs = [
+  { id: 'fig0', label: 'Fig 0 · Two-Tier Bridge' },
+  { id: 'fig1', label: 'Fig 1 · Regional Payments vs £750' },
+  { id: 'fig2', label: 'Fig 2 · Savings Gate vs £16k Cliff' },
+  { id: 'fig3', label: 'Fig 3 · 11% Graduate EMTR Cap' },
+  { id: 'fig4', label: 'Fig 4 · 10-Decile Recovery' },
+  { id: 'fig5', label: 'Fig 5 · Recession Scorecard' },
+  { id: 'fig6', label: 'Fig 6 · £776 vs £39k TA' },
+  { id: 'fig7', label: 'Fig 7 · Legacy Arrears Rescue' },
+];
+
+const clientSpec = {
+  figure_1: spec.figures.figure_1,
+  figure_2: spec.figures.figure_2,
+  figure_3: spec.figures.figure_3,
+  figure_4: spec.figures.figure_4,
+  figure_5: spec.figures.figure_5,
+  figure_6: spec.figures.figure_6,
+  figure_7: spec.figures.figure_7,
+};
+---
+
+<section id="key-evidence" class="section section-tinted" aria-labelledby="mp-evidence-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker section-kicker-plum">Interactive Visual Explorer · Model {PILLAR3_MODEL_VERSION}</span>
+      <h2 id="mp-evidence-heading" class="section-title">Audited Pillar 3 Evidence (Figures 0 to 7)</h2>
+      <p class="section-lead">
+        All eight Pillar 3 figures rendered interactively from reconciled Model {PILLAR3_MODEL_VERSION} specifications on plain white canvases using the UK Government Analysis Function accessible palette. Hover, tap, or click any bar, point, or stage for exact values.
+      </p>
+    </div>
+
+    <div class="evidence-tabs" role="tablist" aria-label="Pillar 3 Mortgage Protection interactive figures">
+      {tabs.map((tab, idx) => (
+        <button
+          type="button"
+          class="tab-btn tab-btn-plum"
+          role="tab"
+          id={`mp-tab-${tab.id}`}
+          aria-controls={`mp-panel-${tab.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? '0' : '-1'}
+          data-mp-tab={tab.id}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- FIGURE 0: TWO-TIER BRIDGE ARCHITECTURE -->
+    <div id="mp-panel-fig0" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig0">
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 0: Conceptual System Map — The Preventative Two-Tier Mortgage Bridge</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · Tables 5, 5A, 5B, 5E and 5F</span>
+      </div>
+
+      <p class="chart-interact-hint">
+        Select or hover any of the five operational stages below to inspect exact Model {PILLAR3_MODEL_VERSION} metrics, statutory locks, and recovery mechanics.
+      </p>
+
+      <div class="chart-frame">
+        <div class="pockets-flow pockets-flow-5" role="group" aria-label="Five stages of the RP-3 Option 2B Two-Tier Mortgage Bridge">
+          {bridgeStages.map((stage, idx) => (
+            <div class="pockets-stage-wrap">
+              <button
+                type="button"
+                class={`pocket-node pocket-node-${stage.accent} ${idx === 0 ? 'is-active' : ''}`}
+                data-bridge-step={stage.step}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="pocket-step-row">
+                  <span class="pocket-step-num">Stage {stage.step}</span>
+                  <span class="pocket-step-badge">{stage.badge}</span>
+                </span>
+                <span class="pocket-node-title">{stage.shortTitle}</span>
+                <span class="pocket-node-headline">{stage.headline}</span>
+              </button>
+              {idx < bridgeStages.length - 1 && (
+                <span class="pocket-arrow" aria-hidden="true">&#8594;</span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div class="pockets-loop-caption pockets-loop-caption-plum" aria-hidden="true">
+          Parallel Day-1 Urgent Interim Bridge + One-Off 12-Month Transitional Legacy Arrears Cure Window rescuing 36,196 to 47,608 existing arrears households (£53.3m–£70.5m net)
+        </div>
+
+        {bridgeStages.map((stage, idx) => (
+          <div
+            class={`pocket-detail-panel pocket-detail-${stage.accent}`}
+            data-bridge-detail={stage.step}
+            hidden={idx !== 0}
+          >
+            <div class="pocket-detail-top">
+              <h4 class="pocket-detail-title">Stage {stage.step} — {stage.shortTitle}</h4>
+              <span class="pocket-detail-badge">{stage.badge}</span>
+            </div>
+            <p class="pocket-detail-summary">{stage.summary}</p>
+            <div class="pocket-metrics-row">
+              {stage.metrics.map((m) => (
+                <div class="pocket-metric-chip">
+                  <span class="pocket-metric-label">{m.label}</span>
+                  <span class="pocket-metric-value">{m.value}</span>
+                </div>
+              ))}
+            </div>
+            <p class="pocket-detail-extra">{stage.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <details class="policy-accordion" style="margin-bottom: 1rem;">
+        <summary>View Full Static Architecture Diagram (300 DPI Publication Figure 0)</summary>
+        <div class="accordion-body" style="max-width: 100%;">
+          <img
+            class="chart-image"
+            src={withBase('/charts/pp3_fig0_two_tier_bridge.png')}
+            alt={spec.figures.figure_0.alt_text}
+            loading="lazy"
+          />
+        </div>
+      </details>
+
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        ONS presentation note: Constant 2026 prices, HM Treasury PES (2025) 09 FReM 2.45% nominal valuation, CBG 2026–27 control basis. Steady-state annual Gate 1 flow (£90.7m Managed OBC net; £95.3m Dual-Gate) is accounted strictly separately from the one-off £53.3m Central (£70.5m Upper Stress) Transitional Legacy Arrears Cure Window.
+      </p>
+
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig0_two_tier_bridge.png')} target="_blank" rel="noopener noreferrer">
+          Open static 300 DPI print PNG &#8599;
+        </a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">
+          Download synced Chart.js JSON spec ({specSize}) &#8599;
+        </a>
+      </div>
+    </div>
+
+    <!-- FIGURE 1: REGIONAL PAYMENTS VS £750 CAP -->
+    <div id="mp-panel-fig1" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig1" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 1: Regional Contractual Mortgage Payments Far Exceed Obsolete Flat Caps</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · RP-3 Table 1.1</span>
+      </div>
+      <p class="chart-interact-hint">
+        Floating bars span the 25th to 85th percentile of contractual monthly payments; navy markers mark the median (P50) against the dashed £750 obsolete flat cap. Hover any row for exact P25, P50, P75, P85, and mean payments.
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-std">
+          <canvas id="mp-chart-fig1" role="img" aria-label={spec.figures.figure_1.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        An arbitrary £750 flat monthly cap fails to cover the contractual mortgage payment of 58% of all UK mortgagors—and breaks down completely where stress is sharpest, leaving 82% of London mortgagors (median £1,338/month) and 83% of recent First-Time Buyers (median £1,112/month) with immediate monthly shortfalls.
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        Source calibration: English Housing Survey 2025–26, Family Resources Survey 2024–25, UK HPI, and FCA Product Sales Data (2026 prices).
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig1_regional_payments_vs_caps.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 2: ARCHITECTURE C SAVINGS GATE VS £16,001 CLIFF -->
+    <div id="mp-panel-fig2" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig2" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 2: Architecture C Eliminates Universal Credit's £16,001 Savings Cliff-Edge</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · RP-3 Table 2.2</span>
+      </div>
+      <p class="chart-interact-hint">
+        Hover along the savings axis (£0 to £20,000) to compare RP-3 Architecture C's smooth 10% excess co-pay against Universal Credit's abrupt £1,026 monthly cliff at £16,001 on a £1,200 contractual mortgage.
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-std">
+          <canvas id="mp-chart-fig2" role="img" aria-label={spec.figures.figure_2.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        Under Architecture C, every household keeps a protected emergency floor of £6,000 or two months of mortgage payments (plus a 3-month £6,000 statutory redundancy disregard), tapering monthly support smoothly pound for pound above the floor instead of wiping out £1,026/month for holding £1 extra at £16,001.
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        Illustrative £1,200/month contractual mortgage. Primary homes, unaccessed pension pots, and everyday household vehicles are excluded entirely from the liquid savings assessment.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig2_savings_gate_cliff.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 3: 11% GRADUATE EMTR STACKING CAP -->
+    <div id="mp-panel-fig3" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig3" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 3: The 11% Combined Stacking Cap Cuts Peak Graduate Repayments by 4 Percentage Points</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · RP-3 Table 2.3</span>
+      </div>
+      <p class="chart-interact-hint">
+        Hover any borrower profile to compare 2026–27 Effective Marginal Tax Rates (EMTRs) without RP-3, with uncapped 3%/6% RP-3, and with the automatic 11% Combined Undergraduate-ICR Stacking Cap throttling RP-3 to 2%.
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-std">
+          <canvas id="mp-chart-fig3" role="img" aria-label={spec.figures.figure_3.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        Whenever an active Plan 1, 2, 4, or 5 undergraduate student loan (9% deduction) runs concurrently with RP-3, the 11% Combined Stacking Cap automatically throttles RP-3 to 2%—preventing punishing marginal deduction spikes for young First-Time Buyers across both Rest of UK and Scottish Income Tax bands.
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        2026–27 statutory UK and Scottish Income Tax, Employee NICs, High Income Child Benefit Charge (HICBC), and Student Loans Company thresholds.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig3_emtr_stacking_cap.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 4: 10-DECILE TWIN-ENGINE RECOVERY -->
+    <div id="mp-panel-fig4" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig4" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 4: Twin-Engine Recovery Delivers 94.4% Present-Value Repayment Across All Ten Deciles</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · Table 5A (Part 1)</span>
+      </div>
+      <p class="chart-interact-hint">
+        Hover any income decile (D1 to D10 or UK Weighted Total) to inspect the split between HMRC RTI payroll recovery, voluntary equity-sale plus bank clawback recovery, ex-admin FReM RAB impairment, and median clearance horizon.
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-std">
+          <canvas id="mp-chart-fig4" role="img" aria-label={spec.figures.figure_4.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        High-income deciles clear predominantly via fast HMRC RTI payroll deductions (70.0% PV in D10; 2-year median clearance), while lower-income deciles repay cleanly upon eventual voluntary property sale above the £10,000 protected floor—yielding 94.43% UK-weighted present-value recovery (99.9% nominal) with a 6-year median clearance horizon.
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        Stratified 10-decile Monte Carlo cohort (N = 40,000, CRN seed 20261211, 8.70m UK mortgaged households). Valued at HM Treasury PES (2025) 09 FReM 2.45% nominal.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig4_decile_recovery_mix.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 5: SENSITIVITY & JOINT RECESSION SCORECARD -->
+    <div id="mp-panel-fig5" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig5" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 5: Option 2B Stays Below £100m in a 15% Crash and £140m in a Joint Recession</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · Table 5C</span>
+      </div>
+      <p class="chart-interact-hint">
+        Compare all-in annual Managed OBC net fiscal costs (£ million) across design variants, waiting periods, a −15% house-price crash (£95.7m), and the correlated Joint Recession stress test (1.5x shock inflow + −15% crash = £139.5m).
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-std">
+          <canvas id="mp-chart-fig5" role="img" aria-label={spec.figures.figure_5.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        Even under a severe correlated Joint Recession (50% surge in unemployment shocks combined simultaneously with a 15% Year-1 house-price crash), 98.8% of principal is still repaid and all-in Managed OBC net cost remains bounded at £139.5 million per year—under 1% of OBR's £15.0 billion Stability Rule headroom.
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        All bars include full HM Treasury Green Book Managed OBC contingencies (+100% IT CapEx / +20% RDEL operational administration) and credit £0.0m in unverified Temporary Accommodation savings.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig5_sensitivity_scorecard.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 6: £776 VS £39,000 TA COUNTERFACTUALS -->
+    <div id="mp-panel-fig6" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig6" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 6: RP-3 Costs £776 per Household (0.1% Residual Bank Exposure) — 50x Less Than Emergency Family Housing</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · Table 5D</span>
+      </div>
+      <p class="chart-interact-hint">
+        Hover bars in Panel A to inspect where every pound of RP-3 Option 2B's £776 net cost goes, and Panel B to contrast unit Exchequer costs against 0%-recovery welfare and emergency homelessness outlays.
+      </p>
+      <div class="dual-chart-grid">
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel A: Where Option 2B's £776 Net Cost Goes (%)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas id="mp-chart-fig6a" role="img" aria-label="Horizontal bar chart showing 63.2% (£490) lean non-profit civic infrastructure, 36.7% (£285) borrower protection, and 0.1% (£1) post-clawback residual lender exposure."></canvas>
+          </div>
+          <div class="chart-inline-callout chart-inline-callout-plum">
+            <strong>Zero bank bailout:</strong> After the 36-month bank principal clawback, post-clawback residual lender exposure is just <strong>0.1% (£1 per household)</strong>.
+          </div>
+        </div>
+        <div class="chart-subcard">
+          <h4 class="chart-subcard-title">Panel B: Net Exchequer Cost per Assisted Household (£)</h4>
+          <div class="chart-canvas-wrap chart-canvas-medium">
+            <canvas id="mp-chart-fig6b" role="img" aria-label="Horizontal bar chart comparing £776 RP-3 Option 2B against £11,400 UC LHA, £19,500 1-year Temporary Accommodation, £39,000 2-year family Temporary Accommodation, and £93,000 2009–2014 Mortgage Rescue Scheme."></canvas>
+          </div>
+          <div class="chart-inline-callout chart-inline-callout-teal">
+            <strong>Ledger 2 break-even hurdle:</strong> Preventing just <strong>1.99%</strong> of assisted families (2,325 cases/yr) from entering 2-year council Temporary Accommodation (£39,000) offsets 100% of RP-3's annual net cost.
+          </div>
+        </div>
+      </div>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        MHCLG 2025–26 RO4 Temporary Accommodation benchmarks (£19,500 1-year whole-of-government; £39,000 2-year modal family stay). Primary Ledger 1 fiscal scorecards credit strictly £0.0m in unverified prevention offsets.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig6_incidence_vs_counterfactuals.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+
+    <!-- FIGURE 7: TRANSITIONAL LEGACY ARREARS RESCUE -->
+    <div id="mp-panel-fig7" class="evidence-panel" role="tabpanel" aria-labelledby="mp-tab-fig7" hidden>
+      <div class="evidence-panel-header">
+        <h3 class="evidence-panel-title">Figure 7: One-Off Transitional Window Rescues 36,200 to 47,600 Pre-Enactment Arrears Households</h3>
+        <span class="evidence-source-tag">Model {PILLAR3_MODEL_VERSION} · Table 5F</span>
+      </div>
+      <p class="chart-interact-hint">
+        Hover each arrears band to compare Q3 2026 UK homeowner arrears stock (76,080 accounts) against households rescued under the Central (£53.3m) and Upper Stress (£70.5m) Transitional Cure Window scenarios.
+      </p>
+      <div class="chart-frame">
+        <div class="chart-canvas-wrap chart-canvas-medium">
+          <canvas id="mp-chart-fig7" role="img" aria-label={spec.figures.figure_7.alt_text}></canvas>
+        </div>
+      </div>
+      <p class="chart-takeaway">
+        Calibrated directly to Q3 2026 UK Finance and Ministry of Justice possession statistics, the One-Off 12-Month Transitional Legacy Arrears Cure Window rescues 36,196 pre-enactment arrears households in the Central case (£53.3 million one-off net; £1,471 per rescued household) and 47,608 households under Upper Stress (£70.5 million one-off net).
+      </p>
+      <p class="chart-rounding-note chart-rounding-note-plum">
+        Paired with the Day-1 Urgent Interim Bridge activating immediately upon Royal Assent for families facing live county court possession claims, Suspended Possession Orders, or bailiff warrants.
+      </p>
+      <div class="chart-links">
+        <a href={withBase('/charts/pp3_fig7_transitional_legacy_rescue.png')} target="_blank" rel="noopener noreferrer">Open static 300 DPI print PNG &#8599;</a>
+        <a href={withBase('/charts/pp3_charts_spec.json')} target="_blank" rel="noopener noreferrer">Download synced Chart.js JSON spec ({specSize}) &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <script id="delta-mp-charts-spec" type="application/json" set:html={JSON.stringify(clientSpec)}></script>
+</section>
+
+<script>
+  import Chart from 'chart.js/auto';
+
+  const specEl = document.getElementById('delta-mp-charts-spec');
+  const SPEC = specEl ? JSON.parse(specEl.textContent || '{}') : null;
+  const FONT = '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+  Chart.defaults.font.family = FONT;
+  Chart.defaults.color = '#1D2B3A';
+
+  const fmtGBP = (v) => `£${Math.round(Number(v)).toLocaleString('en-GB')}`;
+  const fmtInt = (v) => Math.round(Number(v)).toLocaleString('en-GB');
+  const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
+
+  const tooltipCfg = {
+    backgroundColor: '#0F172A',
+    titleColor: '#FFFFFF',
+    bodyColor: '#F1F5F9',
+    footerColor: '#F4C6DF',
+    borderColor: '#801650',
+    borderWidth: 1,
+    padding: 12,
+    cornerRadius: 4,
+    titleFont: { family: FONT, size: 12.5, weight: 'bold' },
+    bodyFont: { family: FONT, size: 12 },
+    footerFont: { family: FONT, size: 11.5, weight: 'bold' },
+    boxPadding: 5,
+  };
+
+  // Vertical reference line plugin (used for £750 obsolete flat cap in Fig 1 & £16,001 cliff in Fig 2)
+  const verticalRefLinePlugin = {
+    id: 'verticalRefLine',
+    afterDatasetsDraw(chart, _args, opts) {
+      if (!opts || opts.xValue === undefined) return;
+      const { ctx, chartArea, scales } = chart;
+      const xScale = scales.x;
+      if (!xScale || !chartArea) return;
+      const xPix = xScale.getPixelForValue(opts.xValue);
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = opts.color || '#801650';
+      ctx.lineWidth = 2;
+      ctx.moveTo(xPix, chartArea.top);
+      ctx.lineTo(xPix, chartArea.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (opts.label) {
+        ctx.font = `700 11px ${FONT}`;
+        ctx.fillStyle = opts.color || '#801650';
+        ctx.textAlign = opts.align || 'left';
+        ctx.textBaseline = 'top';
+        const dx = opts.align === 'right' ? -6 : 6;
+        ctx.fillText(opts.label, xPix + dx, chartArea.top + 4);
+      }
+      ctx.restore();
+    },
+  };
+
+  // Simple end-of-bar value label plugin
+  const barValueLabelPlugin = {
+    id: 'barValueLabels',
+    afterDatasetsDraw(chart, _args, opts) {
+      const labels = opts?.labels;
+      if (!labels || !labels.length) return;
+      const { ctx } = chart;
+      const meta = chart.getDatasetMeta(0);
+      if (!meta?.data) return;
+      ctx.save();
+      ctx.font = `700 11.5px ${FONT}`;
+      ctx.fillStyle = '#0F172A';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      meta.data.forEach((bar, i) => {
+        if (labels[i]) ctx.fillText(labels[i], bar.x + 7, bar.y);
+      });
+      ctx.restore();
+    },
+  };
+
+  const instances = {};
+
+  function buildFig1() {
+    if (instances.fig1 || !SPEC?.figure_1) return;
+    const canvas = document.getElementById('mp-chart-fig1');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_1.exact_data;
+    const mob = isMobile();
+    const shortLabels = {
+      'UK Recent First-Time Buyers': 'Recent FTBs',
+      'UK Composite Active Stock': 'UK Active Stock',
+      'England ex-London and SE': 'Eng. ex-Lon/SE',
+      'Northern Ireland': 'N. Ireland',
+    };
+    const labels = d.labels.map((l) => (mob && shortLabels[l] ? shortLabels[l] : l));
+
+    instances.fig1 = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'P25 to P85 Contractual Range (£/month)',
+            data: d.p25.map((p25, i) => [p25, d.p85[i]]),
+            backgroundColor: d.labels.map((l) => (l.includes('First-Time') ? '#F46A25' : '#28A197')),
+            borderRadius: 3,
+            barPercentage: 0.65,
+          },
+          {
+            type: 'scatter',
+            label: 'P50 Median (£/month)',
+            data: d.p50_median.map((med, i) => ({ x: med, y: labels[i] })),
+            backgroundColor: '#12436D',
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            pointRadius: 6,
+            pointHoverRadius: 8,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            min: 0,
+            max: 2800,
+            grid: { color: '#E2E8F0' },
+            ticks: {
+              stepSize: mob ? 700 : 500,
+              callback: (v) => fmtGBP(v),
+              font: { size: mob ? 10.5 : 11.5 },
+            },
+            title: {
+              display: true,
+              text: 'Contractual monthly mortgage payment (£, 2026 prices)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { usePointStyle: true, padding: 14, font: { size: 11.5, weight: 'bold' } },
+          },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => d.labels[items[0].dataIndex],
+              label: (ctx) => {
+                const i = ctx.dataIndex;
+                if (ctx.datasetIndex === 0) {
+                  return ` P25–P85 Range: ${fmtGBP(d.p25[i])} to ${fmtGBP(d.p85[i])}/mo`;
+                }
+                return ` P50 Median: ${fmtGBP(d.p50_median[i])}/mo (Mean: ${fmtGBP(d.stock_mean[i])}/mo)`;
+              },
+              footer: (items) => {
+                const i = items[0].dataIndex;
+                return `P75: ${fmtGBP(d.p75[i])}/mo · Obsolete flat cap: £750/mo`;
+              },
+            },
+          },
+          verticalRefLine: {
+            xValue: 750,
+            color: '#801650',
+            label: '£750 obsolete flat cap',
+            align: 'left',
+          },
+        },
+      },
+      plugins: [verticalRefLinePlugin],
+    });
+  }
+
+  function buildFig2() {
+    if (instances.fig2 || !SPEC?.figure_2) return;
+    const canvas = document.getElementById('mp-chart-fig2');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_2.exact_data;
+    const mob = isMobile();
+
+    instances.fig2 = new Chart(canvas, {
+      type: 'line',
+      data: {
+        datasets: [
+          {
+            label: 'RP-3 Architecture C (Smooth 10% Excess Co-Pay)',
+            data: d.savings_gbp.map((x, i) => ({ x, y: d.arch_c_gbp[i] })),
+            borderColor: '#12436D',
+            backgroundColor: 'rgba(18, 67, 109, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            pointRadius: 4,
+            pointHoverRadius: 7,
+          },
+          {
+            label: 'Universal Credit Architecture A (£16,001 Hard Cliff)',
+            data: d.savings_gbp.map((x, i) => ({ x, y: d.uc_arch_a_gbp[i] })),
+            borderColor: '#801650',
+            borderWidth: 2.5,
+            borderDash: [6, 4],
+            pointRadius: 3.5,
+            pointHoverRadius: 7,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'nearest', axis: 'x', intersect: false },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 0,
+            max: 20000,
+            grid: { color: '#E2E8F0' },
+            ticks: {
+              stepSize: mob ? 5000 : 2000,
+              callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
+              font: { size: mob ? 10.5 : 11.5 },
+            },
+            title: {
+              display: true,
+              text: 'Accessible liquid household savings (£)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            min: 0,
+            max: 1350,
+            grid: { color: '#E2E8F0' },
+            ticks: { callback: (v) => fmtGBP(v), font: { size: mob ? 10.5 : 11.5 } },
+            title: {
+              display: true,
+              text: 'Monthly mortgage support on £1,200 payment (£)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { usePointStyle: true, padding: 14, font: { size: 11.5, weight: 'bold' } },
+          },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => `Accessible Savings: ${fmtGBP(items[0].parsed.x)}`,
+              label: (ctx) => ` ${ctx.dataset.label.split(' (')[0]}: £${Number(ctx.parsed.y).toFixed(2)}/mo`,
+              footer: (items) => {
+                const sav = items[0].parsed.x;
+                if (sav >= 16000 && sav <= 16001) {
+                  return 'UC wipes out £1,026/mo at £16,001; Architecture C drops just £0.10';
+                }
+                return 'Protected floor: max(£6,000, 2x monthly mortgage)';
+              },
+            },
+          },
+          verticalRefLine: {
+            xValue: 16001,
+            color: '#C44D12',
+            label: '£16,001 UC cliff',
+            align: 'right',
+          },
+        },
+      },
+      plugins: [verticalRefLinePlugin],
+    });
+  }
+
+  function buildFig3() {
+    if (instances.fig3 || !SPEC?.figure_3) return;
+    const canvas = document.getElementById('mp-chart-fig3');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_3.exact_data;
+    const mob = isMobile();
+    const shortMap = {
+      'rUK £32k FTB (Plan 5, 9%)': 'rUK £32k FTB',
+      'rUK £41k Median FT (Plan 2, 9%)': 'rUK £41k Med.',
+      'rUK £55k Higher Rate (Plan 2, 9%)': 'rUK £55k HR',
+      'Scotland £46k Higher Cliff (Plan 4, 9%)': 'Scot £46k HR',
+      'rUK £65k plus 2 Children HICBC (Plan 2, 9%)': 'rUK £65k HICBC',
+      'Scotland £65k plus 2 Children HICBC (Plan 4, 9%)': 'Scot £65k HICBC',
+      'Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)': 'Scot £46k +PGL',
+    };
+
+    instances.fig3 = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: d.labels.map((l) => (mob && shortMap[l] ? shortMap[l] : l)),
+        datasets: [
+          {
+            label: 'Base EMTR (No RP-3)',
+            data: d.base_emtr_pct,
+            backgroundColor: '#3D3D3D',
+            borderRadius: 2,
+          },
+          {
+            label: 'RP-3 Uncapped (3% / 6%)',
+            data: d.uncapped_rp3_emtr_pct,
+            backgroundColor: '#801650',
+            borderRadius: 2,
+          },
+          {
+            label: 'RP-3 With 11% ICR Stacking Cap (2% Max)',
+            data: d.capped_11pct_rp3_emtr_pct,
+            backgroundColor: '#28A197',
+            borderRadius: 2,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            min: 0,
+            max: 80,
+            grid: { color: '#E2E8F0' },
+            ticks: { callback: (v) => `${v}%`, stepSize: 20, font: { size: mob ? 10.5 : 11.5 } },
+            title: {
+              display: true,
+              text: 'Effective Marginal Tax Rate (%, 2026–27)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { usePointStyle: true, padding: 12, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => d.labels[items[0].dataIndex],
+              label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%`,
+              footer: (items) => {
+                const i = items[0].dataIndex;
+                const cut = (d.uncapped_rp3_emtr_pct[i] - d.capped_11pct_rp3_emtr_pct[i]).toFixed(1);
+                return `11% Stacking Cap cuts peak EMTR by ${cut} percentage points`;
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  function buildFig4() {
+    if (instances.fig4 || !SPEC?.figure_4) return;
+    const canvas = document.getElementById('mp-chart-fig4');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_4.exact_data;
+    const mob = isMobile();
+
+    instances.fig4 = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: d.labels.map((l, i) =>
+          mob && l === 'UK Weighted Total' ? 'UK Total' : `${l} (${d.median_clearance_years[i]}y)`
+        ),
+        datasets: [
+          {
+            label: 'HMRC RTI Payroll Recovery PV (%)',
+            data: d.rti_pv_pct,
+            backgroundColor: '#12436D',
+          },
+          {
+            label: 'Equity Sale + Bank Clawback PV (%)',
+            data: d.equity_sale_pv_pct,
+            backgroundColor: '#28A197',
+          },
+          {
+            label: 'Ex-Admin FReM RAB Impairment (%)',
+            data: d.ex_admin_rab_pct,
+            backgroundColor: '#801650',
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            stacked: true,
+            min: 0,
+            max: 100,
+            grid: { color: '#E2E8F0' },
+            ticks: { callback: (v) => `${v}%`, stepSize: 20, font: { size: mob ? 10.5 : 11.5 } },
+            title: {
+              display: true,
+              text: 'Share of Present-Value Loan Outlay (%, PES 2.45% nominal)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { autoSkip: false, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { usePointStyle: true, padding: 12, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => {
+                const i = items[0].dataIndex;
+                return `${d.labels[i]} — Median clearance: ${d.median_clearance_years[i]} years`;
+              },
+              label: (ctx) => ` ${ctx.dataset.label.replace(' (%)', '')}: ${Number(ctx.raw).toFixed(2)}%`,
+              footer: (items) => {
+                const i = items[0].dataIndex;
+                const pvRepaid = (100 - d.ex_admin_rab_pct[i]).toFixed(2);
+                return `Total PV recovered: ${pvRepaid}%`;
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  function buildFig5() {
+    if (instances.fig5 || !SPEC?.figure_5) return;
+    const canvas = document.getElementById('mp-chart-fig5');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_5.exact_data;
+    const mob = isMobile();
+    const shortLabels = [
+      'Opt 1 Low-Strict',
+      'Opt 2B (3m Wait)',
+      'Opt 2B Primary Lead',
+      'Opt 2B −15% Crash',
+      'Opt 2B (0d Wait)',
+      'Joint Recession',
+      '100% Take-Up Cap',
+      'Opt 2A (0% Core)',
+      'Opt 3 Universal 0d',
+    ];
+
+    instances.fig5 = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: mob ? shortLabels : d.labels,
+        datasets: [
+          {
+            label: 'All-In Annual Managed OBC Net Fiscal Cost (£m)',
+            data: d.managed_obc_net_m,
+            backgroundColor: d.colors,
+            borderRadius: 3,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { right: 56 } },
+        scales: {
+          x: {
+            min: 0,
+            max: 195,
+            grid: { color: '#E2E8F0' },
+            ticks: { callback: (v) => `£${v}m`, stepSize: 50, font: { size: mob ? 10.5 : 11.5 } },
+            title: {
+              display: true,
+              text: 'All-in annual Managed OBC net fiscal cost (£m, 2026 prices)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            grid: { display: false },
+            ticks: { autoSkip: false, font: { size: mob ? 10.5 : 11, weight: 'bold' } },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => d.labels[items[0].dataIndex],
+              label: (ctx) => ` Annual Managed OBC net cost: £${Number(ctx.raw).toFixed(1)}m/yr`,
+              footer: (items) => {
+                const val = Number(d.managed_obc_net_m[items[0].dataIndex]);
+                const pctHeadroom = ((val / 15000) * 100).toFixed(2);
+                return `Share of OBR £15.0bn Stability Rule headroom: ${pctHeadroom}%`;
+              },
+            },
+          },
+          barValueLabels: {
+            labels: d.managed_obc_net_m.map((v) => `£${Number(v).toFixed(1)}m`),
+          },
+        },
+      },
+      plugins: [barValueLabelPlugin],
+    });
+  }
+
+  function buildFig6() {
+    if (!SPEC?.figure_6) return;
+    const d = SPEC.figure_6.exact_data;
+    const mob = isMobile();
+
+    if (!instances.fig6a) {
+      const ca = document.getElementById('mp-chart-fig6a');
+      if (ca instanceof HTMLCanvasElement) {
+        instances.fig6a = new Chart(ca, {
+          type: 'bar',
+          data: {
+            labels: ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
+            datasets: [
+              {
+                label: 'Share of Option 2B Net Cost (%)',
+                data: d.panel_a.shares_pct,
+                backgroundColor: d.panel_a.colors,
+                borderRadius: 3,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 86 } },
+            scales: {
+              x: {
+                min: 0,
+                max: 75,
+                grid: { color: '#E2E8F0' },
+                ticks: { callback: (v) => `${v}%`, font: { size: 11 } },
+              },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11, weight: 'bold' },
+                  callback: function (v) { return this.getLabelForValue(v).split('\n'); },
+                },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipCfg,
+                callbacks: {
+                  title: (items) => d.panel_a.labels_flat[items[0].dataIndex],
+                  label: (ctx) => {
+                    const i = ctx.dataIndex;
+                    return ` ${d.panel_a.shares_pct[i]}% (£${d.panel_a.per_hh_gbp[i]} per assisted household)`;
+                  },
+                  footer: () => `Total Option 2B net cost: £${d.panel_a.total_per_hh_gbp} per household`,
+                },
+              },
+              barValueLabels: {
+                labels: d.panel_a.shares_pct.map((pct, i) => `${pct}% (£${d.panel_a.per_hh_gbp[i]})`),
+              },
+            },
+          },
+          plugins: [barValueLabelPlugin],
+        });
+      }
+    }
+
+    if (!instances.fig6b) {
+      const cb = document.getElementById('mp-chart-fig6b');
+      if (cb instanceof HTMLCanvasElement) {
+        instances.fig6b = new Chart(cb, {
+          type: 'bar',
+          data: {
+            labels: [
+              'RP-3 Option 2B',
+              'UC LHA (1-Yr)',
+              'Temp. Accomm. (1-Yr)',
+              'Temp. Accomm. (2-Yr)',
+              '2009–14 MRS Grant',
+            ],
+            datasets: [
+              {
+                label: 'Net Exchequer Cost per Household (£)',
+                data: d.panel_b.values_gbp,
+                backgroundColor: d.panel_b.colors,
+                borderRadius: 3,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 64 } },
+            scales: {
+              x: {
+                min: 0,
+                max: 105000,
+                grid: { color: '#E2E8F0' },
+                ticks: {
+                  stepSize: mob ? 50000 : 25000,
+                  callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
+                  font: { size: 11 },
+                },
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: 'bold' } },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...tooltipCfg,
+                callbacks: {
+                  title: (items) => d.panel_b.labels_flat[items[0].dataIndex],
+                  label: (ctx) => ` Net Exchequer cost: ${fmtGBP(ctx.raw)} per household`,
+                  footer: (items) => {
+                    const val = d.panel_b.values_gbp[items[0].dataIndex];
+                    if (items[0].dataIndex === 0) return '94.43% PV recovered (99.9% nominal)';
+                    return `${(val / 776).toFixed(1)}x the net unit cost of RP-3 Option 2B`;
+                  },
+                },
+              },
+              barValueLabels: {
+                labels: d.panel_b.values_gbp.map((v) => fmtGBP(v)),
+              },
+            },
+          },
+          plugins: [barValueLabelPlugin],
+        });
+      }
+    }
+  }
+
+  function buildFig7() {
+    if (instances.fig7 || !SPEC?.figure_7) return;
+    const canvas = document.getElementById('mp-chart-fig7');
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const d = SPEC.figure_7.exact_data;
+    const mob = isMobile();
+
+    instances.fig7 = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: mob
+          ? ['Total Stock (>=2.5%)', 'Moderate (2.5–10%)', 'Severe (>10%)']
+          : d.labels_flat,
+        datasets: [
+          {
+            label: 'Total Q3 2026 Homeowner Arrears Stock',
+            data: d.stock_accounts,
+            backgroundColor: '#3D3D3D',
+            borderRadius: 2,
+          },
+          {
+            label: 'Rescued: Central (£53.3m Net)',
+            data: d.central_rescued,
+            backgroundColor: '#28A197',
+            borderRadius: 2,
+          },
+          {
+            label: 'Rescued: Upper Stress (£70.5m Net)',
+            data: d.upper_rescued,
+            backgroundColor: '#12436D',
+            borderRadius: 2,
+          },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          x: {
+            min: 0,
+            max: 84000,
+            grid: { color: '#E2E8F0' },
+            ticks: {
+              stepSize: 20000,
+              callback: (v) => fmtInt(v),
+              font: { size: mob ? 10.5 : 11.5 },
+            },
+            title: {
+              display: true,
+              text: 'UK homeowner mortgage accounts (Q3 2026 UK Finance stock)',
+              font: { size: 11.5, weight: 'bold' },
+              color: '#12436D',
+            },
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'start',
+            labels: { usePointStyle: true, padding: 12, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } },
+          },
+          tooltip: {
+            ...tooltipCfg,
+            callbacks: {
+              title: (items) => d.labels_flat[items[0].dataIndex],
+              label: (ctx) => ` ${ctx.dataset.label}: ${fmtInt(ctx.raw)} households`,
+              footer: (items) => {
+                const i = items[0].dataIndex;
+                const cShare = ((d.central_rescued[i] / d.stock_accounts[i]) * 100).toFixed(1);
+                const uShare = ((d.upper_rescued[i] / d.stock_accounts[i]) * 100).toFixed(1);
+                return `Share cured: ${cShare}% Central (£${d.central_per_hh_gbp}/hh) · ${uShare}% Upper (£${d.upper_per_hh_gbp}/hh)`;
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  function ensureChart(tabId) {
+    if (tabId === 'fig1') { buildFig1(); instances.fig1?.resize(); }
+    if (tabId === 'fig2') { buildFig2(); instances.fig2?.resize(); }
+    if (tabId === 'fig3') { buildFig3(); instances.fig3?.resize(); }
+    if (tabId === 'fig4') { buildFig4(); instances.fig4?.resize(); }
+    if (tabId === 'fig5') { buildFig5(); instances.fig5?.resize(); }
+    if (tabId === 'fig6') { buildFig6(); instances.fig6a?.resize(); instances.fig6b?.resize(); }
+    if (tabId === 'fig7') { buildFig7(); instances.fig7?.resize(); }
+  }
+
+  const mpTabs = Array.from(document.querySelectorAll('[role="tab"][data-mp-tab]'));
+  function activateMpTab(btn, moveFocus) {
+    const id = btn.getAttribute('data-mp-tab');
+    mpTabs.forEach((t) => {
+      const active = t === btn;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.setAttribute('tabindex', active ? '0' : '-1');
+      const pid = t.getAttribute('aria-controls');
+      const panel = pid ? document.getElementById(pid) : null;
+      if (panel) panel.hidden = !active;
+    });
+    if (moveFocus) btn.focus();
+    if (id) requestAnimationFrame(() => ensureChart(id));
+  }
+
+  mpTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateMpTab(btn, false));
+    btn.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (idx + 1) % mpTabs.length;
+      if (e.key === 'ArrowLeft') next = (idx - 1 + mpTabs.length) % mpTabs.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = mpTabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        activateMpTab(mpTabs[next], true);
+      }
+    });
+  });
+
+  // Interactive 5-stage Two-Tier Bridge selector
+  const stageBtns = Array.from(document.querySelectorAll('[data-bridge-step]'));
+  const stagePanels = Array.from(document.querySelectorAll('[data-bridge-detail]'));
+  function activateStage(step) {
+    stageBtns.forEach((b) => {
+      const match = b.getAttribute('data-bridge-step') === String(step);
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+    stagePanels.forEach((p) => {
+      p.hidden = p.getAttribute('data-bridge-detail') !== String(step);
+    });
+  }
+
+  stageBtns.forEach((b) => {
+    const step = b.getAttribute('data-bridge-step');
+    b.addEventListener('click', () => activateStage(step));
+    b.addEventListener('mouseenter', () => activateStage(step));
+    b.addEventListener('focus', () => activateStage(step));
+  });
+</script>

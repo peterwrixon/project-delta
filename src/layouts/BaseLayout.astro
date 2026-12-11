@@ -1,9 +1,21 @@
 ---
 import '../styles/global.css';
 import {
-  RELEASE_VERSION,
-  MODEL_VERSION,
-  SITE_URL,
+  AUTHOR_BIO,
+  CONTACT_EMAIL,
+  INDEPENDENT_COMMISSION_NOTICE,
+  LINKEDIN_URL,
+  MODEL_REPO_URL,
+  PILLAR3_ZENODO_BADGE_URL,
+  PILLAR3_ZENODO_DOI,
+  PILLAR3_ZENODO_URL,
+  UC_REPO_URL,
+  ZENODO_BADGE_URL,
+  ZENODO_DOI,
+  ZENODO_SOFTWARE_BADGE_URL,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  ZENODO_URL,
   withBase,
   withSiteUrl,
 } from '../config';
@@ -11,11 +23,32 @@ import {
 interface Props {
   title: string;
   description: string;
+  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'downloads' | 'methodology';
+  canonicalPath?: string;
+  ogImagePath?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description } = Astro.props;
-const ogImageUrl = withSiteUrl('/charts/pb2_fig_course_funding_split.png');
+const {
+  title,
+  description,
+  activeNav = 'overview',
+  canonicalPath = '/',
+  ogImagePath = '/charts/pb2_fig_course_funding_split.png',
+  ogImageAlt = 'Project DELTA independent UK public policy microsimulation charts and fiscal tables',
+} = Astro.props;
+
+const canonicalUrl = withSiteUrl(canonicalPath);
+const ogImageUrl = withSiteUrl(ogImagePath);
 const faviconUrl = withBase('/favicon.svg');
+
+const navItems = [
+  { id: 'overview', label: 'Overview', href: withBase('/') },
+  { id: 'higher-education', label: 'Higher Education', href: withBase('/higher-education/') },
+  { id: 'mortgage-protection', label: 'Mortgage Protection', href: withBase('/mortgage-protection/') },
+  { id: 'downloads', label: 'Downloads & Zenodo', href: withBase('/downloads/') },
+  { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/') },
+] as const;
 ---
 
 <!doctype html>
@@ -26,23 +59,20 @@ const faviconUrl = withBase('/favicon.svg');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Peter Wrixon" />
-    <link rel="canonical" href={SITE_URL} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={faviconUrl} />
 
-    <!-- OpenGraph (LinkedIn, Bluesky, Parliamentary & Academic Sharing) -->
+    <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Project DELTA" />
     <meta property="og:locale" content="en_GB" />
-    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta
-      property="og:image:alt"
-      content="Project DELTA Model v0.4.1 lifetime course funding split per completer across 14 UK higher education subject groups"
-    />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <!-- Twitter / Bluesky Summary Card -->
+    <!-- Twitter / Bluesky Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -51,23 +81,47 @@ const faviconUrl = withBase('/favicon.svg');
     <meta name="theme-color" content="#12436D" />
   </head>
   <body>
-    <a class="skip-link" href={withBase('#main-content')}>Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href={withBase('/')}>
           <span class="brand-mark" aria-hidden="true">&#916;</span>
-          <span class="brand-wordmark">Project DELTA</span>
-          <span class="brand-tag">{RELEASE_VERSION} · Model {MODEL_VERSION}</span>
+          <span class="brand-text-group">
+            <span class="brand-wordmark">Project DELTA</span>
+            <span class="brand-sub">UK Public Policy Models</span>
+          </span>
         </a>
 
-        <nav aria-label="Primary navigation">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+
+        <nav id="primary-nav-drawer" class="primary-nav" aria-label="Primary navigation">
           <ul class="nav-list">
-            <li><a class="nav-link" href={withBase('#policy-briefs')}>Policy Briefs</a></li>
-            <li><a class="nav-link" href={withBase('#key-evidence')}>Key Evidence</a></li>
-            <li><a class="nav-link" href={withBase('#full-library')}>Full Papers &amp; Code</a></li>
-            <li><a class="nav-link" href={withBase('#cite-contact')}>Cite &amp; Contact</a></li>
-            <li><a class="nav-link" href={withBase('#about-author')}>About</a></li>
+            {navItems.map((item) => (
+              <li>
+                <a
+                  class={`nav-link ${activeNav === item.id ? 'is-active' : ''}`}
+                  href={item.href}
+                  aria-current={activeNav === item.id ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
@@ -76,5 +130,118 @@ const faviconUrl = withBase('/favicon.svg');
     <main id="main-content">
       <slot />
     </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="commission-notice">
+          <strong>Independent Commission Notice:</strong> {INDEPENDENT_COMMISSION_NOTICE}
+        </div>
+
+        <div class="footer-grid">
+          <div class="footer-col-bio">
+            <p class="footer-heading">Project DELTA</p>
+            <p class="author-bio">{AUTHOR_BIO}</p>
+            <div class="footer-badges" aria-label="Published Zenodo DOI archives">
+              <a
+                class="footer-badge-link"
+                href={ZENODO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Pillar 2 Higher Education Zenodo DOI ${ZENODO_DOI}`}
+              >
+                <span class="footer-badge-caption">Pillar 2 (HE)</span>
+                <img src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} loading="lazy" height="20" />
+              </a>
+              <a
+                class="footer-badge-link"
+                href={PILLAR3_ZENODO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Pillar 3 Mortgage Protection Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+              >
+                <span class="footer-badge-caption">Pillar 3 (Mortgage)</span>
+                <img src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} loading="lazy" height="20" />
+              </a>
+              <a
+                class="footer-badge-link"
+                href={ZENODO_SOFTWARE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Software Archive Zenodo DOI ${ZENODO_SOFTWARE_DOI}`}
+              >
+                <span class="footer-badge-caption">Model Code</span>
+                <img src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} loading="lazy" height="20" />
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col-links">
+            <p class="footer-heading">Policy Suites</p>
+            <ul class="footer-nav-list">
+              <li><a href={withBase('/')}>Programme Overview</a></li>
+              <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education (v0.4.1)</a></li>
+              <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection (v0.5.0)</a></li>
+              <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
+              <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col-links">
+            <p class="footer-heading">Code &amp; Contact</p>
+            <ul class="footer-nav-list">
+              <li>
+                <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  delta-antigravity-engine (GitHub) &#8599;
+                </a>
+              </li>
+              <li>
+                <a href={UC_REPO_URL} target="_blank" rel="noopener noreferrer">
+                  DELTA_UC_Welfare_Modelling (GitHub) &#8599;
+                </a>
+              </li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+              <li>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                  LinkedIn &#8599;
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer-meta">
+          Project DELTA · Pillar 2 Release v2.1 (Model v0.4.1) &amp; Pillar 3 Release v3.0 (Model v0.5.0) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        const toggle = document.getElementById('mobile-nav-toggle');
+        const nav = document.getElementById('primary-nav-drawer');
+        if (!toggle || !nav) return;
+
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          nav.classList.toggle('is-open', open);
+        }
+
+        toggle.addEventListener('click', () => {
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+
+        nav.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+      })();
+    </script>
   </body>
 </html>

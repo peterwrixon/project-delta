@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import publicationsManifest from './data/publications.json';
 
 export const SITE_ORIGIN = 'https://peterwrixon.github.io';
 export const SITE_BASE = '/project-delta';
@@ -16,12 +17,28 @@ export const ZENODO_DOI = '10.5281/zenodo.25068905';
 export const ZENODO_URL = `https://doi.org/${ZENODO_DOI}`;
 export const ZENODO_BADGE_URL = `https://zenodo.org/badge/DOI/${ZENODO_DOI}.svg`;
 
-// Technical Model Citation: Zenodo Software Concept DOI (GitHub Model v0.4.1)
+// Technical Model Citation: Zenodo Software Concept DOI (GitHub Model Archive)
 export const ZENODO_SOFTWARE_DOI = '10.5281/zenodo.25068831';
 export const ZENODO_SOFTWARE_URL = `https://doi.org/${ZENODO_SOFTWARE_DOI}`;
 export const ZENODO_SOFTWARE_BADGE_URL = `https://zenodo.org/badge/DOI/${ZENODO_SOFTWARE_DOI}.svg`;
 
+// Pillar 3 (Mortgage Protection Suite): Zenodo Publication Concept DOI (6-PDF Policy Suite)
+export const PILLAR3_RELEASE_VERSION = 'Release Edition v3.0';
+export const PILLAR3_MODEL_VERSION = 'v0.5.0';
+export const PILLAR3_CHECKS_PASSING = '62/62';
+export const PILLAR3_ZENODO_RECORD_ID = '25107772';
+export const PILLAR3_ZENODO_VERSION_RECORD_ID = '25107773';
+export const PILLAR3_ZENODO_DOI = '10.5281/zenodo.25107772';
+export const PILLAR3_ZENODO_URL = `https://doi.org/${PILLAR3_ZENODO_DOI}`;
+export const PILLAR3_ZENODO_RECORD_URL = `https://zenodo.org/records/${PILLAR3_ZENODO_RECORD_ID}`;
+export const PILLAR3_ZENODO_BADGE_URL = `https://zenodo.org/badge/DOI/${PILLAR3_ZENODO_DOI}.svg`;
+export const PILLAR3_LOCKED_TABLES_URL =
+  'https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md';
+
+export const PUBLICATIONS_MANIFEST = publicationsManifest;
+
 export const MODEL_REPO_URL = 'https://github.com/peterwrixon/delta-antigravity-engine';
+export const UC_REPO_URL = 'https://github.com/peterwrixon/DELTA_UC_Welfare_Modelling';
 export const LOCKED_TABLES_URL =
   'https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md';
 export const PORTFOLIO_B_TABLES_URL =
@@ -34,6 +51,8 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/peter-wrixon';
 export const HARVARD_PUBLICATION_CITATION = `Wrixon, P. (2026) Project DELTA: Ending University Insolvency, Student Poverty and Broken Student Finance — Higher Education Policy Suite (Release Edition v2.1, Model v0.4.1). Zenodo. https://doi.org/${ZENODO_DOI}`;
 
 export const HARVARD_SOFTWARE_CITATION = `Wrixon, P. (2026) Project DELTA Fiscal Microsimulation Engine (Model v0.4.1) [Software]. Zenodo. https://doi.org/${ZENODO_SOFTWARE_DOI}`;
+
+export const HARVARD_PILLAR3_CITATION = `Wrixon, P. (2026) Project DELTA Mortgage Protection Suite — Release Edition v3.0 (Model v0.5.0). Zenodo. https://doi.org/${PILLAR3_ZENODO_DOI}`;
 
 export const INDEPENDENT_COMMISSION_NOTICE =
   'Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author\'s independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.';
