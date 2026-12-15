@@ -13,10 +13,10 @@ import {
   PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
-  PUBLICATIONS_MANIFEST,
   ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
+  getDocumentById,
   withBase,
 } from '../../config';
 
@@ -25,9 +25,12 @@ const pageTitle =
 const pageDescription =
   'Pillar 3 (Preventative Mortgage Protection, Model v0.5.0, DOI 10.5281/zenodo.25107772): A preventative two-tier mortgage bridge with earnings-linked repayment recovering 94.4% in present value at £90.7m/yr Managed OBC net cost (£776 per assisted family) and 30 months of continuous housing protection.';
 
-const rp3Docs = Object.fromEntries(
-  PUBLICATIONS_MANIFEST.pillars.rp3.documents.map((d) => [d.code, d])
-);
+const pb3d = getDocumentById('PB-3D');
+const pb3a = getDocumentById('PB-3A');
+const pb3b = getDocumentById('PB-3B');
+const pb3c = getDocumentById('PB-3C');
+const pp3 = getDocumentById('PP-3');
+const rp3 = getDocumentById('RP-3');
 ---
 
 <BaseLayout
@@ -65,16 +68,11 @@ const rp3Docs = Object.fromEntries(
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-plum" href="#download-suite">
-          Read Policy Briefs &amp; Papers &#8595;
+        <a class="btn btn-plum" href={withBase(pb3d.webPath)}>
+          Start Here: Homeowner Brief (PB-3D) &#8594;
         </a>
-        <a
-          class="btn btn-secondary-plum"
-          href={withBase(rp3Docs['PB-3D'].local_path)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Start Here: Homeowner Brief PB-3D &#8599;
+        <a class="btn btn-secondary-plum" href="#download-suite">
+          All 6 Pillar 3 Documents &#8595;
         </a>
         <button
           type="button"
@@ -147,110 +145,36 @@ const rp3Docs = Object.fromEntries(
 
       <!-- 4-PAGE POLICY BRIEFS (2x2 GRID, PB-3D HIGHLIGHTED) -->
       <div class="suite-grid-2" style="margin-bottom: 1.5rem;">
-        <!-- PB-3D (HIGHLIGHTED PUBLIC STARTING POINT) -->
-        <article class="brief-card brief-card-priority">
-          <div class="brief-top">
-            <span class="brief-code brief-code-plum">PB-3D</span>
-            <span class="priority-badge">Best Starting Point for Public Readers</span>
-          </div>
-          <h3 class="brief-title">A Better Mortgage Safety Net: Homeowner Proposal Brief</h3>
-          <p class="brief-audience brief-audience-plum">
-            {rp3Docs['PB-3D'].audience}
-          </p>
-          <p class="brief-desc">
-            Plain-English guide explaining how the repay-as-you-earn bridge protects your credit file within 48 hours, keeps £10,000 of your home equity untouched, caps interest at UK CPI inflation, and guarantees £0 switching fees when remortgaging.
-          </p>
-          <p class="brief-meta">{rp3Docs['PB-3D'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3D'].size_label})</p>
-          <a
-            class="btn btn-download-plum"
-            href={withBase(rp3Docs['PB-3D'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-3D Homeowner Brief <span class="brief-cta-meta">({rp3Docs['PB-3D'].size_label}) &#8599;</span>
-          </a>
-          <a class="brief-secondary-link" href={rp3Docs['PB-3D'].zenodo_url} target="_blank" rel="noopener noreferrer">
-            Canonical Zenodo PDF Mirror &#8599;
-          </a>
-        </article>
-
-        <!-- PB-3A -->
-        <article class="brief-card brief-card-plum">
-          <div class="brief-top">
-            <span class="brief-code brief-code-plum">PB-3A</span>
-          </div>
-          <h3 class="brief-title">Parliamentary, Constituency &amp; Local Government Briefing</h3>
-          <p class="brief-audience brief-audience-plum">
-            {rp3Docs['PB-3A'].audience}
-          </p>
-          <p class="brief-desc">
-            Constituency casework relief across UK nations and regions, Day-1 Urgent Interim Bridge for live court claims, One-Off Legacy Arrears Cure Window (36,200–47,600 rescued families), and council Temporary Accommodation counterfactuals.
-          </p>
-          <p class="brief-meta">{rp3Docs['PB-3A'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3A'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp3Docs['PB-3A'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-3A PDF <span class="brief-cta-meta">({rp3Docs['PB-3A'].size_label}) &#8599;</span>
-          </a>
-          <a class="brief-secondary-link" href={rp3Docs['PB-3A'].zenodo_url} target="_blank" rel="noopener noreferrer">
-            Canonical Zenodo PDF Mirror &#8599;
-          </a>
-        </article>
-
-        <!-- PB-3B -->
-        <article class="brief-card brief-card-plum">
-          <div class="brief-top">
-            <span class="brief-code brief-code-plum">PB-3B</span>
-          </div>
-          <h3 class="brief-title">Prudential Lending &amp; Regulatory Clearance Briefing</h3>
-          <p class="brief-audience brief-audience-plum">
-            {rp3Docs['PB-3B'].audience}
-          </p>
-          <p class="brief-desc">
-            Zero statutory super-priority preserving PRA Basel 3.1 risk weights, zero automatic IFRS 9 Stage 2 cliff during Months 1–6, RAO Art. 53A safe harbour, Help to Buy Junior-Ranking Rule, £0 UK-wide postponement, and 36-month SPV-isolated clawback.
-          </p>
-          <p class="brief-meta">{rp3Docs['PB-3B'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3B'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp3Docs['PB-3B'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-3B PDF <span class="brief-cta-meta">({rp3Docs['PB-3B'].size_label}) &#8599;</span>
-          </a>
-          <a class="brief-secondary-link" href={rp3Docs['PB-3B'].zenodo_url} target="_blank" rel="noopener noreferrer">
-            Canonical Zenodo PDF Mirror &#8599;
-          </a>
-        </article>
-
-        <!-- PB-3C -->
-        <article class="brief-card brief-card-plum">
-          <div class="brief-top">
-            <span class="brief-code brief-code-plum">PB-3C</span>
-          </div>
-          <h3 class="brief-title">Fiscal Rules, Public Accounting &amp; Green Book Delivery</h3>
-          <p class="brief-audience brief-audience-plum">
-            {rp3Docs['PB-3C'].audience}
-          </p>
-          <p class="brief-desc">
-            HM Treasury PES (2025) 09 FReM 2.45% valuation, CBG 2026–27 controls, Green Book +100% Managed OBC IT/admin contingencies (£90.7m/yr), correlated Joint Recession stress test (£139.5m/yr), and £0.0m Ledger 1 firewall.
-          </p>
-          <p class="brief-meta">{rp3Docs['PB-3C'].pages} pages · Release Edition v3.0 · PDF ({rp3Docs['PB-3C'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp3Docs['PB-3C'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-3C PDF <span class="brief-cta-meta">({rp3Docs['PB-3C'].size_label}) &#8599;</span>
-          </a>
-          <a class="brief-secondary-link" href={rp3Docs['PB-3C'].zenodo_url} target="_blank" rel="noopener noreferrer">
-            Canonical Zenodo PDF Mirror &#8599;
-          </a>
-        </article>
+        {[
+          { doc: pb3d, featured: true, label: 'Best Starting Point for Public Readers' },
+          { doc: pb3a, featured: false, label: null },
+          { doc: pb3b, featured: false, label: null },
+          { doc: pb3c, featured: false, label: null },
+        ].map(({ doc, featured, label }) => (
+          <article class={`brief-card ${featured ? 'brief-card-priority' : 'brief-card-plum'}`}>
+            <div class="brief-top">
+              <span class="brief-code brief-code-plum">{doc.docId}</span>
+              {label && <span class="priority-badge">{label}</span>}
+            </div>
+            <h3 class="brief-title">{doc.title}</h3>
+            <p class="brief-audience brief-audience-plum">{doc.audience}</p>
+            <p class="brief-desc">{doc.summary}</p>
+            <p class="brief-meta">{doc.pageCount} pages · {doc.releaseVersion} · PDF ({doc.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class={`btn ${featured ? 'btn-plum' : 'btn-primary'} btn-small`} href={withBase(doc.webPath)}>
+                Read Online &#8594;
+              </a>
+              <a
+                class="btn btn-secondary-plum btn-small"
+                href={withBase(doc.pdfUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download PDF ({doc.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
 
       <!-- FULL PAPERS & MODEL v0.5.0 REFERENCE TABLES -->
@@ -268,16 +192,14 @@ const rp3Docs = Object.fromEntries(
             <tr>
               <td>
                 <span class="doc-title">PP-3: Mortgage Protection Policy Paper</span>
-                <span class="doc-sub">Executive flagship policy paper (with 8 embedded Analysis Function charts)</span>
+                <span class="doc-sub">Executive flagship policy paper (8 interactive Chart.js charts)</span>
               </td>
-              <td>
-                Plain-English synthesis of the preventative two-tier bridge, Architecture C savings gate, why forced interest-only fails, Day-1 urgent bridge, and modular zero-tax-rise funding.
-              </td>
-              <td class="doc-size">{rp3Docs['PP-3'].pages} pages · {rp3Docs['PP-3'].size_label}</td>
+              <td>{pp3.summary}</td>
+              <td class="doc-size">{pp3.pageCount} pages · {pp3.pdfSizeLabel}</td>
               <td class="doc-action-cell">
                 <div class="action-links-stack">
-                  <a href={withBase(rp3Docs['PP-3'].local_path)} target="_blank" rel="noopener noreferrer">Read PDF &#8599;</a>
-                  <a href={rp3Docs['PP-3'].zenodo_url} target="_blank" rel="noopener noreferrer">Zenodo Mirror &#8599;</a>
+                  <a href={withBase(pp3.webPath)}>Read Online &#8594;</a>
+                  <a href={withBase(pp3.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -286,14 +208,12 @@ const rp3Docs = Object.fromEntries(
                 <span class="doc-title">RP-3: Mortgage Protection Research Paper</span>
                 <span class="doc-sub">Full technical, actuarial, prudential &amp; legal specification</span>
               </td>
-              <td>
-                Stratified 10-decile Monte Carlo model (N = 40,000, CRN seed 20261211), Basel 3.1 / IFRS 9 / RMBS prudential clearance, 3-nation land registration statute, and risk register.
-              </td>
-              <td class="doc-size">{rp3Docs['RP-3'].pages} pages · {rp3Docs['RP-3'].size_label}</td>
+              <td>{rp3.summary}</td>
+              <td class="doc-size">{rp3.pageCount} pages · {rp3.pdfSizeLabel}</td>
               <td class="doc-action-cell">
                 <div class="action-links-stack">
-                  <a href={withBase(rp3Docs['RP-3'].local_path)} target="_blank" rel="noopener noreferrer">Read PDF &#8599;</a>
-                  <a href={rp3Docs['RP-3'].zenodo_url} target="_blank" rel="noopener noreferrer">Zenodo Mirror &#8599;</a>
+                  <a href={withBase(rp3.webPath)}>Read Online &#8594;</a>
+                  <a href={withBase(rp3.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
                 </div>
               </td>
             </tr>

@@ -1,0 +1,910 @@
+import Chart from 'chart.js/auto';
+
+const FONT = '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+Chart.defaults.font.family = FONT;
+Chart.defaults.color = '#1D2B3A';
+
+const fmtGBP = (v: unknown) => `£${Math.round(Number(v)).toLocaleString('en-GB')}`;
+const fmtInt = (v: unknown) => Math.round(Number(v)).toLocaleString('en-GB');
+const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
+
+const baseTooltip = (accent = '#28A197') => ({
+  backgroundColor: '#0F172A',
+  titleColor: '#FFFFFF',
+  bodyColor: '#F1F5F9',
+  footerColor: '#CBE7E5',
+  borderColor: accent,
+  borderWidth: 1,
+  padding: 12,
+  cornerRadius: 4,
+  titleFont: { family: FONT, size: 12.5, weight: 'bold' as const },
+  bodyFont: { family: FONT, size: 12 },
+  footerFont: { family: FONT, size: 11.5, weight: 'bold' as const },
+  boxPadding: 5,
+});
+
+const verticalRefLinePlugin = {
+  id: 'dcVerticalRefLine',
+  afterDatasetsDraw(chart: any, _args: any, opts: any) {
+    if (!opts || opts.xValue === undefined) return;
+    const { ctx, chartArea, scales } = chart;
+    const xScale = scales.x;
+    if (!xScale || !chartArea) return;
+    const xPix = xScale.getPixelForValue(opts.xValue);
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = opts.color || '#801650';
+    ctx.lineWidth = 2;
+    ctx.moveTo(xPix, chartArea.top);
+    ctx.lineTo(xPix, chartArea.bottom);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (opts.label) {
+      ctx.font = `700 11px ${FONT}`;
+      ctx.fillStyle = opts.color || '#801650';
+      ctx.textAlign = opts.align || 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(opts.label, xPix + (opts.align === 'right' ? -6 : 6), chartArea.top + 4);
+    }
+    ctx.restore();
+  },
+};
+
+const endBarLabelPlugin = {
+  id: 'dcEndBarLabels',
+  afterDatasetsDraw(chart: any, _args: any, opts: any) {
+    const labels: string[] | undefined = opts?.labels;
+    if (!labels?.length) return;
+    const { ctx, scales } = chart;
+    const isStacked = Boolean(opts.stacked);
+    const isHoriz = chart.options.indexAxis === 'y';
+
+    ctx.save();
+    ctx.font = `700 11.5px ${FONT}`;
+    ctx.fillStyle = '#12436D';
+
+    if (isStacked && isHoriz) {
+      const xScale = scales.x;
+      const yScale = scales.y;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      labels.forEach((lbl, idx) => {
+        let sum = 0;
+        chart.data.datasets.forEach((ds: any, dsIdx: number) => {
+          if (chart.isDatasetVisible(dsIdx)) sum += Number(ds.data[idx] || 0);
+        });
+        if (sum <= 0) return;
+        const allVisible = chart.data.datasets.every((_: any, i: number) => chart.isDatasetVisible(i));
+        const text = allVisible ? lbl : fmtGBP(sum);
+        ctx.fillText(text, xScale.getPixelForValue(sum) + 6, yScale.getPixelForValue(idx));
+      });
+    } else {
+      const meta = chart.getDatasetMeta(0);
+      if (!meta?.data) return;
+      meta.data.forEach((bar: any, idx: number) => {
+        const text = labels[idx];
+        if (!text) return;
+        if (isHoriz) {
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, bar.x + 7, bar.y);
+        } else {
+          const val = Number(chart.data.datasets[0].data[idx] || 0);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = val < 0 ? 'top' : 'bottom';
+          ctx.fillText(text, bar.x, bar.y + (val < 0 ? 7 : -7));
+        }
+      });
+    }
+    ctx.restore();
+  },
+};
+
+function compactCourseLabel(label: string): string {
+  const map: Record<string, string> = {
+    'Medicine & Dentistry (5-Yr, 52-wk)': 'Medicine (5y)',
+    'Engineering (4-Yr MEng)': 'Eng. (4y MEng)',
+    'Phys., Math & Nat. Sci. (4-Yr)': 'Phys/Math (4y)',
+    'Nursing & Midwifery (3-Yr, 52-wk)': 'Nursing (3y)',
+    'Allied Health (3-Yr, 52-wk)': 'Allied Health',
+    'Engineering (3-Yr BEng/BSc)': 'Eng. (3y BEng)',
+    'Sciences & Biosciences (3-Yr)': 'Sciences (3y)',
+    'Creative Arts & Design (3-Yr)': 'Creative Arts',
+    'Humanities & Languages (3.1-Yr)': 'Humanities',
+    'Computing (3.1-Yr)': 'Computing',
+    'Business & Management (3-Yr)': 'Business',
+    'Social Sciences & Psych. (3-Yr)': 'Social Sci.',
+    'Economics (3-Yr)': 'Economics',
+    'Law (3-Yr)': 'Law (3y)',
+  };
+  return map[label] || label;
+}
+
+function mountChartContainer(container: HTMLElement) {
+  if (container.dataset.mounted === 'true') return;
+  const chartId = container.dataset.chartId || '';
+  const payloadEl = container.querySelector('script.delta-chart-payload');
+  if (!payloadEl?.textContent) return;
+
+  const spec = JSON.parse(payloadEl.textContent);
+  const ed = spec.exact_data || {};
+  const mob = isMobile();
+  const canvases = Array.from(container.querySelectorAll('canvas'));
+  if (!canvases.length) return;
+
+  container.dataset.mounted = 'true';
+
+  const c0 = canvases[0];
+  const c1 = canvases[1];
+
+  switch (chartId) {
+    case 'pp2:figure_1': {
+      const labels = (ed.labels || []).map((l: string) => l.replace(/\n/g, ' '));
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: labels.map((l: string) => l.split(': ')[1] || l),
+          datasets: [
+            {
+              label: 'Mean Graduation Debt (£)',
+              data: ed.mean_debt_gbp,
+              backgroundColor: ['#3D3D3D', '#12436D', '#28A197', '#801650', '#F46A25'],
+              borderRadius: 3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 20 } },
+          scales: {
+            y: {
+              min: 0,
+              max: 60000,
+              grid: { color: '#E2E8F0' },
+              ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) },
+            },
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...baseTooltip('#28A197'),
+              callbacks: {
+                title: (items: any[]) => labels[items[0].dataIndex],
+                label: (ctx: any) => ` Mean graduation debt: ${fmtGBP(ctx.raw)}`,
+                footer: (items: any[]) => `Cohort RAB outlay: £${ed.rab_outlay_bn[items[0].dataIndex]}bn`,
+              },
+            },
+            dcEndBarLabels: { labels: spec.rounded_display_labels?.mean_debt || [] },
+          } as any,
+        },
+        plugins: [endBarLabelPlugin],
+      });
+
+      if (c1) {
+        new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: labels.map((l: string) => l.split(': ')[1] || l),
+            datasets: [
+              { label: 'DfE FReM RAB (%)', data: ed.dfe_rab_pct, backgroundColor: '#12436D', borderRadius: 2 },
+              { label: 'ONS D.99 Transfer (%)', data: ed.ons_d99_pct, backgroundColor: '#28A197', borderRadius: 2 },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: { min: 0, max: 60, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+              x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+            },
+            plugins: {
+              legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+              tooltip: {
+                ...baseTooltip('#28A197'),
+                callbacks: {
+                  title: (items) => labels[items[0].dataIndex],
+                  label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(2)}%`,
+                  footer: (items) => {
+                    const i = items[0].dataIndex;
+                    const gap = Math.abs(ed.dfe_rab_pct[i] - ed.ons_d99_pct[i]).toFixed(2);
+                    return `DfE–ONS accounting wedge: ${gap} percentage points`;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+      break;
+    }
+
+    case 'pp2:figure_2': {
+      new Chart(c0, {
+        type: 'bar',
+        data: spec.chartjs_panels.panel_a.data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, min: 0, max: 180, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}k` } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#28A197'),
+              callbacks: {
+                footer: (items) => `Cumulative active beds: ${ed.cumulative_active_k[items[0].dataIndex]}k`,
+              },
+            },
+          },
+        },
+      });
+      if (c1) {
+        new Chart(c1, {
+          type: 'line',
+          data: {
+            labels: ed.years,
+            datasets: [
+              {
+                label: 'Unplaced Living-Away Queue (000s)',
+                data: ed.unplaced_queue_k,
+                borderColor: '#801650',
+                backgroundColor: 'rgba(128, 22, 80, 0.12)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.2,
+                pointRadius: 4,
+                pointHoverRadius: 7,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false } },
+              y: { min: 0, max: 1000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}k` } },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...baseTooltip('#801650'),
+                callbacks: {
+                  label: (ctx) => ` Unplaced queue: ${fmtInt(Number(ctx.raw) * 1000)} students`,
+                  footer: () => `Total Years 1–9 Option T1-B credit student-years: ${fmtInt(ed.total_unplaced_student_years_k * 1000)}`,
+                },
+              },
+            },
+          },
+        });
+      }
+      break;
+    }
+
+    case 'pp2:figure_3': {
+      const subjects = ed.subjects || [];
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: subjects.map((s: any) => s.label),
+          datasets: [
+            { label: 'Graduate Tuition Fee (£/yr)', data: subjects.map((s: any) => s.fee), backgroundColor: '#12436D', borderRadius: 2 },
+            { label: 'Direct University Teaching Grant (£/yr)', data: subjects.map((s: any) => s.grant), backgroundColor: '#28A197', borderRadius: 2 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 56 } },
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              stacked: true,
+              min: 0,
+              max: 24500,
+              grid: { color: '#E2E8F0' },
+              ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) },
+            },
+            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#28A197'),
+              callbacks: {
+                label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtGBP(ctx.raw)}`,
+                footer: (items: any[]) => `Total audited Net TRAC: ${fmtGBP(subjects[items[0].dataIndex].trac)}/yr`,
+              },
+            },
+            dcEndBarLabels: {
+              stacked: true,
+              labels: (spec.rounded_display_labels || []).map((r: any) => r.trac_disp),
+            },
+          } as any,
+        },
+        plugins: [endBarLabelPlugin],
+      });
+      break;
+    }
+
+    case 'pp2:figure_4': {
+      new Chart(c0, {
+        type: 'bar',
+        data: spec.chartjs_panels.main.data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+            y: { min: 0, max: 100, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#12436D'),
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%`,
+                footer: (items) => {
+                  const i = items[0].dataIndex;
+                  const diff = (ed.plan5_rab_pct[i] - ed.layer3_rab_pct[i]).toFixed(1);
+                  return `RAB change vs Plan 5: −${diff} percentage points`;
+                },
+              },
+            },
+          },
+        },
+      });
+      break;
+    }
+
+    case 'pp2:figure_5': {
+      new Chart(c0, {
+        type: 'line',
+        data: {
+          labels: (ed.years || []).map((y: number) => `Year ${y}`),
+          datasets: [
+            {
+              label: 'SPTSA Closing PWLB Debt (£bn)',
+              data: ed.pwlb_debt_bn,
+              borderColor: '#12436D',
+              backgroundColor: 'rgba(18, 67, 109, 0.12)',
+              borderWidth: 3,
+              fill: true,
+              tension: 0.22,
+              pointRadius: (ed.years || []).map((y: number) => (y === 10 || y === 50 ? 6 : 4)),
+              pointBackgroundColor: (ed.years || []).map((y: number) => (y === 10 ? '#F46A25' : y === 50 ? '#28A197' : '#12436D')),
+              pointBorderColor: '#FFFFFF',
+              pointBorderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+            y: { min: 0, max: 85, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `£${v}bn` } },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...baseTooltip('#12436D'),
+              callbacks: { label: (ctx) => ` Closing PWLB debt stock: £${Number(ctx.raw).toFixed(1)}bn` },
+            },
+          },
+        },
+      });
+      if (c1) {
+        new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: ['Portfolio A+\n(UK Lead)', 'Portfolio B\n(Co-Lead)', 'Portfolio A\n(Eng-Only)'],
+            datasets: [
+              {
+                label: 'Year 5 Post-Tax PSCBD incl. Barnett (£bn)',
+                data: ed.yr5_pscbd_incl_barnett_exact_bn,
+                backgroundColor: ['#28A197', '#12436D', '#F46A25'],
+                borderRadius: 3,
+                maxBarThickness: 60,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 20, bottom: 18 } },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11, weight: 'bold' },
+                  callback: function (v: any) { return this.getLabelForValue(v).split('\n'); },
+                },
+              },
+              y: {
+                min: -3.0,
+                max: 2.2,
+                grid: {
+                  color: (ctx) => (ctx.tick.value === 0 ? '#12436D' : '#E2E8F0'),
+                  lineWidth: (ctx) => (ctx.tick.value === 0 ? 2 : 1),
+                },
+                ticks: { callback: (v) => (v === 0 ? '£0.0bn' : Number(v) > 0 ? `+£${v}bn` : `−£${Math.abs(Number(v))}bn`) },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...baseTooltip('#28A197'),
+                callbacks: {
+                  label: (ctx: any) => {
+                    const val = Number(ctx.raw);
+                    return ` ${val < 0 ? 'Current surplus' : 'Current gap'}: £${Math.abs(val).toFixed(2)}bn`;
+                  },
+                },
+              },
+              dcEndBarLabels: { labels: spec.rounded_display_labels?.yr5_pscbd_labels || [] },
+            } as any,
+          },
+          plugins: [endBarLabelPlugin],
+        });
+      }
+      break;
+    }
+
+    case 'pp2:pb2a_figure_2': {
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: ['Non-Graduate\nHeadcount', 'Core Household\nTax Share', 'Graduate\nSelf-Funding'],
+          datasets: [
+            { label: 'Non-Graduate Headcount (%)', data: [ed.non_grat_adult_headcount_pct, 0, 0], backgroundColor: '#3D3D3D', borderRadius: 2 },
+            { label: 'Graduate Tax Share (%)', data: [0, ed.grat_core_tax_share_pct, 0], backgroundColor: '#12436D', borderRadius: 2 },
+            { label: 'Non-Graduate Tax Share (%)', data: [0, ed.non_grat_core_tax_share_pct, 0], backgroundColor: '#F46A25', borderRadius: 2 },
+            { label: 'Graduate Self-Funding (%)', data: [0, 0, ed.grad_self_funding_share_pct], backgroundColor: '#28A197', borderRadius: 2 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { stacked: true, min: 0, max: 100, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+            y: {
+              stacked: true,
+              grid: { display: false },
+              ticks: {
+                font: { size: 11, weight: 'bold' },
+                callback: function (v: any) { return this.getLabelForValue(v).split('\n'); },
+              },
+            },
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 10, font: { size: 10.5 } } },
+            tooltip: {
+              ...baseTooltip('#28A197'),
+              filter: (item) => Number(item.raw) > 0,
+              callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%` },
+            },
+          },
+        },
+      });
+      if (c1) {
+        new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: ['Nursing\nDebt Cut', 'Parents (£55k)\n3-Yr Saving', 'Away Housing\n3-Yr Saving', 'Typical Student\nDebt Cut'],
+            datasets: [
+              {
+                label: 'Household Relief (£)',
+                data: [
+                  ed.nursing_debt_cut_gbp,
+                  ed.parents_3yr_cashflow_saving_gbp,
+                  ed.away_housing_3yr_saving_gbp,
+                  ed.typical_student_debt_cut_gbp,
+                ],
+                backgroundColor: ['#801650', '#12436D', '#F46A25', '#28A197'],
+                borderRadius: 3,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 60 } },
+            scales: {
+              x: { min: 0, max: 27500, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) } },
+              y: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11, weight: 'bold' },
+                  callback: function (v: any) { return this.getLabelForValue(v).split('\n'); },
+                },
+              },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { ...baseTooltip('#28A197'), callbacks: { label: (ctx: any) => ` Exact relief: ${fmtGBP(ctx.raw)}` } },
+              dcEndBarLabels: { labels: ['£23,700', '£13,500', '£7,500', '£6,300'] },
+            } as any,
+          },
+          plugins: [endBarLabelPlugin],
+        });
+      }
+      break;
+    }
+
+    case 'pp2:pb2_course_funding_split': {
+      const subjects = ed.subjects || [];
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: subjects.map((s: any) => (mob ? compactCourseLabel(s.label) : s.label)),
+          datasets: [
+            { label: 'Non-Repayable Grants (£)', data: subjects.map((s: any) => s.non_repayable_grants_gbp), backgroundColor: '#28A197', borderRadius: 2 },
+            { label: 'Expected Loan Write-Off Subsidy (£)', data: subjects.map((s: any) => s.loan_writeoff_rab_gbp), backgroundColor: '#F46A25', borderRadius: 2 },
+            { label: 'Expected Student Loan Repayment (£)', data: subjects.map((s: any) => s.expected_student_repaid_gbp), backgroundColor: '#12436D', borderRadius: 2 },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: mob ? 38 : 48 } },
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              stacked: true,
+              min: 0,
+              max: 150000,
+              grid: { color: '#E2E8F0' },
+              ticks: { stepSize: mob ? 50000 : 25000, callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) },
+            },
+            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#28A197'),
+              callbacks: {
+                title: (items: any[]) => {
+                  const s = subjects[items[0].dataIndex];
+                  return `${s.label} — ${s.study_yrs} yrs (${s.lease_weeks}-wk lease)`;
+                },
+                label: (ctx: any) => ` ${ctx.dataset.label.replace(' (£)', '')}: ${fmtGBP(ctx.raw)}`,
+                afterBody: (items: any[]) => {
+                  const s = subjects[items[0].dataIndex];
+                  return [`  Direct Uni Grant: ${fmtGBP(s.direct_uni_grant_gbp)} | Living/Utility/Starter: ${fmtGBP(s.living_utility_starter_gbp)}`];
+                },
+                footer: (items: any[]) => `Total lifetime funding: ${fmtGBP(subjects[items[0].dataIndex].total_course_funding_gbp)}`,
+              },
+            },
+            dcEndBarLabels: {
+              stacked: true,
+              labels: (spec.rounded_display_labels || []).map((r: any) => r.total_k.replace(' total', '')),
+            },
+          } as any,
+        },
+        plugins: [endBarLabelPlugin],
+      });
+      break;
+    }
+
+    case 'pp3:figure_1': {
+      const labels = ed.labels || [];
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'P25 to P85 Contractual Range (£/mo)',
+              data: ed.p25.map((p: number, i: number) => [p, ed.p85[i]]),
+              backgroundColor: labels.map((l: string) => (l.includes('First-Time') ? '#F46A25' : '#28A197')),
+              borderRadius: 3,
+              barPercentage: 0.65,
+            },
+            {
+              type: 'scatter' as any,
+              label: 'P50 Median (£/mo)',
+              data: ed.p50_median.map((m: number, i: number) => ({ x: m, y: labels[i] })),
+              backgroundColor: '#12436D',
+              borderColor: '#FFFFFF',
+              borderWidth: 2,
+              pointRadius: 6,
+            },
+          ],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { min: 0, max: 2800, grid: { color: '#E2E8F0' }, ticks: { callback: (v: any) => fmtGBP(v) } },
+            y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11.5, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: {
+                title: (items: any[]) => labels[items[0].dataIndex],
+                label: (ctx: any) => {
+                  const i = ctx.dataIndex;
+                  return ctx.datasetIndex === 0
+                    ? ` P25–P85: ${fmtGBP(ed.p25[i])} to ${fmtGBP(ed.p85[i])}/mo`
+                    : ` Median: ${fmtGBP(ed.p50_median[i])}/mo (Mean: ${fmtGBP(ed.stock_mean[i])}/mo)`;
+                },
+              },
+            },
+            dcVerticalRefLine: { xValue: 750, color: '#801650', label: '£750 obsolete cap', align: 'left' },
+          } as any,
+        },
+        plugins: [verticalRefLinePlugin],
+      });
+      break;
+    }
+
+    case 'pp3:figure_2': {
+      new Chart(c0, {
+        type: 'line',
+        data: {
+          datasets: [
+            {
+              label: 'RP-3 Architecture C (Smooth 10% Excess Co-Pay)',
+              data: ed.savings_gbp.map((x: number, i: number) => ({ x, y: ed.arch_c_gbp[i] })),
+              borderColor: '#12436D',
+              backgroundColor: 'rgba(18, 67, 109, 0.1)',
+              borderWidth: 3,
+              fill: true,
+              pointRadius: 4,
+            },
+            {
+              label: 'Universal Credit Architecture A (£16,001 Hard Cliff)',
+              data: ed.savings_gbp.map((x: number, i: number) => ({ x, y: ed.uc_arch_a_gbp[i] })),
+              borderColor: '#801650',
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 3.5,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'nearest', axis: 'x', intersect: false },
+          scales: {
+            x: { type: 'linear', min: 0, max: 20000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) } },
+            y: { min: 0, max: 1350, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => fmtGBP(v) } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: {
+                title: (items: any[]) => `Accessible Savings: ${fmtGBP(items[0].parsed.x)}`,
+                label: (ctx: any) => ` ${ctx.dataset.label.split(' (')[0]}: £${Number(ctx.parsed.y).toFixed(2)}/mo`,
+              },
+            },
+            dcVerticalRefLine: { xValue: 16001, color: '#C44D12', label: '£16,001 UC cliff', align: 'right' },
+          } as any,
+        },
+        plugins: [verticalRefLinePlugin],
+      });
+      break;
+    }
+
+    case 'pp3:figure_3': {
+      new Chart(c0, {
+        type: 'bar',
+        data: spec.chartjs.data,
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { min: 0, max: 80, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+            y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
+            tooltip: { ...baseTooltip('#801650'), callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%` } },
+          },
+        },
+      });
+      break;
+    }
+
+    case 'pp3:figure_4': {
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: (ed.labels || []).map((l: string, i: number) => `${l} (${ed.median_clearance_years[i]}y)`),
+          datasets: spec.chartjs.data.datasets,
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { stacked: true, min: 0, max: 100, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: 11, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
+            tooltip: { ...baseTooltip('#801650'), callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(2)}%` } },
+          },
+        },
+      });
+      break;
+    }
+
+    case 'pp3:figure_5': {
+      new Chart(c0, {
+        type: 'bar',
+        data: spec.chartjs.data,
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 56 } },
+          scales: {
+            x: { min: 0, max: 195, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `£${v}m` } },
+            y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10 : 11, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: { label: (ctx: any) => ` All-in Managed OBC net cost: £${Number(ctx.raw).toFixed(1)}m/yr` },
+            },
+            dcEndBarLabels: { labels: ed.managed_obc_net_m.map((v: number) => `£${Number(v).toFixed(1)}m`) },
+          } as any,
+        },
+        plugins: [endBarLabelPlugin],
+      });
+      break;
+    }
+
+    case 'pp3:figure_6': {
+      const a = ed.panel_a;
+      const b = ed.panel_b;
+      new Chart(c0, {
+        type: 'bar',
+        data: {
+          labels: ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
+          datasets: [{ label: 'Share (%)', data: a.shares_pct, backgroundColor: a.colors, borderRadius: 3 }],
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 86 } },
+          scales: {
+            x: { min: 0, max: 75, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: 'bold' }, callback: function (v: any) { return this.getLabelForValue(v).split('\n'); } },
+            },
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: {
+                title: (items: any[]) => a.labels_flat[items[0].dataIndex],
+                label: (ctx: any) => ` ${a.shares_pct[ctx.dataIndex]}% (${fmtGBP(a.per_hh_gbp[ctx.dataIndex])}/hh)`,
+              },
+            },
+            dcEndBarLabels: { labels: a.shares_pct.map((p: number, i: number) => `${p}% (${fmtGBP(a.per_hh_gbp[i])})`) },
+          } as any,
+        },
+        plugins: [endBarLabelPlugin],
+      });
+      if (c1) {
+        new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: ['RP-3 Option 2B', 'UC LHA (1-Yr)', 'Temp. Accomm. (1-Yr)', 'Temp. Accomm. (2-Yr)', '2009–14 MRS Grant'],
+            datasets: [{ label: 'Net Cost (£)', data: b.values_gbp, backgroundColor: b.colors, borderRadius: 3 }],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 62 } },
+            scales: {
+              x: { min: 0, max: 105000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) } },
+              y: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...baseTooltip('#801650'),
+                callbacks: {
+                  title: (items: any[]) => b.labels_flat[items[0].dataIndex],
+                  label: (ctx: any) => ` Net Exchequer cost: ${fmtGBP(ctx.raw)}/hh`,
+                },
+              },
+              dcEndBarLabels: { labels: b.values_gbp.map((v: number) => fmtGBP(v)) },
+            } as any,
+          },
+          plugins: [endBarLabelPlugin],
+        });
+      }
+      break;
+    }
+
+    case 'pp3:figure_7': {
+      new Chart(c0, {
+        type: 'bar',
+        data: spec.chartjs.data,
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: { min: 0, max: 84000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => fmtInt(v) } },
+            y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } } },
+          },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
+            tooltip: { ...baseTooltip('#801650'), callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${fmtInt(ctx.raw)} households` } },
+          },
+        },
+      });
+      break;
+    }
+  }
+}
+
+export function initAllDeltaCharts() {
+  document.querySelectorAll<HTMLElement>('.delta-chart-card[data-chart-id]').forEach((el) => {
+    mountChartContainer(el);
+  });
+
+  // Bind interactive flow-diagram selectors inside any DeltaChart flow block
+  document.querySelectorAll<HTMLElement>('.dc-flow-root').forEach((root) => {
+    if (root.dataset.flowBound === 'true') return;
+    root.dataset.flowBound = 'true';
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-flow-step]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-flow-detail]'));
+    const activate = (step: string) => {
+      btns.forEach((b) => {
+        const match = b.dataset.flowStep === step;
+        b.classList.toggle('is-active', match);
+        b.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.flowDetail !== step;
+      });
+    };
+    btns.forEach((b) => {
+      const step = b.dataset.flowStep || '1';
+      b.addEventListener('click', () => activate(step));
+      b.addEventListener('mouseenter', () => activate(step));
+      b.addEventListener('focus', () => activate(step));
+    });
+  });
+}
+
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAllDeltaCharts);
+  } else {
+    initAllDeltaCharts();
+  }
+}

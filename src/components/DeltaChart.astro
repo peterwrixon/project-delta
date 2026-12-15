@@ -1,0 +1,223 @@
+---
+import { resolveChartMeta } from '../lib/chart-table-builder';
+import { withBase } from '../config';
+
+interface Props {
+  chartId: string;
+  variant?: string;
+  alt?: string;
+  caption?: string;
+  fallbackPng: string;
+}
+
+const { chartId, variant = 'default', alt, caption, fallbackPng } = Astro.props;
+const meta = resolveChartMeta(chartId);
+const displayAlt = alt || meta.altText;
+const displayCaption = caption || meta.title;
+const pngHref = withBase(fallbackPng);
+
+// Variant-aware stage cards for pp2:figure_0 (Two Separate Pockets)
+const pp2NodesRaw: any[] = meta.chartId === 'pp2:figure_0' ? meta.spec.nodes || [] : [];
+const pp2StepLabels: Record<string, Record<number, { title: string; badge: string; headline: string }>> = {
+  pp2: {
+    1: { title: 'Layer 1 — Accounting Unity', badge: 'PES (2025) 09', headline: '2.45% floating rate · 0.00pp DfE–ONS gap' },
+    2: { title: 'Pocket 1 — Student Living & S.11001 Housing', badge: '1.02m Beds', headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon' },
+    3: { title: 'Causal Bridge — Reinvested Headroom', badge: '£2.24bn Saved', headline: 'Pocket 1 cuts loan write-offs by £2.24bn per cohort' },
+    4: { title: 'Pocket 2 — Choice B University Solvency', badge: '100% Net TRAC', headline: '£2.77bn Direct Grants · £0 deficit · £38,925 mean debt' },
+  },
+  pb2a: {
+    1: { title: 'Layer 1 — Accounting Unity', badge: 'PES (2025) 09', headline: '2.45% floating rate · 0.00pp DfE–ONS gap' },
+    2: { title: 'Pocket 1 — Student Living & Public Housing', badge: '1.02m Beds', headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon' },
+    3: { title: 'Causal Bridge — Reinvested Headroom', badge: '£2.24bn Saved', headline: 'Lower rent borrowing frees £2.24bn/cohort in write-off headroom' },
+    4: { title: 'Pocket 2 — Audited Net TRAC Solvency', badge: '£0 Deficit', headline: '£2.77bn Direct Grants · Nursing £4,500 · Final debt £38,925' },
+  },
+  pb2d: {
+    1: { title: 'Fair, Predictable Loan Interest', badge: '2.45% PES', headline: 'Interest tracks HM Treasury’s smoothed borrowing rate' },
+    2: { title: 'Non-Profit Student Housing & Living Grants', badge: '£127.50/wk', headline: 'Cuts rent borrowing ~£10,000 and ends parental means-test' },
+    3: { title: 'Write-Off Savings Reinvested', badge: '£2.2bn Saved', headline: 'Cutting commercial rent subsidies frees £2.2bn per cohort' },
+    4: { title: 'Audited University Teaching Funding', badge: '£6,265 Less Debt', headline: 'Ends university deficits while lowering average debt to £38,925' },
+  },
+};
+
+const pp2Accents = ['navy', 'teal', 'orange', 'pink'];
+const pp2VariantMap = pp2StepLabels[variant] || pp2StepLabels.pp2;
+
+// Stage cards for pp3:figure_0 (Two-Tier Mortgage Bridge)
+const pp3Metrics = meta.chartId === 'pp3:figure_0' ? meta.spec.exact_metrics || {} : {};
+const pp3Stages =
+  meta.chartId === 'pp3:figure_0'
+    ? [
+        { step: 1, title: '48-Hour Digital Onboarding', badge: 'One Login', accent: 'navy', headline: '1m wait · Neutral Lender Verification Token · 60-day standstill' },
+        { step: 2, title: 'Months 1–6: Tier 1 Shock Absorber', badge: '100% C&I', accent: 'teal', headline: `£${pp3Metrics.gross_outlay_m}m/yr gross · 100% existing loans grandfathered` },
+        { step: 3, title: 'Months 7–18: Tier 2 Extended Bridge', badge: 'Equity-Backed', accent: 'purple', headline: 'Uninterrupted C&I · £10k equity floor · CPI interest cap' },
+        { step: 4, title: 'Months 19–30: Mortgage Charter Stack', badge: '30 Months', accent: 'orange', headline: 'Status 0 credit stacks sequentially with 12m moratorium' },
+        { step: 5, title: 'Twin-Engine Recovery', badge: `${pp3Metrics.pv_recovery_pct}% PV`, accent: 'slate', headline: `£${pp3Metrics.net_obc_m}m/yr Managed OBC net · ${pp3Metrics.nominal_repay_pct}% nominal repaid` },
+      ]
+    : [];
+---
+
+<figure
+  class="delta-chart-card"
+  data-chart-id={meta.chartId}
+  data-chart-variant={variant}
+>
+  <div class="dc-header">
+    <span class="dc-title">{meta.title}</span>
+    <span class="dc-meta">Model v{meta.engineVersion} · {meta.sourceTables.join(', ')}</span>
+  </div>
+
+  {meta.panelLayout === 'flow' && meta.chartId === 'pp2:figure_0' && (
+    <div class="dc-flow-root">
+      <div class="pockets-flow" role="group" aria-label={displayAlt}>
+        {pp2NodesRaw.map((node, idx) => {
+          const vInfo = pp2VariantMap[node.step] || { title: node.label, badge: `Step ${node.step}`, headline: '' };
+          return (
+            <div class="pockets-stage-wrap">
+              <button
+                type="button"
+                class={`pocket-node pocket-node-${pp2Accents[idx % 4]} ${idx === 0 ? 'is-active' : ''}`}
+                data-flow-step={node.step}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="pocket-step-row">
+                  <span class="pocket-step-num">Step {node.step}</span>
+                  <span class="pocket-step-badge">{vInfo.badge}</span>
+                </span>
+                <span class="pocket-node-title">{vInfo.title}</span>
+                <span class="pocket-node-headline">{vInfo.headline}</span>
+              </button>
+              {idx < pp2NodesRaw.length - 1 && <span class="pocket-arrow" aria-hidden="true">&#8594;</span>}
+            </div>
+          );
+        })}
+      </div>
+      {pp2NodesRaw.map((node, idx) => {
+        const vInfo = pp2VariantMap[node.step] || { title: node.label, badge: '', headline: '' };
+        return (
+          <div
+            class={`pocket-detail-panel pocket-detail-${pp2Accents[idx % 4]}`}
+            data-flow-detail={node.step}
+            hidden={idx !== 0}
+          >
+            <div class="pocket-detail-top">
+              <strong class="pocket-detail-title">Step {node.step} — {vInfo.title}</strong>
+              <span class="pocket-detail-badge">{vInfo.badge}</span>
+            </div>
+            <p class="pocket-detail-summary">{vInfo.headline}</p>
+            <div class="pocket-metrics-row">
+              {Object.entries(node.metrics_exact || {}).slice(0, 3).map(([k, v]) => (
+                <div class="pocket-metric-chip">
+                  <span class="pocket-metric-label">{k.replace(/_/g, ' ')}</span>
+                  <span class="pocket-metric-value">{String(v)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  )}
+
+  {meta.panelLayout === 'flow' && meta.chartId === 'pp3:figure_0' && (
+    <div class="dc-flow-root">
+      <div class="pockets-flow pockets-flow-5" role="group" aria-label={displayAlt}>
+        {pp3Stages.map((st, idx) => (
+          <div class="pockets-stage-wrap">
+            <button
+              type="button"
+              class={`pocket-node pocket-node-${st.accent} ${idx === 0 ? 'is-active' : ''}`}
+              data-flow-step={st.step}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="pocket-step-row">
+                <span class="pocket-step-num">Stage {st.step}</span>
+                <span class="pocket-step-badge">{st.badge}</span>
+              </span>
+              <span class="pocket-node-title">{st.title}</span>
+              <span class="pocket-node-headline">{st.headline}</span>
+            </button>
+            {idx < pp3Stages.length - 1 && <span class="pocket-arrow" aria-hidden="true">&#8594;</span>}
+          </div>
+        ))}
+      </div>
+      <div class="pockets-loop-caption pockets-loop-caption-plum">
+        Parallel Day-1 Urgent Interim Bridge + One-Off Transitional Legacy Cure rescuing {Number(pp3Metrics.central_legacy_rescued || 36196).toLocaleString('en-GB')}–{Number(pp3Metrics.upper_legacy_rescued || 47608).toLocaleString('en-GB')} pre-enactment arrears households (£{pp3Metrics.central_legacy_net_m}m–£{pp3Metrics.upper_legacy_net_m}m net)
+      </div>
+    </div>
+  )}
+
+  {meta.panelLayout === 'single' && (
+    <div class={`chart-canvas-wrap chart-canvas-${meta.heightClass}`}>
+      <canvas role="img" aria-label={displayAlt}></canvas>
+    </div>
+  )}
+
+  {meta.panelLayout === 'dual' && (
+    <div class="dual-chart-grid" style="margin-bottom: 0.75rem;">
+      <div class="chart-subcard">
+        <div class="chart-subcard-title">{meta.panelTitles[0]}</div>
+        <div class="chart-canvas-wrap chart-canvas-medium">
+          <canvas role="img" aria-label={`${displayAlt} — Panel A`}></canvas>
+        </div>
+      </div>
+      <div class="chart-subcard">
+        <div class="chart-subcard-title">{meta.panelTitles[1]}</div>
+        <div class="chart-canvas-wrap chart-canvas-medium">
+          <canvas role="img" aria-label={`${displayAlt} — Panel B`}></canvas>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <noscript>
+    <img class="chart-image" src={pngHref} alt={displayAlt} loading="lazy" />
+  </noscript>
+
+  <figcaption class="dc-caption">{displayCaption}</figcaption>
+
+  <div class="dc-toolbar">
+    <span class="dc-source">
+      Source: Project DELTA Model v{meta.engineVersion} ({meta.sourceTables.join(', ')})
+    </span>
+    <a class="dc-png-link" href={pngHref} target="_blank" rel="noopener noreferrer">
+      Download High-Res PNG (300 DPI) &#8599;
+    </a>
+  </div>
+
+  {meta.table.rows.length > 0 && (
+    <details class="dc-data-details">
+      <summary>View Data Table ({meta.table.rows.length} rows)</summary>
+      <div class="table-scroll" style="margin: 0.75rem 0 0 0;">
+        <table class="library-table dc-accessible-table">
+          <thead>
+            <tr>
+              {meta.table.headers.map((h) => (
+                <th scope="col">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {meta.table.rows.map((row) => (
+              <tr>
+                {row.map((cell, ci) => (
+                  <td class={ci > 0 ? 'tabular' : undefined}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  )}
+
+  <script
+    is:inline
+    type="application/json"
+    class="delta-chart-payload"
+    set:html={JSON.stringify(meta.spec)}
+  ></script>
+</figure>
+
+<script>
+  import '../scripts/delta-charts.ts';
+</script>

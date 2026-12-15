@@ -1,0 +1,1019 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.5.0-dev",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
+  "source_rp3_manuscript": "manuscripts/RP-3/RP-3.md",
+  "presentation_standards_version": "1.3",
+  "palette": {
+    "dark_blue": "#12436D",
+    "turquoise": "#28A197",
+    "dark_pink": "#801650",
+    "orange": "#F46A25",
+    "dark_grey": "#3D3D3D",
+    "light_purple": "#A285D1",
+    "bg": "#FFFFFF"
+  },
+  "figures": {
+    "figure_0": {
+      "id": "figure_0",
+      "title": "Conceptual System Map: The Preventative Two-Tier Mortgage Bridge",
+      "type": "vertical_process_flow_diagram",
+      "png_path": "outputs/locked_tables/charts/pp3_fig0_two_tier_bridge.png",
+      "source_tables": [
+        "Table 5",
+        "Table 5A (Part 1)",
+        "Table 5B",
+        "Table 5E",
+        "Table 5F"
+      ],
+      "alt_text": "Architecture diagram illustrating the five stages of RP-3 Option 2B: 48-hour GOV.UK One Login onboarding with neutral Lender Verification Token and 60-day standstill, Months 1 to 6 Tier 1 full contractual Capital and Interest payments, Months 7 to 18 Tier 2 extended full Capital and Interest bridge, Months 19 to 30 sequential Mortgage Charter repossession moratorium, and 94.43% PV twin-engine recovery alongside the parallel Day-1 Urgent Interim Bridge and One-Off Transitional Legacy Arrears Cure Window.",
+      "stages": [
+        {
+          "stage": 1,
+          "label": "48-Hour Digital Onboarding",
+          "colour": "#12436D"
+        },
+        {
+          "stage": 2,
+          "label": "Months 1 to 6: Tier 1 Shock Absorber",
+          "colour": "#28A197"
+        },
+        {
+          "stage": 3,
+          "label": "Months 7 to 18: Tier 2 Extended Bridge",
+          "colour": "#A285D1"
+        },
+        {
+          "stage": 4,
+          "label": "Months 19 to 30: Mortgage Charter Stack",
+          "colour": "#F46A25"
+        },
+        {
+          "stage": 5,
+          "label": "94.43% PV Recovery (99.9% Nominal)",
+          "colour": "#3D3D3D"
+        }
+      ],
+      "exact_metrics": {
+        "gross_outlay_m": 599.8,
+        "net_obc_m": 90.7,
+        "ex_admin_rab_m": 33.4,
+        "pv_recovery_pct": 94.43,
+        "nominal_repay_pct": 99.9,
+        "central_legacy_rescued": 36196,
+        "upper_legacy_rescued": 47608,
+        "central_legacy_net_m": 53.3,
+        "upper_legacy_net_m": 70.5
+      }
+    },
+    "figure_1": {
+      "id": "figure_1",
+      "title": "Regional Monthly Contractual Mortgage Payments Far Exceed Obsolete Flat Caps",
+      "type": "horizontal_range_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig1_regional_payments_vs_caps.png",
+      "source_tables": [
+        "RP-3.md Table 1.1"
+      ],
+      "alt_text": "Horizontal range chart showing P25 to P85 monthly contractual mortgage payments and P50 medians across UK nations, regions, and recent first-time buyers against the obsolete £750 flat monthly cap.",
+      "exact_data": {
+        "labels": [
+          "London",
+          "UK Recent First-Time Buyers",
+          "South East",
+          "UK Composite Active Stock",
+          "England ex-London and SE",
+          "Scotland",
+          "Wales",
+          "Northern Ireland"
+        ],
+        "p25": [
+          869,
+          835,
+          703,
+          571,
+          540,
+          486,
+          489,
+          458
+        ],
+        "p50_median": [
+          1338,
+          1112,
+          1040,
+          850,
+          788,
+          705,
+          704,
+          651
+        ],
+        "p75": [
+          2060,
+          1515,
+          1537,
+          1280,
+          1150,
+          1021,
+          1014,
+          924
+        ],
+        "p85": [
+          2597,
+          1816,
+          1896,
+          1604,
+          1408,
+          1246,
+          1233,
+          1116
+        ],
+        "stock_mean": [
+          1642,
+          1274,
+          1230,
+          1040,
+          922,
+          820,
+          815,
+          745
+        ],
+        "obsolete_cap_gbp": 750
+      },
+      "chartjs": {
+        "type": "bar",
+        "data": {
+          "labels": [
+            "London",
+            "UK Recent First-Time Buyers",
+            "South East",
+            "UK Composite Active Stock",
+            "England ex-London and SE",
+            "Scotland",
+            "Wales",
+            "Northern Ireland"
+          ],
+          "datasets": [
+            {
+              "label": "P25 to P85 Contractual Range (£ monthly)",
+              "data": [
+                [
+                  869,
+                  2597
+                ],
+                [
+                  835,
+                  1816
+                ],
+                [
+                  703,
+                  1896
+                ],
+                [
+                  571,
+                  1604
+                ],
+                [
+                  540,
+                  1408
+                ],
+                [
+                  486,
+                  1246
+                ],
+                [
+                  489,
+                  1233
+                ],
+                [
+                  458,
+                  1116
+                ]
+              ],
+              "backgroundColor": [
+                "#28A197",
+                "#F46A25",
+                "#28A197",
+                "#28A197",
+                "#28A197",
+                "#28A197",
+                "#28A197",
+                "#28A197"
+              ]
+            },
+            {
+              "type": "scatter",
+              "label": "P50 Median (£ monthly)",
+              "data": [
+                {
+                  "x": 1338,
+                  "y": "London"
+                },
+                {
+                  "x": 1112,
+                  "y": "UK Recent First-Time Buyers"
+                },
+                {
+                  "x": 1040,
+                  "y": "South East"
+                },
+                {
+                  "x": 850,
+                  "y": "UK Composite Active Stock"
+                },
+                {
+                  "x": 788,
+                  "y": "England ex-London and SE"
+                },
+                {
+                  "x": 705,
+                  "y": "Scotland"
+                },
+                {
+                  "x": 704,
+                  "y": "Wales"
+                },
+                {
+                  "x": 651,
+                  "y": "Northern Ireland"
+                }
+              ],
+              "backgroundColor": "#12436D"
+            }
+          ]
+        },
+        "options": {
+          "indexAxis": "y",
+          "scales": {
+            "x": {
+              "min": 0,
+              "max": 2800
+            }
+          }
+        }
+      }
+    },
+    "figure_2": {
+      "id": "figure_2",
+      "title": "Architecture C Eliminates Universal Credit's £16,001 Savings Cliff-Edge",
+      "type": "line",
+      "png_path": "outputs/locked_tables/charts/pp3_fig2_savings_gate_cliff.png",
+      "source_tables": [
+        "RP-3.md Section 2.3 and Table 2.2"
+      ],
+      "alt_text": "Line chart comparing monthly mortgage support on a £1,200 payment across £0 to £20,000 in accessible liquid savings under Universal Credit Architecture A with its £16,001 cliff-edge versus RP-3 Architecture C smooth 10% excess co-pay.",
+      "exact_data": {
+        "savings_gbp": [
+          0,
+          6000,
+          8000,
+          10000,
+          12000,
+          14000,
+          16000,
+          16001,
+          17000,
+          18000,
+          20000
+        ],
+        "base_mortgage_gbp": 1200.0,
+        "arch_c_gbp": [
+          1200.0,
+          1200.0,
+          1000.0,
+          800.0,
+          600.0,
+          400.0,
+          200.0,
+          199.9,
+          100.0,
+          0.0,
+          0.0
+        ],
+        "uc_arch_a_gbp": [
+          1200.0,
+          1200.0,
+          1165.2,
+          1130.4,
+          1095.6,
+          1060.8,
+          1026.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "chartjs": {
+        "type": "line",
+        "data": {
+          "labels": [
+            0,
+            6000,
+            8000,
+            10000,
+            12000,
+            14000,
+            16000,
+            16001,
+            17000,
+            18000,
+            20000
+          ],
+          "datasets": [
+            {
+              "label": "RP-3 Architecture C Smooth 10% Excess Co-Pay",
+              "data": [
+                1200.0,
+                1200.0,
+                1000.0,
+                800.0,
+                600.0,
+                400.0,
+                200.0,
+                199.9,
+                100.0,
+                0.0,
+                0.0
+              ],
+              "borderColor": "#12436D"
+            },
+            {
+              "label": "Universal Credit Architecture A (£6,000 Floor and £16,001 Hard Cliff)",
+              "data": [
+                1200.0,
+                1200.0,
+                1165.2,
+                1130.4,
+                1095.6,
+                1060.8,
+                1026.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "borderColor": "#801650",
+              "borderDash": [
+                6,
+                4
+              ]
+            }
+          ]
+        },
+        "options": {
+          "scales": {
+            "y": {
+              "min": 0,
+              "max": 1300
+            }
+          }
+        }
+      }
+    },
+    "figure_3": {
+      "id": "figure_3",
+      "title": "The 11% Combined Stacking Cap Cuts Peak Graduate Mortgage Repayments by 4 Percentage Points",
+      "type": "grouped_horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig3_emtr_stacking_cap.png",
+      "source_tables": [
+        "RP-3.md Table 2.3"
+      ],
+      "alt_text": "Grouped horizontal bar chart comparing 2026 to 2027 Effective Marginal Tax Rates across seven Rest of UK and Scottish graduate profiles with no RP-3, uncapped 3% and 6% RP-3, and the 11% Combined Undergraduate-ICR Stacking Cap.",
+      "exact_data": {
+        "labels": [
+          "rUK £32k FTB (Plan 5, 9%)",
+          "rUK £41k Median FT (Plan 2, 9%)",
+          "rUK £55k Higher Rate (Plan 2, 9%)",
+          "Scotland £46k Higher Cliff (Plan 4, 9%)",
+          "rUK £65k plus 2 Children HICBC (Plan 2, 9%)",
+          "Scotland £65k plus 2 Children HICBC (Plan 4, 9%)",
+          "Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)"
+        ],
+        "base_emtr_pct": [
+          37.0,
+          37.0,
+          51.0,
+          59.0,
+          62.7,
+          64.7,
+          65.0
+        ],
+        "uncapped_rp3_emtr_pct": [
+          40.0,
+          40.0,
+          57.0,
+          65.0,
+          68.7,
+          70.7,
+          71.0
+        ],
+        "capped_11pct_rp3_emtr_pct": [
+          39.0,
+          39.0,
+          53.0,
+          61.0,
+          64.7,
+          66.7,
+          67.0
+        ],
+        "memo_profiles": [
+          {
+            "label": "rUK £41k Median FT (Plan 2 plus PGL, 15%)",
+            "base_emtr_pct": 43.0,
+            "uncapped_rp3_emtr_pct": 46.0,
+            "capped_11pct_rp3_emtr_pct": 45.0
+          },
+          {
+            "label": "rUK £105k Personal Allowance Taper (Plan 2, 9%)",
+            "base_emtr_pct": 71.0,
+            "uncapped_rp3_emtr_pct": 77.0,
+            "capped_11pct_rp3_emtr_pct": 73.0
+          },
+          {
+            "label": "Scotland £105k Personal Allowance Taper (Plan 4, 9%)",
+            "base_emtr_pct": 78.5,
+            "uncapped_rp3_emtr_pct": 84.5,
+            "capped_11pct_rp3_emtr_pct": 80.5
+          }
+        ]
+      },
+      "memo_profiles": [
+        {
+          "label": "rUK £41k Median FT (Plan 2 plus PGL, 15%)",
+          "base_emtr_pct": 43.0,
+          "uncapped_rp3_emtr_pct": 46.0,
+          "capped_11pct_rp3_emtr_pct": 45.0
+        },
+        {
+          "label": "rUK £105k Personal Allowance Taper (Plan 2, 9%)",
+          "base_emtr_pct": 71.0,
+          "uncapped_rp3_emtr_pct": 77.0,
+          "capped_11pct_rp3_emtr_pct": 73.0
+        },
+        {
+          "label": "Scotland £105k Personal Allowance Taper (Plan 4, 9%)",
+          "base_emtr_pct": 78.5,
+          "uncapped_rp3_emtr_pct": 84.5,
+          "capped_11pct_rp3_emtr_pct": 80.5
+        }
+      ],
+      "chartjs": {
+        "type": "bar",
+        "data": {
+          "labels": [
+            "rUK £32k FTB (Plan 5, 9%)",
+            "rUK £41k Median FT (Plan 2, 9%)",
+            "rUK £55k Higher Rate (Plan 2, 9%)",
+            "Scotland £46k Higher Cliff (Plan 4, 9%)",
+            "rUK £65k plus 2 Children HICBC (Plan 2, 9%)",
+            "Scotland £65k plus 2 Children HICBC (Plan 4, 9%)",
+            "Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)"
+          ],
+          "datasets": [
+            {
+              "label": "Base EMTR (No RP-3)",
+              "data": [
+                37.0,
+                37.0,
+                51.0,
+                59.0,
+                62.7,
+                64.7,
+                65.0
+              ],
+              "backgroundColor": "#3D3D3D"
+            },
+            {
+              "label": "Progressive 3% and 6% RP-3 Uncapped",
+              "data": [
+                40.0,
+                40.0,
+                57.0,
+                65.0,
+                68.7,
+                70.7,
+                71.0
+              ],
+              "backgroundColor": "#801650"
+            },
+            {
+              "label": "Progressive 3% and 6% RP-3 With 11% ICR Stacking Cap",
+              "data": [
+                39.0,
+                39.0,
+                53.0,
+                61.0,
+                64.7,
+                66.7,
+                67.0
+              ],
+              "backgroundColor": "#28A197"
+            }
+          ]
+        },
+        "options": {
+          "indexAxis": "y",
+          "scales": {
+            "x": {
+              "min": 0,
+              "max": 90
+            }
+          }
+        }
+      }
+    },
+    "figure_4": {
+      "id": "figure_4",
+      "title": "Twin-Engine Recovery Delivers 94.4% Present-Value Repayment Across All Ten Income Deciles",
+      "type": "stacked_100_horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig4_decile_recovery_mix.png",
+      "source_tables": [
+        "Table 5A (Part 1)"
+      ],
+      "alt_text": "Stacked horizontal bar chart displaying 100% present-value loan composition across UK income deciles D1 to D10 and UK Weighted Total, split into HMRC RTI payroll recovery, equity sale plus bank clawback recovery, and ex-administration FReM RAB impairment alongside median clearance years.",
+      "exact_data": {
+        "labels": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10",
+          "UK Weighted Total"
+        ],
+        "rti_pv_pct": [
+          0.8,
+          3.8,
+          9.6,
+          19.3,
+          28.8,
+          37.8,
+          46.9,
+          51.8,
+          55.3,
+          70.0,
+          39.3
+        ],
+        "equity_sale_pv_pct": [
+          89.7,
+          86.9,
+          81.8,
+          73.2,
+          64.9,
+          56.6,
+          48.0,
+          43.8,
+          41.3,
+          27.1,
+          55.2
+        ],
+        "ex_admin_rab_pct": [
+          9.48,
+          9.34,
+          8.61,
+          7.5,
+          6.38,
+          5.59,
+          5.17,
+          4.42,
+          3.35,
+          2.83,
+          5.57
+        ],
+        "median_clearance_years": [
+          15.0,
+          14.0,
+          11.0,
+          10.0,
+          8.0,
+          6.0,
+          5.0,
+          4.0,
+          3.0,
+          2.0,
+          6.0
+        ]
+      },
+      "chartjs": {
+        "type": "bar",
+        "data": {
+          "labels": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9",
+            "D10",
+            "UK Weighted Total"
+          ],
+          "datasets": [
+            {
+              "label": "HMRC RTI Payroll Recovery PV (%)",
+              "data": [
+                0.8,
+                3.8,
+                9.6,
+                19.3,
+                28.8,
+                37.8,
+                46.9,
+                51.8,
+                55.3,
+                70.0,
+                39.3
+              ],
+              "backgroundColor": "#12436D"
+            },
+            {
+              "label": "Equity Sale plus Bank Clawback Recovery PV (%)",
+              "data": [
+                89.7,
+                86.9,
+                81.8,
+                73.2,
+                64.9,
+                56.6,
+                48.0,
+                43.8,
+                41.3,
+                27.1,
+                55.2
+              ],
+              "backgroundColor": "#28A197"
+            },
+            {
+              "label": "Ex-Admin FReM RAB Impairment (%)",
+              "data": [
+                9.48,
+                9.34,
+                8.61,
+                7.5,
+                6.38,
+                5.59,
+                5.17,
+                4.42,
+                3.35,
+                2.83,
+                5.57
+              ],
+              "backgroundColor": "#801650"
+            }
+          ]
+        },
+        "options": {
+          "indexAxis": "y",
+          "scales": {
+            "x": {
+              "stacked": true,
+              "min": 0,
+              "max": 100
+            },
+            "y": {
+              "stacked": true
+            }
+          }
+        }
+      }
+    },
+    "figure_5": {
+      "id": "figure_5",
+      "title": "Option 2B Stays Below £100 Million in a 15% Crash and £140 Million in a Joint Recession",
+      "type": "horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig5_sensitivity_scorecard.png",
+      "source_tables": [
+        "Table 5C"
+      ],
+      "alt_text": "Horizontal bar chart comparing annual Managed OBC net fiscal cost (£ million) across Option 2B Primary Lead, Option 2A, Option 1, Option 3, waiting-period variants, a 15% Year-1 house-price crash, the Joint Recession stress test (£139.5m), and the 100% capacity ceiling.",
+      "exact_data": {
+        "labels": [
+          "Option 1 Low-Strict (1m Wait, <£6k Gate)",
+          "Option 2B at 3-Month Wait (Credit Scarring)",
+          "Option 2B Primary Lead (1m Wait, 62% Take-Up)",
+          "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)",
+          "Option 2B at 0-Day Wait (55% Take-Up)",
+          "Option 2B: Joint Recession (1.5x Inflow + 15% Crash)",
+          "Option 2B Stress: 100% Eligible Take-Up Ceiling",
+          "Option 2A Sensitivity (0% Core Rate)",
+          "Option 3 Universal 0-Day (Uncapped, 0% Core)"
+        ],
+        "managed_obc_net_m": [
+          67.4,
+          77.7,
+          90.7,
+          95.7,
+          102.1,
+          139.5,
+          141.3,
+          159.1,
+          171.5
+        ],
+        "colors": [
+          "#3D3D3D",
+          "#3D3D3D",
+          "#12436D",
+          "#F46A25",
+          "#28A197",
+          "#F46A25",
+          "#F46A25",
+          "#A285D1",
+          "#801650"
+        ],
+        "primary_lead_m": 90.7
+      },
+      "chartjs": {
+        "type": "bar",
+        "data": {
+          "labels": [
+            "Option 1 Low-Strict (1m Wait, <£6k Gate)",
+            "Option 2B at 3-Month Wait (Credit Scarring)",
+            "Option 2B Primary Lead (1m Wait, 62% Take-Up)",
+            "Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)",
+            "Option 2B at 0-Day Wait (55% Take-Up)",
+            "Option 2B: Joint Recession (1.5x Inflow + 15% Crash)",
+            "Option 2B Stress: 100% Eligible Take-Up Ceiling",
+            "Option 2A Sensitivity (0% Core Rate)",
+            "Option 3 Universal 0-Day (Uncapped, 0% Core)"
+          ],
+          "datasets": [
+            {
+              "label": "All-In Annual Managed OBC Net Fiscal Cost (£m)",
+              "data": [
+                67.4,
+                77.7,
+                90.7,
+                95.7,
+                102.1,
+                139.5,
+                141.3,
+                159.1,
+                171.5
+              ],
+              "backgroundColor": [
+                "#3D3D3D",
+                "#3D3D3D",
+                "#12436D",
+                "#F46A25",
+                "#28A197",
+                "#F46A25",
+                "#F46A25",
+                "#A285D1",
+                "#801650"
+              ]
+            }
+          ]
+        },
+        "options": {
+          "indexAxis": "y",
+          "scales": {
+            "x": {
+              "min": 0,
+              "max": 190
+            }
+          }
+        }
+      }
+    },
+    "figure_6": {
+      "id": "figure_6",
+      "title": "RP-3 Costs £776 per Household With 0.1% Residual Bank Exposure—50x Less Than Family Emergency Housing",
+      "type": "two_panel_horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig6_incidence_vs_counterfactuals.png",
+      "source_tables": [
+        "Table 5D"
+      ],
+      "alt_text": "Two-panel chart showing the breakdown of RP-3 Option 2B net cost per household (£490 lean civic infrastructure, £285 borrower protection, £1 residual lender exposure) alongside unit-cost comparisons against UC Local Housing Allowance, English Temporary Accommodation, and the 2009 to 2014 Mortgage Rescue Scheme.",
+      "exact_data": {
+        "panel_a": {
+          "labels": [
+            "Lean Non-Profit Civic\nInfrastructure (IT + RDEL)",
+            "Borrower Protection\n(CPI Cap + £10k Floor)",
+            "Post-Clawback Residual\nLender Exposure"
+          ],
+          "labels_flat": [
+            "Lean Non-Profit Civic Infrastructure (IT plus RDEL)",
+            "Borrower Protection (CPI Cap plus £10k Floor)",
+            "Post-Clawback Residual Lender Exposure"
+          ],
+          "shares_pct": [
+            63.2,
+            36.7,
+            0.1
+          ],
+          "per_hh_gbp": [
+            490,
+            285,
+            1
+          ],
+          "total_per_hh_gbp": 776,
+          "colors": [
+            "#A285D1",
+            "#28A197",
+            "#F46A25"
+          ]
+        },
+        "panel_b": {
+          "labels": [
+            "RP-3 Option 2B\n(94.4% PV Recovered)",
+            "UC Local Housing Allowance\n(1 Year, 0% Recovered)",
+            "English Temporary Accomm.\n(1 Year, 0% Recovered)",
+            "English Temporary Accomm.\n(2-Yr Family, 0% Recovered)",
+            "2009–2014 Mortgage Rescue\nScheme Grant (Historical)"
+          ],
+          "labels_flat": [
+            "RP-3 Option 2B (94.4% PV Recovered)",
+            "UC Local Housing Allowance (1 Year, 0% Recovered)",
+            "English Temporary Accommodation (1 Year, 0% Recovered)",
+            "English Temporary Accommodation (2-Year Family, 0% Recovered)",
+            "2009 to 2014 Mortgage Rescue Scheme Grant (Historical)"
+          ],
+          "values_gbp": [
+            776,
+            11400,
+            19500,
+            39000,
+            93000
+          ],
+          "colors": [
+            "#12436D",
+            "#3D3D3D",
+            "#801650",
+            "#801650",
+            "#F46A25"
+          ]
+        }
+      },
+      "chartjs_panels": {
+        "panel_a": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "Lean Non-Profit Civic Infrastructure (IT plus RDEL)",
+              "Borrower Protection (CPI Cap plus £10k Floor)",
+              "Post-Clawback Residual Lender Exposure"
+            ],
+            "datasets": [
+              {
+                "label": "Share of Option 2B Net Cost (%)",
+                "data": [
+                  63.2,
+                  36.7,
+                  0.1
+                ],
+                "backgroundColor": [
+                  "#A285D1",
+                  "#28A197",
+                  "#F46A25"
+                ]
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "min": 0,
+                "max": 75
+              }
+            }
+          }
+        },
+        "panel_b": {
+          "type": "bar",
+          "data": {
+            "labels": [
+              "RP-3 Option 2B (94.4% PV Recovered)",
+              "UC Local Housing Allowance (1 Year, 0% Recovered)",
+              "English Temporary Accommodation (1 Year, 0% Recovered)",
+              "English Temporary Accommodation (2-Year Family, 0% Recovered)",
+              "2009 to 2014 Mortgage Rescue Scheme Grant (Historical)"
+            ],
+            "datasets": [
+              {
+                "label": "Net Exchequer Cost per Assisted Household (£)",
+                "data": [
+                  776,
+                  11400,
+                  19500,
+                  39000,
+                  93000
+                ],
+                "backgroundColor": [
+                  "#12436D",
+                  "#3D3D3D",
+                  "#801650",
+                  "#801650",
+                  "#F46A25"
+                ]
+              }
+            ]
+          },
+          "options": {
+            "indexAxis": "y",
+            "scales": {
+              "x": {
+                "min": 0,
+                "max": 100000
+              }
+            }
+          }
+        }
+      }
+    },
+    "figure_7": {
+      "id": "figure_7",
+      "title": "The One-Off Transitional Window Rescues 36,200 to 47,600 Pre-Enactment Arrears Households",
+      "type": "grouped_horizontal_bar",
+      "png_path": "outputs/locked_tables/charts/pp3_fig7_transitional_legacy_rescue.png",
+      "source_tables": [
+        "Table 5F"
+      ],
+      "alt_text": "Grouped horizontal bar chart comparing Q3 2026 UK homeowner arrears stock (76,080 accounts split into 47,840 moderate-to-high and 28,240 severe) against rescued households under the Central (£53.3m) and Upper Stress (£70.5m) One-Off Transitional Cure Window scenarios.",
+      "exact_data": {
+        "labels": [
+          "Total Q3 2026\nArrears Stock\n(2.5% or More)",
+          "Moderate to\nHigh Band\n(2.5% to 10.0%)",
+          "Severe Legacy\nBand\n(Over 10.0%)"
+        ],
+        "labels_flat": [
+          "Total Q3 2026 Arrears Stock (2.5% or More)",
+          "Moderate to High Band (2.5% to 10.0% Arrears)",
+          "Severe Legacy Band (Over 10.0% Arrears)"
+        ],
+        "stock_accounts": [
+          76080,
+          47840,
+          28240
+        ],
+        "central_rescued": [
+          36196,
+          26312,
+          9884
+        ],
+        "upper_rescued": [
+          47608,
+          33488,
+          14120
+        ],
+        "central_net_m": 53.3,
+        "upper_net_m": 70.5,
+        "central_per_hh_gbp": 1471,
+        "upper_per_hh_gbp": 1481
+      },
+      "chartjs": {
+        "type": "bar",
+        "data": {
+          "labels": [
+            "Total Q3 2026 Arrears Stock (2.5% or More)",
+            "Moderate to High Band (2.5% to 10.0% Arrears)",
+            "Severe Legacy Band (Over 10.0% Arrears)"
+          ],
+          "datasets": [
+            {
+              "label": "Total Q3 2026 Homeowner Arrears Stock",
+              "data": [
+                76080,
+                47840,
+                28240
+              ],
+              "backgroundColor": "#3D3D3D"
+            },
+            {
+              "label": "Rescued Households: Central (£53.3m Net)",
+              "data": [
+                36196,
+                26312,
+                9884
+              ],
+              "backgroundColor": "#28A197"
+            },
+            {
+              "label": "Rescued Households: Upper Stress (£70.5m Net)",
+              "data": [
+                47608,
+                33488,
+                14120
+              ],
+              "backgroundColor": "#12436D"
+            }
+          ]
+        },
+        "options": {
+          "indexAxis": "y",
+          "scales": {
+            "x": {
+              "min": 0,
+              "max": 82000
+            }
+          }
+        }
+      }
+    }
+  }
+}

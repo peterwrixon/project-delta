@@ -2489,6 +2489,311 @@ select:focus-visible,
 }
 
 /* =========================================================
+   TIERED PUBLICATION DISCOVERY, DOCUMENT READER & DELTACHART
+   ========================================================= */
+.tier-block {
+  margin-bottom: 2.25rem;
+}
+
+.tier-block:last-child {
+  margin-bottom: 0;
+}
+
+.tier-heading {
+  margin: 0 0 1rem 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+.featured-overview-card {
+  max-width: 100%;
+  border-left: 5px solid var(--color-teal-deep);
+}
+
+.card-dual-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.card-dual-actions .btn {
+  flex: 1 1 auto;
+}
+
+.doc-reader-title {
+  max-width: 28ch;
+}
+
+.doc-reader-audience {
+  margin: 0 0 1.25rem 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  max-width: 72ch;
+}
+
+.doc-reader-audience strong {
+  color: var(--color-navy);
+}
+
+.doc-article-shell {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-strong);
+  border-top: 5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 2.5rem;
+}
+
+.doc-article-teal {
+  border-top-color: var(--color-teal-deep);
+}
+
+.doc-article-plum {
+  border-top-color: var(--color-plum);
+}
+
+.doc-prose {
+  max-width: 78ch;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--color-text);
+}
+
+.doc-prose h2 {
+  margin: 2.25rem 0 0.85rem 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--color-border);
+  font-size: 1.4rem;
+  line-height: 1.28;
+  color: var(--color-navy);
+}
+
+.doc-prose h3 {
+  margin: 1.65rem 0 0.65rem 0;
+  font-size: 1.12rem;
+  line-height: 1.32;
+  color: var(--color-ink);
+}
+
+.doc-prose h4 {
+  margin: 1.25rem 0 0.5rem 0;
+  font-size: 1rem;
+  color: var(--color-navy);
+}
+
+.doc-prose p {
+  margin: 0 0 1.05rem 0;
+}
+
+.doc-prose ul,
+.doc-prose ol {
+  margin: 0 0 1.15rem 0;
+  padding-left: 1.45rem;
+}
+
+.doc-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.doc-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--color-canvas);
+  border-left: 4px solid var(--color-teal-deep);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-text);
+}
+
+.doc-article-plum .doc-prose blockquote {
+  border-left-color: var(--color-plum);
+}
+
+.doc-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border-strong);
+  margin: 1.85rem 0;
+}
+
+.doc-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.35rem 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+  background: #FFFFFF;
+}
+
+.doc-prose table th {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  padding: 0.65rem 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  border: 1px solid var(--color-navy);
+}
+
+.doc-prose table td {
+  padding: 0.6rem 0.78rem;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.doc-prose table tbody tr:nth-child(even) td {
+  background: #FAFBFD;
+}
+
+.doc-prose .para-num {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.08rem 0.42rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  vertical-align: baseline;
+  scroll-margin-top: 5.5rem;
+}
+
+.doc-prose .para-num:target {
+  background: var(--color-focus);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(255, 221, 0, 0.45);
+}
+
+.doc-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+
+.doc-related-block {
+  margin-top: 1rem;
+}
+
+.doc-related-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.doc-related-head a {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* Interactive <DeltaChart /> Card */
+.delta-chart-card {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.35rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.dc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dc-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  line-height: 1.32;
+}
+
+.dc-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.dc-flow-root {
+  margin-bottom: 0.75rem;
+}
+
+.dc-caption {
+  margin: 0.85rem 0 0.7rem 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--color-text);
+}
+
+.dc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+}
+
+.dc-source {
+  color: var(--color-muted);
+}
+
+.dc-png-link {
+  font-weight: 700;
+  color: var(--color-navy);
+  white-space: nowrap;
+}
+
+.dc-data-details {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.dc-data-details summary {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  cursor: pointer;
+  user-select: none;
+}
+
+.dc-accessible-table {
+  font-size: 0.82rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
    FOOTER
    ========================================================= */
 .site-footer {
@@ -2726,5 +3031,13 @@ select:focus-visible,
   .citation-box,
   .author-card {
     padding: 1.15rem;
+  }
+
+  .doc-article-shell {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .delta-chart-card {
+    padding: 0.9rem 0.85rem;
   }
 }

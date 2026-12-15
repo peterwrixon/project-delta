@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { withBase } from '../../config';
+import { MODEL_VERSION, PILLAR3_MODEL_VERSION, withBase } from '../../config';
 
 const pageTitle = 'Let’s run through some fiscal terms — Project DELTA';
 const pageDescription =
@@ -523,7 +523,7 @@ const sectorInspectorData = [
         <article class="router-doc-card router-doc-teal">
           <div class="router-doc-meta">
             <span>See PSNFL vs. PSNW &amp; DfE RAB / ONS D.99 in Action</span>
-            <span>Pillar 2 · v0.4.1</span>
+            <span>Pillar 2 · {MODEL_VERSION}</span>
           </div>
           <h3 class="router-doc-title">Higher Education &amp; Student Finance Suite</h3>
           <p class="router-doc-hook">
@@ -538,7 +538,7 @@ const sectorInspectorData = [
         <article class="router-doc-card router-doc-plum">
           <div class="router-doc-meta">
             <span>See PSND vs. PSNB &amp; F.4 Financial Assets in Action</span>
-            <span>Pillar 3 · v0.5.0</span>
+            <span>Pillar 3 · {PILLAR3_MODEL_VERSION}</span>
           </div>
           <h3 class="router-doc-title">Preventative Mortgage Protection Suite</h3>
           <p class="router-doc-hook">

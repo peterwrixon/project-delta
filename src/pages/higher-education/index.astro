@@ -11,7 +11,6 @@ import {
   MODEL_VERSION,
   OFS_DEADLINE_LABEL,
   PORTFOLIO_B_TABLES_URL,
-  PUBLICATIONS_MANIFEST,
   RELEASE_VERSION,
   ZENODO_BADGE_URL,
   ZENODO_DOI,
@@ -19,17 +18,28 @@ import {
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   ZENODO_URL,
+  getDocumentById,
   withBase,
 } from '../../config';
 
 const pageTitle =
   'Project DELTA — From Crisis to Solvency: A Costed Settlement for Universities, Students and Taxpayers';
 const pageDescription =
-  'Pillar 2 (Higher Education & Student Finance, Model v0.4.1): Two-Pockets reform ending England\'s £1.7bn domestic teaching deficit, cutting mean graduate debt by £6,300 via self-funded non-profit public student housing, and funding standalone delivery with £0 extra tax on over 98% of households.';
+  `Pillar 2 (Higher Education & Student Finance, Model ${MODEL_VERSION}): Two-Pockets reform ending England's £1.7bn domestic teaching deficit, cutting mean graduate debt by £6,300 via self-funded non-profit public student housing, and funding standalone delivery with £0 extra tax on over 98% of households.`;
 
-const rp2Docs = Object.fromEntries(
-  PUBLICATIONS_MANIFEST.pillars.rp2.documents.map((d) => [d.code, d])
-);
+const pb2d = getDocumentById('PB-2D');
+const explainers = [
+  getDocumentById('EX-2-1'),
+  getDocumentById('EX-2-2'),
+  getDocumentById('EX-2-3'),
+  getDocumentById('EX-2-4'),
+];
+const pb2a = getDocumentById('PB-2A');
+const pb2b = getDocumentById('PB-2B');
+const pb2c = getDocumentById('PB-2C');
+const pp2 = getDocumentById('PP-2');
+const rp2 = getDocumentById('RP-2');
+const mn2 = getDocumentById('MN-2');
 ---
 
 <BaseLayout
@@ -38,7 +48,7 @@ const rp2Docs = Object.fromEntries(
   activeNav="higher-education"
   canonicalPath="/higher-education/"
   ogImagePath="/charts/pb2_fig_course_funding_split.png"
-  ogImageAlt="Project DELTA Model v0.4.1 lifetime course funding split per completer across 14 UK higher education subject groups"
+  ogImageAlt={`Project DELTA Model ${MODEL_VERSION} lifetime course funding split per completer across 14 UK higher education subject groups`}
 >
   <!-- HERO -->
   <section class="hero hero-teal" aria-labelledby="hero-heading">
@@ -67,16 +77,11 @@ const rp2Docs = Object.fromEntries(
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-teal" href="#policy-briefs">
-          Choose Your 4-Page Brief &#8595;
+        <a class="btn btn-teal" href={withBase(pb2d.webPath)}>
+          Start Here: Public Overview (PB-2D) &#8594;
         </a>
-        <a
-          class="btn btn-secondary"
-          href={MODEL_REPO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Inspect Open-Source Model (GitHub) &#8599;
+        <a class="btn btn-secondary" href="#policy-briefs">
+          Browse All 11 Pillar 2 Documents &#8595;
         </a>
         <a
           class="doi-badge-link"
@@ -126,93 +131,130 @@ const rp2Docs = Object.fromEntries(
     </div>
   </section>
 
-  <!-- 3-AUDIENCE POLICY BRIEF ROUTER -->
+  <!-- TIERED PUBLICATION SUITE DISCOVERY (ALL 11 PILLAR 2 DOCUMENTS) -->
   <section id="policy-briefs" class="section section-tinted" aria-labelledby="briefs-heading">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">4-Page Decision Briefings</span>
-        <h2 id="briefs-heading" class="section-title">Choose Your Higher Education Policy Brief</h2>
+        <span class="section-kicker">Complete Pillar 2 Publication Suite · 11 Documents · Model {MODEL_VERSION}</span>
+        <h2 id="briefs-heading" class="section-title">Choose Your Reading Depth</h2>
         <p class="section-lead">
-          All three briefs share an identical Page 1 spine and reconcile with zero seam to the Model {MODEL_VERSION} reference tables. Read the edition tailored to your scrutiny lens.
+          Every Pillar 2 publication is available both as an interactive online web edition (with live Chart.js figures and accessible data tables) and as a print-ready PDF—reconciled 1:1 to Model {MODEL_VERSION} reference tables.
         </p>
       </div>
 
-      <div class="briefs-grid">
-        <!-- Card 1: PB-2A -->
-        <article class="brief-card">
+      <!-- TIER 1: START HERE — PUBLIC OVERVIEW (PB-2D) -->
+      <div class="tier-block">
+        <h3 class="tier-heading">1. Start Here — Public, Student &amp; Family Overview</h3>
+        <article class="brief-card brief-card-priority featured-overview-card">
           <div class="brief-top">
-            <span class="brief-code">PB-2A</span>
+            <span class="brief-code">PB-2D</span>
+            <span class="priority-badge">Recommended First Read · {pb2d.pageCount} pages</span>
           </div>
-          <h3 class="brief-title">Parliamentarians &amp; Researchers</h3>
-          <p class="brief-audience">
-            MPs, Peers, Select Committees, Devolved Legislators and Parliamentary Researchers
-          </p>
-          <ul class="brief-points">
-            <li>Saves squeezed-middle parents (£55,000 income) £4,500 per year by ending parental means-testing at age 18.</li>
-            <li>Explains why over 98% of households pay £0 extra direct tax under standalone Higher Education funding (80% to 84% under full DELTA), paired with £700 million to £840 million recycled into adult Further Education.</li>
-            <li>Explicit 19.86% UK Barnett consequentials (£1.0 billion Year 5) with £0.00 devolved clawback.</li>
-          </ul>
-          <p class="brief-meta">{rp2Docs['PB-2A'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2A'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp2Docs['PB-2A'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-2A PDF <span class="brief-cta-meta">({rp2Docs['PB-2A'].size_label})</span>
-          </a>
+          <h4 class="brief-title">{pb2d.title}</h4>
+          <p class="brief-audience">{pb2d.audience}</p>
+          <p class="brief-desc">{pb2d.summary}</p>
+          <p class="brief-meta">{pb2d.pageCount} pages · {pb2d.releaseVersion} · Model {pb2d.modelVersion} · PDF ({pb2d.pdfSizeLabel})</p>
+          <div class="card-dual-actions">
+            <a class="btn btn-teal" href={withBase(pb2d.webPath)}>Read Online &#8594;</a>
+            <a class="btn btn-secondary" href={withBase(pb2d.pdfUrl)} target="_blank" rel="noopener noreferrer">
+              Download PDF ({pb2d.pdfSizeLabel}) &#8599;
+            </a>
+          </div>
         </article>
+      </div>
 
-        <!-- Card 2: PB-2B -->
-        <article class="brief-card brief-card-priority">
-          <div class="brief-top">
-            <span class="brief-code">PB-2B</span>
-            <span class="priority-badge">Priority: 4 Feb 2027</span>
-          </div>
-          <h3 class="brief-title">Universities, OfS 2026.63 &amp; Student Unions</h3>
-          <p class="brief-audience">
-            Vice-Chancellors, Finance Directors, OfS 2026.63 Respondents, DfE, Clinical Colleges and Unions
-          </p>
-          <ul class="brief-points">
-            <li>Eliminates England's £1.7 billion domestic teaching deficit via subject-tiered Net TRAC funding (Choice B), £2.8 billion in Direct University Grants, £4,500 Nursing and £5,500 Allied Health fees, and up to 180,000 voluntary hall transfers.</li>
-            <li>Makes January 2027 Lifelong Learning Entitlement 30-credit technical modules viable from Day 1, backed by Five Anti-Inflation Guardrails.</li>
-            <li>One-page OfS 2026.63 consultation response map and Three-Point Statutory Student Credit-Portability Guarantee for 73 at-risk providers.</li>
-          </ul>
-          <p class="brief-meta">{rp2Docs['PB-2B'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2B'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp2Docs['PB-2B'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-2B PDF <span class="brief-cta-meta">({rp2Docs['PB-2B'].size_label})</span>
-          </a>
-        </article>
+      <!-- TIER 2: 3-PAGE VISUAL EXPLAINERS (EX-2-1 TO EX-2-4) -->
+      <div class="tier-block">
+        <h3 class="tier-heading">2. Three-Page Visual Explainers (EX-2 Series)</h3>
+        <div class="suite-grid-2">
+          {explainers.map((ex) => (
+            <article class="brief-card brief-card-teal">
+              <div class="brief-top">
+                <span class="brief-code">{ex.docId}</span>
+                <span class="doc-size">{ex.pageCount} pages · {ex.pdfSizeLabel}</span>
+              </div>
+              <h4 class="brief-title">{ex.title}</h4>
+              <p class="brief-audience">{ex.audience}</p>
+              <p class="brief-desc">{ex.summary}</p>
+              <div class="card-dual-actions">
+                <a class="btn btn-teal btn-small" href={withBase(ex.webPath)}>Read Online &#8594;</a>
+                <a class="btn btn-secondary btn-small" href={withBase(ex.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                  Download PDF &#8599;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
 
-        <!-- Card 3: PB-2C -->
-        <article class="brief-card brief-card-teal">
-          <div class="brief-top">
-            <span class="brief-code">PB-2C</span>
-          </div>
-          <h3 class="brief-title">HM Treasury, OBR, ONS &amp; Think Tanks</h3>
-          <p class="brief-audience">
-            HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG and GLA
-          </p>
-          <ul class="brief-points">
-            <li>Collapses the DfE FReM RAB to ONS D.99 wedge to 0.00 percentage points under floating 2.45% nominal PES (2025) 09 alignment.</li>
-            <li>Two-track ESA 2010 maintenance-loan reform, Living-Essentials Rails 1 and 2, and Split-Spec S.11001 SPTSA PIM consolidation.</li>
-            <li>Full 50-year CBG 2026–27 fiscal scorecard covering standalone £5.3 billion HE current spend and consolidated Portfolios A+ and B.</li>
-          </ul>
-          <p class="brief-meta">{rp2Docs['PB-2C'].pages} pages · Release Edition v2.1 · PDF ({rp2Docs['PB-2C'].size_label})</p>
-          <a
-            class="btn btn-download"
-            href={withBase(rp2Docs['PB-2C'].local_path)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read PB-2C PDF <span class="brief-cta-meta">({rp2Docs['PB-2C'].size_label})</span>
-          </a>
-        </article>
+      <!-- TIER 3: INSTITUTIONAL POLICY BRIEFS (PB-2A, PB-2B, PB-2C) -->
+      <div class="tier-block">
+        <h3 class="tier-heading">3. Institutional Policy Briefs (4 Pages Each)</h3>
+        <div class="briefs-grid">
+          <!-- PB-2A -->
+          <article class="brief-card">
+            <div class="brief-top">
+              <span class="brief-code">PB-2A</span>
+            </div>
+            <h4 class="brief-title">Parliamentarians &amp; Researchers</h4>
+            <p class="brief-audience">{pb2a.audience}</p>
+            <ul class="brief-points">
+              <li>Saves squeezed-middle parents (£55,000 income) £4,500 per year by ending parental means-testing at age 18.</li>
+              <li>Explains why over 98% of households pay £0 extra direct tax under standalone Higher Education funding (80% to 84% under full DELTA), paired with £700m–£840m recycled into adult FE.</li>
+              <li>Explicit 19.86% UK Barnett consequentials (£1.0bn Year 5) with £0.00 devolved clawback.</li>
+            </ul>
+            <p class="brief-meta">{pb2a.pageCount} pages · Model {pb2a.modelVersion} · PDF ({pb2a.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary btn-small" href={withBase(pb2a.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(pb2a.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({pb2a.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+
+          <!-- PB-2B -->
+          <article class="brief-card brief-card-priority">
+            <div class="brief-top">
+              <span class="brief-code">PB-2B</span>
+              <span class="priority-badge">Priority: 4 Feb 2027</span>
+            </div>
+            <h4 class="brief-title">Universities, OfS 2026.63 &amp; Student Unions</h4>
+            <p class="brief-audience">{pb2b.audience}</p>
+            <ul class="brief-points">
+              <li>Eliminates England's £1.7bn domestic teaching deficit via subject-tiered Net TRAC funding (Choice B), £2.8bn Direct University Grants, £4,500 Nursing and £5,500 Allied Health fees, and 180,000 voluntary hall transfers.</li>
+              <li>Makes January 2027 LLE 30-credit technical modules viable from Day 1, backed by Five Anti-Inflation Guardrails.</li>
+              <li>One-page OfS 2026.63 response map and Three-Point Statutory Student Credit-Portability Guarantee.</li>
+            </ul>
+            <p class="brief-meta">{pb2b.pageCount} pages · Model {pb2b.modelVersion} · PDF ({pb2b.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary btn-small" href={withBase(pb2b.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(pb2b.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({pb2b.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+
+          <!-- PB-2C -->
+          <article class="brief-card brief-card-teal">
+            <div class="brief-top">
+              <span class="brief-code">PB-2C</span>
+            </div>
+            <h4 class="brief-title">HM Treasury, OBR, ONS &amp; Think Tanks</h4>
+            <p class="brief-audience">{pb2c.audience}</p>
+            <ul class="brief-points">
+              <li>Collapses the DfE FReM RAB to ONS D.99 wedge to 0.00 percentage points under floating 2.45% nominal PES (2025) 09 alignment.</li>
+              <li>Two-track ESA 2010 maintenance-loan reform (linked to MN-2), Living-Essentials Rails 1 and 2, and S.11001 SPTSA PIM consolidation.</li>
+              <li>Full 50-year CBG 2026–27 fiscal scorecard covering standalone £5.3bn HE current spend and consolidated Portfolios A+ and B.</li>
+            </ul>
+            <p class="brief-meta">{pb2c.pageCount} pages · Model {pb2c.modelVersion} · PDF ({pb2c.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary btn-small" href={withBase(pb2c.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(pb2c.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({pb2c.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -277,19 +319,19 @@ const rp2Docs = Object.fromEntries(
     </div>
   </section>
 
-  <!-- FULL LIBRARY & CITATION BOX -->
+  <!-- TIER 4: FULL PAPERS, TECHNICAL NOTES & CITATION BOX -->
   <section id="full-library" class="section section-tinted" aria-labelledby="library-heading">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Complete Evidence Suite &amp; Reproducible Pipeline</span>
-        <h2 id="library-heading" class="section-title">Full Papers, Reference Tables and Open-Source Code</h2>
+        <span class="section-kicker">Tier 4 · Full Papers, Technical Notes &amp; Reproducible Pipeline</span>
+        <h2 id="library-heading" class="section-title">Full Papers, Methodological Note (MN-2) and Reference Tables</h2>
         <p class="section-lead">
-          Inspect the full flagship Pillar 2 policy and research papers, audit the Model {MODEL_VERSION} reference tables, or re-run all automated verification checks locally from source.
+          Read the full flagship policy and research papers online with interactive charts and linkable paragraph anchors, inspect the open ESA 2010 methodological note, or audit the Model {MODEL_VERSION} reference tables.
         </p>
       </div>
 
       <p class="pillar-context-note">
-        <strong>Two-Arm Programme Integration:</strong> Higher Education (Pillar 2) pairs directly with <a href={withBase('/mortgage-protection/')}>Preventative Mortgage Protection (Pillar 3, Model v0.5.0)</a> inside one reconciled UK fiscal envelope. New to public-accounting acronyms like PSNFL, RAB, or D.99? Read our <a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms &#8594;</a>
+        <strong>Two-Arm Programme Integration:</strong> Higher Education (Pillar 2, Model {MODEL_VERSION}) pairs directly with <a href={withBase('/mortgage-protection/')}>Preventative Mortgage Protection (Pillar 3, Model v0.5.0)</a> inside one reconciled UK fiscal envelope. New to public-accounting acronyms like PSNFL, RAB, or D.99? Read our <a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms &#8594;</a>
       </p>
 
       <div class="table-scroll">
@@ -298,7 +340,7 @@ const rp2Docs = Object.fromEntries(
             <tr>
               <th scope="col">Document or Artefact</th>
               <th scope="col">Scope and Audience</th>
-              <th scope="col">Format / Size</th>
+              <th scope="col">Length / Size</th>
               <th scope="col">Access</th>
             </tr>
           </thead>
@@ -306,40 +348,42 @@ const rp2Docs = Object.fromEntries(
             <tr>
               <td>
                 <span class="doc-title">PP-2: Higher Education Policy Paper</span>
-                <span class="doc-sub">Flagship narrative policy paper ({rp2Docs['PP-2'].pages} pages, 7 charts)</span>
+                <span class="doc-sub">Flagship narrative policy paper (7 interactive charts)</span>
               </td>
-              <td>
-                Full Two-Pockets mechanism walkthrough, Four-Group Impact Walkthrough, constituency personas, and OfS 2026.63 Annex.
-              </td>
-              <td class="doc-size">PDF · {rp2Docs['PP-2'].size_label}</td>
+              <td>{pp2.summary}</td>
+              <td class="doc-size">{pp2.pageCount} pages · {pp2.pdfSizeLabel}</td>
               <td class="doc-action-cell">
                 <div class="action-links-stack">
-                  <a href={withBase(rp2Docs['PP-2'].local_path)} target="_blank" rel="noopener noreferrer">
-                    Read PDF &#8599;
-                  </a>
-                  <a href={rp2Docs['PP-2'].zenodo_url} target="_blank" rel="noopener noreferrer">
-                    Zenodo Mirror &#8599;
-                  </a>
+                  <a href={withBase(pp2.webPath)}>Read Online &#8594;</a>
+                  <a href={withBase(pp2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
                 </div>
               </td>
             </tr>
             <tr>
               <td>
                 <span class="doc-title">RP-2: Higher Education Research Paper</span>
-                <span class="doc-sub">Technical research monograph ({rp2Docs['RP-2'].pages} pages)</span>
+                <span class="doc-sub">Technical monograph (118 linkable ¶X.Y paragraph anchors)</span>
               </td>
-              <td>
-                Full 75,000-borrower DfE LEO microsimulation specification, 14-subject Net TRAC tables, S.11001 engineering and encumbrance audit, legal draft parts, and risk register.
-              </td>
-              <td class="doc-size">PDF · {rp2Docs['RP-2'].size_label}</td>
+              <td>{rp2.summary}</td>
+              <td class="doc-size">{rp2.pageCount} pages · {rp2.pdfSizeLabel}</td>
               <td class="doc-action-cell">
                 <div class="action-links-stack">
-                  <a href={withBase(rp2Docs['RP-2'].local_path)} target="_blank" rel="noopener noreferrer">
-                    Read PDF &#8599;
-                  </a>
-                  <a href={rp2Docs['RP-2'].zenodo_url} target="_blank" rel="noopener noreferrer">
-                    Zenodo Mirror &#8599;
-                  </a>
+                  <a href={withBase(rp2.webPath)}>Read Online &#8594;</a>
+                  <a href={withBase(rp2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="doc-title">MN-2: Open Methodological Note on ESA 2010 Student Loans</span>
+                <span class="doc-sub">Peer-review technical inquiry (11 linkable ¶X.Y anchors)</span>
+              </td>
+              <td>{mn2.summary}</td>
+              <td class="doc-size">{mn2.pageCount} pages · {mn2.pdfSizeLabel}</td>
+              <td class="doc-action-cell">
+                <div class="action-links-stack">
+                  <a href={withBase(mn2.webPath)}>Read Online &#8594;</a>
+                  <a href={withBase(mn2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -364,7 +408,7 @@ const rp2Docs = Object.fromEntries(
             <tr>
               <td>
                 <span class="doc-title">Open-Source Fiscal Model Repository</span>
-                <span class="doc-sub">Python RAP · 62/62 cross-pillar verification checks</span>
+                <span class="doc-sub">Python RAP · {ASSURANCE_SUMMARY}</span>
               </td>
               <td>
                 All Python microsimulation modules, YAML policy configurations, assumptions register, pytest assurance suite, and deterministic PDF builders.
@@ -384,7 +428,7 @@ const rp2Docs = Object.fromEntries(
         id="cite-contact"
         heading="Cite Pillar 2 (Higher Education Suite)"
         accent="teal"
-        primaryLabel="Primary Citation — 5-PDF Higher Education Policy Suite (For MPs, Universities, OfS and Policy Reference)"
+        primaryLabel={`Primary Citation — Higher Education Policy Suite (Release Edition v2.1, Model ${MODEL_VERSION})`}
         primaryCitation={HARVARD_PUBLICATION_CITATION}
         primaryDoi={ZENODO_DOI}
         primaryDoiUrl={ZENODO_URL}

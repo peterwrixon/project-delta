@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "engine_version": "0.4.1",
-  "source_locked_tables": "outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md",
+  "engine_version": "0.5.1",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md",
   "presentation_standards_version": "1.3",
   "palette": {
     "dark_blue": "#12436D",
@@ -59,7 +59,7 @@
         },
         {
           "step": 4,
-          "label": "Pocket 2 — Choice B University Solvency",
+          "label": "Pocket 2 — Audited Net TRAC Solvency",
           "colour": "#801650",
           "metrics_exact": {
             "direct_uni_grants_bn": 2.77,
@@ -440,7 +440,7 @@
     },
     "figure_3": {
       "id": "figure_3",
-      "title": "Choice B funds 100% of audited teaching costs across all 14 subjects while targeting £2.8 billion in grants to Clinical and STEM pipelines",
+      "title": "Audited Net TRAC funds 100% of teaching costs across all 14 subjects while targeting £2.8 billion in grants to Clinical and STEM pipelines",
       "type": "horizontal_stacked_bar",
       "png_path": "outputs/locked_tables/charts/pp2_fig3_choice_b_net_trac.png",
       "source_tables": [
@@ -973,8 +973,8 @@
           "non_grat_tax_share": "46.5%",
           "grad_self_funding": "81.8%",
           "callout_lines": [
-            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ & B)",
-            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE/NICs/VAT/IHT)"
+            "80% to 84% of UK households pay £0 extra direct tax under full DELTA (Portfolios A+ and B)",
+            ">98% untouched if HE is funded standalone (£6.1bn 3-measure option; zero PAYE, NICs, VAT or IHT)"
           ]
         },
         "panel_b": {
@@ -1094,7 +1094,7 @@
         "Table 3B",
         "Table 3D"
       ],
-      "alt_text": "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.4.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy (orange), and expected graduate loan repayment (dark blue).",
+      "alt_text": "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.5.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy (orange), and expected graduate loan repayment (dark blue).",
       "exact_data": {
         "subjects": [
           {

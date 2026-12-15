@@ -1,0 +1,124 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DOCUMENTS_INDEX, withBase } from '../../config';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('documents');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const isPillar3 = d.pillar === 'pillar-3';
+const hubHref = isPillar3 ? withBase('/mortgage-protection/') : withBase('/higher-education/');
+const hubLabel = isPillar3 ? 'Pillar 3: Mortgage Protection' : 'Pillar 2: Higher Education';
+const activeNav = isPillar3 ? 'mortgage-protection' : 'higher-education';
+const accentClass = isPillar3 ? 'plum' : 'teal';
+const ogImg = isPillar3
+  ? '/charts/pp3_fig6_incidence_vs_counterfactuals.png'
+  : '/charts/pb2_fig_course_funding_split.png';
+
+const siblingDocs = DOCUMENTS_INDEX.documents
+  .filter((item) => item.pillar === d.pillar && item.slug !== d.slug)
+  .slice(0, 6);
+---
+
+<BaseLayout
+  title={`${d.docId}: ${d.title} — Project DELTA`}
+  description={d.summary}
+  activeNav={activeNav}
+  canonicalPath={`/documents/${d.slug}/`}
+  ogImagePath={ogImg}
+  ogImageAlt={`${d.docId} — ${d.title}`}
+>
+  <section class={`hero hero-${accentClass}`} aria-labelledby="doc-page-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <a href={hubHref}>{hubLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.docId}</span>
+      </nav>
+
+      <div class={`hero-eyebrow ${isPillar3 ? 'hero-eyebrow-plum' : ''}`}>
+        {d.docId} · {d.docTypeLabel} · {d.releaseVersion} · Model {d.modelVersion} · {d.pageCount} pages
+      </div>
+
+      <h1 id="doc-page-heading" class="hero-title doc-reader-title">
+        {d.title}
+      </h1>
+
+      <p class="doc-reader-audience">
+        <strong>Audience:</strong> {d.audience}
+      </p>
+
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a
+          class={`btn ${isPillar3 ? 'btn-plum' : 'btn-teal'}`}
+          href={withBase(d.pdfUrl)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download PDF ({d.pageCount} pages · {d.pdfSizeLabel}) &#8599;
+        </a>
+        <a
+          class={`btn ${isPillar3 ? 'btn-secondary-plum' : 'btn-secondary'}`}
+          href={hubHref}
+        >
+          &#8592; Back to {hubLabel}
+        </a>
+        <a
+          class="btn btn-secondary btn-small"
+          href={d.zenodoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Zenodo DOI {d.zenodoDoi} &#8599;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tinted">
+    <div class="container">
+      <article class={`doc-article-shell doc-article-${accentClass}`}>
+        <div class="doc-prose">
+          <Content />
+        </div>
+      </article>
+
+      <div class="doc-related-block">
+        <div class="doc-related-head">
+          <h2 class="section-title" style="font-size: 1.35rem; margin: 0;">
+            More in {hubLabel}
+          </h2>
+          <a href={withBase('/downloads/')}>Browse all 17 PDFs &amp; Data &#8594;</a>
+        </div>
+        <div class="briefs-grid">
+          {siblingDocs.map((sib) => (
+            <article class={`brief-card ${isPillar3 ? 'brief-card-plum' : 'brief-card-teal'}`}>
+              <div class="brief-top">
+                <span class={`brief-code ${isPillar3 ? 'brief-code-plum' : ''}`}>{sib.docId}</span>
+                <span class="doc-size">{sib.pageCount} pp. · {sib.pdfSizeLabel}</span>
+              </div>
+              <h3 class="brief-title" style="font-size: 1.02rem;">{sib.title}</h3>
+              <p class="brief-desc" style="font-size: 0.88rem;">{sib.summary}</p>
+              <div class="router-doc-actions">
+                <a href={withBase(sib.webPath)}>Read Online &#8594;</a>
+                <a href={withBase(sib.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

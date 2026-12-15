@@ -5,13 +5,18 @@ import {
   LINKEDIN_URL,
   LOCKED_TABLES_URL,
   MODEL_REPO_URL,
+  MODEL_VERSION,
   PILLAR3_LOCKED_TABLES_URL,
+  PILLAR3_MODEL_VERSION,
   UC_REPO_URL,
   ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
+  getDocumentById,
   withBase,
 } from '../../config';
+
+const mn2 = getDocumentById('MN-2');
 
 const pageTitle = 'Open Code, Methods & Verification Standards — Project DELTA';
 const pageDescription =
@@ -113,16 +118,17 @@ venv/bin/pytest -q</pre>
           </p>
           <ul class="trust-list">
             <li>
-              <strong>Pillar 2 — Higher Education (Model v0.4.1):</strong>{' '}
+              <strong>Pillar 2 — Higher Education (Model {MODEL_VERSION}):</strong>{' '}
               <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                DELTA_v0.4.1_Locked_Tables.md &#8599;
+                DELTA_{MODEL_VERSION}_Locked_Tables.md &#8599;
               </a>{' '}
-              (14-subject Net TRAC, 4-layer waterfall, Table 3D lifetime split, S.11001 50-year schedule, and consolidated UK fiscal scorecards).
+              (14-subject Net TRAC, 4-layer waterfall, Table 3D lifetime split, S.11001 50-year schedule, and consolidated UK fiscal scorecards). See also{' '}
+              <a href={withBase(mn2.webPath)}>MN-2 Open Methodological Note on ESA 2010 Student Loans &#8594;</a>.
             </li>
             <li>
-              <strong>Pillar 3 — Mortgage Protection (Model v0.5.0):</strong>{' '}
+              <strong>Pillar 3 — Mortgage Protection (Model {PILLAR3_MODEL_VERSION}):</strong>{' '}
               <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                DELTA_v0.5.0_RP3_Tables.md &#8599;
+                DELTA_{PILLAR3_MODEL_VERSION}_RP3_Tables.md &#8599;
               </a>{' '}
               (Tables 5 through 5F: dual-ledger scorecard, 10-decile matrix, Green Book IT/Admin OB, Joint Recession stress test, F.4 stock/carry memo, and legacy arrears rescue).
             </li>

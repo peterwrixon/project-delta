@@ -6,6 +6,8 @@ import {
   INDEPENDENT_COMMISSION_NOTICE,
   LINKEDIN_URL,
   MODEL_REPO_URL,
+  MODEL_VERSION,
+  PILLAR3_MODEL_VERSION,
   PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
@@ -180,8 +182,8 @@ const navItems = [
             <p class="footer-heading">Policy Suites</p>
             <ul class="footer-nav-list">
               <li><a href={withBase('/')}>Programme Overview</a></li>
-              <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education (v0.4.1)</a></li>
-              <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection (v0.5.0)</a></li>
+              <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education ({MODEL_VERSION})</a></li>
+              <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({PILLAR3_MODEL_VERSION})</a></li>
               <li><a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
               <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
@@ -212,7 +214,7 @@ const navItems = [
         </div>
 
         <p class="footer-meta">
-          Project DELTA · Pillar 2 Release v2.1 (Model v0.4.1) &amp; Pillar 3 Release v3.0 (Model v0.5.0) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
+          Project DELTA · Pillar 2 Release v2.1 (Model {MODEL_VERSION}) &amp; Pillar 3 Release v3.0 (Model {PILLAR3_MODEL_VERSION}) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
         </p>
       </div>
     </footer>
