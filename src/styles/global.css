@@ -921,6 +921,11 @@ select:focus-visible,
   letter-spacing: -0.02em;
 }
 
+.hero-title-single-line {
+  max-width: none;
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+}
+
 .hero-summary-group {
   max-width: 72ch;
   margin-bottom: 1.65rem;
@@ -2009,6 +2014,481 @@ select:focus-visible,
 }
 
 /* =========================================================
+   FISCAL TERMS GUIDE: EDITORIAL PROSE, SECTOR MAP & DECODER
+   ========================================================= */
+.editorial-prose {
+  max-width: 72ch;
+  margin-bottom: 1.85rem;
+}
+
+.editorial-prose p {
+  margin: 0 0 1rem 0;
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--color-text);
+}
+
+.editorial-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.sector-map-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.sector-map-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.sector-map-heading {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.15rem;
+  color: var(--color-ink);
+}
+
+.sector-map-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  max-width: 62ch;
+}
+
+.fiscal-svg-stage {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+}
+
+.fiscal-boundary-svg {
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  display: block;
+  font-family: var(--font-sans);
+}
+
+.fiscal-boundary-svg .svg-layer-fiscal,
+.fiscal-boundary-svg .svg-layer-wider {
+  transition: opacity 0.18s ease;
+}
+
+.fiscal-svg-stage[data-map-mode="fiscal"] .svg-layer-wider {
+  opacity: 0.14;
+}
+
+.fiscal-svg-stage[data-map-mode="wider"] .svg-layer-fiscal {
+  opacity: 0.14;
+}
+
+.svg-sector-node {
+  cursor: pointer;
+}
+
+.svg-sector-node rect {
+  transition: stroke-width 0.15s ease, filter 0.15s ease;
+}
+
+.svg-sector-node:hover rect {
+  stroke-width: 2.75;
+  filter: drop-shadow(0 3px 6px rgba(18, 67, 109, 0.16));
+}
+
+.svg-sector-node.is-selected rect {
+  stroke-width: 3.25;
+  filter: drop-shadow(0 3px 8px rgba(18, 67, 109, 0.24));
+}
+
+.sector-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.sector-inspect-btn {
+  appearance: none;
+  background: var(--color-canvas);
+  color: var(--color-navy);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.38rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sector-inspect-btn:hover {
+  border-color: var(--color-navy);
+  background: var(--color-surface-alt);
+}
+
+.sector-inspect-btn.is-active {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  border-color: var(--color-navy);
+}
+
+.sector-inspector-panel {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  border-left: 4px solid var(--color-teal-deep);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.sector-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-ink);
+  font-size: 0.98rem;
+}
+
+.sector-inspector-role {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.sector-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.inspector-cell {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.inspector-cell-fiscal {
+  border-top: 3px solid var(--color-teal-deep);
+}
+
+.inspector-cell-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-navy);
+}
+
+.public-sector-box {
+  background: #EEF4FA;
+  border: 2.5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.public-sector-banner {
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--color-navy);
+  margin-bottom: 0.85rem;
+}
+
+.public-sector-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.public-node {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.public-node-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.public-node-desc {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #E2ECF5;
+}
+
+.sector-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.sector-esa-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 3px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sector-esa-light {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1.5rem;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 1rem;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--color-text);
+}
+
+.flow-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+}
+
+.legend-line-fiscal {
+  border-top: 3px solid var(--color-teal-deep);
+}
+
+.legend-line-wider {
+  border-top: 2px dashed #64748B;
+}
+
+.external-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sector-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.fiscal-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.5rem 0.55rem;
+  margin-bottom: 0.45rem;
+  background: var(--color-teal-tint);
+  border: 1.5px solid var(--color-teal-deep);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition: opacity 0.18s ease;
+}
+
+.connector-arrow {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-teal-text);
+  line-height: 1;
+}
+
+.connector-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.74rem;
+  line-height: 1.32;
+  color: var(--color-teal-text);
+}
+
+.connector-in {
+  font-weight: 700;
+}
+
+.connector-out {
+  color: var(--color-text);
+}
+
+.sector-card {
+  flex: 1;
+  background: var(--color-canvas);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+}
+
+.sector-card-world {
+  background: #FFFBEB;
+  border-color: #D97706;
+}
+
+.sector-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+.sector-card-desc {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--color-muted);
+}
+
+.wider-economy-strip {
+  background: var(--color-canvas);
+  border: 1.5px dashed #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  transition: opacity 0.18s ease;
+}
+
+.wider-strip-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  margin-bottom: 0.6rem;
+}
+
+.wider-flows-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.9rem;
+}
+
+.wider-flow-pill {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--color-text);
+  background: #FFFFFF;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.7rem;
+}
+
+.sector-diagram-canvas[data-flow-view="fiscal"] .wider-economy-strip {
+  opacity: 0.28;
+}
+
+.sector-diagram-canvas[data-flow-view="wider"] .fiscal-connector {
+  opacity: 0.25;
+}
+
+.sector-stat-note {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.decoder-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.decoder-search-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.decoder-search-input {
+  flex: 1 1 260px;
+  padding: 0.52rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--color-ink);
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.decoder-search-input:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-navy);
+}
+
+.decoder-term-cell strong {
+  color: var(--color-navy);
+}
+
+.decoder-catch-cell {
+  color: var(--color-text);
+  background: rgba(248, 250, 252, 0.55);
+}
+
+.fiscal-callout-strip {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.15rem;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border-strong);
+  border-left: 4px solid var(--color-navy);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+/* =========================================================
    FOOTER
    ========================================================= */
 .site-footer {
@@ -2120,6 +2600,10 @@ select:focus-visible,
     grid-template-columns: 1fr;
   }
 
+  .external-sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .roadmap-pillars,
   .standards-grid,
   .trust-ribbon,
@@ -2150,7 +2634,7 @@ select:focus-visible,
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: inline-flex;
   }
@@ -2185,11 +2669,14 @@ select:focus-visible,
   .dual-chart-grid,
   .trust-grid,
   .suite-grid-2,
-  .router-cards {
+  .router-cards,
+  .public-sector-inner,
+  .wider-flows-grid {
     grid-template-columns: 1fr;
   }
 
-  .pocket-metrics-row {
+  .pocket-metrics-row,
+  .sector-inspector-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2211,6 +2698,7 @@ select:focus-visible,
   .arm-kpi-grid,
   .pockets-flow,
   .pockets-flow-5,
+  .external-sectors-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }

@@ -396,7 +396,7 @@ const audienceTabs = [
 
       <!-- TAB 4: Homeowners, Students & Public -->
       <div id="router-panel-public" class="router-panel" role="tabpanel" aria-labelledby="router-tab-public" hidden>
-        <div class="router-cards">
+        <div class="router-cards router-cards-3">
           <article class="router-doc-card router-doc-plum">
             <div class="router-doc-meta">
               <span>PB-3D · Plain-English Homeowner Brief</span>
@@ -428,6 +428,20 @@ const audienceTabs = [
                 Read PP-2 PDF &#8599;
               </a>
               <a href={withBase('/higher-education/')}>Explore Interactive Charts &#8594;</a>
+            </div>
+          </article>
+
+          <article class="router-doc-card">
+            <div class="router-doc-meta">
+              <span>Cross-Suite Reader Guide</span>
+              <span>3-Min Read · RP-1 to RP-4</span>
+            </div>
+            <h3 class="router-doc-title">A Plain-English Guide to Fiscal Terms</h3>
+            <p class="router-doc-hook">
+              Public finances without the Economics A-level syllabus: interactive Public Sector boundary map plus a 10-term decoder covering PSNB, PSND, PSNFL vs. PSNW, RAB, D.99, accruals, and real terms.
+            </p>
+            <div class="router-doc-actions">
+              <a href={withBase('/fiscal-terms/')}>Read Plain-English Fiscal Guide &#8594;</a>
             </div>
           </article>
         </div>
@@ -471,6 +485,15 @@ const audienceTabs = [
             Every PDF suite is permanently archived on Zenodo with MD5-verified files and backed by an open-source Python analytical pipeline passing 62 of 62 automated accounting and calibration checks.
           </p>
         </div>
+      </div>
+
+      <div class="fiscal-callout-strip">
+        <span>
+          <strong>New to UK public-finance terms like PSNB, PSNFL, accruals, or RAB?</strong> Read our short plain-English decoder spanning RP-1 to RP-4 without bending the ONS definitions.
+        </span>
+        <a class="btn btn-secondary btn-small" href={withBase('/fiscal-terms/')}>
+          Open Fiscal Terms Guide &#8594;
+        </a>
       </div>
 
       <!-- ABOUT THE AUTHOR CARD -->

@@ -23,7 +23,7 @@ import {
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'downloads' | 'methodology';
+  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'fiscal-terms' | 'downloads' | 'methodology';
   canonicalPath?: string;
   ogImagePath?: string;
   ogImageAlt?: string;
@@ -46,7 +46,8 @@ const navItems = [
   { id: 'overview', label: 'Overview', href: withBase('/') },
   { id: 'higher-education', label: 'Higher Education', href: withBase('/higher-education/') },
   { id: 'mortgage-protection', label: 'Mortgage Protection', href: withBase('/mortgage-protection/') },
-  { id: 'downloads', label: 'Downloads & Zenodo', href: withBase('/downloads/') },
+  { id: 'fiscal-terms', label: 'Fiscal Guide', href: withBase('/fiscal-terms/') },
+  { id: 'downloads', label: 'Downloads', href: withBase('/downloads/') },
   { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/') },
 ] as const;
 ---
@@ -181,6 +182,7 @@ const navItems = [
               <li><a href={withBase('/')}>Programme Overview</a></li>
               <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education (v0.4.1)</a></li>
               <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection (v0.5.0)</a></li>
+              <li><a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
               <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
             </ul>

@@ -1,0 +1,624 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../config';
+
+const pageTitle = 'Let’s run through some fiscal terms — Project DELTA';
+const pageDescription =
+  'Public finances without the Economics A-level syllabus: a concise, plain-English guide to where fiscal sits in the UK economy, plus a 10-term decoder covering PSNB, PSND, PSCBD, PSNI, PSNFL vs. PSNW, DfE RAB & ONS D.99, accruals vs. cash, and real terms.';
+
+const fiscalTerms = [
+  {
+    id: 'fiscal',
+    term: 'Fiscal',
+    tags: 'public purse fiscus taxes spending borrowing public sector',
+    meaning:
+      'Anything involving <strong>the public purse</strong>—what the Public Sector collects and spends.',
+    catchText:
+      'Almost exclusively paired in headlines with alarmist nouns like <em>“cliff”</em>, <em>“drag”</em>, or <em>“black hole”</em>, turning a neutral bookkeeping label into a warning siren.',
+  },
+  {
+    id: 'macroeconomics',
+    term: 'Macroeconomics',
+    tags: 'wider economy jobs prices output gdp',
+    meaning:
+      'Zooming out to look at <strong>the whole country’s economy at once</strong> (jobs, prices, total output) rather than one household or firm.',
+    catchText:
+      'Often used as shorthand for remote, abstract forces—yet it is just the sum of millions of everyday wages, bills, and business trades.',
+  },
+  {
+    id: 'fiscal-vs-monetary',
+    term: 'Fiscal vs. Monetary Policy',
+    tags: 'parliament hm treasury bank of england interest rates taxes spending',
+    meaning:
+      '<strong>Fiscal</strong> = Parliament and HM Treasury setting taxes and spending. <strong>Monetary</strong> = the Bank of England setting interest rates.',
+    catchText:
+      'Both hit household budgets, so short broadcast clips frequently blur them together even though two separate institutions control them.',
+  },
+  {
+    id: 'accruals-vs-cash',
+    term: 'Accruals vs. Cash',
+    tags: 'accounting timing national accounts invoices april borrowing',
+    meaning:
+      '<strong>Accruals</strong> logs a bill when it is earned or owed; <strong>Cash</strong> logs the day money actually leaves the bank.',
+    catchText:
+      'National accounts use accruals so governments cannot look artificially richer just by delaying paying invoices until April, which occasionally creates headlines where “cash” and “headline borrowing” diverge.',
+  },
+  {
+    id: 'deficit-psnb',
+    term: 'Deficit (PSNB)',
+    tags: 'public sector net borrowing annual gap downturns credit card',
+    meaning:
+      'The <strong>annual gap</strong> when the Public Sector spends more in a single year than it collects in taxes and fees—which also widens automatically during economic downturns.',
+    catchText:
+      'Routinely conflated with total <em>Debt</em>, triggering a “maxed-out household credit card” reflex even when the borrowing finances long-term, self-paying assets.',
+  },
+  {
+    id: 'debt-psnd',
+    term: 'National Debt (PSND)',
+    tags: 'public sector net debt running total gdp trillions assets',
+    meaning:
+      'The <strong>running total</strong> of past borrowing still owed by the Public Sector, net of liquid cash reserves, accumulated over decades.',
+    catchText:
+      'Quoted in raw trillions without context—usually only meaningful alongside the size of the economy (% of GDP) and the physical assets built with it.',
+  },
+  {
+    id: 'current-vs-capital',
+    term: 'Current vs. Capital Spending (PSCBD vs. PSNI)',
+    tags: 'current budget net investment stability rule running costs buildings halls railways',
+    meaning:
+      '<strong>Current</strong> = day-to-day running costs (staff pay, grants, heating). <strong>Capital</strong> = long-lasting assets (hospitals, railways, student halls), tracked separately under UK rules as the Current Budget (PSCBD) vs. Net Investment (PSNI).',
+    catchText:
+      'News coverage often lumps both into a single “spending rise”, even though households naturally split monthly groceries from a 50-year building mortgage.',
+  },
+  {
+    id: 'psnfl-vs-psnw',
+    term: 'Net Financial Liabilities (PSNFL) vs. Net Worth (PSNW)',
+    tags: 'investment rule balance sheet physical buildings student halls housing asset',
+    meaning:
+      '<strong>PSNFL</strong> counts public debt minus financial assets (like loans), <strong>ignoring physical buildings</strong>. <strong>PSNW</strong> counts the buildings too.',
+    catchText:
+      'Under PSNFL, borrowing £100 million to build £100 million of self-paying student halls shows up purely as extra debt on paper—making productive public assets look like pure liability in headlines.',
+  },
+  {
+    id: 'rab-and-d99',
+    term: 'Expected Subsidy / Write-Off (DfE RAB & ONS D.99)',
+    tags: 'student loans write off impairment bad debt defaults co-funding 9%',
+    meaning:
+      'Two closely related official measures (DfE’s RAB and ONS’s D.99) of the share of student loans the government <strong>plans from Day 1</strong> never to collect back because of 9% income-linked protection.',
+    catchText:
+      'Frequently reported as <em>“bad debt”</em> or <em>“defaults”</em>, when it is actually a deliberate public co-funding design built into the repayment formula from the start.',
+  },
+  {
+    id: 'real-terms',
+    term: 'Real Terms (Constant Prices)',
+    tags: 'inflation purchasing power 2026 prices cash high basket',
+    meaning:
+      'Adjusting past or future pounds for <strong>inflation</strong> so £100 in 2030 buys the same basket of goods as £100 today.',
+    catchText:
+      'Without this adjustment, ordinary inflation makes almost every budget look like a “record cash high” even when real buying power has been quietly eroded.',
+  },
+];
+
+const sectorInspectorData = [
+  {
+    id: 'public',
+    name: 'The Public Sector (The Fiscal Purse)',
+    code: 'S.13 + S.11001',
+    role: 'General Government (Whitehall, NHS, state schools, councils, welfare) plus Publicly Owned Services (public trusts, Network Rail, public housing bodies).',
+    fiscalIn: 'Collects taxes, National Insurance, corporation tax, fees, and government bond (gilt) borrowing.',
+    fiscalOut: 'Funds public services, grants, pensions, infrastructure, student housing trusts, and debt interest.',
+    nonFiscal: 'Note: The Bank of England (S.121) also sits inside the wider UK Public Sector boundary, though its monetary operations are stripped out of headline fiscal measures.',
+  },
+  {
+    id: 'hh',
+    name: 'Households',
+    code: 'S.14',
+    role: 'People, families and sole traders across the UK.',
+    fiscalIn: 'Income Tax, National Insurance (NICs), VAT and Council Tax flowing into the public purse.',
+    fiscalOut: 'NHS care, state schools, pensions, Universal Credit, student grants and public services flowing out.',
+    nonFiscal: 'Everyday wider economy: earning wages, paying rent and shopping (Businesses), holding mortgages and pensions (Banks), and donations/fees (Charities & Universities).',
+  },
+  {
+    id: 'biz',
+    name: 'Private Businesses',
+    code: 'S.11 (ex-public)',
+    role: 'Shops, builders, manufacturers and everyday private firms.',
+    fiscalIn: 'Corporation tax, employer NICs, business rates and regulatory fees flowing into the public purse.',
+    fiscalOut: 'Public procurement contracts, infrastructure investment and grants flowing out.',
+    nonFiscal: 'Everyday wider economy: paying wages and selling goods/services to Households, plus imports, exports and cross-border investment with the Rest of the World.',
+  },
+  {
+    id: 'npish',
+    name: 'Charities, Unions & Universities',
+    code: 'S.15 (NPISH)',
+    role: 'Non-profit institutions serving households, including charities, unions and most UK universities.',
+    fiscalIn: 'Public-service delivery partnerships and modest statutory fees.',
+    fiscalOut: 'Direct university teaching grants, research funding and public grants flowing out.',
+    nonFiscal: 'Everyday wider economy: charitable donations, union dues and tuition/service fees with Households.',
+  },
+  {
+    id: 'fin',
+    name: 'Private Banks & Pensions',
+    code: 'S.12 (ex-public)',
+    role: 'High-street banks, pension funds, asset managers and insurers.',
+    fiscalIn: 'Buying government bonds (gilts) to finance public borrowing, plus bank taxes.',
+    fiscalOut: 'Gilt debt-interest payments and bond redemptions flowing out of the public purse.',
+    nonFiscal: 'Everyday wider economy: household savings accounts, residential mortgages, business loans and private pensions.',
+  },
+  {
+    id: 'row',
+    name: 'Rest of the World',
+    code: 'S.2',
+    role: 'Overseas buyers, sellers, sovereign funds and international lenders outside the UK domestic economy.',
+    fiscalIn: 'Overseas purchases of UK government bonds (gilts) and customs duties.',
+    fiscalOut: 'Debt-interest payments to overseas bondholders and international development aid.',
+    nonFiscal: 'Everyday wider economy: UK imports, exports and cross-border private investment with UK Businesses.',
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="fiscal-terms"
+  canonicalPath="/fiscal-terms/"
+  ogImagePath="/charts/pp2_fig0_two_pockets.png"
+  ogImageAlt="Project DELTA plain-English guide to UK fiscal terms and public sector national accounting boundaries"
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="fiscal-hero-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Plain-English Guide to Fiscal Terms</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Cross-Suite Reader Guide · Spans RP-1 to RP-4 · ONS, HM Treasury &amp; OBR Definitions
+      </div>
+
+      <h1 id="fiscal-hero-heading" class="hero-title hero-title-single-line">
+        Let’s run through some fiscal terms
+      </h1>
+
+      <div class="hero-summary-group">
+        <p class="hero-summary">
+          Consider this public finances without the Economics A-level syllabus—the shortest version the author (more statistician than economist) could condense things down to without bending the actual definitions.
+        </p>
+      </div>
+
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a class="btn btn-primary" href="#fiscal-map">
+          Where Fiscal Sits on the Map &#8595;
+        </a>
+        <a class="btn btn-secondary" href="#quick-decoder">
+          Jump to 10-Term Decoder &#8595;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: WHERE FISCAL SITS ON THE MAP -->
+  <section id="fiscal-map" class="section section-tinted" aria-labelledby="map-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">National Bookkeeping Boundary</span>
+        <h2 id="map-heading" class="section-title">Where fiscal sits on the map</h2>
+      </div>
+
+      <div class="editorial-prose">
+        <p>
+          To keep national bookkeeping consistent across borders, international statistical bodies—the <strong>UN, IMF, World Bank, OECD, and Eurostat</strong>, alongside the UK’s <strong>Office for National Statistics (ONS)</strong>—sort every person and organisation in the country into five domestic sectors (plus the <strong>Rest of the World</strong>): <strong>Households</strong>, <strong>Charities and Non-Profits</strong>, <strong>Everyday Businesses</strong>, <strong>Banks and Financial Firms</strong>, and <strong>Government</strong>.
+        </p>
+        <p>
+          Most economic activity happens <em>between</em> households, businesses, charities, and overseas trading partners—wages, groceries, mortgages, exports. Economists group that entire system under <strong>macroeconomics</strong> (the wider economy).
+        </p>
+        <p>
+          <strong>Fiscal</strong> simply comes from the Latin <em>fiscus</em>—<strong>the public purse</strong>. Whenever money or financial obligations move <strong>into</strong> or <strong>out of the Public Sector</strong> (Government plus publicly owned service bodies), statisticians and economists label those specific flows <strong>fiscal</strong>: what the public purse collects (taxes, fees, borrowing) and what it spends or invests (public services, grants, pensions, buildings, and debt interest). It is a neutral bookkeeping boundary, not a warning siren—even if evening news bulletins mostly dust it off when a budget is tight.
+        </p>
+      </div>
+
+      <!-- SCANNABLE TWO-ZONE INTERACTIVE SVG MAP -->
+      <div class="sector-map-card" role="region" aria-labelledby="sector-diagram-title">
+        <div class="sector-map-top">
+          <div>
+            <h3 id="sector-diagram-title" class="sector-map-heading">
+              Visual Map: The Fiscal Boundary Inside the Wider Economy
+            </h3>
+            <p class="sector-map-sub">
+              One simple rule: <strong>bold teal links crossing into the Navy centre are Fiscal</strong>; everything circulating outside is the wider private and global economy. Click any sector below for its exact flows.
+            </p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter diagram view">
+            <button type="button" class="filter-chip" data-map-mode="all" aria-pressed="true">Full Map</button>
+            <button type="button" class="filter-chip" data-map-mode="fiscal" aria-pressed="false">Fiscal Boundary Only</button>
+            <button type="button" class="filter-chip" data-map-mode="wider" aria-pressed="false">Wider Economy Only</button>
+          </div>
+        </div>
+
+        <div id="fiscal-svg-stage" class="fiscal-svg-stage" data-map-mode="all">
+          <svg
+            class="fiscal-boundary-svg"
+            viewBox="0 0 1040 486"
+            role="img"
+            aria-labelledby="svg-map-title svg-map-desc"
+          >
+            <title id="svg-map-title">National Accounts Fiscal Boundary Map</title>
+            <desc id="svg-map-desc">
+              Concentric diagram showing the UK Wider Economy (Macroeconomics) containing Households, Private Businesses, Charities and Universities, and Private Banks and Pensions, with The Public Sector at the centre and Rest of the World outside the domestic boundary. Bold teal links show fiscal flows entering and leaving the Public Sector; dashed slate links show everyday wider-economy flows.
+            </desc>
+
+            <defs>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="#1D7A72" />
+              </marker>
+            </defs>
+
+            <!-- OUTER DOMESTIC ZONE: THE WIDER UK ECONOMY (MACROECONOMICS) -->
+            <rect
+              x="16"
+              y="16"
+              width="704"
+              height="454"
+              rx="16"
+              fill="#F8FAFC"
+              stroke="#94A3B8"
+              stroke-width="1.75"
+              stroke-dasharray="7 5"
+            />
+            <text x="36" y="42" fill="#475569" font-size="12" font-weight="800" letter-spacing="0.06em">
+              THE WIDER UK ECONOMY (MACROECONOMICS) — EVERYDAY PRIVATE &amp; NON-PROFIT ACTIVITY
+            </text>
+
+            <!-- OVERSEAS ZONE: REST OF THE WORLD -->
+            <rect
+              x="812"
+              y="16"
+              width="212"
+              height="454"
+              rx="16"
+              fill="#FFFDF5"
+              stroke="#D97706"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"
+            />
+            <text x="918" y="42" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800" letter-spacing="0.05em">
+              OVERSEAS (S.2)
+            </text>
+
+            <!-- WIDER ECONOMY DASHED LINKS (NON-FISCAL) -->
+            <g class="svg-layer-wider">
+              <!-- Households <-> Businesses -->
+              <line x1="256" y1="104" x2="478" y2="104" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="302" y="90" width="130" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="367" y="106" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Wages, shops &amp; rent</text>
+
+              <!-- Households <-> Banks -->
+              <line x1="140" y1="144" x2="140" y2="352" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="65" y="236" width="150" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="140" y="252" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Mortgages &amp; savings</text>
+
+              <!-- Businesses <-> Charities/Unis (label positioned cleanly above the horizontal teal corridor) -->
+              <line x1="604" y1="144" x2="604" y2="352" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="540" y="194" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="604" y="210" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Trade &amp; contracts</text>
+
+              <!-- Banks <-> Charities/Unis -->
+              <line x1="256" y1="392" x2="478" y2="392" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" />
+              <rect x="303" y="378" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" />
+              <text x="367" y="394" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Banking &amp; pensions</text>
+
+              <!-- Businesses <-> Rest of the World (routed cleanly through open right corridor, zero overlap) -->
+              <path d="M 692 104 L 918 104 L 918 164" fill="none" stroke="#D97706" stroke-width="1.85" stroke-dasharray="5 4" />
+              <rect x="742" y="92" width="122" height="24" rx="12" fill="#FFFDF5" stroke="#F59E0B" />
+              <text x="803" y="108" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">Imports &amp; exports</text>
+            </g>
+
+            <!-- FISCAL FLOWS (BOLD TEAL — CROSSING INTO/OUT OF PUBLIC SECTOR CORE) -->
+            <g class="svg-layer-fiscal">
+              <!-- Households <-> Public Sector -->
+              <line x1="210" y1="144" x2="294" y2="192" stroke="#1D7A72" stroke-width="3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
+              <rect x="190" y="156" width="124" height="22" rx="11" fill="#EAF7F6" stroke="#28A197" />
+              <text x="252" y="171" text-anchor="middle" fill="#115E57" font-size="10.5" font-weight="700">Taxes ↔ Services</text>
+
+              <!-- Businesses <-> Public Sector -->
+              <line x1="526" y1="144" x2="442" y2="192" stroke="#1D7A72" stroke-width="3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
+              <rect x="418" y="156" width="132" height="22" rx="11" fill="#EAF7F6" stroke="#28A197" />
+              <text x="484" y="171" text-anchor="middle" fill="#115E57" font-size="10.5" font-weight="700">Corp tax ↔ Spend</text>
+
+              <!-- Banks <-> Public Sector -->
+              <line x1="210" y1="352" x2="294" y2="304" stroke="#1D7A72" stroke-width="3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
+              <rect x="190" y="316" width="126" height="22" rx="11" fill="#EAF7F6" stroke="#28A197" />
+              <text x="253" y="331" text-anchor="middle" fill="#115E57" font-size="10.5" font-weight="700">Gilts ↔ Interest</text>
+
+              <!-- Public Sector -> Charities/Unis (teaching & public grants OUT) -->
+              <line x1="442" y1="304" x2="526" y2="352" stroke="#1D7A72" stroke-width="3" marker-end="url(#arrow-teal)" />
+              <rect x="423" y="316" width="122" height="22" rx="11" fill="#EAF7F6" stroke="#28A197" />
+              <text x="484" y="331" text-anchor="middle" fill="#115E57" font-size="10.5" font-weight="700">Teaching grants</text>
+
+              <!-- Rest of the World <-> Public Sector (pill sits cleanly in the open corridor x=676..818) -->
+              <line x1="834" y1="248" x2="494" y2="248" stroke="#1D7A72" stroke-width="3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)" />
+              <rect x="668" y="236" width="146" height="24" rx="12" fill="#EAF7F6" stroke="#28A197" />
+              <text x="741" y="252" text-anchor="middle" fill="#115E57" font-size="10.5" font-weight="700">Overseas gilts ↔ Aid</text>
+            </g>
+
+            <!-- CENTRE HUB: THE PUBLIC SECTOR (FISCAL CORE) -->
+            <g class="svg-sector-node is-selected" data-sector-select="public" tabindex="0" role="button" aria-label="Inspect The Public Sector (S.13 and S.11001)">
+              <rect x="242" y="191" width="252" height="114" rx="12" fill="#12436D" stroke="#0B2D4B" stroke-width="2.5" />
+              <text x="368" y="217" text-anchor="middle" fill="#93C5FD" font-size="10.5" font-weight="800" letter-spacing="0.06em">
+                THE PUBLIC SECTOR · FISCAL CORE
+              </text>
+              <text x="368" y="240" text-anchor="middle" fill="#FFFFFF" font-size="15.5" font-weight="800">
+                General Government (S.13)
+              </text>
+              <text x="368" y="260" text-anchor="middle" fill="#E2ECF5" font-size="11.5">
+                Whitehall, NHS, schools, councils &amp; welfare
+              </text>
+              <line x1="268" y1="271" x2="468" y2="271" stroke="rgba(255,255,255,0.22)" />
+              <text x="368" y="290" text-anchor="middle" fill="#E2ECF5" font-size="11.5" font-weight="700">
+                + Public Trusts &amp; Rail (S.11001)
+              </text>
+            </g>
+
+            <!-- NODE 1: HOUSEHOLDS (TOP LEFT) -->
+            <g class="svg-sector-node" data-sector-select="hh" tabindex="0" role="button" aria-label="Inspect Households (S.14)">
+              <rect x="42" y="64" width="214" height="80" rx="10" fill="#FFFFFF" stroke="#12436D" stroke-width="1.75" />
+              <text x="58" y="90" fill="#0F172A" font-size="14" font-weight="800">Households</text>
+              <text x="240" y="90" text-anchor="end" fill="#475569" font-size="11" font-weight="700">S.14</text>
+              <text x="58" y="110" fill="#475569" font-size="11.5">People, families and</text>
+              <text x="58" y="126" fill="#475569" font-size="11.5">sole traders</text>
+            </g>
+
+            <!-- NODE 2: PRIVATE BUSINESSES (TOP RIGHT) -->
+            <g class="svg-sector-node" data-sector-select="biz" tabindex="0" role="button" aria-label="Inspect Private Businesses (S.11)">
+              <rect x="478" y="64" width="214" height="80" rx="10" fill="#FFFFFF" stroke="#12436D" stroke-width="1.75" />
+              <text x="494" y="90" fill="#0F172A" font-size="14" font-weight="800">Private Businesses</text>
+              <text x="676" y="90" text-anchor="end" fill="#475569" font-size="11" font-weight="700">S.11</text>
+              <text x="494" y="110" fill="#475569" font-size="11.5">Shops, builders and</text>
+              <text x="494" y="126" fill="#475569" font-size="11.5">manufacturers</text>
+            </g>
+
+            <!-- NODE 3: PRIVATE BANKS & PENSIONS (BOTTOM LEFT) -->
+            <g class="svg-sector-node" data-sector-select="fin" tabindex="0" role="button" aria-label="Inspect Private Banks and Pensions (S.12)">
+              <rect x="42" y="352" width="214" height="80" rx="10" fill="#FFFFFF" stroke="#12436D" stroke-width="1.75" />
+              <text x="58" y="378" fill="#0F172A" font-size="14" font-weight="800">Banks &amp; Pensions</text>
+              <text x="240" y="378" text-anchor="end" fill="#475569" font-size="11" font-weight="700">S.12</text>
+              <text x="58" y="398" fill="#475569" font-size="11.5">High-street banks,</text>
+              <text x="58" y="414" fill="#475569" font-size="11.5">funds and insurers</text>
+            </g>
+
+            <!-- NODE 4: CHARITIES & UNIVERSITIES (BOTTOM RIGHT) -->
+            <g class="svg-sector-node" data-sector-select="npish" tabindex="0" role="button" aria-label="Inspect Charities and Non-Profits (S.15)">
+              <rect x="478" y="352" width="214" height="80" rx="10" fill="#FFFFFF" stroke="#12436D" stroke-width="1.75" />
+              <text x="494" y="378" fill="#0F172A" font-size="14" font-weight="800">Charities &amp; Unis</text>
+              <text x="676" y="378" text-anchor="end" fill="#475569" font-size="11" font-weight="700">S.15</text>
+              <text x="494" y="398" fill="#475569" font-size="11.5">Charities, unions and</text>
+              <text x="494" y="414" fill="#475569" font-size="11.5">most UK universities</text>
+            </g>
+
+            <!-- NODE 5: REST OF THE WORLD (FAR RIGHT) -->
+            <g class="svg-sector-node" data-sector-select="row" tabindex="0" role="button" aria-label="Inspect Rest of the World (S.2)">
+              <rect x="834" y="164" width="168" height="168" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="1.75" />
+              <text x="918" y="202" text-anchor="middle" fill="#78350F" font-size="14" font-weight="800">Rest of the</text>
+              <text x="918" y="221" text-anchor="middle" fill="#78350F" font-size="14" font-weight="800">World</text>
+              <text x="918" y="242" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">ESA Sector S.2</text>
+              <text x="918" y="270" text-anchor="middle" fill="#78350F" font-size="11">Overseas buyers,</text>
+              <text x="918" y="286" text-anchor="middle" fill="#78350F" font-size="11">sellers and UK</text>
+              <text x="918" y="302" text-anchor="middle" fill="#78350F" font-size="11">bond lenders</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- COMPACT SECTOR PILL BAR + LIVE INSPECTOR -->
+        <div class="sector-pill-bar" role="group" aria-label="Inspect any sector in detail">
+          {sectorInspectorData.map((s, idx) => (
+            <button
+              type="button"
+              class={`sector-inspect-btn ${idx === 0 ? 'is-active' : ''}`}
+              data-sector-btn={s.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {s.name.split(' (')[0]}
+            </button>
+          ))}
+        </div>
+
+        {sectorInspectorData.map((s, idx) => (
+          <div class="sector-inspector-panel" data-sector-panel={s.id} hidden={idx !== 0}>
+            <div class="sector-inspector-head">
+              <strong>{s.name}</strong>
+              <span class="sector-esa-tag">{s.code}</span>
+            </div>
+            <p class="sector-inspector-role">{s.role}</p>
+            <div class="sector-inspector-grid">
+              <div class="inspector-cell inspector-cell-fiscal">
+                <span class="inspector-cell-label">Fiscal Flow IN to Public Purse</span>
+                <span>{s.fiscalIn}</span>
+              </div>
+              <div class="inspector-cell inspector-cell-fiscal">
+                <span class="inspector-cell-label">Fiscal Flow OUT of Public Purse</span>
+                <span>{s.fiscalOut}</span>
+              </div>
+              <div class="inspector-cell">
+                <span class="inspector-cell-label">Wider Economy / Boundary Note</span>
+                <span>{s.nonFiscal}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <p class="sector-stat-note">
+          <em>Statistical sector note (SNA / ESA 2010):</em> General Government (S.13) and Public Non-Financial Corporations (S.11001) form the core public-service fiscal boundary shown above, alongside Households (S.14), Charities and Non-Profits / NPISH (S.15), Private Businesses (S.11 ex-public), Private Financial Corporations (S.12 ex-public), and Rest of the World (S.2). The Bank of England (S.121) also sits inside the wider UK Public Sector boundary, though its monetary operations are stripped out of headline fiscal measures.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: QUICK-REFERENCE DECODER -->
+  <section id="quick-decoder" class="section section-white" aria-labelledby="decoder-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Ten Core Terms Decoded</span>
+        <h2 id="decoder-heading" class="section-title">Quick-Reference Decoder</h2>
+        <p class="section-lead">
+          Each row translates the exact official ONS, HM Treasury, or OBR term used across Project DELTA into plain English—alongside the common catch in news coverage.
+        </p>
+      </div>
+
+      <div class="decoder-search-bar">
+        <label for="decoder-filter" class="decoder-search-label">Quick filter:</label>
+        <input
+          type="search"
+          id="decoder-filter"
+          class="decoder-search-input"
+          placeholder="Type a term or acronym (e.g. PSNFL, RAB, accruals, capital, debt)..."
+          autocomplete="off"
+        />
+        <span id="decoder-count" class="filter-count" role="status" aria-live="polite">
+          Showing 10 of 10 terms
+        </span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="library-table decoder-table" id="decoder-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 24%;">Term</th>
+              <th scope="col" style="width: 39%;">Plain Meaning</th>
+              <th scope="col" style="width: 37%;">The Catch in News Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fiscalTerms.map((item) => (
+              <tr
+                id={`term-${item.id}`}
+                data-search={`${item.term} ${item.tags} ${item.meaning} ${item.catchText}`.toLowerCase()}
+              >
+                <td class="decoder-term-cell">
+                  <strong>{item.term}</strong>
+                </td>
+                <td set:html={item.meaning}></td>
+                <td class="decoder-catch-cell" set:html={item.catchText}></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: HOW THIS CONNECTS TO PROJECT DELTA -->
+  <section class="section section-tinted" aria-labelledby="connect-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Across RP-1 to RP-4</span>
+        <h2 id="connect-heading" class="section-title">How this connects to Project DELTA</h2>
+        <p class="section-lead">
+          Every Project DELTA Research Paper (RP-1 to RP-4), Policy Paper (PP-X), and Institutional Brief (PB-X) is reconciled against these exact ONS, HM Treasury, and OBR accounting definitions—and all underlying code and verification tables are published openly so any reader can check the arithmetic without having to take a headline on trust.
+        </p>
+      </div>
+
+      <div class="arms-grid" style="margin-bottom: 0;">
+        <article class="router-doc-card router-doc-teal">
+          <div class="router-doc-meta">
+            <span>See PSNFL vs. PSNW &amp; DfE RAB / ONS D.99 in Action</span>
+            <span>Pillar 2 · v0.4.1</span>
+          </div>
+          <h3 class="router-doc-title">Higher Education &amp; Student Finance Suite</h3>
+          <p class="router-doc-hook">
+            Explore how floating 2.45% PES interest alignment eliminates the DfE RAB to ONS D.99 gap, and why 1.02 million self-paying S.11001 public student beds raise PSNFL temporarily while building debt-free physical housing assets.
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/higher-education/')}>Explore Pillar 2 Hub &#8594;</a>
+            <a href={withBase('/downloads/')}>All Pillar 2 PDFs &#8594;</a>
+          </div>
+        </article>
+
+        <article class="router-doc-card router-doc-plum">
+          <div class="router-doc-meta">
+            <span>See PSND vs. PSNB &amp; F.4 Financial Assets in Action</span>
+            <span>Pillar 3 · v0.5.0</span>
+          </div>
+          <h3 class="router-doc-title">Preventative Mortgage Protection Suite</h3>
+          <p class="router-doc-hook">
+            See why £599.8m in annual recoverable mortgage bridge loans sits largely as recoverable F.4 financial assets—leaving true net fiscal cost (PSNB) at just £90.7m per year (£776 per assisted family).
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/mortgage-protection/')}>Explore Pillar 3 Hub &#8594;</a>
+            <a href={withBase('/methodology/')}>Open Code &amp; Methods &#8594;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      // Flow layer mode toggle on SVG map
+      const stage = document.getElementById('fiscal-svg-stage');
+      const modeBtns = Array.from(document.querySelectorAll('[data-map-mode]'));
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-map-mode') || 'all';
+          if (stage) stage.setAttribute('data-map-mode', mode);
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        });
+      });
+
+      // Interactive sector selection (SVG nodes + pill buttons synced)
+      const svgNodes = Array.from(document.querySelectorAll('[data-sector-select]'));
+      const pillBtns = Array.from(document.querySelectorAll('[data-sector-btn]'));
+      const panels = Array.from(document.querySelectorAll('[data-sector-panel]'));
+
+      function selectSector(sectorId) {
+        svgNodes.forEach((n) => {
+          n.classList.toggle('is-selected', n.getAttribute('data-sector-select') === sectorId);
+        });
+        pillBtns.forEach((b) => {
+          const match = b.getAttribute('data-sector-btn') === sectorId;
+          b.classList.toggle('is-active', match);
+          b.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute('data-sector-panel') !== sectorId;
+        });
+      }
+
+      svgNodes.forEach((n) => {
+        const id = n.getAttribute('data-sector-select');
+        n.addEventListener('click', () => selectSector(id));
+        n.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectSector(id);
+          }
+        });
+      });
+
+      pillBtns.forEach((b) => {
+        b.addEventListener('click', () => selectSector(b.getAttribute('data-sector-btn')));
+      });
+
+      // Live search filter on the 10-term Quick-Reference Decoder
+      const input = document.getElementById('decoder-filter');
+      const countEl = document.getElementById('decoder-count');
+      const rows = Array.from(document.querySelectorAll('#decoder-table tbody tr'));
+      if (input instanceof HTMLInputElement && rows.length) {
+        input.addEventListener('input', () => {
+          const q = input.value.trim().toLowerCase();
+          let shown = 0;
+          rows.forEach((row) => {
+            const hay = row.getAttribute('data-search') || '';
+            const match = !q || hay.includes(q);
+            row.hidden = !match;
+            if (match) shown += 1;
+          });
+          if (countEl) {
+            countEl.textContent = `Showing ${shown} of ${rows.length} terms`;
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
