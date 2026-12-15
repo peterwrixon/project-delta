@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MODEL_VERSION, PILLAR3_MODEL_VERSION, withBase } from '../../config';
+
+const pageTitle = 'Plain-English Reader Guides — Project DELTA';
+const pageDescription =
+  'Two short, plain-English guides spanning Project DELTA (RP-1 to RP-4): Part 1 decodes UK fiscal terms and ONS national accounting boundaries; Part 2 unpacks HM Treasury Consolidated Budgeting Guidance (RDEL, CDEL, RAME, CAME) and Parliamentary Supply Estimates.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="guides"
+  canonicalPath="/guides/"
+  ogImagePath="/charts/pp2_fig0_two_pockets.png"
+  ogImageAlt="Project DELTA plain-English reader guides to UK fiscal terms and government budgeting"
+>
+  <section class="hero" aria-labelledby="guides-hub-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Reader Guides</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Cross-Suite Plain-English Primers · Spans RP-1 to RP-4 · ONS, HM Treasury &amp; OBR Standards
+      </div>
+      <h1 id="guides-hub-heading" class="hero-title">
+        Plain-English Reader Guides
+      </h1>
+      <p class="hero-summary">
+        Two short, jargon-free primers written by a former HM Treasury and DfE statistician so any reader—MP, journalist, student, or homeowner—can follow the exact public-finance and Whitehall budgeting terms used across Project DELTA without bending the official definitions.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-tinted" aria-labelledby="guides-pair-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Two-Part Public Finance Primer</span>
+        <h2 id="guides-pair-heading" class="section-title">From National Accounts to Departmental Budgets</h2>
+        <p class="section-lead">
+          Read them in sequence in under ten minutes—or jump straight to the interactive diagram and 10-term decoder you need.
+        </p>
+      </div>
+
+      <div class="arms-grid">
+        <article class="arm-card arm-card-teal" aria-labelledby="guide-part1-title">
+          <div class="arm-card-top">
+            <span class="arm-pill arm-pill-teal">Part 1 · National Accounts &amp; Fiscal Rules</span>
+            <span class="doc-size">~4 min read · Interactive Map</span>
+          </div>
+          <h3 id="guide-part1-title" class="arm-title">Let’s run through some fiscal terms</h3>
+          <p class="arm-summary">
+            Public finances without the Economics A-level syllabus: see where the Public Sector fiscal boundary sits inside the wider UK economy, plus a searchable 10-term decoder covering PSNB, PSND, PSCBD, PSNI, PSNFL vs. PSNW, DfE RAB, ONS D.99, accruals vs. cash, and real terms.
+          </p>
+          <div class="arm-kpi-grid" role="list" aria-label="Part 1 highlights">
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">6 Sectors</div>
+              <div class="arm-kpi-label">Interactive ESA 2010 Map</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">10 Terms</div>
+              <div class="arm-kpi-label">Searchable Fiscal Decoder</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">ONS / OBR</div>
+              <div class="arm-kpi-label">Exact Official Definitions</div>
+            </div>
+          </div>
+          <div class="arm-actions">
+            <a class="btn btn-teal" href={withBase('/fiscal-terms/')}>
+              Read Part 1: Fiscal Terms &#8594;
+            </a>
+            <a class="btn btn-secondary" href={withBase('/fiscal-terms/#quick-decoder')}>
+              Jump to 10-Term Decoder
+            </a>
+          </div>
+        </article>
+
+        <article class="arm-card arm-card-plum" aria-labelledby="guide-part2-title">
+          <div class="arm-card-top">
+            <span class="arm-pill arm-pill-plum">Part 2 · Whitehall Budgeting (CBG)</span>
+            <span class="doc-size">~5 min read · Interactive Chart.js</span>
+          </div>
+          <h3 id="guide-part2-title" class="arm-title">Let’s whip through Government and Parliamentary Budgeting</h3>
+          <p class="arm-summary">
+            The 200-page Consolidated Budgeting Guidance distilled to two questions: how predictable the bill is (DEL vs. AME) and what it buys (Resource vs. Capital). Features an interactive four-box Chart.js control panel, three quiet Whitehall rules, and a 10-term CBG decoder.
+          </p>
+          <div class="arm-kpi-grid" role="list" aria-label="Part 2 highlights">
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">4 Boxes</div>
+              <div class="arm-kpi-label">RDEL, CDEL, RAME, CAME</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">3 Rules</div>
+              <div class="arm-kpi-label">Ringfences, Barnett &amp; Crossovers</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">10 Terms</div>
+              <div class="arm-kpi-label">Searchable CBG Decoder</div>
+            </div>
+          </div>
+          <div class="arm-actions">
+            <a class="btn btn-plum" href={withBase('/budgeting-guide/')}>
+              Read Part 2: Budgeting (CBG) &#8594;
+            </a>
+            <a class="btn btn-secondary-plum" href={withBase('/budgeting-guide/#cbg-decoder')}>
+              Jump to CBG Decoder
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="fiscal-callout-strip" style="margin-top: 0;">
+        <span>
+          <strong>Ready to see these rules applied to live UK policy?</strong> Explore Pillar 2 Higher Education (Model {MODEL_VERSION}) or Pillar 3 Mortgage Protection (Model {PILLAR3_MODEL_VERSION}).
+        </span>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <a class="btn btn-secondary btn-small" href={withBase('/higher-education/')}>Pillar 2 Hub &#8594;</a>
+          <a class="btn btn-secondary-plum btn-small" href={withBase('/mortgage-protection/')}>Pillar 3 Hub &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

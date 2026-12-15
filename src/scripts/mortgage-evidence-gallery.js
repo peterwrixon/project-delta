@@ -534,7 +534,9 @@ function buildFig6() {
       instances.fig6a = new Chart(ca, {
         type: 'bar',
         data: {
-          labels: ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
+          labels: mob
+            ? ['Civic\nInfra.', 'Borrower\nProtect.', 'Residual\nLender']
+            : ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
           datasets: [
             {
               label: 'Share of Option 2B Net Cost (%)',
@@ -548,7 +550,7 @@ function buildFig6() {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 86 } },
+          layout: { padding: { right: mob ? 50 : 86 } },
           scales: {
             x: {
               min: 0,
@@ -578,7 +580,9 @@ function buildFig6() {
               },
             },
             barValueLabels: {
-              labels: d.panel_a.shares_pct.map((pct, i) => `${pct}% (£${d.panel_a.per_hh_gbp[i]})`),
+              labels: d.panel_a.shares_pct.map((pct, i) =>
+                mob ? `${pct}%` : `${pct}% (£${d.panel_a.per_hh_gbp[i]})`
+              ),
             },
           },
         },
@@ -593,13 +597,15 @@ function buildFig6() {
       instances.fig6b = new Chart(cb, {
         type: 'bar',
         data: {
-          labels: [
-            'RP-3 Option 2B',
-            'UC LHA (1-Yr)',
-            'Temp. Accomm. (1-Yr)',
-            'Temp. Accomm. (2-Yr)',
-            '2009–14 MRS Grant',
-          ],
+          labels: mob
+            ? ['RP-3 2B', 'UC LHA', 'TA (1-Yr)', 'TA (2-Yr)', 'MRS Grant']
+            : [
+                'RP-3 Option 2B',
+                'UC LHA (1-Yr)',
+                'Temp. Accomm. (1-Yr)',
+                'Temp. Accomm. (2-Yr)',
+                '2009–14 MRS Grant',
+              ],
           datasets: [
             {
               label: 'Net Exchequer Cost per Household (£)',
@@ -613,7 +619,7 @@ function buildFig6() {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 64 } },
+          layout: { padding: { right: mob ? 50 : 64 } },
           scales: {
             x: {
               min: 0,

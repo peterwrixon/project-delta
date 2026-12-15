@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideSwitcher from '../../components/GuideSwitcher.astro';
 import { MODEL_VERSION, PILLAR3_MODEL_VERSION, withBase } from '../../config';
 
 const pageTitle = 'Let’s run through some fiscal terms — Project DELTA';
@@ -171,11 +172,15 @@ const sectorInspectorData = [
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href={withBase('/')}>Project DELTA Overview</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Plain-English Guide to Fiscal Terms</span>
+        <a href={withBase('/guides/')}>Reader Guides</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Fiscal Terms &amp; National Accounts</span>
       </nav>
 
+      <GuideSwitcher active="fiscal-terms" />
+
       <div class="hero-eyebrow">
-        Cross-Suite Reader Guide · Spans RP-1 to RP-4 · ONS, HM Treasury &amp; OBR Definitions
+        Reader Guide Part 1 · Spans RP-1 to RP-4 · ONS, HM Treasury &amp; OBR Definitions
       </div>
 
       <h1 id="fiscal-hero-heading" class="hero-title hero-title-single-line">
@@ -519,7 +524,7 @@ const sectorInspectorData = [
         </p>
       </div>
 
-      <div class="arms-grid" style="margin-bottom: 0;">
+      <div class="arms-grid" style="margin-bottom: 1.5rem;">
         <article class="router-doc-card router-doc-teal">
           <div class="router-doc-meta">
             <span>See PSNFL vs. PSNW &amp; DfE RAB / ONS D.99 in Action</span>
@@ -549,6 +554,15 @@ const sectorInspectorData = [
             <a href={withBase('/methodology/')}>Open Code &amp; Methods &#8594;</a>
           </div>
         </article>
+      </div>
+
+      <div class="fiscal-callout-strip" style="margin-top: 0;">
+        <span>
+          <strong>Next in Reader Guides (Part 2):</strong> See how HM Treasury splits fiscal spending into four control boxes (RDEL, CDEL, RAME, CAME) and how Parliament votes Supply Estimates.
+        </span>
+        <a class="btn btn-primary btn-small" href={withBase('/budgeting-guide/')}>
+          Part 2: Budgeting Guide (CBG) &#8594;
+        </a>
       </div>
     </div>
   </section>

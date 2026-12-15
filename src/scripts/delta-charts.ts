@@ -61,7 +61,7 @@ const endBarLabelPlugin = {
     const isHoriz = chart.options.indexAxis === 'y';
 
     ctx.save();
-    ctx.font = `700 11.5px ${FONT}`;
+    ctx.font = `700 ${isMobile() ? 10 : 11.5}px ${FONT}`;
     ctx.fillStyle = '#12436D';
 
     if (isStacked && isHoriz) {
@@ -121,6 +121,66 @@ function compactCourseLabel(label: string): string {
   return map[label] || label;
 }
 
+function compactNetTracLabel(label: string): string {
+  const map: Record<string, string> = {
+    'Medicine and Dentistry': 'Medicine',
+    'Engineering (3-Yr and 4-Yr)': 'Engineering',
+    'Sciences (3-Yr and 4-Yr)': 'Sciences',
+    'Creative Arts': 'Creative Arts',
+    'Allied Health': 'Allied Health',
+    'Nursing and Midwifery': 'Nursing',
+    'Social Sciences and Psychology': 'Social Sci.',
+  };
+  return map[label] || label;
+}
+
+function compactRegionLabel(label: string): string {
+  const map: Record<string, string> = {
+    'UK Recent First-Time Buyers': 'UK FTBs',
+    'UK Composite Active Stock': 'UK Stock',
+    'England ex-London and SE': 'Eng ex-Lon/SE',
+    'Northern Ireland': 'N. Ireland',
+  };
+  return map[label] || label;
+}
+
+function compactEmtrLabel(label: string): string {
+  const map: Record<string, string> = {
+    'rUK £32k FTB (Plan 5, 9%)': 'rUK £32k (P5)',
+    'rUK £41k Median FT (Plan 2, 9%)': 'rUK £41k (P2)',
+    'rUK £55k Higher Rate (Plan 2, 9%)': 'rUK £55k (P2)',
+    'Scotland £46k Higher Cliff (Plan 4, 9%)': 'Scot £46k (P4)',
+    'rUK £65k plus 2 Children HICBC (Plan 2, 9%)': 'rUK £65k HICBC',
+    'Scotland £65k plus 2 Children HICBC (Plan 4, 9%)': 'Scot £65k HICBC',
+    'Scotland £46k Higher Cliff (Plan 2 plus PGL, 15%)': 'Scot £46k +PGL',
+  };
+  return map[label] || label;
+}
+
+function compactSensitivityLabel(label: string): string {
+  const map: Record<string, string> = {
+    'Option 1 Low-Strict (1m Wait, <£6k Gate)': 'Opt 1 Strict',
+    'Option 2B at 3-Month Wait (Credit Scarring)': 'Opt 2B (3m Wait)',
+    'Option 2B Primary Lead (1m Wait, 62% Take-Up)': 'Opt 2B Lead',
+    'Option 2B Stress: 15% Year-1 HPI Crash (With Clawback)': 'Opt 2B −15% HPI',
+    'Option 2B at 0-Day Wait (55% Take-Up)': 'Opt 2B (0d Wait)',
+    'Option 2B: Joint Recession (1.5x Inflow + 15% Crash)': 'Joint Recession',
+    'Option 2B Stress: 100% Eligible Take-Up Ceiling': '100% Take-Up',
+    'Option 2A Sensitivity (0% Core Rate)': 'Opt 2A (0% Core)',
+    'Option 3 Universal 0-Day (Uncapped, 0% Core)': 'Opt 3 Universal',
+  };
+  return map[label] || label;
+}
+
+function compactLegacyLabel(label: string): string {
+  const map: Record<string, string> = {
+    'Total Q3 2026 Arrears Stock (2.5% or More)': 'Total Arrears\n(2.5%+)',
+    'Moderate to High Band (2.5% to 10.0% Arrears)': 'Moderate–High\n(2.5–10%)',
+    'Severe Legacy Band (Over 10.0% Arrears)': 'Severe Band\n(>10%)',
+  };
+  return map[label] || label;
+}
+
 function mountChartContainer(container: HTMLElement) {
   if (container.dataset.mounted === 'true') return;
   const chartId = container.dataset.chartId || '';
@@ -141,10 +201,13 @@ function mountChartContainer(container: HTMLElement) {
   switch (chartId) {
     case 'pp2:figure_1': {
       const labels = (ed.labels || []).map((l: string) => l.replace(/\n/g, ' '));
+      const shortX = mob
+        ? ['Plan 5', 'PES', 'Housing', 'Final', 'Plan 2']
+        : labels.map((l: string) => l.split(': ')[1] || l);
       new Chart(c0, {
         type: 'bar',
         data: {
-          labels: labels.map((l: string) => l.split(': ')[1] || l),
+          labels: shortX,
           datasets: [
             {
               label: 'Mean Graduation Debt (£)',
@@ -187,7 +250,7 @@ function mountChartContainer(container: HTMLElement) {
         new Chart(c1, {
           type: 'bar',
           data: {
-            labels: labels.map((l: string) => l.split(': ')[1] || l),
+            labels: shortX,
             datasets: [
               { label: 'DfE FReM RAB (%)', data: ed.dfe_rab_pct, backgroundColor: '#12436D', borderRadius: 2 },
               { label: 'ONS D.99 Transfer (%)', data: ed.ons_d99_pct, backgroundColor: '#28A197', borderRadius: 2 },
@@ -292,7 +355,7 @@ function mountChartContainer(container: HTMLElement) {
       new Chart(c0, {
         type: 'bar',
         data: {
-          labels: subjects.map((s: any) => s.label),
+          labels: subjects.map((s: any) => (mob ? compactNetTracLabel(s.label) : s.label)),
           datasets: [
             { label: 'Graduate Tuition Fee (£/yr)', data: subjects.map((s: any) => s.fee), backgroundColor: '#12436D', borderRadius: 2 },
             { label: 'Direct University Teaching Grant (£/yr)', data: subjects.map((s: any) => s.grant), backgroundColor: '#28A197', borderRadius: 2 },
@@ -302,7 +365,7 @@ function mountChartContainer(container: HTMLElement) {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 56 } },
+          layout: { padding: { right: mob ? 44 : 56 } },
           interaction: { mode: 'index', intersect: false },
           scales: {
             x: {
@@ -310,15 +373,16 @@ function mountChartContainer(container: HTMLElement) {
               min: 0,
               max: 24500,
               grid: { color: '#E2E8F0' },
-              ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) },
+              ticks: { stepSize: mob ? 5000 : undefined, callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`), font: { size: mob ? 10 : 11 } },
             },
-            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } } },
+            y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10 : 11.5, weight: 'bold' } } },
           },
           plugins: {
-            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11.5, weight: 'bold' } } },
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: mob ? 10.5 : 11.5, weight: 'bold' } } },
             tooltip: {
               ...baseTooltip('#28A197'),
               callbacks: {
+                title: (items: any[]) => subjects[items[0].dataIndex].label,
                 label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtGBP(ctx.raw)}`,
                 footer: (items: any[]) => `Total audited Net TRAC: ${fmtGBP(subjects[items[0].dataIndex].trac)}/yr`,
               },
@@ -463,7 +527,9 @@ function mountChartContainer(container: HTMLElement) {
       new Chart(c0, {
         type: 'bar',
         data: {
-          labels: ['Non-Graduate\nHeadcount', 'Core Household\nTax Share', 'Graduate\nSelf-Funding'],
+          labels: mob
+            ? ['Non-Grad\nHeadcount', 'Core Tax\nShare', 'Grad Self-\nFunding']
+            : ['Non-Graduate\nHeadcount', 'Core Household\nTax Share', 'Graduate\nSelf-Funding'],
           datasets: [
             { label: 'Non-Graduate Headcount (%)', data: [ed.non_grat_adult_headcount_pct, 0, 0], backgroundColor: '#3D3D3D', borderRadius: 2 },
             { label: 'Graduate Tax Share (%)', data: [0, ed.grat_core_tax_share_pct, 0], backgroundColor: '#12436D', borderRadius: 2 },
@@ -520,13 +586,13 @@ function mountChartContainer(container: HTMLElement) {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: 60 } },
+            layout: { padding: { right: mob ? 50 : 60 } },
             scales: {
-              x: { min: 0, max: 27500, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) } },
+              x: { min: 0, max: 27500, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 10000 : 5000, callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`), font: { size: mob ? 10 : 11 } } },
               y: {
                 grid: { display: false },
                 ticks: {
-                  font: { size: 11, weight: 'bold' },
+                  font: { size: mob ? 10 : 11, weight: 'bold' },
                   callback: function (v: any) { return this.getLabelForValue(v).split('\n'); },
                 },
               },
@@ -604,7 +670,7 @@ function mountChartContainer(container: HTMLElement) {
       new Chart(c0, {
         type: 'bar',
         data: {
-          labels,
+          labels: labels.map((l: string) => (mob ? compactRegionLabel(l) : l)),
           datasets: [
             {
               label: 'P25 to P85 Contractual Range (£/mo)',
@@ -705,21 +771,31 @@ function mountChartContainer(container: HTMLElement) {
     }
 
     case 'pp3:figure_3': {
+      const fullLabels = spec.chartjs.data.labels || [];
       new Chart(c0, {
         type: 'bar',
-        data: spec.chartjs.data,
+        data: {
+          ...spec.chartjs.data,
+          labels: fullLabels.map((l: string) => (mob ? compactEmtrLabel(l) : l)),
+        },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           scales: {
-            x: { min: 0, max: 80, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
-            y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } } },
+            x: { min: 0, max: 80, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 20 : 10, callback: (v) => `${v}%`, font: { size: mob ? 10 : 11 } } },
+            y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 9.5 : 11, weight: 'bold' } } },
           },
           plugins: {
-            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
-            tooltip: { ...baseTooltip('#801650'), callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%` } },
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: mob ? 10 : 11, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: {
+                title: (items: any[]) => fullLabels[items[0].dataIndex],
+                label: (ctx: any) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toFixed(1)}%`,
+              },
+            },
           },
         },
       });
@@ -752,23 +828,30 @@ function mountChartContainer(container: HTMLElement) {
     }
 
     case 'pp3:figure_5': {
+      const fullLabels = spec.chartjs.data.labels || [];
       new Chart(c0, {
         type: 'bar',
-        data: spec.chartjs.data,
+        data: {
+          ...spec.chartjs.data,
+          labels: fullLabels.map((l: string) => (mob ? compactSensitivityLabel(l) : l)),
+        },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 56 } },
+          layout: { padding: { right: mob ? 48 : 56 } },
           scales: {
-            x: { min: 0, max: 195, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `£${v}m` } },
-            y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 10 : 11, weight: 'bold' } } },
+            x: { min: 0, max: 195, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 50 : undefined, callback: (v) => `£${v}m`, font: { size: mob ? 10 : 11 } } },
+            y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: mob ? 9.5 : 11, weight: 'bold' } } },
           },
           plugins: {
             legend: { display: false },
             tooltip: {
               ...baseTooltip('#801650'),
-              callbacks: { label: (ctx: any) => ` All-in Managed OBC net cost: £${Number(ctx.raw).toFixed(1)}m/yr` },
+              callbacks: {
+                title: (items: any[]) => fullLabels[items[0].dataIndex],
+                label: (ctx: any) => ` All-in Managed OBC net cost: £${Number(ctx.raw).toFixed(1)}m/yr`,
+              },
             },
             dcEndBarLabels: { labels: ed.managed_obc_net_m.map((v: number) => `£${Number(v).toFixed(1)}m`) },
           } as any,
@@ -784,19 +867,21 @@ function mountChartContainer(container: HTMLElement) {
       new Chart(c0, {
         type: 'bar',
         data: {
-          labels: ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
+          labels: mob
+            ? ['Civic\nInfra.', 'Borrower\nProtect.', 'Residual\nLender']
+            : ['Lean Civic\nInfrastructure', 'Borrower\nProtection', 'Residual Lender\nExposure'],
           datasets: [{ label: 'Share (%)', data: a.shares_pct, backgroundColor: a.colors, borderRadius: 3 }],
         },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 86 } },
+          layout: { padding: { right: mob ? 62 : 86 } },
           scales: {
-            x: { min: 0, max: 75, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => `${v}%` } },
+            x: { min: 0, max: 75, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 25 : undefined, callback: (v) => `${v}%`, font: { size: mob ? 10 : 11 } } },
             y: {
               grid: { display: false },
-              ticks: { font: { size: 11, weight: 'bold' }, callback: function (v: any) { return this.getLabelForValue(v).split('\n'); } },
+              ticks: { font: { size: mob ? 10 : 11, weight: 'bold' }, callback: function (v: any) { return this.getLabelForValue(v).split('\n'); } },
             },
           },
           plugins: {
@@ -808,7 +893,11 @@ function mountChartContainer(container: HTMLElement) {
                 label: (ctx: any) => ` ${a.shares_pct[ctx.dataIndex]}% (${fmtGBP(a.per_hh_gbp[ctx.dataIndex])}/hh)`,
               },
             },
-            dcEndBarLabels: { labels: a.shares_pct.map((p: number, i: number) => `${p}% (${fmtGBP(a.per_hh_gbp[i])})`) },
+            dcEndBarLabels: {
+              labels: a.shares_pct.map((p: number, i: number) =>
+                mob ? `${p}%` : `${p}% (${fmtGBP(a.per_hh_gbp[i])})`
+              ),
+            },
           } as any,
         },
         plugins: [endBarLabelPlugin],
@@ -817,17 +906,19 @@ function mountChartContainer(container: HTMLElement) {
         new Chart(c1, {
           type: 'bar',
           data: {
-            labels: ['RP-3 Option 2B', 'UC LHA (1-Yr)', 'Temp. Accomm. (1-Yr)', 'Temp. Accomm. (2-Yr)', '2009–14 MRS Grant'],
+            labels: mob
+              ? ['RP-3 2B', 'UC LHA', 'TA (1-Yr)', 'TA (2-Yr)', 'MRS Grant']
+              : ['RP-3 Option 2B', 'UC LHA (1-Yr)', 'Temp. Accomm. (1-Yr)', 'Temp. Accomm. (2-Yr)', '2009–14 MRS Grant'],
             datasets: [{ label: 'Net Cost (£)', data: b.values_gbp, backgroundColor: b.colors, borderRadius: 3 }],
           },
           options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: 62 } },
+            layout: { padding: { right: mob ? 48 : 62 } },
             scales: {
-              x: { min: 0, max: 105000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`) } },
-              y: { grid: { display: false }, ticks: { font: { size: 11, weight: 'bold' } } },
+              x: { min: 0, max: 105000, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 50000 : undefined, callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`), font: { size: mob ? 10 : 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } } },
             },
             plugins: {
               legend: { display: false },
@@ -848,21 +939,37 @@ function mountChartContainer(container: HTMLElement) {
     }
 
     case 'pp3:figure_7': {
+      const fullLabels = spec.chartjs.data.labels || [];
       new Chart(c0, {
         type: 'bar',
-        data: spec.chartjs.data,
+        data: {
+          ...spec.chartjs.data,
+          labels: fullLabels.map((l: string) => (mob ? compactLegacyLabel(l) : l)),
+        },
         options: {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
           scales: {
-            x: { min: 0, max: 84000, grid: { color: '#E2E8F0' }, ticks: { callback: (v) => fmtInt(v) } },
-            y: { grid: { display: false }, ticks: { font: { size: mob ? 10 : 11, weight: 'bold' } } },
+            x: { min: 0, max: 84000, grid: { color: '#E2E8F0' }, ticks: { stepSize: mob ? 20000 : undefined, callback: (v) => (mob ? `${Number(v) / 1000}k` : fmtInt(v)), font: { size: mob ? 10 : 11 } } },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { size: mob ? 10 : 11, weight: 'bold' },
+                callback: function (v: any) { return String(this.getLabelForValue(v)).split('\n'); },
+              },
+            },
           },
           plugins: {
-            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } },
-            tooltip: { ...baseTooltip('#801650'), callbacks: { label: (ctx) => ` ${ctx.dataset.label}: ${fmtInt(ctx.raw)} households` } },
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, font: { size: mob ? 10 : 11, weight: 'bold' } } },
+            tooltip: {
+              ...baseTooltip('#801650'),
+              callbacks: {
+                title: (items: any[]) => fullLabels[items[0].dataIndex],
+                label: (ctx: any) => ` ${ctx.dataset.label}: ${fmtInt(ctx.raw)} households`,
+              },
+            },
           },
         },
       });

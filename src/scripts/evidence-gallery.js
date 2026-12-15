@@ -275,17 +275,21 @@ function buildFairnessCharts() {
   const fig = SPEC.pb2a_figure_2;
   const exact = fig.exact_data;
 
+  const mobile = isMobileViewport();
+
   if (!chartInstances.fairnessA) {
     const canvasA = document.getElementById('chart-fairness-a');
     if (canvasA instanceof HTMLCanvasElement) {
       chartInstances.fairnessA = new Chart(canvasA, {
         type: 'bar',
         data: {
-          labels: [
-            'Non-Graduate Adult\nHeadcount',
-            'Core Household\nTax Share',
-            'Graduate Self-Funding\nof Core HE Costs',
-          ],
+          labels: mobile
+            ? ['Non-Grad\nHeadcount', 'Core Tax\nShare', 'Grad Self-\nFunding']
+            : [
+                'Non-Graduate Adult\nHeadcount',
+                'Core Household\nTax Share',
+                'Graduate Self-Funding\nof Core HE Costs',
+              ],
           datasets: [
             {
               label: 'Non-Graduate Headcount (%)',
@@ -330,7 +334,7 @@ function buildFairnessCharts() {
               stacked: true,
               grid: { display: false },
               ticks: {
-                font: { size: 11.5, weight: 'bold' },
+                font: { size: mobile ? 10 : 11.5, weight: 'bold' },
                 callback: function (value) {
                   const label = this.getLabelForValue(value);
                   return label.split('\n');
@@ -382,12 +386,14 @@ function buildFairnessCharts() {
       chartInstances.fairnessB = new Chart(canvasB, {
         type: 'bar',
         data: {
-          labels: [
-            'Clinical Nursing\nDebt Cut',
-            'Squeezed-Middle\nParents (3-Yr)',
-            'Away Housing\nLoan Saving (3-Yr)',
-            'Typical Student\nDebt Cut',
-          ],
+          labels: mobile
+            ? ['Nursing\nDebt Cut', 'Parents (£55k)\n3-Yr Saving', 'Away Housing\n3-Yr Saving', 'Typical\nDebt Cut']
+            : [
+                'Clinical Nursing\nDebt Cut',
+                'Squeezed-Middle\nParents (3-Yr)',
+                'Away Housing\nLoan Saving (3-Yr)',
+                'Typical Student\nDebt Cut',
+              ],
           datasets: [
             {
               label: 'Household Cashflow or Debt Relief (£)',
@@ -406,22 +412,22 @@ function buildFairnessCharts() {
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 62 } },
+          layout: { padding: { right: mobile ? 52 : 62 } },
           scales: {
             x: {
               min: 0,
               max: 27000,
               grid: { color: '#E2E8F0' },
               ticks: {
-                stepSize: 5000,
+                stepSize: mobile ? 10000 : 5000,
                 callback: (v) => (v === 0 ? '£0' : `£${Number(v) / 1000}k`),
-                font: { size: 11 },
+                font: { size: mobile ? 10 : 11 },
               },
             },
             y: {
               grid: { display: false },
               ticks: {
-                font: { size: 11.5, weight: 'bold' },
+                font: { size: mobile ? 10 : 11.5, weight: 'bold' },
                 callback: function (value) {
                   const label = this.getLabelForValue(value);
                   return label.split('\n');

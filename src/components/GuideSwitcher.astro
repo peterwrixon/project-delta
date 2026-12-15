@@ -1,0 +1,34 @@
+---
+import { withBase } from '../config';
+
+interface Props {
+  active: 'fiscal-terms' | 'budgeting-guide';
+}
+
+const { active } = Astro.props;
+---
+
+<nav class="guide-pair-switcher" aria-label="Plain-English Reader Guides">
+  <a
+    class={`guide-pair-tab ${active === 'fiscal-terms' ? 'is-active' : ''}`}
+    href={withBase('/fiscal-terms/')}
+    aria-current={active === 'fiscal-terms' ? 'page' : undefined}
+  >
+    <span class="guide-pair-step">Part 1</span>
+    <span class="guide-pair-text">
+      <strong>Fiscal Terms &amp; National Accounts</strong>
+      <span>Where the public purse sits (PSNB, PSND, PSNFL, RAB)</span>
+    </span>
+  </a>
+  <a
+    class={`guide-pair-tab ${active === 'budgeting-guide' ? 'is-active' : ''}`}
+    href={withBase('/budgeting-guide/')}
+    aria-current={active === 'budgeting-guide' ? 'page' : undefined}
+  >
+    <span class="guide-pair-step">Part 2</span>
+    <span class="guide-pair-text">
+      <strong>Government &amp; Parliamentary Budgeting (CBG)</strong>
+      <span>How Whitehall controls spending (RDEL, CDEL, RAME, CAME)</span>
+    </span>
+  </a>
+</nav>

@@ -23,7 +23,7 @@ import {
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'fiscal-terms' | 'downloads' | 'methodology';
+  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'guides' | 'fiscal-terms' | 'downloads' | 'methodology';
   canonicalPath?: string;
   ogImagePath?: string;
   ogImageAlt?: string;
@@ -42,14 +42,29 @@ const canonicalUrl = withSiteUrl(canonicalPath);
 const ogImageUrl = withSiteUrl(ogImagePath);
 const faviconUrl = withBase('/favicon.svg');
 
+const guideSubItems = [
+  {
+    label: 'Part 1: Fiscal Terms & National Accounts',
+    sub: 'PSNB, PSND, PSNFL vs. PSNW, RAB & D.99',
+    href: withBase('/fiscal-terms/'),
+  },
+  {
+    label: 'Part 2: Parliamentary Budgeting (CBG)',
+    sub: 'RDEL, CDEL, RAME, CAME & Supply Estimates',
+    href: withBase('/budgeting-guide/'),
+  },
+];
+
 const navItems = [
-  { id: 'overview', label: 'Overview', href: withBase('/') },
-  { id: 'higher-education', label: 'Higher Education', href: withBase('/higher-education/') },
-  { id: 'mortgage-protection', label: 'Mortgage Protection', href: withBase('/mortgage-protection/') },
-  { id: 'fiscal-terms', label: 'Fiscal Guide', href: withBase('/fiscal-terms/') },
-  { id: 'downloads', label: 'Downloads', href: withBase('/downloads/') },
-  { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/') },
+  { id: 'overview', label: 'Overview', href: withBase('/'), children: null },
+  { id: 'higher-education', label: 'Higher Education', href: withBase('/higher-education/'), children: null },
+  { id: 'mortgage-protection', label: 'Mortgage Protection', href: withBase('/mortgage-protection/'), children: null },
+  { id: 'guides', label: 'Reader Guides', href: withBase('/guides/'), children: guideSubItems },
+  { id: 'downloads', label: 'Downloads', href: withBase('/downloads/'), children: null },
+  { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/'), children: null },
 ] as const;
+
+const normalizedActiveNav = activeNav === 'fiscal-terms' ? 'guides' : activeNav;
 ---
 
 <!doctype html>
@@ -113,14 +128,27 @@ const navItems = [
         <nav id="primary-nav-drawer" class="primary-nav" aria-label="Primary navigation">
           <ul class="nav-list">
             {navItems.map((item) => (
-              <li>
+              <li class={item.children ? 'nav-item-has-menu' : undefined}>
                 <a
-                  class={`nav-link ${activeNav === item.id ? 'is-active' : ''}`}
+                  class={`nav-link ${normalizedActiveNav === item.id ? 'is-active' : ''}`}
                   href={item.href}
-                  aria-current={activeNav === item.id ? 'page' : undefined}
+                  aria-current={normalizedActiveNav === item.id ? 'page' : undefined}
                 >
                   {item.label}
+                  {item.children && <span class="nav-caret" aria-hidden="true">&#9662;</span>}
                 </a>
+                {item.children && (
+                  <ul class="nav-dropdown" aria-label="Plain-English Reader Guides">
+                    {item.children.map((child) => (
+                      <li>
+                        <a class="nav-dropdown-link" href={child.href}>
+                          <strong>{child.label}</strong>
+                          <span>{child.sub}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -179,7 +207,9 @@ const navItems = [
               <li><a href={withBase('/')}>Programme Overview</a></li>
               <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({PILLAR3_MODEL_VERSION})</a></li>
-              <li><a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms</a></li>
+              <li><a href={withBase('/guides/')}>Plain-English Reader Guides</a></li>
+              <li><a href={withBase('/fiscal-terms/')}>Guide Part 1: Fiscal Terms</a></li>
+              <li><a href={withBase('/budgeting-guide/')}>Guide Part 2: Budgeting (CBG)</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
               <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
             </ul>

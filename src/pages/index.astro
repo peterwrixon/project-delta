@@ -438,15 +438,16 @@ const audienceTabs = [
 
           <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>Cross-Suite Reader Guide</span>
-              <span>3-Min Read · RP-1 to RP-4</span>
+              <span>2-Part Cross-Suite Primer</span>
+              <span>RP-1 to RP-4 · Plain English</span>
             </div>
-            <h3 class="router-doc-title">A Plain-English Guide to Fiscal Terms</h3>
+            <h3 class="router-doc-title">Plain-English Reader Guides (Fiscal &amp; CBG)</h3>
             <p class="router-doc-hook">
-              Public finances without the Economics A-level syllabus: interactive Public Sector boundary map plus a 10-term decoder covering PSNB, PSND, PSNFL vs. PSNW, RAB, D.99, accruals, and real terms.
+              Public finances without the Whitehall induction: Part 1 decodes PSNB, PSND, PSNFL vs. PSNW, and RAB; Part 2 unpacks HM Treasury’s four budgeting boxes (RDEL, CDEL, RAME, CAME) and Supply Estimates.
             </p>
             <div class="router-doc-actions">
-              <a href={withBase('/fiscal-terms/')}>Read Plain-English Fiscal Guide &#8594;</a>
+              <a href={withBase('/fiscal-terms/')}>Part 1: Fiscal Terms &#8594;</a>
+              <a href={withBase('/budgeting-guide/')}>Part 2: Budgeting (CBG) &#8594;</a>
             </div>
           </article>
         </div>
@@ -494,11 +495,16 @@ const audienceTabs = [
 
       <div class="fiscal-callout-strip">
         <span>
-          <strong>New to UK public-finance terms like PSNB, PSNFL, accruals, or RAB?</strong> Read our short plain-English decoder spanning RP-1 to RP-4 without bending the ONS definitions.
+          <strong>New to UK public-finance terms like PSNB, PSNFL, RDEL, or AME?</strong> Read our two-part plain-English Reader Guides spanning RP-1 to RP-4 without bending the ONS or HM Treasury definitions.
         </span>
-        <a class="btn btn-secondary btn-small" href={withBase('/fiscal-terms/')}>
-          Open Fiscal Terms Guide &#8594;
-        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <a class="btn btn-secondary btn-small" href={withBase('/fiscal-terms/')}>
+            Part 1: Fiscal Terms &#8594;
+          </a>
+          <a class="btn btn-secondary btn-small" href={withBase('/budgeting-guide/')}>
+            Part 2: Budgeting (CBG) &#8594;
+          </a>
+        </div>
       </div>
 
       <!-- ABOUT THE AUTHOR CARD -->
