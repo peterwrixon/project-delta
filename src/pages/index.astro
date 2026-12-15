@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DoiBadge from '../components/DoiBadge.astro';
 import {
   CONTACT_EMAIL,
   DOCUMENTS_INDEX,
@@ -9,10 +10,8 @@ import {
   MODEL_VERSION,
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
-  PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
-  ZENODO_BADGE_URL,
   ZENODO_DOI,
   ZENODO_URL,
   getDocumentById,
@@ -104,15 +103,12 @@ const audienceTabs = [
         <article class="arm-card arm-card-teal" aria-labelledby="arm-he-title">
           <div class="arm-card-top">
             <span class="arm-pill arm-pill-teal">Pillar 2 · Model {MODEL_VERSION} · Release v2.1</span>
-            <a
-              class="doi-badge-link"
+            <DoiBadge
+              doi={ZENODO_DOI}
               href={ZENODO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Pillar 2 Zenodo DOI ${ZENODO_DOI}`}
-            >
-              <img src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} height="20" />
-            </a>
+              accent="teal"
+              label={`Pillar 2 Zenodo DOI ${ZENODO_DOI}`}
+            />
           </div>
 
           <h3 id="arm-he-title" class="arm-title">Higher Education &amp; Student Finance</h3>
@@ -149,15 +145,12 @@ const audienceTabs = [
         <article class="arm-card arm-card-plum" aria-labelledby="arm-mp-title">
           <div class="arm-card-top">
             <span class="arm-pill arm-pill-plum">Pillar 3 · Model {PILLAR3_MODEL_VERSION} · Release v3.0</span>
-            <a
-              class="doi-badge-link"
+            <DoiBadge
+              doi={PILLAR3_ZENODO_DOI}
               href={PILLAR3_ZENODO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Pillar 3 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
-            >
-              <img src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} height="20" />
-            </a>
+              accent="plum"
+              label={`Pillar 3 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+            />
           </div>
 
           <h3 id="arm-mp-title" class="arm-title">Preventative Two-Tier Mortgage Protection</h3>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
 import {
   CONTACT_EMAIL,
   LINKEDIN_URL,
@@ -9,7 +10,6 @@ import {
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
   UC_REPO_URL,
-  ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   getDocumentById,
@@ -57,9 +57,12 @@ const pageDescription =
         <a class="btn btn-secondary" href={withBase('/fiscal-terms/')}>
           Plain-English Fiscal Terms Guide &#8594;
         </a>
-        <a class="doi-badge-link" href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer">
-          <img class="doi-badge-img" src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} />
-        </a>
+        <DoiBadge
+          doi={ZENODO_SOFTWARE_DOI}
+          href={ZENODO_SOFTWARE_URL}
+          accent="navy"
+          label={`Zenodo Software Concept DOI ${ZENODO_SOFTWARE_DOI}`}
+        />
       </div>
     </div>
   </section>

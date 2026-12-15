@@ -1,17 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
 import {
   DOCUMENTS_INDEX,
   LOCKED_TABLES_URL,
   MODEL_VERSION,
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
-  PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
-  ZENODO_BADGE_URL,
   ZENODO_DOI,
-  ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   ZENODO_URL,
@@ -156,9 +154,7 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
         <div class="roadmap-item roadmap-item-published-teal" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-teal">Pillar 2 · Higher Education · Model {MODEL_VERSION}</span>
-            <a href={ZENODO_URL} target="_blank" rel="noopener noreferrer">
-              <img src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} height="20" />
-            </a>
+            <DoiBadge doi={ZENODO_DOI} href={ZENODO_URL} accent="teal" />
           </div>
           <p class="brief-meta" style="margin: 0;">
             {p2Count} PDFs (incl. PB-2D, EX-2-1 to EX-2-4, and MN-2) · Concept DOI {ZENODO_DOI}
@@ -168,9 +164,7 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
         <div class="roadmap-item roadmap-item-published-plum" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-plum">Pillar 3 · Mortgage Protection · Model {PILLAR3_MODEL_VERSION}</span>
-            <a href={PILLAR3_ZENODO_URL} target="_blank" rel="noopener noreferrer">
-              <img src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} height="20" />
-            </a>
+            <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="plum" />
           </div>
           <p class="brief-meta" style="margin: 0;">
             {p3Count} PDFs (PB-3A to PB-3D, PP-3, RP-3) · Concept DOI {PILLAR3_ZENODO_DOI}
@@ -261,10 +255,7 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
 
       <div class="pillar-context-note">
         <strong>Software Archive DOI:</strong> The underlying open-source Python microsimulation codebase is permanently archived on Zenodo under Software Concept DOI{' '}
-        <a href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer">{ZENODO_SOFTWARE_DOI} &#8599;</a>{' '}
-        <a href={ZENODO_SOFTWARE_URL} target="_blank" rel="noopener noreferrer" style="display: inline-block; vertical-align: middle; margin-left: 0.35rem;">
-          <img src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} height="20" style="display: inline;" />
-        </a>
+        <DoiBadge doi={ZENODO_SOFTWARE_DOI} href={ZENODO_SOFTWARE_URL} accent="navy" />
       </div>
     </div>
   </section>

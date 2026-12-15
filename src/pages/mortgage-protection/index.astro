@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MortgageEvidenceGallery from '../../components/MortgageEvidenceGallery.astro';
 import CitationBox from '../../components/CitationBox.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
 import {
   HARVARD_PILLAR3_CITATION,
   HARVARD_SOFTWARE_CITATION,
@@ -10,10 +11,8 @@ import {
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
   PILLAR3_RELEASE_VERSION,
-  PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
-  ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   getDocumentById,
@@ -83,15 +82,12 @@ const rp3 = getDocumentById('RP-3');
         >
           Copy Harvard Citation
         </button>
-        <a
-          class="doi-badge-link"
+        <DoiBadge
+          doi={PILLAR3_ZENODO_DOI}
           href={PILLAR3_ZENODO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Pillar 3 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
-        >
-          <img class="doi-badge-img" src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} />
-        </a>
+          accent="plum"
+          label={`Pillar 3 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+        />
         <span id="mp-hero-copy-status" class="copy-feedback" role="status" aria-live="polite"></span>
       </div>
 
@@ -372,12 +368,10 @@ const rp3 = getDocumentById('RP-3');
         primaryCitation={HARVARD_PILLAR3_CITATION}
         primaryDoi={PILLAR3_ZENODO_DOI}
         primaryDoiUrl={PILLAR3_ZENODO_URL}
-        primaryBadgeUrl={PILLAR3_ZENODO_BADGE_URL}
         softwareLabel="Reproducible Model & Code Archive — Technical Software Citation"
         softwareCitation={HARVARD_SOFTWARE_CITATION}
         softwareDoi={ZENODO_SOFTWARE_DOI}
         softwareDoiUrl={ZENODO_SOFTWARE_URL}
-        softwareBadgeUrl={ZENODO_SOFTWARE_BADGE_URL}
       />
     </div>
   </section>

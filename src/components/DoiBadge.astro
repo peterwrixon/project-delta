@@ -1,0 +1,24 @@
+---
+interface Props {
+  doi: string;
+  href: string;
+  accent?: 'navy' | 'teal' | 'plum' | 'dark';
+  label?: string;
+}
+
+const { doi, href, accent = 'navy', label } = Astro.props;
+const ariaLabel = label || `Zenodo DOI ${doi} (opens in new tab)`;
+---
+
+<a
+  class={`doi-pill doi-pill-${accent}`}
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={ariaLabel}
+>
+  <span class="doi-pill-key">DOI</span>
+  <span class="doi-pill-val">
+    {doi} <span class="doi-pill-arrow" aria-hidden="true">&#8599;</span>
+  </span>
+</a>

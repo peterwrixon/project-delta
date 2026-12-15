@@ -1,4 +1,6 @@
 ---
+import DoiBadge from './DoiBadge.astro';
+
 interface Props {
   id?: string;
   heading?: string;
@@ -7,12 +9,12 @@ interface Props {
   primaryCitation: string;
   primaryDoi: string;
   primaryDoiUrl: string;
-  primaryBadgeUrl: string;
+  primaryBadgeUrl?: string;
   softwareLabel?: string;
   softwareCitation: string;
   softwareDoi: string;
   softwareDoiUrl: string;
-  softwareBadgeUrl: string;
+  softwareBadgeUrl?: string;
 }
 
 const {
@@ -23,12 +25,10 @@ const {
   primaryCitation,
   primaryDoi,
   primaryDoiUrl,
-  primaryBadgeUrl,
   softwareLabel = 'Reproducible Model & Code Archive — Technical Software Citation',
   softwareCitation,
   softwareDoi,
   softwareDoiUrl,
-  softwareBadgeUrl,
 } = Astro.props;
 
 const boxId = `cite-box-${id}`;
@@ -37,15 +37,12 @@ const boxId = `cite-box-${id}`;
 <div id={id} class={`citation-box citation-box-${accent}`} aria-labelledby={`${boxId}-heading`}>
   <div class="citation-header">
     <h3 id={`${boxId}-heading`} class="citation-heading">{heading}</h3>
-    <a
-      class="doi-badge-link"
+    <DoiBadge
+      doi={primaryDoi}
       href={primaryDoiUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Zenodo Publication Concept DOI ${primaryDoi}`}
-    >
-      <img class="doi-badge-img" src={primaryBadgeUrl} alt={`DOI ${primaryDoi}`} loading="lazy" />
-    </a>
+      accent={accent}
+      label={`Zenodo Publication Concept DOI ${primaryDoi}`}
+    />
   </div>
 
   <p class="citation-block-label">{primaryLabel}</p>
@@ -78,15 +75,12 @@ const boxId = `cite-box-${id}`;
       <p class="software-doi-desc">{softwareCitation}</p>
     </div>
     <div class="software-doi-actions">
-      <a
-        class="doi-badge-link"
+      <DoiBadge
+        doi={softwareDoi}
         href={softwareDoiUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Zenodo Software Concept DOI ${softwareDoi}`}
-      >
-        <img class="doi-badge-img" src={softwareBadgeUrl} alt={`DOI ${softwareDoi}`} loading="lazy" />
-      </a>
+        accent="navy"
+        label={`Zenodo Software Concept DOI ${softwareDoi}`}
+      />
       <button
         type="button"
         class="btn btn-secondary btn-small js-copy-citation"

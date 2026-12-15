@@ -1858,9 +1858,82 @@ select:focus-visible,
   text-decoration: none;
 }
 
-.doi-badge-img {
-  height: 22px;
-  width: auto;
+.doi-pill {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 4px;
+  overflow: hidden;
+  text-decoration: none;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.doi-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+  filter: brightness(0.95);
+  text-decoration: none;
+}
+
+.doi-pill:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.doi-pill-key {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.5rem;
+  background: #334155;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.doi-pill-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.6rem;
+  background: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.doi-pill-teal .doi-pill-val {
+  background: var(--color-teal-deep);
+}
+
+.doi-pill-plum .doi-pill-val {
+  background: var(--color-plum);
+}
+
+.doi-pill-dark {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}
+
+.doi-pill-dark .doi-pill-key {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.doi-pill-dark .doi-pill-val {
+  background: rgba(11, 45, 75, 0.72);
+  color: #FFFFFF;
+}
+
+.doi-pill-arrow {
+  font-size: 0.72rem;
+  opacity: 0.9;
 }
 
 .citation-block-label {

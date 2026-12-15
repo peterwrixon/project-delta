@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import DoiBadge from '../components/DoiBadge.astro';
 import {
   AUTHOR_BIO,
   CONTACT_EMAIL,
@@ -8,13 +9,10 @@ import {
   MODEL_REPO_URL,
   MODEL_VERSION,
   PILLAR3_MODEL_VERSION,
-  PILLAR3_ZENODO_BADGE_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
   UC_REPO_URL,
-  ZENODO_BADGE_URL,
   ZENODO_DOI,
-  ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   ZENODO_URL,
@@ -145,36 +143,33 @@ const navItems = [
             <p class="footer-heading">Project DELTA</p>
             <p class="author-bio">{AUTHOR_BIO}</p>
             <div class="footer-badges" aria-label="Published Zenodo DOI archives">
-              <a
-                class="footer-badge-link"
-                href={ZENODO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Pillar 2 Higher Education Zenodo DOI ${ZENODO_DOI}`}
-              >
+              <div class="footer-badge-link">
                 <span class="footer-badge-caption">Pillar 2 (HE)</span>
-                <img src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} loading="lazy" height="20" />
-              </a>
-              <a
-                class="footer-badge-link"
-                href={PILLAR3_ZENODO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Pillar 3 Mortgage Protection Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
-              >
+                <DoiBadge
+                  doi={ZENODO_DOI}
+                  href={ZENODO_URL}
+                  accent="dark"
+                  label={`Pillar 2 Higher Education Zenodo DOI ${ZENODO_DOI}`}
+                />
+              </div>
+              <div class="footer-badge-link">
                 <span class="footer-badge-caption">Pillar 3 (Mortgage)</span>
-                <img src={PILLAR3_ZENODO_BADGE_URL} alt={`DOI ${PILLAR3_ZENODO_DOI}`} loading="lazy" height="20" />
-              </a>
-              <a
-                class="footer-badge-link"
-                href={ZENODO_SOFTWARE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Software Archive Zenodo DOI ${ZENODO_SOFTWARE_DOI}`}
-              >
+                <DoiBadge
+                  doi={PILLAR3_ZENODO_DOI}
+                  href={PILLAR3_ZENODO_URL}
+                  accent="dark"
+                  label={`Pillar 3 Mortgage Protection Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+                />
+              </div>
+              <div class="footer-badge-link">
                 <span class="footer-badge-caption">Model Code</span>
-                <img src={ZENODO_SOFTWARE_BADGE_URL} alt={`DOI ${ZENODO_SOFTWARE_DOI}`} loading="lazy" height="20" />
-              </a>
+                <DoiBadge
+                  doi={ZENODO_SOFTWARE_DOI}
+                  href={ZENODO_SOFTWARE_URL}
+                  accent="dark"
+                  label={`Software Archive Zenodo DOI ${ZENODO_SOFTWARE_DOI}`}
+                />
+              </div>
             </div>
           </div>
 

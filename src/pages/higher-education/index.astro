@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EvidenceGallery from '../../components/EvidenceGallery.astro';
 import CitationBox from '../../components/CitationBox.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
 import {
   ASSURANCE_SUMMARY,
   HARVARD_PUBLICATION_CITATION,
@@ -12,9 +13,7 @@ import {
   OFS_DEADLINE_LABEL,
   PORTFOLIO_B_TABLES_URL,
   RELEASE_VERSION,
-  ZENODO_BADGE_URL,
   ZENODO_DOI,
-  ZENODO_SOFTWARE_BADGE_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   ZENODO_URL,
@@ -83,15 +82,12 @@ const mn2 = getDocumentById('MN-2');
         <a class="btn btn-secondary" href="#policy-briefs">
           Browse All 11 Pillar 2 Documents &#8595;
         </a>
-        <a
-          class="doi-badge-link"
+        <DoiBadge
+          doi={ZENODO_DOI}
           href={ZENODO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Zenodo Publication Concept DOI ${ZENODO_DOI}`}
-        >
-          <img class="doi-badge-img" src={ZENODO_BADGE_URL} alt={`DOI ${ZENODO_DOI}`} />
-        </a>
+          accent="teal"
+          label={`Zenodo Publication Concept DOI ${ZENODO_DOI}`}
+        />
       </div>
 
       <!-- 4 KEY-NUMBER METRIC CARDS -->
@@ -432,12 +428,10 @@ const mn2 = getDocumentById('MN-2');
         primaryCitation={HARVARD_PUBLICATION_CITATION}
         primaryDoi={ZENODO_DOI}
         primaryDoiUrl={ZENODO_URL}
-        primaryBadgeUrl={ZENODO_BADGE_URL}
         softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
         softwareCitation={HARVARD_SOFTWARE_CITATION}
         softwareDoi={ZENODO_SOFTWARE_DOI}
         softwareDoiUrl={ZENODO_SOFTWARE_URL}
-        softwareBadgeUrl={ZENODO_SOFTWARE_BADGE_URL}
       />
     </div>
   </section>
