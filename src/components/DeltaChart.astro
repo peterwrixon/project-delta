@@ -146,6 +146,12 @@ const pp3Stages =
     </div>
   )}
 
+  {meta.panelLayout === 'image' && (
+    <div class="chart-frame" style="margin-bottom: 0.75rem;">
+      <img class="chart-image" src={pngHref} alt={displayAlt} loading="lazy" />
+    </div>
+  )}
+
   {meta.panelLayout === 'single' && (
     <div class={`chart-canvas-wrap chart-canvas-${meta.heightClass}`}>
       <canvas role="img" aria-label={displayAlt}></canvas>
@@ -169,9 +175,11 @@ const pp3Stages =
     </div>
   )}
 
-  <noscript>
-    <img class="chart-image" src={pngHref} alt={displayAlt} loading="lazy" />
-  </noscript>
+  {meta.panelLayout !== 'image' && (
+    <noscript>
+      <img class="chart-image" src={pngHref} alt={displayAlt} loading="lazy" />
+    </noscript>
+  )}
 
   <figcaption class="dc-caption">{displayCaption}</figcaption>
 
@@ -180,7 +188,7 @@ const pp3Stages =
       Source: Project DELTA Model v{meta.engineVersion} ({meta.sourceTables.join(', ')})
     </span>
     <a class="dc-png-link" href={pngHref} target="_blank" rel="noopener noreferrer">
-      Download High-Res PNG (300 DPI) &#8599;
+      Download High-Res PNG ({meta.dpiLabel || '300 DPI'}) &#8599;
     </a>
   </div>
 
@@ -210,12 +218,14 @@ const pp3Stages =
     </details>
   )}
 
-  <script
-    is:inline
-    type="application/json"
-    class="delta-chart-payload"
-    set:html={JSON.stringify(meta.spec)}
-  ></script>
+  {meta.panelLayout !== 'image' && (
+    <script
+      is:inline
+      type="application/json"
+      class="delta-chart-payload"
+      set:html={JSON.stringify(meta.spec)}
+    ></script>
+  )}
 </figure>
 
 <script>

@@ -21,8 +21,11 @@ import {
 const pageTitle =
   'Project DELTA — Independent, Open-Source UK Public Policy Research & Fiscal Models';
 const pageDescription =
-  `Independent, open-source UK public policy models audited to HM Treasury Green Book, Aqua Book, and ONS standards — covering Higher Education & Student Finance (Pillar 2, Model ${MODEL_VERSION}) and Preventative Two-Tier Mortgage Protection (Pillar 3, Model ${PILLAR3_MODEL_VERSION}).`;
+  `Independent, open-source UK public policy models audited to HM Treasury Green Book, Aqua Book, and ONS standards — covering all four live Pillars: Universal Credit Reform (Pillar 1), Higher Education (Pillar 2), Mortgage Protection (Pillar 3), and Unified Fiscal Envelope (Pillar 4, Model ${MODEL_VERSION}).`;
 
+const ex11 = getDocumentById('EX-1-1');
+const pp1 = getDocumentById('PP-1');
+const rp1 = getDocumentById('RP-1');
 const pb2a = getDocumentById('PB-2A');
 const pb2b = getDocumentById('PB-2B');
 const pb2c = getDocumentById('PB-2C');
@@ -32,6 +35,10 @@ const pb3a = getDocumentById('PB-3A');
 const pb3b = getDocumentById('PB-3B');
 const pb3c = getDocumentById('PB-3C');
 const pb3d = getDocumentById('PB-3D');
+const ex41 = getDocumentById('EX-4-1');
+const pb4a = getDocumentById('PB-4A');
+const pb4b = getDocumentById('PB-4B');
+const rp4 = getDocumentById('RP-4');
 
 const audienceTabs = [
   { id: 'parliament', label: 'MPs, Peers & Local Councils' },
@@ -64,8 +71,8 @@ const audienceTabs = [
 
       <div class="trust-ribbon" role="list" aria-label="Programme verification benchmarks">
         <div class="trust-stat" role="listitem">
-          <div class="trust-stat-value">2 Suites</div>
-          <div class="trust-stat-label">Published Flagship Policy Arms</div>
+          <div class="trust-stat-value">4 Pillars</div>
+          <div class="trust-stat-label">Complete Programme Published</div>
         </div>
         <div class="trust-stat" role="listitem">
           <div class="trust-stat-value">{DOCUMENTS_INDEX.totalDocuments} PDFs</div>
@@ -87,22 +94,64 @@ const audienceTabs = [
     </div>
   </section>
 
-  <!-- BAND 2: SIDE-BY-SIDE FLAGSHIP POLICY ARMS -->
-  <section class="section section-tinted" aria-labelledby="arms-heading">
+  <!-- BAND 2: 4-PILLAR FLAGSHIP POLICY GRID -->
+  <section id="policy-pillars" class="section section-tinted" aria-labelledby="arms-heading">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker section-kicker-navy">Published Flagship Research Arms</span>
-        <h2 id="arms-heading" class="section-title">Two Reconciled Policy Suites, One Accounting Spine</h2>
+        <span class="section-kicker section-kicker-navy">All Four Programme Pillars Published</span>
+        <h2 id="arms-heading" class="section-title">Four Reconciled Policy Pillars, One Accounting Spine</h2>
         <p class="section-lead">
-          Both published suites run inside one unified open-source Python microsimulation engine anchored to HM Treasury PES (2025) 09, Consolidated Budgeting Guidance 2026–27, and ONS ESA 2010 standards.
+          All four pillars run inside one unified open-source Python microsimulation engine anchored to HM Treasury PES (2025) 09, Consolidated Budgeting Guidance 2026–27, and ONS ESA 2010 standards—with zero double-counting and £0.0bn unverified savings in Ledger 1.
         </p>
       </div>
 
       <div class="arms-grid">
-        <!-- ARM 1: PILLAR 2 — HIGHER EDUCATION -->
+        <!-- PILLAR 1 — UNIVERSAL CREDIT REFORM -->
+        <article class="arm-card arm-card-navy" aria-labelledby="arm-uc-title">
+          <div class="arm-card-top">
+            <span class="arm-pill arm-pill-navy">Pillar 1 · Model {MODEL_VERSION} · 7 PDFs</span>
+            <DoiBadge
+              doi={PILLAR3_ZENODO_DOI}
+              href={PILLAR3_ZENODO_URL}
+              accent="navy"
+              label={`Pillar 1 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+            />
+          </div>
+
+          <h3 id="arm-uc-title" class="arm-title">Universal Credit &amp; Subsistence Floor</h3>
+          <p class="arm-summary">
+            An Essential Living Standards floor reconciling DWP’s £87.65bn GB UC budget with £0.00 residual—delivering Eatwell nutrition, 19°C EPC-matched warmth, T+48h entry, 0% debt freeze, and voluntary Library Hubs while keeping £18.65bn of specialist protections 100% untouched.
+          </p>
+
+          <div class="arm-kpi-grid" role="list" aria-label="Pillar 1 headline figures">
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">£87.65bn→£0</div>
+              <div class="arm-kpi-label">Zero-Residual DWP Audit</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">+£23.1bn/yr</div>
+              <div class="arm-kpi-label">Net Day-to-Day Floor</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">T+48h &amp; 0%</div>
+              <div class="arm-kpi-label">Entry &amp; Debt Freeze</div>
+            </div>
+          </div>
+
+          <div class="arm-actions">
+            <a class="btn btn-primary" href={withBase('/universal-credit/')}>
+              Explore Pillar 1 Suite &#8594;
+            </a>
+            <a class="btn btn-secondary" href={withBase(ex11.webPath)}>
+              Start Here: EX-1-1 &#8594;
+            </a>
+          </div>
+        </article>
+
+        <!-- PILLAR 2 — HIGHER EDUCATION -->
         <article class="arm-card arm-card-teal" aria-labelledby="arm-he-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-teal">Pillar 2 · Model {MODEL_VERSION} · Release v2.1</span>
+            <span class="arm-pill arm-pill-teal">Pillar 2 · Model {MODEL_VERSION} · 11 PDFs</span>
             <DoiBadge
               doi={ZENODO_DOI}
               href={ZENODO_URL}
@@ -133,18 +182,18 @@ const audienceTabs = [
 
           <div class="arm-actions">
             <a class="btn btn-teal" href={withBase('/higher-education/')}>
-              Explore Higher Education Suite &#8594;
+              Explore Pillar 2 Suite &#8594;
             </a>
             <a class="btn btn-secondary" href={withBase(pb2d.webPath)}>
-              Read Public Overview PB-2D &#8594;
+              Read Overview PB-2D &#8594;
             </a>
           </div>
         </article>
 
-        <!-- ARM 2: PILLAR 3 — MORTGAGE PROTECTION -->
+        <!-- PILLAR 3 — MORTGAGE PROTECTION -->
         <article class="arm-card arm-card-plum" aria-labelledby="arm-mp-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-plum">Pillar 3 · Model {PILLAR3_MODEL_VERSION} · Release v3.0</span>
+            <span class="arm-pill arm-pill-plum">Pillar 3 · Model {PILLAR3_MODEL_VERSION} · 6 PDFs</span>
             <DoiBadge
               doi={PILLAR3_ZENODO_DOI}
               href={PILLAR3_ZENODO_URL}
@@ -175,7 +224,7 @@ const audienceTabs = [
 
           <div class="arm-actions">
             <a class="btn btn-plum" href={withBase('/mortgage-protection/')}>
-              Explore Mortgage Protection Suite &#8594;
+              Explore Pillar 3 Suite &#8594;
             </a>
             <a
               class="btn btn-secondary-plum"
@@ -185,45 +234,87 @@ const audienceTabs = [
             </a>
           </div>
         </article>
+
+        <!-- PILLAR 4 — UNIFIED FISCAL ENVELOPE -->
+        <article class="arm-card arm-card-navy" aria-labelledby="arm-p4-title">
+          <div class="arm-card-top">
+            <span class="arm-pill arm-pill-navy">Pillar 4 · Model {MODEL_VERSION} · 4 PDFs</span>
+            <DoiBadge
+              doi={PILLAR3_ZENODO_DOI}
+              href={PILLAR3_ZENODO_URL}
+              accent="navy"
+              label={`Pillar 4 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+            />
+          </div>
+
+          <h3 id="arm-p4-title" class="arm-title">Unified Fiscal Envelope &amp; Tax Portfolios</h3>
+          <p class="arm-summary">
+            Who pays and how the books balance over 50 years: modular standalone Higher Education (&gt;98% untouched) or full 3-pillar Portfolio A+ (£30.7bn) and Portfolio B (£29.6bn)—clearing the Year 5 Stability Rule after 19.86% UK Barnett while ending Track B bridging at Year 4.
+          </p>
+
+          <div class="arm-kpi-grid" role="list" aria-label="Pillar 4 headline figures">
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">−£2.1bn</div>
+              <div class="arm-kpi-label">Port. A+ Yr 5 Surplus</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">80%–84%</div>
+              <div class="arm-kpi-label">Pay £0 Extra Direct Tax</div>
+            </div>
+            <div class="arm-kpi" role="listitem">
+              <div class="arm-kpi-value">£0.0bn</div>
+              <div class="arm-kpi-label">Bridge From Yr 4</div>
+            </div>
+          </div>
+
+          <div class="arm-actions">
+            <a class="btn btn-primary" href={withBase('/fiscal-envelope/')}>
+              Explore Pillar 4 Suite &#8594;
+            </a>
+            <a class="btn btn-secondary" href={withBase(ex41.webPath)}>
+              Start Here: EX-4-1 &#8594;
+            </a>
+          </div>
+        </article>
       </div>
 
-      <!-- COMPACT 4-PILLAR PROGRAMME ROADMAP STRIP -->
+      <!-- COMPACT 4-PILLAR PROGRAMME ARCHITECTURE STRIP -->
       <div class="roadmap-strip" aria-labelledby="roadmap-heading">
         <div class="roadmap-header">
-          <h3 id="roadmap-heading" class="roadmap-title">Four-Pillar Programme Architecture</h3>
+          <h3 id="roadmap-heading" class="roadmap-title">Four-Pillar Programme Architecture — All Live</h3>
           <p class="roadmap-note">
             Every pillar enforces strict zero double-counting of tax revenues, Barnett consequentials, and prevention savings across the consolidated UK budget.
           </p>
         </div>
         <div class="roadmap-pillars">
-          <div class="roadmap-item">
+          <a class="roadmap-item roadmap-item-published-navy roadmap-link" href={withBase('/universal-credit/')}>
             <div class="roadmap-item-top">
               <span class="roadmap-code">Pillar 1</span>
-              <span class="roadmap-status status-queued">In Pipeline</span>
+              <span class="roadmap-status status-live-navy">Published · {MODEL_VERSION}</span>
             </div>
-            <div class="roadmap-name">Universal Credit &amp; Subsistence Floor (RP-1 / PP-1)</div>
-          </div>
-          <div class="roadmap-item roadmap-item-published-teal">
+            <div class="roadmap-name">Universal Credit &amp; Subsistence Floor (RP-1 / PP-1 / EX-1)</div>
+          </a>
+          <a class="roadmap-item roadmap-item-published-teal roadmap-link" href={withBase('/higher-education/')}>
             <div class="roadmap-item-top">
               <span class="roadmap-code">Pillar 2</span>
               <span class="roadmap-status status-live-teal">Published · {MODEL_VERSION}</span>
             </div>
-            <div class="roadmap-name">Higher Education &amp; Student Finance (RP-2 / PP-2)</div>
-          </div>
-          <div class="roadmap-item roadmap-item-published-plum">
+            <div class="roadmap-name">Higher Education &amp; Student Finance (RP-2 / PP-2 / PB-2)</div>
+          </a>
+          <a class="roadmap-item roadmap-item-published-plum roadmap-link" href={withBase('/mortgage-protection/')}>
             <div class="roadmap-item-top">
               <span class="roadmap-code">Pillar 3</span>
               <span class="roadmap-status status-live-plum">Published · {PILLAR3_MODEL_VERSION}</span>
             </div>
-            <div class="roadmap-name">Preventative Mortgage Protection (RP-3 / PP-3)</div>
-          </div>
-          <div class="roadmap-item">
+            <div class="roadmap-name">Preventative Mortgage Protection (RP-3 / PP-3 / PB-3)</div>
+          </a>
+          <a class="roadmap-item roadmap-item-published-navy roadmap-link" href={withBase('/fiscal-envelope/')}>
             <div class="roadmap-item-top">
               <span class="roadmap-code">Pillar 4</span>
-              <span class="roadmap-status status-queued">In Pipeline</span>
+              <span class="roadmap-status status-live-navy">Published · {MODEL_VERSION}</span>
             </div>
-            <div class="roadmap-name">Consolidated UK Fiscal Envelope (RP-4 / PP-4)</div>
-          </div>
+            <div class="roadmap-name">Unified Fiscal Envelope &amp; Tax Portfolios (RP-4 / PB-4 / EX-4)</div>
+          </a>
         </div>
       </div>
     </div>
@@ -259,7 +350,23 @@ const audienceTabs = [
 
       <!-- TAB 1: MPs, Peers & Local Councils -->
       <div id="router-panel-parliament" class="router-panel" role="tabpanel" aria-labelledby="router-tab-parliament">
-        <div class="router-cards">
+        <div class="router-cards router-cards-3">
+          <article class="router-doc-card">
+            <div class="router-doc-meta">
+              <span>PB-4A &amp; PP-1 · Pillars 1 &amp; 4</span>
+              <span>{pb4a.pageCount} pp. &amp; {pp1.pageCount} pp.</span>
+            </div>
+            <h3 class="router-doc-title">Political Economy (PB-4A) &amp; UC Floor (PP-1)</h3>
+            <p class="router-doc-hook">
+              Who pays across modular UK funding routes, plus how the Essential Living Standards floor ends the 5-week wait and restores £53/mo deductions to 3.3m families.
+            </p>
+            <div class="router-doc-actions">
+              <a href={withBase(pb4a.webPath)}>Read PB-4A &#8594;</a>
+              <a href={withBase(pp1.webPath)}>Read PP-1 &#8594;</a>
+              <a href={withBase(pb4a.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-4A PDF &#8599;</a>
+            </div>
+          </article>
+
           <article class="router-doc-card router-doc-teal">
             <div class="router-doc-meta">
               <span>PB-2A · Higher Education</span>
@@ -267,13 +374,11 @@ const audienceTabs = [
             </div>
             <h3 class="router-doc-title">Parliamentary &amp; Constituency Briefing (PB-2A)</h3>
             <p class="router-doc-hook">
-              Constituency impact personas, £4,500/year relief for £55,000-income parents, why over 98% of households pay £0 extra direct tax under standalone funding, and £1.0bn UK Barnett consequentials.
+              Constituency impact personas, £4,500/year relief for £55,000-income parents, why over 98% of households pay £0 extra direct tax standalone, and £1.0bn UK Barnett consequentials.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb2a.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb2a.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
+              <a href={withBase(pb2a.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
               <a href={withBase('/higher-education/')}>Pillar 2 Hub &#8594;</a>
             </div>
           </article>
@@ -283,15 +388,13 @@ const audienceTabs = [
               <span>PB-3A · Mortgage Protection</span>
               <span>{pb3a.pageCount} pages · {pb3a.pdfSizeLabel}</span>
             </div>
-            <h3 class="router-doc-title">Parliamentary, Constituency &amp; Local Government Briefing (PB-3A)</h3>
+            <h3 class="router-doc-title">Parliamentary &amp; Local Government Briefing (PB-3A)</h3>
             <p class="router-doc-hook">
-              How a £776-per-family repayable bridge prevents £39,000 two-year council homelessness placements, rescues 36,200 to 47,600 pre-enactment arrears families, and stacks to 30 months of home stability.
+              How a £776-per-family repayable bridge prevents £39,000 two-year council homelessness placements, rescues 36,200–47,600 arrears families, and stacks to 30 months of home stability.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb3a.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb3a.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
+              <a href={withBase(pb3a.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
               <a href={withBase('/mortgage-protection/')}>Pillar 3 Hub &#8594;</a>
             </div>
           </article>
@@ -301,6 +404,22 @@ const audienceTabs = [
       <!-- TAB 2: HM Treasury, OBR & Economists -->
       <div id="router-panel-treasury" class="router-panel" role="tabpanel" aria-labelledby="router-tab-treasury" hidden>
         <div class="router-cards router-cards-3">
+          <article class="router-doc-card">
+            <div class="router-doc-meta">
+              <span>PB-4B &amp; RP-4 · Pillar 4 Capstone</span>
+              <span>{pb4b.pageCount} pp. &amp; {rp4.pageCount} pp.</span>
+            </div>
+            <h3 class="router-doc-title">HMT, OBR, HMRC &amp; DMO Technical Brief (PB-4B / RP-4)</h3>
+            <p class="router-doc-hook">
+              50-year consolidated PSNB/PSCBD/PSNFL trajectories for Portfolios A+ (−£2.1bn Yr 5) and B (−£0.9bn), yield stress tests, HHI concentration, and Track B bridging stopping at Year 4.
+            </p>
+            <div class="router-doc-actions">
+              <a href={withBase(pb4b.webPath)}>Read PB-4B &#8594;</a>
+              <a href={withBase(rp4.webPath)}>Read RP-4 &#8594;</a>
+              <a href={withBase(pb4b.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-4B PDF &#8599;</a>
+            </div>
+          </article>
+
           <article class="router-doc-card router-doc-teal">
             <div class="router-doc-meta">
               <span>PB-2C &amp; MN-2 · Higher Education</span>
@@ -313,9 +432,7 @@ const audienceTabs = [
             <div class="router-doc-actions">
               <a href={withBase(pb2c.webPath)}>Read PB-2C &#8594;</a>
               <a href={withBase(mn2.webPath)}>Read MN-2 &#8594;</a>
-              <a href={withBase(pb2c.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PB-2C PDF &#8599;
-              </a>
+              <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">Tables &#8599;</a>
             </div>
           </article>
 
@@ -324,34 +441,14 @@ const audienceTabs = [
               <span>PB-3C · Mortgage Protection</span>
               <span>{pb3c.pageCount} pages · {pb3c.pdfSizeLabel}</span>
             </div>
-            <h3 class="router-doc-title">Fiscal Rules, Public Accounting &amp; Green Book Delivery (PB-3C)</h3>
+            <h3 class="router-doc-title">Fiscal Rules &amp; Green Book Delivery (PB-3C)</h3>
             <p class="router-doc-hook">
               94.43% FReM PV recovery, Green Book +100% Managed OBC IT/admin buffers (£90.7m/yr all-in), Joint Recession stress test (£139.5m/yr), and £0.0m Ledger 1 prevention credits.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb3c.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb3c.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
-            </div>
-          </article>
-
-          <article class="router-doc-card">
-            <div class="router-doc-meta">
-              <span>Reference Tables</span>
-              <span>Model {MODEL_VERSION} &amp; {PILLAR3_MODEL_VERSION}</span>
-            </div>
-            <h3 class="router-doc-title">Reconciled Fiscal Tables on GitHub</h3>
-            <p class="router-doc-hook">
-              Inspect every unrounded cohort, decile, sensitivity, and 50-year fiscal table generated deterministically from the 62/62 verified Python microsimulation engine.
-            </p>
-            <div class="router-doc-actions">
-              <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                Pillar 2 Tables ({MODEL_VERSION}) &#8599;
-              </a>
-              <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                Pillar 3 Tables ({PILLAR3_MODEL_VERSION}) &#8599;
-              </a>
+              <a href={withBase(pb3c.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">Tables &#8599;</a>
             </div>
           </article>
         </div>
@@ -359,21 +456,35 @@ const audienceTabs = [
 
       <!-- TAB 3: Lenders, Universities & Regulators -->
       <div id="router-panel-regulators" class="router-panel" role="tabpanel" aria-labelledby="router-tab-regulators" hidden>
-        <div class="router-cards">
+        <div class="router-cards router-cards-3">
+          <article class="router-doc-card">
+            <div class="router-doc-meta">
+              <span>RP-1 · DWP, Local Councils &amp; Delivery</span>
+              <span>{rp1.pageCount} pages · {rp1.pdfSizeLabel}</span>
+            </div>
+            <h3 class="router-doc-title">Universal Credit Research Paper (RP-1)</h3>
+            <p class="router-doc-hook">
+              Zero-residual £87.65bn DWP perimeter audit, Delivery Neutrality rules, 19°C EPC landlord retrofit loop, T+48h operational rails, and 186 numbered paragraph anchors.
+            </p>
+            <div class="router-doc-actions">
+              <a href={withBase(rp1.webPath)}>Read Online &#8594;</a>
+              <a href={withBase(rp1.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
+              <a href={withBase('/universal-credit/')}>Pillar 1 Hub &#8594;</a>
+            </div>
+          </article>
+
           <article class="router-doc-card router-doc-teal">
             <div class="router-doc-meta">
               <span>PB-2B · Universities &amp; OfS 2026.63</span>
               <span>{pb2b.pageCount} pages · {pb2b.pdfSizeLabel}</span>
             </div>
-            <h3 class="router-doc-title">Sector Solvency, Student Protection &amp; OfS 2026.63 (PB-2B)</h3>
+            <h3 class="router-doc-title">Sector Solvency &amp; OfS 2026.63 (PB-2B)</h3>
             <p class="router-doc-hook">
               Choice B 14-subject Net TRAC funding (£0 domestic teaching deficit), Five Anti-Inflation Regulatory Guardrails, January 2027 LLE modular pricing, and statutory student credit portability.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb2b.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb2b.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
+              <a href={withBase(pb2b.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
               <a href={withBase('/higher-education/')}>Pillar 2 Hub &#8594;</a>
             </div>
           </article>
@@ -383,15 +494,13 @@ const audienceTabs = [
               <span>PB-3B · PRA Basel 3.1, FCA &amp; Lenders</span>
               <span>{pb3b.pageCount} pages · {pb3b.pdfSizeLabel}</span>
             </div>
-            <h3 class="router-doc-title">Prudential Lending &amp; Regulatory Clearance Briefing (PB-3B)</h3>
+            <h3 class="router-doc-title">Prudential Lending Clearance Briefing (PB-3B)</h3>
             <p class="router-doc-hook">
               Zero statutory super-priority preserving Basel 3.1 risk weights, zero IFRS 9 Stage 2 cliff, RAO Art. 53A safe harbour, £0 UK-wide remortgage postponement, and 36-month SPV-isolated clawback.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb3b.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb3b.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
+              <a href={withBase(pb3b.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
               <a href={withBase('/mortgage-protection/')}>Pillar 3 Hub &#8594;</a>
             </div>
           </article>
@@ -401,38 +510,33 @@ const audienceTabs = [
       <!-- TAB 4: Homeowners, Students & Public -->
       <div id="router-panel-public" class="router-panel" role="tabpanel" aria-labelledby="router-tab-public" hidden>
         <div class="router-cards router-cards-3">
-          <article class="router-doc-card router-doc-teal">
+          <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>PB-2D · Public Student &amp; Family Brief</span>
-              <span>{pb2d.pageCount} pages · {pb2d.pdfSizeLabel}</span>
+              <span>EX-1-1 &amp; EX-4-1 · Visual Explainers</span>
+              <span>3 pages each · Plain English</span>
             </div>
-            <h3 class="router-doc-title">Public, Student &amp; Family Overview (PB-2D)</h3>
+            <h3 class="router-doc-title">Physical Floor (EX-1-1) &amp; Who Pays (EX-4-1)</h3>
             <p class="router-doc-hook">
-              Plain-English guide to £127.50/week non-profit public student housing, universal maintenance grants ending parental means-testing, and 2.45% PES interest cutting typical graduate debt by £6,300.
+              See how Universal Credit essentials work without flat-cash waste—and read our candid, kitchen-table breakdown of who pays and how the books balance over 50 years.
             </p>
             <div class="router-doc-actions">
-              <a href={withBase(pb2d.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb2d.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
-              <a href={withBase('/higher-education/#policy-briefs')}>4 Explainers &#8594;</a>
+              <a href={withBase(ex11.webPath)}>Read EX-1-1 &#8594;</a>
+              <a href={withBase(ex41.webPath)}>Read EX-4-1 &#8594;</a>
             </div>
           </article>
 
-          <article class="router-doc-card router-doc-plum">
+          <article class="router-doc-card router-doc-teal">
             <div class="router-doc-meta">
-              <span>PB-3D · Plain-English Homeowner Brief</span>
-              <span>{pb3d.pageCount} pages · {pb3d.pdfSizeLabel}</span>
+              <span>PB-2D &amp; PB-3D · Family &amp; Homeowner Briefs</span>
+              <span>4 pages each · Plain English</span>
             </div>
-            <h3 class="router-doc-title">A Better Mortgage Safety Net: Homeowner Brief (PB-3D)</h3>
+            <h3 class="router-doc-title">Student Finance (PB-2D) &amp; Mortgage Bridge (PB-3D)</h3>
             <p class="router-doc-hook">
-              Plain-English guide to the repay-as-you-earn mortgage bridge: 48-hour digital payments, protected £10,000 home equity floor, CPI interest cap, and zero trap when switching mortgage deals.
+              £127.50/wk non-profit public student housing and universal maintenance grants, paired with a 48-hour repay-as-you-earn mortgage bridge with a £10,000 protected home equity floor.
             </p>
             <div class="router-doc-actions">
-              <a href={withBase(pb3d.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(pb3d.pdfUrl)} target="_blank" rel="noopener noreferrer">
-                PDF &#8599;
-              </a>
+              <a href={withBase(pb2d.webPath)}>Read PB-2D &#8594;</a>
+              <a href={withBase(pb3d.webPath)}>Read PB-3D &#8594;</a>
             </div>
           </article>
 

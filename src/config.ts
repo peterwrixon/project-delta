@@ -66,6 +66,10 @@ export const HARVARD_SOFTWARE_CITATION = `Wrixon, P. (2026) Project DELTA Fiscal
 
 export const HARVARD_PILLAR3_CITATION = `Wrixon, P. (2026) Project DELTA Mortgage Protection Suite — Release Edition v3.0 (Model ${PILLAR3_MODEL_VERSION}). Zenodo. https://doi.org/${PILLAR3_ZENODO_DOI}`;
 
+export const HARVARD_PILLAR1_CITATION = `Wrixon, P. (2026) Project DELTA Pillar 1: Universal Credit Subsistence Floor — Research Paper, Policy Paper & Visual Explainers (Release Edition v2.1, Model ${MODEL_VERSION}). Zenodo. https://doi.org/${PILLAR3_ZENODO_DOI}`;
+
+export const HARVARD_PILLAR4_CITATION = `Wrixon, P. (2026) Project DELTA Pillar 4: Unified Fiscal Envelope & Tax Portfolios — Capstone Research Paper, Briefs & Explainer (Release Edition v2.1, Model ${MODEL_VERSION}). Zenodo. https://doi.org/${PILLAR3_ZENODO_DOI}`;
+
 export const INDEPENDENT_COMMISSION_NOTICE =
   'Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author\'s independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.';
 

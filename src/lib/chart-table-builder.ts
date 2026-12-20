@@ -1,5 +1,7 @@
+import pp1Spec from '../data/pp1_charts_spec.json';
 import pp2Spec from '../data/pp2_charts_spec.json';
 import pp3Spec from '../data/pp3_charts_spec.json';
+import p4Spec from '../data/p4_charts_spec.json';
 
 export interface DataTableModel {
   headers: string[];
@@ -8,24 +10,230 @@ export interface DataTableModel {
 
 export interface ResolvedChartMeta {
   chartId: string;
-  suite: 'pp2' | 'pp3';
+  suite: 'pp1' | 'pp2' | 'pp3' | 'p4' | 'static';
   figKey: string;
   title: string;
   type: string;
   sourceTables: string[];
   engineVersion: string;
   altText: string;
-  panelLayout: 'flow' | 'single' | 'dual';
+  panelLayout: 'flow' | 'single' | 'dual' | 'image';
   panelTitles: [string, string?];
   heightClass: 'tall' | 'std' | 'medium';
+  dpiLabel?: string;
   table: DataTableModel;
   spec: Record<string, any>;
 }
 
 const fmtGBP = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`;
 
+const STATIC_TITLES: Record<string, { title: string; tables: string[] }> = {
+  ex1_1_delivery_neutrality_flow: {
+    title: 'Delivery Neutrality Matrix: Matching Essential Physical Needs to Lowest-Cost Delivery',
+    tables: ['Table 1', 'Table 2'],
+  },
+  ex1_1_budget_waterfall: {
+    title: 'Zero-Residual DWP 2026–27 UC Budget Bridge and Net Marginal Costing',
+    tables: ['Table 1', 'Table 2'],
+  },
+  ex1_2_19c_landlord_loop: {
+    title: '19°C Warm Homes: Meter-Matched Energy Pipe and Fair Private-Landlord Retrofit Loop',
+    tables: ['Table 2', 'RP-1 §3.2'],
+  },
+  ex1_2_epc_heating_and_penalties: {
+    title: 'Tenure EPC Distribution, 19°C Heating Calibration and Landlord Penalty Schedule',
+    tables: ['Table 2', 'RP-1 §3.2'],
+  },
+  ex1_3_48hr_onboarding_and_fallback: {
+    title: 'T+48h Provisional Universal Credit Entry, Smooth Pay Alignment and Verification Fallback',
+    tables: ['RP-1 §4'],
+  },
+  ex1_3_debt_deduction_composition: {
+    title: 'In-Benefit Debt Deductions (£53/mo Average Across 3.3m Households) and 0% Freeze Relief',
+    tables: ['RP-1 §4'],
+  },
+  ex1_4_three_stage_appliance_portal: {
+    title: '48-Hour Right-to-Repair and Circular White-Goods Portal Architecture',
+    tables: ['RP-1 §3.6'],
+  },
+  ex1_4_appliance_economics_and_recovery: {
+    title: 'Circular Appliance Unit Economics, Recovery Rates and Poverty-Premium Elimination',
+    tables: ['RP-1 §3.6'],
+  },
+  ex1_5_ledger2_and_reclaimed_time: {
+    title: 'Quarantined Ledger 2 Prevention Envelope (£0.0bn Counted Upfront) and Reclaimed Time',
+    tables: ['Table 1', 'RP-1 §6'],
+  },
+  ex1_5_hub_waves_and_estate_taper: {
+    title: 'Voluntary Co-Located Library Employment Hub Rollout Waves and Capital Estate Taper',
+    tables: ['RP-1 §3.7'],
+  },
+};
+
+const PP1_META: Record<
+  string,
+  {
+    specKey: string;
+    title: string;
+    tables: string[];
+    panelLayout: 'single' | 'dual' | 'image';
+    panelTitles: [string, string?];
+    heightClass: 'tall' | 'std' | 'medium';
+  }
+> = {
+  figure_0: {
+    specKey: 'pp1_fig0_subsistence_architecture',
+    title: 'Pillar 1 Architecture: Zero-Residual £87.65bn UC Perimeter & Two-Ledger Firewall',
+    tables: ['Table 1', 'Table 2'],
+    panelLayout: 'image',
+    panelTitles: ['Pillar 1 Architecture'],
+    heightClass: 'std',
+  },
+  figure_1: {
+    specKey: 'pp1_fig1_perimeter_bridge',
+    title: 'Zero-Residual Reconciliation of DWP’s £87.65bn 2026–27 GB Universal Credit Budget',
+    tables: ['Table 2'],
+    panelLayout: 'single',
+    panelTitles: ['Zero-Residual UC Perimeter Bridge (£bn)'],
+    heightClass: 'std',
+  },
+  figure_2: {
+    specKey: 'pp1_fig2_components_breakdown',
+    title: 'Component-by-Component Net Marginal PSCBD Build (+£23.1bn/yr)',
+    tables: ['Table 2'],
+    panelLayout: 'single',
+    panelTitles: ['Net Marginal PSCBD Components (£bn/yr)'],
+    heightClass: 'tall',
+  },
+  figure_3: {
+    specKey: 'pp1_fig3_transport_and_epc',
+    title: 'Tenure EPC Calibration (19°C Warmth) and RUC21 Transport & 5–18 Pass Outlays',
+    tables: ['Table 2'],
+    panelLayout: 'dual',
+    panelTitles: ['Panel A: Paid UC Tenure EPC Shares (%)', 'Panel B: RUC21 Transport & 5–18 Pass Outlays (£bn)'],
+    heightClass: 'medium',
+  },
+  figure_4: {
+    specKey: 'pp1_fig4_fiscal_and_sensitivities',
+    title: '50-Year Consolidated Fiscal Trajectory and 10-Channel Sensitivity Stress Matrix',
+    tables: ['Table 1', 'Table 1A'],
+    panelLayout: 'dual',
+    panelTitles: ['Panel A: 50-Year Consolidated PSCBD & PSNB (£bn)', 'Panel B: 10-Channel Annual Sensitivity Ranges (£bn)'],
+    heightClass: 'medium',
+  },
+  figure_5: {
+    specKey: 'pp1_fig5_ledger2_prevention',
+    title: 'Quarantined Ledger 2 Prevention Envelope (£0.0bn in Core Budget) & Reclaimed Time',
+    tables: ['Table 1', 'RP-1 §6'],
+    panelLayout: 'dual',
+    panelTitles: ['Panel A: Ledger 2 Annual Prevention Envelope (£bn)', 'Panel B: Annual Reclaimed Time (Million Hours)'],
+    heightClass: 'medium',
+  },
+};
+
+const P4_META: Record<
+  string,
+  {
+    specKey: string;
+    title: string;
+    tables: string[];
+    panelTitles: [string, string?];
+  }
+> = {
+  who_pays: {
+    specKey: 'fig_p4_who_pays',
+    title: 'Who Pays: UK Households Paying £0 Extra Direct Tax & Mature Revenue Mix',
+    tables: ['Table F1', 'Table 1', 'Table 1A'],
+    panelTitles: ['Panel A: Share of UK Households Paying £0 Extra Direct Tax (%)', 'Panel B: Mature Year 5+ Annual Revenue Mix (£bn)'],
+  },
+  trajectory: {
+    specKey: 'fig_p4_50yr_trajectory',
+    title: '50-Year Consolidated UK Fiscal Trajectory, Track B Bridge & SPTSA Debt Paydown',
+    tables: ['Table 1', 'Table 1A', 'Table 4'],
+    panelTitles: ['Panel A: Consolidated PSNB & Current Budget PSCBD (£bn)', 'Panel B: Track B Bridge (Ends Yr 4) & SPTSA PWLB Debt (£bn)'],
+  },
+  stress_matrix: {
+    specKey: 'fig_p4_stress_matrix',
+    title: 'Year 5 Yield-Stress Scorecard and Tax Portfolio Concentration (HHI)',
+    tables: ['Table F1', 'Table 1A'],
+    panelTitles: ['Panel A: Year 5 Post-Tax PSCBD Under Yield Shocks (£bn)', 'Panel B: Revenue Concentration Index (HHI — Lower Is Better)'],
+  },
+};
+
 export function resolveChartMeta(chartId: string): ResolvedChartMeta {
-  const [suite, figKey] = chartId.split(':') as ['pp2' | 'pp3', string];
+  const [suite, figKey] = chartId.split(':') as ['pp1' | 'pp2' | 'pp3' | 'p4' | 'static', string];
+
+  if (suite === 'static') {
+    const info = STATIC_TITLES[figKey] || {
+      title: figKey.replace(/_/g, ' '),
+      tables: ['Model v0.5.1'],
+    };
+    return {
+      chartId,
+      suite: 'static',
+      figKey,
+      title: info.title,
+      type: 'static_infographic',
+      sourceTables: info.tables,
+      engineVersion: String(pp1Spec.engine_version || '0.5.1'),
+      altText: info.title,
+      panelLayout: 'image',
+      panelTitles: [info.title],
+      heightClass: 'std',
+      dpiLabel: '400 DPI',
+      table: { headers: [], rows: [] },
+      spec: {},
+    };
+  }
+
+  if (suite === 'pp1') {
+    const cfg = PP1_META[figKey];
+    const chartObj: any = cfg ? (pp1Spec.charts as Record<string, any>)[cfg.specKey] : null;
+    if (!cfg || !chartObj) {
+      throw new Error(`Unknown chartId "${chartId}" — not found in pp1_charts_spec.json`);
+    }
+    return {
+      chartId,
+      suite: 'pp1',
+      figKey,
+      title: cfg.title,
+      type: cfg.panelLayout,
+      sourceTables: cfg.tables,
+      engineVersion: String(pp1Spec.engine_version || '0.5.1'),
+      altText: cfg.title,
+      panelLayout: cfg.panelLayout,
+      panelTitles: cfg.panelTitles,
+      heightClass: cfg.heightClass,
+      dpiLabel: '300 DPI',
+      table: buildAccessibleTable(chartId, chartObj),
+      spec: { exact_data: chartObj.data, type: cfg.panelLayout },
+    };
+  }
+
+  if (suite === 'p4') {
+    const cfg = P4_META[figKey];
+    const chartObj: any = cfg ? (p4Spec.charts as Record<string, any>)[cfg.specKey] : null;
+    if (!cfg || !chartObj) {
+      throw new Error(`Unknown chartId "${chartId}" — not found in p4_charts_spec.json`);
+    }
+    return {
+      chartId,
+      suite: 'p4',
+      figKey,
+      title: cfg.title,
+      type: 'dual',
+      sourceTables: cfg.tables,
+      engineVersion: String(p4Spec.engine_version || '0.5.1'),
+      altText: cfg.title,
+      panelLayout: 'dual',
+      panelTitles: cfg.panelTitles,
+      heightClass: 'medium',
+      dpiLabel: '300 DPI',
+      table: buildAccessibleTable(chartId, chartObj),
+      spec: { exact_data: chartObj.data, type: 'dual' },
+    };
+  }
+
   const rootSpec: any = suite === 'pp2' ? pp2Spec : pp3Spec;
   const fig: any = rootSpec?.figures?.[figKey];
   if (!fig) {
@@ -86,9 +294,105 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
 }
 
 function buildAccessibleTable(chartId: string, fig: any): DataTableModel {
-  const ed = fig.exact_data || {};
+  const ed = fig.exact_data || fig.data || {};
 
   switch (chartId) {
+    case 'pp1:figure_0': {
+      return {
+        headers: ['Pillar 1 Headline Anchor', 'Locked Model v0.5.1 Value'],
+        rows: [
+          ['DWP 2026–27 GB UC Forecast Total', `£${ed.dwp_total}bn`],
+          ['Replaced Ordinary Allowances (SA + Child)', `£${ed.ord_rep}bn`],
+          ['Status Quo Housing Element (UCHE)', `£${ed.uche}bn`],
+          ['Retained Specialist Tier (100% Untouched)', `£${ed.specialist}bn`],
+          ['Net Marginal Day-to-Day PSCBD', `+£${ed.net_pscbd}bn/yr`],
+          ['Year 5 Consolidated Portfolio A+ PSCBD', `${ed.yr5_pscbd_pa_plus}bn (Surplus)`],
+        ],
+      };
+    }
+    case 'pp1:figure_1': {
+      const rows = (ed.labels || []).map((l: string, i: number) => [
+        l.replace(/\n/g, ' '),
+        `${ed.values[i] < 0 ? '−' : ''}£${Math.abs(ed.values[i]).toFixed(2)}bn`,
+      ]);
+      return { headers: ['Perimeter Component', 'Annual Budget (£bn)'], rows };
+    }
+    case 'pp1:figure_2': {
+      const rows = (ed.labels || []).map((l: string, i: number) => [
+        l,
+        `${ed.net_values[i] < 0 ? '−' : ed.net_values[i] > 0 ? '+' : ''}£${Math.abs(ed.net_values[i]).toFixed(1)}bn`,
+      ]);
+      return { headers: ['Pillar 1 Component', 'Net Marginal PSCBD (£bn/yr)'], rows };
+    }
+    case 'pp1:figure_3': {
+      const epcRows = (ed.tenures || []).map((t: string, i: number) => [
+        `EPC — ${t.replace(/\n/g, ' ')}`,
+        `A–C: ${ed.epc_ac[i]}% | D: ${ed.epc_d[i]}% | E–G: ${ed.epc_eg[i]}%`,
+      ]);
+      const trRows = (ed.sub_comps || []).map((s: string, i: number) => [
+        `Transport — ${s.replace(/\n/g, ' ')}`,
+        `£${ed.outlays[i].toFixed(2)}bn (${ed.shares[i]}%)`,
+      ]);
+      return { headers: ['Tenure / Transport Group', 'Locked Share / Outlay'], rows: [...epcRows, ...trRows] };
+    }
+    case 'pp1:figure_4': {
+      const hRows = (ed.horizons || []).map((h: string, i: number) => [
+        `Horizon ${h}`,
+        `A+ PSCBD: ${ed.pa_pscbd[i]}bn | A+ PSNB: ${ed.pa_psnb[i]}bn | B PSCBD: ${ed.pb_pscbd[i]}bn`,
+      ]);
+      const sRows = (ed.channels || []).map((c: string, i: number) => [
+        `Sensitivity — ${c}`,
+        `${ed.low_deltas[i]}bn to +${ed.high_deltas[i]}bn`,
+      ]);
+      return { headers: ['Horizon / Sensitivity Channel', 'Fiscal Impact (£bn)'], rows: [...hRows, ...sRows] };
+    }
+    case 'pp1:figure_5': {
+      const lRows = (ed.horizons || []).map((h: string, i: number) => [
+        `Ledger 2 — ${h}`,
+        `Low £${ed.l2_low[i]}bn | Central £${ed.l2_central[i]}bn | High £${ed.l2_high[i]}bn (TA cap £${ed.ta_capped[i]}bn)`,
+      ]);
+      const tRows = (ed.streams || []).map((s: string, i: number) => [
+        `Reclaimed Time — ${s.replace(/\n/g, ' ')}`,
+        `${ed.low_hrs[i]}m–${ed.high_hrs[i]}m hrs/yr (Central ${ed.central_hrs[i]}m)`,
+      ]);
+      return { headers: ['Prevention / Time Stream', 'Quarantined Range (£0.0bn in Ledger 1)'], rows: [...lRows, ...tRows] };
+    }
+    case 'p4:who_pays': {
+      const aRows = (ed.panel_a_labels || []).map((l: string, i: number) => [
+        `£0 Extra Direct Tax — ${l.replace(/\n/g, ' ')}`,
+        ed.panel_a_text_labels[i],
+      ]);
+      const bRows = (ed.panel_b_portfolios || []).map((p: string, i: number) => [
+        `Mature Revenue — ${p.replace(/\n/g, ' ')}`,
+        `£${ed.panel_b_totals[i].toFixed(1)}bn/yr`,
+      ]);
+      return { headers: ['Portfolio / Measure', 'Locked Value'], rows: [...aRows, ...bRows] };
+    }
+    case 'p4:trajectory': {
+      const rows = (ed.horizons || []).map((h: string, i: number) => [
+        h,
+        `${ed.pa_plus_pscbd[i] > 0 ? '+' : ''}£${ed.pa_plus_pscbd[i].toFixed(1)}bn`,
+        `${ed.pa_plus_psnb[i] > 0 ? '+' : ''}£${ed.pa_plus_psnb[i].toFixed(1)}bn`,
+        `${ed.pb_psnb[i] > 0 ? '+' : ''}£${ed.pb_psnb[i].toFixed(1)}bn`,
+        `£${ed.track_b_bridge_pa_plus[i].toFixed(1)}bn`,
+        `£${ed.spts_pwlb_debt[i].toFixed(1)}bn`,
+      ]);
+      return {
+        headers: ['Horizon', 'A+ PSCBD', 'A+ PSNB', 'B PSNB', 'Track B Bridge', 'SPTSA Debt'],
+        rows,
+      };
+    }
+    case 'p4:stress_matrix': {
+      const sRows = (ed.scenarios || []).map((s: string, i: number) => [
+        `Stress — ${s.replace(/\n/g, ' ')}`,
+        `A+: ${ed.pa_plus_stress[i]}bn | B: ${ed.pb_stress[i]}bn | A: ${ed.pa_stress[i]}bn`,
+      ]);
+      const hRows = (ed.hhi_labels || []).map((h: string, i: number) => [
+        `Concentration — ${h.replace(/\n/g, ' ')}`,
+        `HHI ${ed.hhi_values[i]} (${ed.hhi_annotations[i].replace(/\n/g, '; ')})`,
+      ]);
+      return { headers: ['Scenario / Portfolio', 'Year 5 PSCBD / HHI'], rows: [...sRows, ...hRows] };
+    }
     case 'pp2:figure_0': {
       const rows = (fig.nodes || []).map((n: any) => [
         `Step ${n.step}`,

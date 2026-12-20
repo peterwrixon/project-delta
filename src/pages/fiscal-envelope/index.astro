@@ -1,0 +1,314 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeltaChart from '../../components/DeltaChart.astro';
+import CitationBox from '../../components/CitationBox.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
+import {
+  ASSURANCE_SUMMARY,
+  HARVARD_PILLAR4_CITATION,
+  HARVARD_SOFTWARE_CITATION,
+  INDEPENDENT_COMMISSION_NOTICE,
+  LOCKED_TABLES_URL,
+  MODEL_REPO_URL,
+  MODEL_VERSION,
+  PILLAR3_ZENODO_DOI,
+  PILLAR3_ZENODO_URL,
+  PORTFOLIO_B_TABLES_URL,
+  RELEASE_VERSION,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  getDocumentById,
+  withBase,
+} from '../../config';
+
+const pageTitle =
+  'Project DELTA Pillar 4 — Unified Fiscal Envelope & Tax Portfolios: Who Pays and How the Books Balance';
+const pageDescription =
+  `Pillar 4 (Unified Fiscal Envelope, Model ${MODEL_VERSION}): Candid, modular UK funding over 50 years—Portfolio A+ (£30.7bn, −£2.1bn Yr 5 surplus), Portfolio B (£29.6bn, −£0.9bn Yr 5 surplus), 80%–84% paying £0 extra direct tax (>98% standalone HE), and Track B bridging ending at Year 4.`;
+
+const ex41 = getDocumentById('EX-4-1');
+const pb4a = getDocumentById('PB-4A');
+const pb4b = getDocumentById('PB-4B');
+const rp4 = getDocumentById('RP-4');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="fiscal-envelope"
+  canonicalPath="/fiscal-envelope/"
+  ogImagePath="/charts/fig_p4_who_pays.png"
+  ogImageAlt={`Project DELTA Pillar 4 Who Pays and 50-Year Consolidated UK Fiscal Envelope (Model ${MODEL_VERSION})`}
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="p4-hero-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pillar 4: Unified Fiscal Envelope &amp; Tax Portfolios</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Pillar 4 · {RELEASE_VERSION} | Model {MODEL_VERSION} — {ASSURANCE_SUMMARY} | Two Separate Ledgers · Two-Track Borrowing
+      </div>
+
+      <h1 id="p4-hero-heading" class="hero-title">
+        Who Pays and How the Books Balance Over 50 Years
+      </h1>
+
+      <div class="hero-summary-group">
+        <p class="hero-summary">
+          Every major UK reform faces two kitchen-table tests: who actually pays, and do the books balance without wishful thinking? Pillar 4 consolidates all three delivery pillars into one 50-year HM Treasury, OBR, and ONS accounting spine using Two Separate Ledgers (zero unverified prevention savings credited upfront) and Two-Track Borrowing (short Track B bridging that stops dead at Year 4, separate from self-financing S.11001 student housing loans that amortise to £0.0bn by Year 50).
+        </p>
+        <p class="hero-summary">
+          Parliament can choose its scale modularly: legislate Higher Education alone via a £6.1bn three-measure corporate route leaving over 98% of UK households untouched, or fund the full three-pillar settlement through Active UK Lead Portfolio A+ (£30.7bn mature) or Co-Lead Portfolio B (£29.6bn mature)—both clearing the Year 5 Stability Rule after explicit 19.86% UK RDEL Barnett consequentials while leaving 80% to 84% of UK households paying £0 extra direct tax.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase(ex41.webPath)}>
+          Start Here: EX-4-1 Who Pays &#8594;
+        </a>
+        <a class="btn btn-secondary" href="#p4-documents">
+          Browse All 4 Pillar 4 Documents &#8595;
+        </a>
+        <DoiBadge
+          doi={PILLAR3_ZENODO_DOI}
+          href={PILLAR3_ZENODO_URL}
+          accent="navy"
+          label={`Zenodo Publication Concept DOI ${PILLAR3_ZENODO_DOI}`}
+        />
+      </div>
+
+      <!-- 4 LOCKED HERO KPI CARDS -->
+      <div class="metrics-grid" role="list" aria-label="Pillar 4 locked fiscal envelope metrics">
+        <div class="metric-card" role="listitem">
+          <div class="metric-value">−£2.1bn</div>
+          <div class="metric-label">Portfolio A+ Year 5 Surplus</div>
+          <p class="metric-detail">
+            Active UK Lead (£30.7bn mature; −£2.05bn exact Yr 5 PSCBD) after explicit 19.86% UK RDEL Barnett; Yr 10 PSNB −£4.7bn → Yr 50 −£6.4bn.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">−£0.9bn</div>
+          <div class="metric-label">Portfolio B Co-Lead Yr 5 Surplus</div>
+          <p class="metric-detail">
+            Diversified Co-Lead (£29.6bn mature; −£0.95bn exact Yr 5 PSCBD; lowest HHI 1,586); Year 10 consolidated PSNB −£3.4bn.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">80%–84%</div>
+          <div class="metric-label">Pay £0 Extra Direct Tax</div>
+          <p class="metric-detail">
+            Full 3-pillar DELTA (&gt;98% untouched under standalone £6.1bn HE). Zero Basic/Higher/Additional PAYE IT, Employee NICs, standard VAT, or family-home IHT rises.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-orange" role="listitem">
+          <div class="metric-value">£0.0bn</div>
+          <div class="metric-label">Bridge From Yr 4 · Debt by Yr 50</div>
+          <p class="metric-detail">
+            Short Track B bridging stops dead at £0.0bn from Year 4; SPTSA housing loans peak at £75.2bn (Yr 10) and retire to £0.0bn by Year 50.
+          </p>
+        </div>
+      </div>
+
+      <div class="commission-bar" style="margin-top: 1.5rem;">
+        <strong>Independent Commission Notice:</strong> {INDEPENDENT_COMMISSION_NOTICE}
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENT ROUTING CARDS -->
+  <section id="p4-documents" class="section section-tinted" aria-labelledby="p4-docs-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Complete Pillar 4 Publication Suite · 4 Documents · Model {MODEL_VERSION}</span>
+        <h2 id="p4-docs-heading" class="section-title">Choose Your Reading Depth</h2>
+        <p class="section-lead">
+          Every Pillar 4 publication is synced directly from the open-source engine and offers both an interactive web edition (with Chart.js figures and deep-linked RP-4 ¶X.Y citations) and a frozen release PDF.
+        </p>
+      </div>
+
+      <!-- TIER 1: START HERE EX-4-1 -->
+      <div class="tier-block">
+        <h3 class="tier-heading">1. Start Here — 3-Page Visual Explainer (EX-4-1)</h3>
+        <article class="brief-card brief-card-priority featured-overview-card">
+          <div class="brief-top">
+            <span class="brief-code">EX-4-1</span>
+            <span class="priority-badge">Recommended First Read · {ex41.pageCount} pages</span>
+          </div>
+          <h4 class="brief-title">{ex41.title}</h4>
+          <p class="brief-audience">{ex41.audience}</p>
+          <p class="brief-desc">{ex41.summary}</p>
+          <p class="brief-meta">{ex41.pageCount} pages · {ex41.releaseVersion} · Model {ex41.modelVersion} · PDF ({ex41.pdfSizeLabel})</p>
+          <div class="card-dual-actions">
+            <a class="btn btn-primary" href={withBase(ex41.webPath)}>Read Online &#8594;</a>
+            <a class="btn btn-secondary" href={withBase(ex41.pdfUrl)} target="_blank" rel="noopener noreferrer">
+              Download PDF ({ex41.pdfSizeLabel}) &#8599;
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- TIER 2: 4-PAGE POLICY BRIEFS & FULL CAPSTONE MONOGRAPH -->
+      <div class="tier-block">
+        <h3 class="tier-heading">2. Institutional Policy Briefs &amp; Capstone Research Paper</h3>
+        <div class="briefs-grid">
+          <article class="brief-card">
+            <div class="brief-top">
+              <span class="brief-code">PB-4A</span>
+              <span class="doc-size">{pb4a.pageCount} pages · {pb4a.pdfSizeLabel}</span>
+            </div>
+            <h4 class="brief-title">Parliamentary &amp; Political Economy Brief</h4>
+            <p class="brief-audience">{pb4a.audience}</p>
+            <p class="brief-desc">{pb4a.summary}</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary btn-small" href={withBase(pb4a.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(pb4a.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({pb4a.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+
+          <article class="brief-card brief-card-teal">
+            <div class="brief-top">
+              <span class="brief-code">PB-4B</span>
+              <span class="doc-size">{pb4b.pageCount} pages · {pb4b.pdfSizeLabel}</span>
+            </div>
+            <h4 class="brief-title">HMT, OBR, HMRC &amp; DMO Technical Brief</h4>
+            <p class="brief-audience">{pb4b.audience}</p>
+            <p class="brief-desc">{pb4b.summary}</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-teal btn-small" href={withBase(pb4b.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(pb4b.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({pb4b.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+
+          <article class="brief-card">
+            <div class="brief-top">
+              <span class="brief-code">RP-4</span>
+              <span class="doc-size">{rp4.pageCount} pages · 138 ¶ Anchors</span>
+            </div>
+            <h4 class="brief-title">Unified Fiscal Envelope Research Paper</h4>
+            <p class="brief-audience">{rp4.audience}</p>
+            <p class="brief-desc">{rp4.summary}</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary btn-small" href={withBase(rp4.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary btn-small" href={withBase(rp4.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                PDF ({rp4.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CHART.JS v4 FIGURES (ALL 3 P4 CHARTS) -->
+  <section id="p4-evidence" class="section section-white" aria-labelledby="p4-evidence-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Interactive Fiscal Evidence · Model {MODEL_VERSION}</span>
+        <h2 id="p4-evidence-heading" class="section-title">Who Pays, 50-Year Trajectory &amp; Stress Matrix</h2>
+        <p class="section-lead">
+          All three Pillar 4 figures rendered interactively via Chart.js v4 directly from <strong>p4_charts_spec.json</strong>, with accessible data tables and 300 DPI PNG fallbacks.
+        </p>
+      </div>
+
+      <DeltaChart
+        chartId="p4:who_pays"
+        caption="Figure 1: Share of UK households paying £0 extra direct tax across Standalone Higher Education (>98%) and Full 3-Pillar DELTA portfolios (80%–84%), alongside mature Year 5+ annual tax yields by measure."
+        fallbackPng="/charts/fig_p4_who_pays.png"
+      />
+
+      <DeltaChart
+        chartId="p4:trajectory"
+        caption="Figure 2: 50-year consolidated UK fiscal trajectory under Portfolio A+ and Portfolio B (Panel A), alongside Track B short bridging (£0.0bn from Year 4) and self-financing SPTSA housing debt retiring from £75.2bn peak (Yr 10) to £0.0bn by Year 50 (Panel B)."
+        fallbackPng="/charts/fig_p4_50yr_trajectory.png"
+      />
+
+      <DeltaChart
+        chartId="p4:stress_matrix"
+        caption="Figure 3: Year 5 post-tax current-budget balance (PSCBD) under −5% uniform, +10pp CGT behavioural, and −10% uniform yield shocks (Panel A), paired with revenue concentration HHI scores (Panel B)."
+        fallbackPng="/charts/fig_p4_stress_matrix.png"
+      />
+    </div>
+  </section>
+
+  <!-- TABLES, CROSS-LINKS & CITATION -->
+  <section class="section section-tinted" aria-labelledby="p4-audit-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Open Audit &amp; Cross-Pillar Links</span>
+        <h2 id="p4-audit-heading" class="section-title">Inspect Portfolio Tables &amp; Delivery Pillars</h2>
+      </div>
+
+      <div class="router-cards router-cards-3" style="margin-bottom: 2rem;">
+        <article class="router-doc-card">
+          <div class="router-doc-meta"><span>Locked Tables on GitHub</span><span>Model {MODEL_VERSION}</span></div>
+          <h3 class="router-doc-title">Portfolio A+ &amp; Portfolio B Tables</h3>
+          <p class="router-doc-hook">
+            Verify every unrounded 50-year PSNB, PSCBD, PSNFL, Barnett consequential, and stress-test cell directly in the open-source repository.
+          </p>
+          <div class="router-doc-actions">
+            <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">Portfolio A+ Tables &#8599;</a>
+            <a href={PORTFOLIO_B_TABLES_URL} target="_blank" rel="noopener noreferrer">Portfolio B Tables &#8599;</a>
+          </div>
+        </article>
+
+        <article class="router-doc-card router-doc-teal">
+          <div class="router-doc-meta"><span>Delivery Pillars 1–3</span><span>Zero Double-Counting</span></div>
+          <h3 class="router-doc-title">Explore What Pillar 4 Funds</h3>
+          <p class="router-doc-hook">
+            Jump straight into Pillar 1 (Universal Credit floor), Pillar 2 (Higher Education &amp; S.11001 housing), or Pillar 3 (Preventative Mortgage Protection).
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/universal-credit/')}>Pillar 1 &#8594;</a>
+            <a href={withBase('/higher-education/')}>Pillar 2 &#8594;</a>
+            <a href={withBase('/mortgage-protection/')}>Pillar 3 &#8594;</a>
+          </div>
+        </article>
+
+        <article class="router-doc-card">
+          <div class="router-doc-meta"><span>Plain-English Primers</span><span>Referenced in EX-4-1</span></div>
+          <h3 class="router-doc-title">Fiscal Terms &amp; Budgeting Guides</h3>
+          <p class="router-doc-hook">
+            New to Stability Rules, PSNFL vs. PSNW, RDEL/CDEL/RAME/CAME, or Barnett consequentials? Read our two-part plain-English guides.
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/fiscal-terms/')}>Part 1: Fiscal Terms &#8594;</a>
+            <a href={withBase('/budgeting-guide/')}>Part 2: Budgeting (CBG) &#8594;</a>
+          </div>
+        </article>
+      </div>
+
+      <CitationBox
+        id="cite-pillar4"
+        heading="Cite Pillar 4 (Unified Fiscal Envelope Suite)"
+        accent="navy"
+        primaryLabel={`Primary Citation — Unified Fiscal Envelope & Tax Portfolios Suite (Model ${MODEL_VERSION})`}
+        primaryCitation={HARVARD_PILLAR4_CITATION}
+        primaryDoi={PILLAR3_ZENODO_DOI}
+        primaryDoiUrl={PILLAR3_ZENODO_URL}
+        softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
+        softwareCitation={HARVARD_SOFTWARE_CITATION}
+        softwareDoi={ZENODO_SOFTWARE_DOI}
+        softwareDoiUrl={ZENODO_SOFTWARE_URL}
+      />
+
+      <div class="fiscal-callout-strip">
+        <span>
+          <strong>Reproduce all 62/62 checks locally:</strong> Clone{' '}
+          <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">delta-antigravity-engine on GitHub &#8599;</a>{' '}
+          or read <a href={withBase('/methodology/')}>Open Code &amp; Methods &#8594;</a>.
+        </span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

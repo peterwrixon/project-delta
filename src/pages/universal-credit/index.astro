@@ -1,0 +1,393 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeltaChart from '../../components/DeltaChart.astro';
+import CitationBox from '../../components/CitationBox.astro';
+import DoiBadge from '../../components/DoiBadge.astro';
+import {
+  ASSURANCE_SUMMARY,
+  HARVARD_PILLAR1_CITATION,
+  HARVARD_SOFTWARE_CITATION,
+  INDEPENDENT_COMMISSION_NOTICE,
+  LOCKED_TABLES_URL,
+  MODEL_REPO_URL,
+  MODEL_VERSION,
+  PILLAR3_ZENODO_DOI,
+  PILLAR3_ZENODO_URL,
+  RELEASE_VERSION,
+  ZENODO_SOFTWARE_DOI,
+  ZENODO_SOFTWARE_URL,
+  getDocumentById,
+  withBase,
+} from '../../config';
+
+const pageTitle =
+  'Project DELTA Pillar 1 — Ending Deep Material Destitution: Universal Credit Subsistence Floor';
+const pageDescription =
+  `Pillar 1 (Universal Credit Reform, Model ${MODEL_VERSION}): Zero-residual reconciliation of DWP's £87.65bn GB UC budget, +£23.1bn/yr net day-to-day Essential Living Standards floor, T+48h entry, 0% debt freeze, and £0.0bn Ledger 2 counted upfront.`;
+
+const explainers = [
+  getDocumentById('EX-1-1'),
+  getDocumentById('EX-1-2'),
+  getDocumentById('EX-1-3'),
+  getDocumentById('EX-1-4'),
+  getDocumentById('EX-1-5'),
+];
+const pp1 = getDocumentById('PP-1');
+const rp1 = getDocumentById('RP-1');
+
+const chartTabs = [
+  { id: 'arch', label: 'Architecture & Perimeter' },
+  { id: 'bridge', label: '£87.65bn Zero-Residual Bridge' },
+  { id: 'components', label: 'Net Marginal Cost Build' },
+  { id: 'epc-transport', label: '19°C EPC & RUC21 Transport' },
+  { id: 'fiscal-stress', label: '50-Yr Trajectory & Sensitivities' },
+  { id: 'ledger2', label: 'Ledger 2 & Reclaimed Time' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="universal-credit"
+  canonicalPath="/universal-credit/"
+  ogImagePath="/charts/pp1_fig0_subsistence_architecture.png"
+  ogImageAlt={`Project DELTA Pillar 1 Universal Credit Subsistence Floor architecture and zero-residual £87.65bn perimeter reconciliation (Model ${MODEL_VERSION})`}
+>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="uc-hero-heading">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Project DELTA Overview</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pillar 1: Universal Credit Reform</span>
+      </nav>
+
+      <div class="hero-eyebrow">
+        Pillar 1 · {RELEASE_VERSION} | Model {MODEL_VERSION} — {ASSURANCE_SUMMARY} | Zero-Residual £87.65bn DWP Audit
+      </div>
+
+      <h1 id="uc-hero-heading" class="hero-title">
+        Ending Deep Material Destitution — An Essential Living Standards Floor for Working-Age Britain
+      </h1>
+
+      <div class="hero-summary-group">
+        <p class="hero-summary">
+          Great Britain already commits £87.65 billion a year across 6.70 million paid Universal Credit households (including 5.35 million children), yet flat cash allowances unconnected to real living costs leave 2.8 million UC children in poverty. Project DELTA Pillar 1 builds a protected physical essentials floor—Eatwell nutrition, tenure- and EPC-calibrated 19°C warmth, circular clothing, local RUC21 transport, 48-hour Right-to-Repair appliances, and voluntary Library Employment Hubs—tested strictly by Delivery Neutrality and stopping cleanly at essential living standards.
+        </p>
+        <p class="hero-summary">
+          Every pound of the +£23.1 billion annual net day-to-day investment (+£0.4 billion/year Years 1–4 capital) is reconciled with £0.00 residual against DWP’s 2026–27 forecast while leaving £18.65 billion of disability, carer, childcare, and transitional protections 100% untouched—counting exactly £0.0 billion of downstream Ledger 2 prevention gains upfront and leaving 80% to 84% of UK households paying £0 extra direct tax.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase(explainers[0].webPath)}>
+          Start Here: EX-1-1 Physical Floor &#8594;
+        </a>
+        <a class="btn btn-secondary" href="#uc-documents">
+          Browse All 7 Pillar 1 Documents &#8595;
+        </a>
+        <DoiBadge
+          doi={PILLAR3_ZENODO_DOI}
+          href={PILLAR3_ZENODO_URL}
+          accent="navy"
+          label={`Zenodo Publication Concept DOI ${PILLAR3_ZENODO_DOI}`}
+        />
+      </div>
+
+      <!-- 4 LOCKED HERO KPI CARDS -->
+      <div class="metrics-grid" role="list" aria-label="Pillar 1 locked headline outcomes">
+        <div class="metric-card" role="listitem">
+          <div class="metric-value">£87.65bn → £0</div>
+          <div class="metric-label">Zero-Residual DWP Budget Audit</div>
+          <p class="metric-detail">
+            100% zero-residual reconciliation of DWP’s 2026–27 GB UC forecast across 6.70 million paid households and 5.35 million children.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-teal" role="listitem">
+          <div class="metric-value">+£23.1bn/yr</div>
+          <div class="metric-label">Net Day-to-Day Investment</div>
+          <p class="metric-detail">
+            Plus +£0.4bn/yr capital (Years 1–4), while keeping £18.65bn of disability (LCWRA), carer, disabled-child, childcare, and transitional protections 100% untouched.
+          </p>
+        </div>
+
+        <div class="metric-card metric-card-orange" role="listitem">
+          <div class="metric-value">£0.0bn</div>
+          <div class="metric-label">Ledger 2 Counted Upfront</div>
+          <p class="metric-detail">
+            Every pound funded cleanly inside Ledger 1; 80%–84% of UK households pay £0 extra direct tax under full DELTA Portfolios A+ and B.
+          </p>
+        </div>
+
+        <div class="metric-card" role="listitem">
+          <div class="metric-value">T+48h &amp; 0%</div>
+          <div class="metric-label">Fast Entry &amp; Debt Freeze</div>
+          <p class="metric-detail">
+            Ends the 5-week wait with 48-hour provisional entry and restores £53/month average in-benefit debt deductions to 3.3 million families (47% of caseload).
+          </p>
+        </div>
+      </div>
+
+      <div class="commission-bar" style="margin-top: 1.5rem;">
+        <strong>Independent Commission Notice:</strong> {INDEPENDENT_COMMISSION_NOTICE}
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENT ROUTING SUITE -->
+  <section id="uc-documents" class="section section-tinted" aria-labelledby="uc-docs-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Complete Pillar 1 Publication Suite · 7 Documents · Model {MODEL_VERSION}</span>
+        <h2 id="uc-docs-heading" class="section-title">Choose Your Reading Depth</h2>
+        <p class="section-lead">
+          Start with the five concise 3-page visual explainers, dive into the 11,866-word flagship Policy Paper with interactive Chart.js figures, or audit every micro-costed clause in the paragraph-numbered Research Monograph.
+        </p>
+      </div>
+
+      <!-- TIER 1: FIVE 3-PAGE VISUAL EXPLAINERS -->
+      <div class="tier-block">
+        <h3 class="tier-heading">1. Start Here — Five 3-Page Visual Explainers (EX-1-1 to EX-1-5)</h3>
+        <div class="suite-grid-2">
+          {explainers.map((ex) => (
+            <article class="brief-card">
+              <div class="brief-top">
+                <span class="brief-code">{ex.docId}</span>
+                <span class="doc-size">{ex.pageCount} pages · {ex.pdfSizeLabel}</span>
+              </div>
+              <h4 class="brief-title">{ex.title}</h4>
+              <p class="brief-audience">{ex.audience}</p>
+              <p class="brief-desc">{ex.summary}</p>
+              <div class="card-dual-actions">
+                <a class="btn btn-primary btn-small" href={withBase(ex.webPath)}>Read Online &#8594;</a>
+                <a class="btn btn-secondary btn-small" href={withBase(ex.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                  Download PDF &#8599;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- TIER 2: FLAGSHIP POLICY PAPER & TECHNICAL MONOGRAPH -->
+      <div class="tier-block">
+        <h3 class="tier-heading">2. Flagship Policy Paper &amp; Technical Research Monograph</h3>
+        <div class="suite-grid-2">
+          <article class="brief-card brief-card-teal">
+            <div class="brief-top">
+              <span class="brief-code">PP-1</span>
+              <span class="priority-badge">Flagship Policy Paper · {pp1.pageCount} pages</span>
+            </div>
+            <h4 class="brief-title">{pp1.title}</h4>
+            <p class="brief-audience">{pp1.audience}</p>
+            <p class="brief-desc">{pp1.summary}</p>
+            <p class="brief-meta">{pp1.pageCount} pages · {pp1.releaseVersion} · Model {pp1.modelVersion} · PDF ({pp1.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-teal" href={withBase(pp1.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary" href={withBase(pp1.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                Download PDF ({pp1.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+
+          <article class="brief-card">
+            <div class="brief-top">
+              <span class="brief-code">RP-1</span>
+              <span class="doc-size">{rp1.pageCount} pages · 186 ¶ Anchors</span>
+            </div>
+            <h4 class="brief-title">{rp1.title}</h4>
+            <p class="brief-audience">{rp1.audience}</p>
+            <p class="brief-desc">{rp1.summary}</p>
+            <p class="brief-meta">{rp1.pageCount} pages · {rp1.releaseVersion} · Model {rp1.modelVersion} · PDF ({rp1.pdfSizeLabel})</p>
+            <div class="card-dual-actions">
+              <a class="btn btn-primary" href={withBase(rp1.webPath)}>Read Online &#8594;</a>
+              <a class="btn btn-secondary" href={withBase(rp1.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                Download PDF ({rp1.pdfSizeLabel}) &#8599;
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="pillar-context-note" style="margin-top: 1.25rem; margin-bottom: 0;">
+          <strong>Institutional 4-Page Policy Briefs (PB-1A to PB-1D):</strong> Scheduled for upcoming release—all underlying figures, statutory delivery mechanics, and distributional tables are already live and auditable inside <strong>PP-1</strong>, <strong>RP-1</strong>, and the five <strong>EX-1</strong> explainers above.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VISUAL EVIDENCE GALLERY (PP-1 CHARTS) -->
+  <section id="uc-evidence" class="section section-white" aria-labelledby="uc-evidence-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Interactive Evidence · Model {MODEL_VERSION}</span>
+        <h2 id="uc-evidence-heading" class="section-title">Audited Pillar 1 Charts &amp; Data Tables</h2>
+        <p class="section-lead">
+          Rendered directly from <strong>pp1_charts_spec.json</strong> using Chart.js v4 and the UK Government Analysis Function palette—keeping the Figure 0 architecture diagram as a crisp high-resolution graphic.
+        </p>
+      </div>
+
+      <div class="evidence-tabs" role="tablist" aria-label="Pillar 1 visual evidence figures">
+        {chartTabs.map((t, idx) => (
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id={`p1-tab-${t.id}`}
+            aria-controls={`p1-panel-${t.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            tabindex={idx === 0 ? '0' : '-1'}
+            data-p1-tab={t.id}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div id="p1-panel-arch" role="tabpanel" aria-labelledby="p1-tab-arch">
+        <DeltaChart
+          chartId="pp1:figure_0"
+          caption="Figure 0: Pillar 1 Universal Credit Subsistence Floor architecture—100% zero-residual reconciliation of DWP's £87.65bn forecast, retained £18.65bn specialist tier, +£23.1bn net marginal PSCBD, and strict Dual-Ledger firewall."
+          fallbackPng="/charts/pp1_fig0_subsistence_architecture.png"
+        />
+      </div>
+      <div id="p1-panel-bridge" role="tabpanel" aria-labelledby="p1-tab-bridge" hidden>
+        <DeltaChart
+          chartId="pp1:figure_1"
+          caption="Figure 1: Zero-residual perimeter bridge reconciling DWP's £87.65bn 2026–27 GB UC forecast across replaced ordinary allowances (£42.80bn), UCHE (£26.20bn), LCWRA/Carer (£14.50bn), and other specialist elements (£4.15bn) down to £0.00 unallocated residual."
+          fallbackPng="/charts/pp1_fig1_perimeter_bridge.png"
+        />
+      </div>
+      <div id="p1-panel-components" role="tabpanel" aria-labelledby="p1-tab-components" hidden>
+        <DeltaChart
+          chartId="pp1:figure_2"
+          caption="Figure 2: Component-by-component net marginal PSCBD build from gross physical essentials (Food £28.6bn, 19°C Utilities £15.2bn, RUC21 Transport £9.5bn, Clothing £6.1bn, Housing Security £3.3bn, Voluntary Hubs £2.3bn, NHS £0.5bn, Admin £0.3bn, Appliances £0.1bn) minus £42.8bn replaced ordinary allowances = +£23.1bn/yr."
+          fallbackPng="/charts/pp1_fig2_components_breakdown.png"
+        />
+      </div>
+      <div id="p1-panel-epc-transport" role="tabpanel" aria-labelledby="p1-tab-epc-transport" hidden>
+        <DeltaChart
+          chartId="pp1:figure_3"
+          caption="Figure 3: Paid UC household tenure EPC profiles driving 19°C heating allowances (Panel A) alongside RUC21 urban/rural adult and 5–18 youth transport pass outlays totalling £9.5bn/yr (Panel B)."
+          fallbackPng="/charts/pp1_fig3_transport_and_epc.png"
+        />
+      </div>
+      <div id="p1-panel-fiscal-stress" role="tabpanel" aria-labelledby="p1-tab-fiscal-stress" hidden>
+        <DeltaChart
+          chartId="pp1:figure_4"
+          caption="Figure 4: Consolidated 50-year fiscal trajectory under Portfolio A+ and Portfolio B (Panel A) alongside 10-channel annual sensitivity stress ranges (Panel B)."
+          fallbackPng="/charts/pp1_fig4_fiscal_and_sensitivities.png"
+        />
+      </div>
+      <div id="p1-panel-ledger2" role="tabpanel" aria-labelledby="p1-tab-ledger2" hidden>
+        <DeltaChart
+          chartId="pp1:figure_5"
+          caption="Figure 5: Strictly quarantined Ledger 2 prevention envelope (£0.0bn counted upfront in Ledger 1) and annual reclaimed household, food-bank, and parliamentary casework time."
+          fallbackPng="/charts/pp1_fig5_ledger2_prevention.png"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS-LINKS & CITATION -->
+  <section class="section section-tinted" aria-labelledby="uc-links-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker section-kicker-navy">Connected Programme Spine</span>
+        <h2 id="uc-links-heading" class="section-title">How Pillar 1 Connects Across Project DELTA</h2>
+      </div>
+
+      <div class="router-cards router-cards-3" style="margin-bottom: 2rem;">
+        <article class="router-doc-card">
+          <div class="router-doc-meta"><span>Pillar 4 · How It’s Funded</span><span>Model {MODEL_VERSION}</span></div>
+          <h3 class="router-doc-title">Unified Fiscal Envelope &amp; Who Pays</h3>
+          <p class="router-doc-hook">
+            Inspect Portfolio A+ (£30.7bn) and Portfolio B (£29.6bn) clearing the Year 5 Stability Rule while leaving 80%–84% of UK households paying £0 extra direct tax.
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/fiscal-envelope/')}>Explore Pillar 4 Hub &#8594;</a>
+          </div>
+        </article>
+
+        <article class="router-doc-card router-doc-teal">
+          <div class="router-doc-meta"><span>Pillar 2 &amp; Pillar 3</span><span>Twin Delivery Pillars</span></div>
+          <h3 class="router-doc-title">Higher Education &amp; Mortgage Protection</h3>
+          <p class="router-doc-hook">
+            See how universal student living grants, £127.50/wk public halls, and the 48-hour Mortgage Protection Bridge pair cleanly with Pillar 1 without double-counting.
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/higher-education/')}>Pillar 2 Hub &#8594;</a>
+            <a href={withBase('/mortgage-protection/')}>Pillar 3 Hub &#8594;</a>
+          </div>
+        </article>
+
+        <article class="router-doc-card">
+          <div class="router-doc-meta"><span>Reader Guides</span><span>Referenced in EX-1-1 to EX-1-5</span></div>
+          <h3 class="router-doc-title">Plain-English Fiscal &amp; Budgeting Guides</h3>
+          <p class="router-doc-hook">
+            Decode PSCBD, PSNI, PSNB, RDEL, CDEL, RAME, and ESA 2010 national accounting terms referenced throughout all five EX-1 explainers.
+          </p>
+          <div class="router-doc-actions">
+            <a href={withBase('/fiscal-terms/')}>Part 1: Fiscal Terms &#8594;</a>
+            <a href={withBase('/budgeting-guide/')}>Part 2: Budgeting (CBG) &#8594;</a>
+          </div>
+        </article>
+      </div>
+
+      <CitationBox
+        id="cite-pillar1"
+        heading="Cite Pillar 1 (Universal Credit Reform Suite)"
+        accent="navy"
+        primaryLabel={`Primary Citation — Universal Credit Subsistence Floor Suite (Model ${MODEL_VERSION})`}
+        primaryCitation={HARVARD_PILLAR1_CITATION}
+        primaryDoi={PILLAR3_ZENODO_DOI}
+        primaryDoiUrl={PILLAR3_ZENODO_URL}
+        softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
+        softwareCitation={HARVARD_SOFTWARE_CITATION}
+        softwareDoi={ZENODO_SOFTWARE_DOI}
+        softwareDoiUrl={ZENODO_SOFTWARE_URL}
+      />
+
+      <div class="fiscal-callout-strip">
+        <span>
+          <strong>Audit the raw numbers:</strong> Inspect locked Pillar 1 tables in{' '}
+          <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">DELTA_{MODEL_VERSION}_Locked_Tables.md &#8599;</a>{' '}
+          or clone the open-source engine on{' '}
+          <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"][data-p1-tab]'));
+      if (!tabs.length) return;
+      function activate(btn, focus) {
+        tabs.forEach((t) => {
+          const active = t === btn;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+          if (panel) panel.hidden = !active;
+        });
+        if (focus) btn.focus();
+        window.dispatchEvent(new Event('delta:tab-shown'));
+      }
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(btn, false));
+        btn.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            activate(tabs[next], true);
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

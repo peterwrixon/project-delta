@@ -16,14 +16,42 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 
+const pillarConfig = {
+  'pillar-1': {
+    hubHref: withBase('/universal-credit/'),
+    hubLabel: 'Pillar 1: Universal Credit Reform',
+    activeNav: 'universal-credit' as const,
+    accentClass: 'navy',
+    ogImg: '/charts/pp1_fig0_subsistence_architecture.png',
+  },
+  'pillar-2': {
+    hubHref: withBase('/higher-education/'),
+    hubLabel: 'Pillar 2: Higher Education',
+    activeNav: 'higher-education' as const,
+    accentClass: 'teal',
+    ogImg: '/charts/pb2_fig_course_funding_split.png',
+  },
+  'pillar-3': {
+    hubHref: withBase('/mortgage-protection/'),
+    hubLabel: 'Pillar 3: Mortgage Protection',
+    activeNav: 'mortgage-protection' as const,
+    accentClass: 'plum',
+    ogImg: '/charts/pp3_fig6_incidence_vs_counterfactuals.png',
+  },
+  'pillar-4': {
+    hubHref: withBase('/fiscal-envelope/'),
+    hubLabel: 'Pillar 4: Unified Fiscal Envelope',
+    activeNav: 'fiscal-envelope' as const,
+    accentClass: 'navy',
+    ogImg: '/charts/fig_p4_who_pays.png',
+  },
+}[d.pillar];
+
 const isPillar3 = d.pillar === 'pillar-3';
-const hubHref = isPillar3 ? withBase('/mortgage-protection/') : withBase('/higher-education/');
-const hubLabel = isPillar3 ? 'Pillar 3: Mortgage Protection' : 'Pillar 2: Higher Education';
-const activeNav = isPillar3 ? 'mortgage-protection' : 'higher-education';
-const accentClass = isPillar3 ? 'plum' : 'teal';
-const ogImg = isPillar3
-  ? '/charts/pp3_fig6_incidence_vs_counterfactuals.png'
-  : '/charts/pb2_fig_course_funding_split.png';
+const isPillar2 = d.pillar === 'pillar-2';
+const { hubHref, hubLabel, activeNav, accentClass, ogImg } = pillarConfig;
+const primaryBtnClass = isPillar3 ? 'btn-plum' : isPillar2 ? 'btn-teal' : 'btn-primary';
+const secondaryBtnClass = isPillar3 ? 'btn-secondary-plum' : 'btn-secondary';
 
 const siblingDocs = DOCUMENTS_INDEX.documents
   .filter((item) => item.pillar === d.pillar && item.slug !== d.slug)
@@ -62,7 +90,7 @@ const siblingDocs = DOCUMENTS_INDEX.documents
 
       <div class="hero-actions" style="margin-bottom: 0;">
         <a
-          class={`btn ${isPillar3 ? 'btn-plum' : 'btn-teal'}`}
+          class={`btn ${primaryBtnClass}`}
           href={withBase(d.pdfUrl)}
           target="_blank"
           rel="noopener noreferrer"
@@ -70,7 +98,7 @@ const siblingDocs = DOCUMENTS_INDEX.documents
           Download PDF ({d.pageCount} pages · {d.pdfSizeLabel}) &#8599;
         </a>
         <a
-          class={`btn ${isPillar3 ? 'btn-secondary-plum' : 'btn-secondary'}`}
+          class={`btn ${secondaryBtnClass}`}
           href={hubHref}
         >
           &#8592; Back to {hubLabel}
@@ -100,7 +128,7 @@ const siblingDocs = DOCUMENTS_INDEX.documents
           <h2 class="section-title" style="font-size: 1.35rem; margin: 0;">
             More in {hubLabel}
           </h2>
-          <a href={withBase('/downloads/')}>Browse all 17 PDFs &amp; Data &#8594;</a>
+          <a href={withBase('/downloads/')}>Browse all {DOCUMENTS_INDEX.totalDocuments} PDFs &amp; Data &#8594;</a>
         </div>
         <div class="briefs-grid">
           {siblingDocs.map((sib) => (

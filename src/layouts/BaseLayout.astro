@@ -23,7 +23,16 @@ import {
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'overview' | 'higher-education' | 'mortgage-protection' | 'guides' | 'fiscal-terms' | 'downloads' | 'methodology';
+  activeNav?:
+    | 'overview'
+    | 'universal-credit'
+    | 'higher-education'
+    | 'mortgage-protection'
+    | 'fiscal-envelope'
+    | 'guides'
+    | 'fiscal-terms'
+    | 'downloads'
+    | 'methodology';
   canonicalPath?: string;
   ogImagePath?: string;
   ogImageAlt?: string;
@@ -42,6 +51,29 @@ const canonicalUrl = withSiteUrl(canonicalPath);
 const ogImageUrl = withSiteUrl(ogImagePath);
 const faviconUrl = withBase('/favicon.svg');
 
+const pillarSubItems = [
+  {
+    label: 'Pillar 1: Universal Credit Reform',
+    sub: 'Essential Living Standards Floor · 7 PDFs',
+    href: withBase('/universal-credit/'),
+  },
+  {
+    label: 'Pillar 2: Higher Education & Student Finance',
+    sub: 'Two-Pockets Reform & 1.02m Public Beds · 11 PDFs',
+    href: withBase('/higher-education/'),
+  },
+  {
+    label: 'Pillar 3: Preventative Mortgage Protection',
+    sub: 'Two-Tier Earnings-Linked Bridge · 6 PDFs',
+    href: withBase('/mortgage-protection/'),
+  },
+  {
+    label: 'Pillar 4: Unified Fiscal Envelope & Who Pays',
+    sub: '50-Year Portfolios A+ & B · 4 PDFs',
+    href: withBase('/fiscal-envelope/'),
+  },
+];
+
 const guideSubItems = [
   {
     label: 'Part 1: Fiscal Terms & National Accounts',
@@ -57,14 +89,22 @@ const guideSubItems = [
 
 const navItems = [
   { id: 'overview', label: 'Overview', href: withBase('/'), children: null },
-  { id: 'higher-education', label: 'Higher Education', href: withBase('/higher-education/'), children: null },
-  { id: 'mortgage-protection', label: 'Mortgage Protection', href: withBase('/mortgage-protection/'), children: null },
+  { id: 'pillars', label: 'Policy Pillars', href: withBase('/#policy-pillars'), children: pillarSubItems },
   { id: 'guides', label: 'Reader Guides', href: withBase('/guides/'), children: guideSubItems },
   { id: 'downloads', label: 'Downloads', href: withBase('/downloads/'), children: null },
   { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/'), children: null },
 ] as const;
 
-const normalizedActiveNav = activeNav === 'fiscal-terms' ? 'guides' : activeNav;
+const isPillarNav =
+  activeNav === 'universal-credit' ||
+  activeNav === 'higher-education' ||
+  activeNav === 'mortgage-protection' ||
+  activeNav === 'fiscal-envelope';
+const normalizedActiveNav = isPillarNav
+  ? 'pillars'
+  : activeNav === 'fiscal-terms'
+    ? 'guides'
+    : activeNav;
 ---
 
 <!doctype html>
@@ -138,7 +178,7 @@ const normalizedActiveNav = activeNav === 'fiscal-terms' ? 'guides' : activeNav;
                   {item.children && <span class="nav-caret" aria-hidden="true">&#9662;</span>}
                 </a>
                 {item.children && (
-                  <ul class="nav-dropdown" aria-label="Plain-English Reader Guides">
+                  <ul class="nav-dropdown" aria-label={item.label}>
                     {item.children.map((child) => (
                       <li>
                         <a class="nav-dropdown-link" href={child.href}>
@@ -181,12 +221,12 @@ const normalizedActiveNav = activeNav === 'fiscal-terms' ? 'guides' : activeNav;
                 />
               </div>
               <div class="footer-badge-link">
-                <span class="footer-badge-caption">Pillar 3 (Mortgage)</span>
+                <span class="footer-badge-caption">Pillars 1, 3 &amp; 4</span>
                 <DoiBadge
                   doi={PILLAR3_ZENODO_DOI}
                   href={PILLAR3_ZENODO_URL}
                   accent="dark"
-                  label={`Pillar 3 Mortgage Protection Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+                  label={`Pillars 1, 3 and 4 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
                 />
               </div>
               <div class="footer-badge-link">
@@ -202,14 +242,14 @@ const normalizedActiveNav = activeNav === 'fiscal-terms' ? 'guides' : activeNav;
           </div>
 
           <div class="footer-col-links">
-            <p class="footer-heading">Policy Suites</p>
+            <p class="footer-heading">Policy Pillars &amp; Guides</p>
             <ul class="footer-nav-list">
               <li><a href={withBase('/')}>Programme Overview</a></li>
+              <li><a href={withBase('/universal-credit/')}>Pillar 1: Universal Credit ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({PILLAR3_MODEL_VERSION})</a></li>
+              <li><a href={withBase('/fiscal-envelope/')}>Pillar 4: Unified Fiscal Envelope ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/guides/')}>Plain-English Reader Guides</a></li>
-              <li><a href={withBase('/fiscal-terms/')}>Guide Part 1: Fiscal Terms</a></li>
-              <li><a href={withBase('/budgeting-guide/')}>Guide Part 2: Budgeting (CBG)</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
               <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
             </ul>

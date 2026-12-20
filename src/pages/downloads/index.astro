@@ -9,6 +9,7 @@ import {
   PILLAR3_MODEL_VERSION,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
+  PORTFOLIO_B_TABLES_URL,
   ZENODO_DOI,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
@@ -16,12 +17,12 @@ import {
   withBase,
 } from '../../config';
 
-const pageTitle = 'Downloads & Zenodo Archive — All 17 Project DELTA Publications';
+const pageTitle = `Downloads & Zenodo Archive — All ${DOCUMENTS_INDEX.totalDocuments} Project DELTA Publications`;
 const pageDescription =
-  'Filterable publication archive of all 17 Project DELTA release PDFs, interactive web editions, 3-page visual explainers, 4-page briefs, methodological notes, reference tables, and Zenodo DOIs.';
+  `Filterable publication archive of all ${DOCUMENTS_INDEX.totalDocuments} Project DELTA release PDFs across Pillars 1, 2, 3, and 4—plus interactive web editions, Chart.js JSON specs, reference tables, and Zenodo DOIs.`;
 
 interface ArchiveItem {
-  pillar: 'pillar-2' | 'pillar-3';
+  pillar: 'pillar-1' | 'pillar-2' | 'pillar-3' | 'pillar-4';
   pillarLabel: string;
   docType: string;
   docTypeLabel: string;
@@ -37,9 +38,16 @@ interface ArchiveItem {
   externalLabel: string;
 }
 
+const PILLAR_SHORT: Record<string, string> = {
+  'pillar-1': 'Universal Credit (Pillar 1)',
+  'pillar-2': 'Higher Education (Pillar 2)',
+  'pillar-3': 'Mortgage Protection (Pillar 3)',
+  'pillar-4': 'Fiscal Envelope (Pillar 4)',
+};
+
 const items: ArchiveItem[] = DOCUMENTS_INDEX.documents.map((d) => ({
-  pillar: d.pillar as 'pillar-2' | 'pillar-3',
-  pillarLabel: d.pillar === 'pillar-2' ? 'Higher Education (Pillar 2)' : 'Mortgage Protection (Pillar 3)',
+  pillar: d.pillar as ArchiveItem['pillar'],
+  pillarLabel: PILLAR_SHORT[d.pillar] || d.pillarLabel,
   docType: d.docType,
   docTypeLabel: d.docTypeLabel,
   code: d.docId,
@@ -54,16 +62,32 @@ const items: ArchiveItem[] = DOCUMENTS_INDEX.documents.map((d) => ({
   externalLabel: `Zenodo (${d.zenodoDoi})`,
 }));
 
-// Append reference tables & Chart.js JSON specifications
+// Append reference tables & Chart.js JSON specifications across all 4 pillars
 items.push(
+  {
+    pillar: 'pillar-1',
+    pillarLabel: 'Universal Credit (Pillar 1)',
+    docType: 'data',
+    docTypeLabel: 'Data / Tables',
+    code: 'PP-1 JSON',
+    title: 'Universal Credit Reform Chart.js v4 Specification (pp1_charts_spec.json)',
+    audience: 'Zero-residual £87.65bn bridge, component costs, EPC/transport, sensitivities & Ledger 2',
+    pagesLabel: 'JSON',
+    modelVersion: MODEL_VERSION,
+    sizeLabel: 'Synced',
+    webHref: null,
+    pdfHref: withBase('/charts/pp1_charts_spec.json'),
+    externalHref: PILLAR3_ZENODO_URL,
+    externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
+  },
   {
     pillar: 'pillar-2',
     pillarLabel: 'Higher Education (Pillar 2)',
     docType: 'data',
     docTypeLabel: 'Data / Tables',
     code: `Tables ${MODEL_VERSION}`,
-    title: `Higher Education Reference Technical Tables (Model ${MODEL_VERSION})`,
-    audience: 'Unrounded single-source markdown tables on GitHub',
+    title: `Consolidated & Higher Education Reference Technical Tables (Model ${MODEL_VERSION})`,
+    audience: 'Unrounded single-source markdown tables on GitHub (Portfolio A+ Lead)',
     pagesLabel: 'Markdown',
     modelVersion: MODEL_VERSION,
     sizeLabel: 'GitHub',
@@ -82,7 +106,7 @@ items.push(
     audience: 'Exact machine-readable chart data and display labels synced from engine',
     pagesLabel: 'JSON',
     modelVersion: MODEL_VERSION,
-    sizeLabel: '42 KB',
+    sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/pp2_charts_spec.json'),
     externalHref: ZENODO_URL,
@@ -114,16 +138,50 @@ items.push(
     audience: 'Exact machine-readable chart data and display labels synced from engine',
     pagesLabel: 'JSON',
     modelVersion: PILLAR3_MODEL_VERSION,
-    sizeLabel: '28 KB',
+    sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/pp3_charts_spec.json'),
+    externalHref: PILLAR3_ZENODO_URL,
+    externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
+  },
+  {
+    pillar: 'pillar-4',
+    pillarLabel: 'Fiscal Envelope (Pillar 4)',
+    docType: 'data',
+    docTypeLabel: 'Data / Tables',
+    code: 'Port. B Tables',
+    title: `Portfolio B Co-Lead Reference Technical Tables (Model ${MODEL_VERSION})`,
+    audience: 'Unrounded 50-year Portfolio B fiscal tables on GitHub',
+    pagesLabel: 'Markdown',
+    modelVersion: MODEL_VERSION,
+    sizeLabel: 'GitHub',
+    webHref: null,
+    pdfHref: null,
+    externalHref: PORTFOLIO_B_TABLES_URL,
+    externalLabel: 'View on GitHub',
+  },
+  {
+    pillar: 'pillar-4',
+    pillarLabel: 'Fiscal Envelope (Pillar 4)',
+    docType: 'data',
+    docTypeLabel: 'Data / Tables',
+    code: 'P4 JSON',
+    title: 'Unified Fiscal Envelope Chart.js v4 Specification (p4_charts_spec.json)',
+    audience: 'Who Pays, 50-Year Consolidated Trajectory, and Stress Matrix / HHI JSON spec',
+    pagesLabel: 'JSON',
+    modelVersion: MODEL_VERSION,
+    sizeLabel: 'Synced',
+    webHref: null,
+    pdfHref: withBase('/charts/p4_charts_spec.json'),
     externalHref: PILLAR3_ZENODO_URL,
     externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
   }
 );
 
+const p1Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-1').length;
 const p2Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-2').length;
 const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3').length;
+const p4Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-4').length;
 ---
 
 <BaseLayout
@@ -151,13 +209,23 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
       </p>
 
       <div class="arms-grid" style="margin-top: 1.5rem; margin-bottom: 0;">
+        <div class="roadmap-item roadmap-item-published-navy" style="padding: 1rem 1.15rem;">
+          <div class="arm-card-top" style="margin-bottom: 0.4rem;">
+            <span class="arm-pill arm-pill-navy">Pillar 1 · Universal Credit · Model {MODEL_VERSION}</span>
+            <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="navy" />
+          </div>
+          <p class="brief-meta" style="margin: 0;">
+            {p1Count} PDFs (EX-1-1 to EX-1-5, PP-1, RP-1) · Concept DOI {PILLAR3_ZENODO_DOI}
+          </p>
+        </div>
+
         <div class="roadmap-item roadmap-item-published-teal" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-teal">Pillar 2 · Higher Education · Model {MODEL_VERSION}</span>
             <DoiBadge doi={ZENODO_DOI} href={ZENODO_URL} accent="teal" />
           </div>
           <p class="brief-meta" style="margin: 0;">
-            {p2Count} PDFs (incl. PB-2D, EX-2-1 to EX-2-4, and MN-2) · Concept DOI {ZENODO_DOI}
+            {p2Count} PDFs (PB-2A to PB-2D, EX-2-1 to EX-2-4, PP-2, RP-2, MN-2) · Concept DOI {ZENODO_DOI}
           </p>
         </div>
 
@@ -168,6 +236,16 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
           </div>
           <p class="brief-meta" style="margin: 0;">
             {p3Count} PDFs (PB-3A to PB-3D, PP-3, RP-3) · Concept DOI {PILLAR3_ZENODO_DOI}
+          </p>
+        </div>
+
+        <div class="roadmap-item roadmap-item-published-navy" style="padding: 1rem 1.15rem;">
+          <div class="arm-card-top" style="margin-bottom: 0.4rem;">
+            <span class="arm-pill arm-pill-navy">Pillar 4 · Unified Fiscal Envelope · Model {MODEL_VERSION}</span>
+            <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="navy" />
+          </div>
+          <p class="brief-meta" style="margin: 0;">
+            {p4Count} PDFs (EX-4-1, PB-4A, PB-4B, RP-4) · Concept DOI {PILLAR3_ZENODO_DOI}
           </p>
         </div>
       </div>
@@ -181,9 +259,11 @@ const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3')
       <div class="filter-bar" role="region" aria-label="Filter publications">
         <div class="filter-group" role="group" aria-label="Filter by policy pillar">
           <span class="filter-label">Pillar:</span>
-          <button type="button" class="filter-chip" data-filter-pillar="all" aria-pressed="true">All Pillars</button>
-          <button type="button" class="filter-chip" data-filter-pillar="pillar-2" aria-pressed="false">Higher Education</button>
-          <button type="button" class="filter-chip" data-filter-pillar="pillar-3" aria-pressed="false">Mortgage Protection</button>
+          <button type="button" class="filter-chip" data-filter-pillar="all" aria-pressed="true">All 4 Pillars</button>
+          <button type="button" class="filter-chip" data-filter-pillar="pillar-1" aria-pressed="false">P1: Universal Credit</button>
+          <button type="button" class="filter-chip" data-filter-pillar="pillar-2" aria-pressed="false">P2: Higher Education</button>
+          <button type="button" class="filter-chip" data-filter-pillar="pillar-3" aria-pressed="false">P3: Mortgage Protection</button>
+          <button type="button" class="filter-chip" data-filter-pillar="pillar-4" aria-pressed="false">P4: Fiscal Envelope</button>
         </div>
 
         <div class="filter-group" role="group" aria-label="Filter by document type">

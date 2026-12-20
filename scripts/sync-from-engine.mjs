@@ -140,14 +140,14 @@ function sanitizeLineForMdx(line) {
 }
 
 /**
- * Auto-link verified `RP-2 ¶X.Y` and `MN-2 ¶X.Y` citations to exact paragraph anchors,
- * skipping inside existing markdown links or inside self-defining headings.
+ * Auto-link verified `RP-1 ¶X.Y`, `RP-2 ¶X.Y`, `RP-4 ¶X.Y`, and `MN-2 ¶X.Y` citations to exact
+ * paragraph anchors, skipping inside existing markdown links or headings.
  */
 function autoLinkParagraphRefs(line, validAnchors, basePath, currentDocId) {
   if (line.trim().startsWith('#') || line.trim().startsWith('<DeltaChart ')) {
     return line;
   }
-  const refRegex = /\b(RP-2|MN-2)\s+¶(\d+\.\d+)\b/g;
+  const refRegex = /\b(RP-1|RP-2|RP-4|MN-2)\s+¶(\d+\.\d+)\b/g;
   // Avoid double-linking if already inside [...]
   if (line.includes('](/project-delta/documents/')) {
     return line;
@@ -164,6 +164,21 @@ function autoLinkParagraphRefs(line, validAnchors, basePath, currentDocId) {
     const targetSlug = docCode.toLowerCase();
     return `[${match}](${basePath}/documents/${targetSlug}/#${anchorId})`;
   });
+}
+
+/**
+ * Convert bare `/fiscal-terms` or `/budgeting-guide` references in synced prose into clickable links
+ * prefixed with the configured Astro base path.
+ */
+function autoLinkGuidePaths(line, basePath) {
+  if (line.trim().startsWith('<DeltaChart ')) {
+    return line;
+  }
+  return line
+    .replace(/(^|[\s(])(\/fiscal-terms)\b(?!\))/g, `$1[/fiscal-terms](${basePath}/fiscal-terms/)`)
+    .replace(/\]\(\/fiscal-terms\/?\)/g, `](${basePath}/fiscal-terms/)`)
+    .replace(/(^|[\s(])(\/budgeting-guide)\b(?!\))/g, `$1[/budgeting-guide](${basePath}/budgeting-guide/)`)
+    .replace(/\]\(\/budgeting-guide\/?\)/g, `](${basePath}/budgeting-guide/)`);
 }
 
 function transformMarkdownToMdx(rawMd, docCfg, context) {
@@ -266,8 +281,9 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
       hasMath = true;
     }
 
-    // Auto-link verified RP-2 ¶X.Y and MN-2 ¶X.Y references
+    // Auto-link verified RP-1/RP-2/RP-4/MN-2 ¶X.Y references & bare /fiscal-terms paths
     line = autoLinkParagraphRefs(line, validAnchors, basePath, docCfg.docId);
+    line = autoLinkGuidePaths(line, basePath);
 
     // Escape MDX-unsafe syntax deterministically
     line = sanitizeLineForMdx(line);
@@ -432,8 +448,10 @@ function main() {
   const indexPayload = {
     schemaVersion: '1.0',
     engineVersion: activeEngineVersion,
+    pillar1ModelVersion: activeEngineVersion,
     pillar2ModelVersion: activeEngineVersion,
     pillar3ModelVersion: 'v0.5.0',
+    pillar4ModelVersion: activeEngineVersion,
     totalDocuments: docsIndex.length,
     totalParagraphAnchors: validAnchors.size,
     documents: docsIndex.sort((a, b) => a.sortOrder - b.sortOrder),

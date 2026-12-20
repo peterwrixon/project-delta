@@ -7,6 +7,13 @@
   "contentDir": "src/content/documents",
   "dataFiles": [
     {
+      "src": "outputs/locked_tables/pp1_charts_spec.json",
+      "dests": [
+        "src/data/pp1_charts_spec.json",
+        "public/charts/pp1_charts_spec.json"
+      ]
+    },
+    {
       "src": "outputs/locked_tables/pp2_charts_spec.json",
       "dests": [
         "src/data/pp2_charts_spec.json",
@@ -21,6 +28,13 @@
       ]
     },
     {
+      "src": "outputs/locked_tables/p4_charts_spec.json",
+      "dests": [
+        "src/data/p4_charts_spec.json",
+        "public/charts/p4_charts_spec.json"
+      ]
+    },
+    {
       "src": "outputs/locked_tables/website_summary.json",
       "dests": [
         "src/data/website_summary.json"
@@ -30,6 +44,18 @@
       "src": "outputs/locked_tables/website_horizons.json",
       "dests": [
         "src/data/website_horizons.json"
+      ]
+    },
+    {
+      "src": "outputs/portfolio_b/website_summary.json",
+      "dests": [
+        "src/data/portfolio_b_summary.json"
+      ]
+    },
+    {
+      "src": "outputs/portfolio_b/website_horizons.json",
+      "dests": [
+        "src/data/portfolio_b_horizons.json"
       ]
     },
     {
@@ -46,6 +72,22 @@
     }
   ],
   "chartMapping": {
+    "pp1_fig0_subsistence_architecture.png": { "chartId": "pp1:figure_0", "variant": "default" },
+    "pp1_fig1_perimeter_bridge.png": { "chartId": "pp1:figure_1", "variant": "default" },
+    "pp1_fig2_components_breakdown.png": { "chartId": "pp1:figure_2", "variant": "default" },
+    "pp1_fig3_transport_and_epc.png": { "chartId": "pp1:figure_3", "variant": "default" },
+    "pp1_fig4_fiscal_and_sensitivities.png": { "chartId": "pp1:figure_4", "variant": "default" },
+    "pp1_fig5_ledger2_prevention.png": { "chartId": "pp1:figure_5", "variant": "default" },
+    "ex1_1_delivery_neutrality_flow.png": { "chartId": "static:ex1_1_delivery_neutrality_flow", "variant": "default" },
+    "ex1_1_budget_waterfall.png": { "chartId": "static:ex1_1_budget_waterfall", "variant": "default" },
+    "ex1_2_19c_landlord_loop.png": { "chartId": "static:ex1_2_19c_landlord_loop", "variant": "default" },
+    "ex1_2_epc_heating_and_penalties.png": { "chartId": "static:ex1_2_epc_heating_and_penalties", "variant": "default" },
+    "ex1_3_48hr_onboarding_and_fallback.png": { "chartId": "static:ex1_3_48hr_onboarding_and_fallback", "variant": "default" },
+    "ex1_3_debt_deduction_composition.png": { "chartId": "static:ex1_3_debt_deduction_composition", "variant": "default" },
+    "ex1_4_three_stage_appliance_portal.png": { "chartId": "static:ex1_4_three_stage_appliance_portal", "variant": "default" },
+    "ex1_4_appliance_economics_and_recovery.png": { "chartId": "static:ex1_4_appliance_economics_and_recovery", "variant": "default" },
+    "ex1_5_ledger2_and_reclaimed_time.png": { "chartId": "static:ex1_5_ledger2_and_reclaimed_time", "variant": "default" },
+    "ex1_5_hub_waves_and_estate_taper.png": { "chartId": "static:ex1_5_hub_waves_and_estate_taper", "variant": "default" },
     "pp2_fig0_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pp2" },
     "pb2a_fig1_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pb2a" },
     "pb2d_fig1_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pb2d" },
@@ -66,9 +108,131 @@
     "pp3_fig4_decile_recovery_mix.png": { "chartId": "pp3:figure_4", "variant": "default" },
     "pp3_fig5_sensitivity_scorecard.png": { "chartId": "pp3:figure_5", "variant": "default" },
     "pp3_fig6_incidence_vs_counterfactuals.png": { "chartId": "pp3:figure_6", "variant": "default" },
-    "pp3_fig7_transitional_legacy_rescue.png": { "chartId": "pp3:figure_7", "variant": "default" }
+    "pp3_fig7_transitional_legacy_rescue.png": { "chartId": "pp3:figure_7", "variant": "default" },
+    "fig_p4_who_pays.png": { "chartId": "p4:who_pays", "variant": "default" },
+    "fig_p4_50yr_trajectory.png": { "chartId": "p4:trajectory", "variant": "default" },
+    "fig_p4_stress_matrix.png": { "chartId": "p4:stress_matrix", "variant": "default" }
   },
   "documents": [
+    {
+      "docId": "EX-1-1",
+      "slug": "ex-1-1",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Claimants, MPs, Anti-Poverty Charities & General Readers",
+      "summary": "How building Universal Credit from real physical needs—Eatwell nutrition, 19°C warmth, clothing, and mobility—and testing cash against bulk buying solves adequacy with a clear stopping point.",
+      "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_1.md",
+      "pdfFile": "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 1
+    },
+    {
+      "docId": "EX-1-2",
+      "slug": "ex-1-2",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Tenants, Landlords, Fuel-Poverty Charities & Housing Officers",
+      "summary": "How tenure- and EPC-calibrated 19°C heating allowances, direct supplier meter matching, and fair private-landlord retrofit incentives end fuel poverty without subsidising cold homes.",
+      "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_2.md",
+      "pdfFile": "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 2
+    },
+    {
+      "docId": "EX-1-3",
+      "slug": "ex-1-3",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Claimants, Debt Advice Charities, DWP Policy & Parliamentarians",
+      "summary": "Ending the 5-week wait with T+48h provisional entry, smooth pay-cycle alignment, and a 0% interest debt freeze restoring £53/month in average deductions to 3.3 million families.",
+      "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_3.md",
+      "pdfFile": "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 3
+    },
+    {
+      "docId": "EX-1-4",
+      "slug": "ex-1-4",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Households, Councils, Circular-Economy Operators & Welfare Analysts",
+      "summary": "How a 48-hour Right-to-Repair portal, circular refurbished white goods, and low-cost replacement grants eliminate rent-to-own poverty premiums and emergency breakdown shocks.",
+      "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_4.md",
+      "pdfFile": "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 4
+    },
+    {
+      "docId": "EX-1-5",
+      "slug": "ex-1-5",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Local Councils, Libraries, Jobcentres & Employment Policy Analysts",
+      "summary": "How voluntary co-located Library Employment Hubs with £15 Rewarded Sessions (First 10/mo), reclaimed household coping time, and strictly quarantined Ledger 2 prevention unlock re-employment.",
+      "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_5.md",
+      "pdfFile": "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 5
+    },
+    {
+      "docId": "PP-1",
+      "slug": "pp-1",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "policy-paper",
+      "docTypeLabel": "Flagship Policy Paper",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Policy Makers, DWP, Anti-Poverty Organisations & Public Scrutiny",
+      "summary": "Flagship Universal Credit Subsistence Floor policy paper with 6 publication figures: 100% £87.65bn zero-residual perimeter reconciliation, 7 essential physical components, and +£23.1bn/yr net Ledger 1 costing.",
+      "sourceMd": "manuscripts/PP-1/PP-1.md",
+      "pdfFile": "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 6
+    },
+    {
+      "docId": "RP-1",
+      "slug": "rp-1",
+      "pillar": "pillar-1",
+      "pillarLabel": "Pillar 1 — Universal Credit Reform",
+      "docType": "research-paper",
+      "docTypeLabel": "Technical Research Monograph",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "HM Treasury, DWP, OBR, ONS, Academics & Microsimulation Auditors",
+      "summary": "Complete technical monograph with 186 numbered paragraph anchors (RP-1 ¶1.1–¶10.x): zero-residual £87.65bn DWP perimeter bridge, component micro-costing, statutory drafting, and Ledger 2 quarantine audit.",
+      "sourceMd": "manuscripts/RP-1/RP-1.md",
+      "pdfFile": "RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 7
+    },
     {
       "docId": "PB-2D",
       "slug": "pb-2d",
@@ -357,6 +521,74 @@
       "zenodoDoi": "10.5281/zenodo.25107772",
       "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
       "sortOrder": 132
+    },
+    {
+      "docId": "EX-4-1",
+      "slug": "ex-4-1",
+      "pillar": "pillar-4",
+      "pillarLabel": "Pillar 4 — Unified Fiscal Envelope & Tax Portfolios",
+      "docType": "explainer",
+      "docTypeLabel": "3-Page Visual Explainer",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "Voters, MPs, Journalists & General Readers",
+      "summary": "Plain-English guide to who pays and how the books balance over 50 years: >98% untouched under standalone Higher Education, 80%–84% untouched under full DELTA, and Track B bridging ending at Year 4.",
+      "sourceMd": "manuscripts/EX-4/ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
+      "pdfFile": "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 141
+    },
+    {
+      "docId": "PB-4A",
+      "slug": "pb-4a",
+      "pillar": "pillar-4",
+      "pillarLabel": "Pillar 4 — Unified Fiscal Envelope & Tax Portfolios",
+      "docType": "brief",
+      "docTypeLabel": "4-Page Policy Brief",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "MPs, Peers, Shadow Treasury Teams, Party Policy Units & Journalists",
+      "summary": "Parliamentary and political-economy brief comparing modular standalone Pillar 2 (£6.1bn) against full 3-pillar Portfolio A+ (£30.7bn) and Portfolio B (£29.6bn) with candid household incidence.",
+      "sourceMd": "manuscripts/PB-4/pb_4a_parliamentary_and_political_economy_brief.md",
+      "pdfFile": "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 142
+    },
+    {
+      "docId": "PB-4B",
+      "slug": "pb-4b",
+      "pillar": "pillar-4",
+      "pillarLabel": "Pillar 4 — Unified Fiscal Envelope & Tax Portfolios",
+      "docType": "brief",
+      "docTypeLabel": "4-Page Policy Brief",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "HM Treasury, OBR, HMRC, UK DMO, ONS & Fiscal Think Tanks",
+      "summary": "Technical fiscal-rules, yield stress-testing (-5%/-10%/+10pp CGT shocks), Herfindahl revenue concentration (HHI), gilt issuance profile, and 50-year PSNB/PSCBD/PSNFL scorecard.",
+      "sourceMd": "manuscripts/PB-4/pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
+      "pdfFile": "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 143
+    },
+    {
+      "docId": "RP-4",
+      "slug": "rp-4",
+      "pillar": "pillar-4",
+      "pillarLabel": "Pillar 4 — Unified Fiscal Envelope & Tax Portfolios",
+      "docType": "research-paper",
+      "docTypeLabel": "Capstone Research Monograph",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Release Edition v2.1",
+      "audience": "HM Treasury, OBR, HMRC, DMO, ONS, IFS & Academic Economists",
+      "summary": "Capstone consolidated fiscal monograph with 138 numbered paragraph anchors (RP-4 ¶1.1–¶8.x): unified 50-year UK accounting spine, Portfolios A+/B/A, Barnett consequentials, DMO gilt remit, and stress matrix.",
+      "sourceMd": "manuscripts/RP-4/RP-4.md",
+      "pdfFile": "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
+      "zenodoDoi": "10.5281/zenodo.25107772",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "sortOrder": 144
     }
   ]
 }
