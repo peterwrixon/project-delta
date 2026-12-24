@@ -44,7 +44,7 @@ const stackedTotalLabelPlugin = {
     ctx.textBaseline = 'middle';
 
     const totals = pluginOptions.totals || [];
-    totals.forEach((totalVal, index) => {
+    totals.forEach((_totalVal, index) => {
       // Sum only currently visible datasets so toggling legend updates totals accurately
       let visibleSum = 0;
       chart.data.datasets.forEach((ds, dsIdx) => {

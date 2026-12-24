@@ -215,16 +215,20 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
   }
 
   const bodyLines = lines.slice(bodyStartIdx);
+  const bodyHasH1 = bodyLines.some((l) => /^#\s+/.test(l));
   const outLines = [];
   let usesDeltaChart = false;
   let hasMath = false;
   let hasParaAnchors = false;
   let inCodeFence = false;
+  let inDisplayMath = false;
+  let lastHeadingLevel = 1;
 
   for (let i = 0; i < bodyLines.length; i += 1) {
     let line = bodyLines[i];
+    const trimmed = line.trim();
 
-    if (line.trim().startsWith('```')) {
+    if (trimmed.startsWith('```')) {
       inCodeFence = !inCodeFence;
       outLines.push(line);
       continue;
@@ -234,8 +238,21 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
       continue;
     }
 
+    // Protect multi-line $$ ... $$ display-math blocks from MDX brace/angle escaping
+    if (trimmed === '$$') {
+      inDisplayMath = !inDisplayMath;
+      hasMath = true;
+      outLines.push(line);
+      continue;
+    }
+    if (inDisplayMath) {
+      hasMath = true;
+      outLines.push(line);
+      continue;
+    }
+
     // Rewrite relative chart image embeds: ![alt](../../outputs/locked_tables/charts/<file>.png)
-    const imgMatch = line.trim().match(/^!\[([^\]]*)\]\(([^)]+\.png)\)$/);
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+\.png)\)$/);
     if (imgMatch) {
       const altText = imgMatch[1].trim();
       const rawUrl = imgMatch[2].trim();
@@ -267,6 +284,17 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
       continue;
     }
 
+    // Enforce single-H1 semantic heading hierarchy (page template renders title as <h1>)
+    const hMatch = line.match(/^(#{1,6})\s+(.*)$/);
+    if (hMatch) {
+      let level = hMatch[1].length + (bodyHasH1 ? 1 : 0);
+      if (level < 2) level = 2;
+      if (level > lastHeadingLevel + 1) level = lastHeadingLevel + 1;
+      if (level > 6) level = 6;
+      lastHeadingLevel = level;
+      line = `${'#'.repeat(level)} ${hMatch[2]}`;
+    }
+
     // Convert <span class="para-num">X.Y</span> into linkable <span id="para-X-Y" class="para-num">X.Y</span>
     if (line.includes('class="para-num"')) {
       hasParaAnchors = true;
@@ -275,6 +303,11 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
         (_m, num) => `<span id="para-${num.replace('.', '-')}" class="para-num">${num}</span>`
       );
     }
+
+    // Clean web-edition presentation parity (strip -dev tag & align RP-3 48-hour bridge reference)
+    line = line
+      .replace(/\bv0\.5\.0-dev\b/g, 'v0.5.0')
+      .replace(/\b24-hour mortgage arrears liquidity\b/g, '48-hour mortgage arrears liquidity');
 
     // Detect LaTeX math
     if (/\$(?!\s)[^$\n]+?(?<!\s)\$|\$\$/.test(line)) {
