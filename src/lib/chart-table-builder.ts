@@ -394,14 +394,36 @@ function buildAccessibleTable(chartId: string, fig: any): DataTableModel {
       return { headers: ['Scenario / Portfolio', 'Year 5 PSCBD / HHI'], rows: [...sRows, ...hRows] };
     }
     case 'pp2:figure_0': {
-      const rows = (fig.nodes || []).map((n: any) => [
-        `Step ${n.step}`,
-        n.label,
-        Object.entries(n.metrics_exact || {})
-          .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`)
-          .join('; '),
-      ]);
-      return { headers: ['Step', 'Stage', 'Locked Metrics'], rows };
+      const nodes: any[] = fig.nodes || [];
+      const m1 = nodes[0]?.metrics_exact || {};
+      const m2 = nodes[1]?.metrics_exact || {};
+      const m3 = nodes[2]?.metrics_exact || {};
+      const m4 = nodes[3]?.metrics_exact || {};
+      return {
+        headers: ['Step', 'Stage', 'Locked Model Metrics'],
+        rows: [
+          [
+            'Step 1',
+            nodes[0]?.label || 'Layer 1 — Accounting Unity',
+            `HM Treasury nominal PES rate: ${Number(m1.pes_nominal_rate_pct ?? 2.45).toFixed(2)}%; DfE–ONS gap: ${Number(m1.dfe_ons_gap_pp ?? 0).toFixed(2)} pp; Full-repayer RAB: ${Number(m1.surviving_full_repayer_rab_pct ?? 0).toFixed(2)}%`,
+          ],
+          [
+            'Step 2',
+            nodes[1]?.label || 'Pocket 1 — Student Living and S.11001 Housing',
+            `Mean debt: ${fmtGBP(m2.mean_debt_layer0_gbp ?? 45190)} → ${fmtGBP(m2.mean_debt_layer2_gbp ?? 35239)}; 40-week rent (ex-utilities): £${Number(m2.national_40wk_rent_wk_gbp ?? 127.5).toFixed(2)}/wk National, £${Number(m2.london_40wk_rent_wk_gbp ?? 172.5).toFixed(2)}/wk London; Write-offs: £${Number(m2.rab_outlay_layer0_bn ?? 6.57).toFixed(2)}bn → £${Number(m2.rab_outlay_layer2_bn ?? 4.33).toFixed(2)}bn`,
+          ],
+          [
+            'Step 3',
+            nodes[2]?.label || 'Causal Bridge — Reinvested Headroom',
+            `Pocket 1 write-off saving: £${Number(m3.pocket1_rab_saving_bn ?? 2.24).toFixed(2)}bn per cohort`,
+          ],
+          [
+            'Step 4',
+            nodes[3]?.label || 'Pocket 2 — Audited Net TRAC Solvency',
+            `Direct university teaching grants: £${Number(m4.direct_uni_grants_bn ?? 2.77).toFixed(2)}bn; Final mean debt: ${fmtGBP(m4.final_mean_debt_gbp ?? 38925)}; Nursing fee: ${fmtGBP(m4.nursing_fee_gbp ?? 4500)}; Allied Health fee: ${fmtGBP(m4.allied_health_fee_gbp ?? 5500)}`,
+          ],
+        ],
+      };
     }
     case 'pp2:figure_1': {
       const labels: string[] = ed.labels || [];

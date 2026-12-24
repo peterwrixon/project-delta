@@ -16,26 +16,190 @@ const displayAlt = alt || meta.altText;
 const displayCaption = caption || meta.title;
 const pngHref = withBase(fallbackPng);
 
-// Variant-aware stage cards for pp2:figure_0 (Two Separate Pockets)
+// Variant-aware stage cards & formatted plain-English metrics for pp2:figure_0 (Two Separate Pockets)
 const pp2NodesRaw: any[] = meta.chartId === 'pp2:figure_0' ? meta.spec.nodes || [] : [];
-const pp2StepLabels: Record<string, Record<number, { title: string; badge: string; headline: string }>> = {
+const fmtGBPInt = (n: number) => `£${Math.round(n).toLocaleString('en-GB')}`;
+const fmtGBP2 = (n: number) => `£${Number(n).toFixed(2)}`;
+
+const m1 = pp2NodesRaw[0]?.metrics_exact || {};
+const m2 = pp2NodesRaw[1]?.metrics_exact || {};
+const m3 = pp2NodesRaw[2]?.metrics_exact || {};
+const m4 = pp2NodesRaw[3]?.metrics_exact || {};
+
+const debtCutExact =
+  typeof m2.mean_debt_layer0_gbp === 'number' && typeof m4.final_mean_debt_gbp === 'number'
+    ? m2.mean_debt_layer0_gbp - m4.final_mean_debt_gbp
+    : 6265;
+
+interface StepContent {
+  title: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  metrics: { label: string; value: string; note?: string }[];
+}
+
+const pp2MetricsByStep: Record<number, { label: string; value: string; note?: string }[]> = {
+  1: [
+    {
+      label: 'HM Treasury nominal PES rate',
+      value: `${Number(m1.pes_nominal_rate_pct ?? 2.45).toFixed(2)}%`,
+      note: 'Smoothed borrowing benchmark',
+    },
+    {
+      label: 'DfE to ONS accounting gap',
+      value: `${Number(m1.dfe_ons_gap_pp ?? 0).toFixed(2)} pp`,
+      note: 'Unified subsidy valuation',
+    },
+    {
+      label: 'Full-repayer RAB surcharge',
+      value: `${Number(m1.surviving_full_repayer_rab_pct ?? 0).toFixed(2)}%`,
+      note: 'Zero stealth interest penalty',
+    },
+  ],
+  2: [
+    {
+      label: 'Mean debt after Pocket 1',
+      value: fmtGBPInt(m2.mean_debt_layer2_gbp ?? 35239),
+      note: `Down from ${fmtGBPInt(m2.mean_debt_layer0_gbp ?? 45190)} (Plan 5)`,
+    },
+    {
+      label: '40-week public rent (ex-utilities)',
+      value: `${fmtGBP2(m2.national_40wk_rent_wk_gbp ?? 127.5)} / ${fmtGBP2(m2.london_40wk_rent_wk_gbp ?? 172.5)}`,
+      note: 'National / London per week',
+    },
+    {
+      label: 'Cohort loan write-offs',
+      value: `£${Number(m2.rab_outlay_layer2_bn ?? 4.33).toFixed(2)}bn`,
+      note: `Down from £${Number(m2.rab_outlay_layer0_bn ?? 6.57).toFixed(2)}bn`,
+    },
+  ],
+  3: [
+    {
+      label: 'Pocket 1 write-off saving',
+      value: `£${Number(m3.pocket1_rab_saving_bn ?? 2.24).toFixed(2)}bn`,
+      note: 'Freed per annual student cohort',
+    },
+    {
+      label: 'Plan 5 baseline write-offs',
+      value: `£${Number(m2.rab_outlay_layer0_bn ?? 6.57).toFixed(2)}bn`,
+      note: 'Before public housing reform',
+    },
+    {
+      label: 'Post-housing write-offs',
+      value: `£${Number(m2.rab_outlay_layer2_bn ?? 4.33).toFixed(2)}bn`,
+      note: 'Self-contained fiscal headroom',
+    },
+  ],
+  4: [
+    {
+      label: 'Direct university teaching grants',
+      value: `£${Number(m4.direct_uni_grants_bn ?? 2.77).toFixed(2)}bn`,
+      note: 'Eliminates domestic teaching deficit',
+    },
+    {
+      label: 'Final mean graduation debt',
+      value: fmtGBPInt(m4.final_mean_debt_gbp ?? 38925),
+      note: `−${fmtGBPInt(debtCutExact)} vs Plan 5 baseline`,
+    },
+    {
+      label: 'Nursing / Allied Health fees',
+      value: `${fmtGBPInt(m4.nursing_fee_gbp ?? 4500)} / ${fmtGBPInt(m4.allied_health_fee_gbp ?? 5500)}`,
+      note: 'Protected clinical priority tiers',
+    },
+  ],
+};
+
+const pp2StepLabels: Record<string, Record<number, Omit<StepContent, 'metrics'>>> = {
   pp2: {
-    1: { title: 'Layer 1 — Accounting Unity', badge: 'PES (2025) 09', headline: '2.45% floating rate · 0.00pp DfE–ONS gap' },
-    2: { title: 'Pocket 1 — Student Living & S.11001 Housing', badge: '1.02m Beds', headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon' },
-    3: { title: 'Causal Bridge — Reinvested Headroom', badge: '£2.24bn Saved', headline: 'Pocket 1 cuts loan write-offs by £2.24bn per cohort' },
-    4: { title: 'Pocket 2 — Choice B University Solvency', badge: '100% Net TRAC', headline: '£2.77bn Direct Grants · £0 deficit · £38,925 mean debt' },
+    1: {
+      title: 'Layer 1 — Accounting Unity',
+      badge: 'PES (2025) 09',
+      headline: '2.45% floating rate · 0.00pp DfE–ONS gap',
+      summary:
+        'Binds prospective student loan interest to HM Treasury’s floating 2.45% nominal discount rate, eliminating conflicting departmental and ONS subsidy figures and removing stealth surcharges on full repayers.',
+    },
+    2: {
+      title: 'Pocket 1 — Student Living and S.11001 Housing',
+      badge: '1.02m Beds',
+      headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon',
+      summary:
+        'Abolishes parental means-testing at age 18 with universal living and automated energy grants, paired with 1.02 million non-profit public student beds funded by a smaller Housing Loan.',
+    },
+    3: {
+      title: 'Causal Bridge — Reinvested Headroom',
+      badge: '£2.24bn Saved',
+      headline: 'Pocket 1 cuts loan write-offs by £2.24bn per cohort',
+      summary:
+        'Stopping student loans from leaking into commercial landlord rents slashes expected Exchequer loan write-offs by £2.24 billion per cohort—creating self-contained headroom inside Higher Education.',
+    },
+    4: {
+      title: 'Pocket 2 — Choice B University Solvency',
+      badge: '100% Net TRAC',
+      headline: '£2.77bn Direct Grants · £0 deficit · £38,925 mean debt',
+      summary:
+        'Reinvests Pocket 1 headroom into £2.77 billion of Direct University Teaching Grants and audited 14-subject Net TRAC pricing—ending England’s domestic teaching deficit while lowering average graduate debt by £6,265.',
+    },
   },
   pb2a: {
-    1: { title: 'Layer 1 — Accounting Unity', badge: 'PES (2025) 09', headline: '2.45% floating rate · 0.00pp DfE–ONS gap' },
-    2: { title: 'Pocket 1 — Student Living & Public Housing', badge: '1.02m Beds', headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon' },
-    3: { title: 'Causal Bridge — Reinvested Headroom', badge: '£2.24bn Saved', headline: 'Lower rent borrowing frees £2.24bn/cohort in write-off headroom' },
-    4: { title: 'Pocket 2 — Audited Net TRAC Solvency', badge: '£0 Deficit', headline: '£2.77bn Direct Grants · Nursing £4,500 · Final debt £38,925' },
+    1: {
+      title: 'Layer 1 — Accounting Unity',
+      badge: 'PES (2025) 09',
+      headline: '2.45% floating rate · 0.00pp DfE–ONS gap',
+      summary:
+        'Aligns prospective student loan interest to HM Treasury’s 2.45% nominal financial instruments discount rate, unifying DfE and ONS subsidy accounting with zero surcharge on full repayers.',
+    },
+    2: {
+      title: 'Pocket 1 — Student Living and Public Housing',
+      badge: '1.02m Beds',
+      headline: 'Debt £45,190 → £35,239 · £127.50/wk Nat / £172.50/wk Lon',
+      summary:
+        'Ends parental means-testing at age 18 (saving £55,000-income parents £4,500/year) and replaces commercial PBSA rents with 1.02 million self-funded non-profit public student beds.',
+    },
+    3: {
+      title: 'Causal Bridge — Reinvested Headroom',
+      badge: '£2.24bn Saved',
+      headline: 'Lower rent borrowing frees £2.24bn/cohort in write-off headroom',
+      summary:
+        'Cutting non-tuition rent borrowing reduces lifetime Exchequer loan write-offs from £6.57bn to £4.33bn per cohort, generating £2.24bn of internal funding headroom.',
+    },
+    4: {
+      title: 'Pocket 2 — Audited Net TRAC Solvency',
+      badge: '£0 Deficit',
+      headline: '£2.77bn Direct Grants · Nursing £4,500 · Final debt £38,925',
+      summary:
+        'Directs £2.77bn in teaching grants to cover 100% of audited Net TRAC costs across all 14 subject groups, halving Nursing debt while cutting average graduation debt by £6,265.',
+    },
   },
   pb2d: {
-    1: { title: 'Fair, Predictable Loan Interest', badge: '2.45% PES', headline: 'Interest tracks HM Treasury’s smoothed borrowing rate' },
-    2: { title: 'Non-Profit Student Housing & Living Grants', badge: '£127.50/wk', headline: 'Cuts rent borrowing ~£10,000 and ends parental means-test' },
-    3: { title: 'Write-Off Savings Reinvested', badge: '£2.2bn Saved', headline: 'Cutting commercial rent subsidies frees £2.2bn per cohort' },
-    4: { title: 'Audited University Teaching Funding', badge: '£6,265 Less Debt', headline: 'Ends university deficits while lowering average debt to £38,925' },
+    1: {
+      title: 'Fair, Predictable Loan Interest',
+      badge: '2.45% PES',
+      headline: 'Interest tracks HM Treasury’s smoothed borrowing rate',
+      summary:
+        'Instead of charging punitive commercial or unpredictable inflation markups, student loan interest tracks HM Treasury’s smoothed 2.45% borrowing rate—ending stealth interest surcharges while keeping low earners protected.',
+    },
+    2: {
+      title: 'Non-Profit Student Housing and Living Grants',
+      badge: '£127.50/wk',
+      headline: 'Cuts rent borrowing ~£10,000 and ends parental means-test',
+      summary:
+        'Universal living and energy grants end the parental means-test at age 18, while 1.02 million non-profit public student beds (40-week rents at £127.50/wk outside London and £172.50/wk in London, ex-utilities) cut typical graduation debt by nearly £10,000.',
+    },
+    3: {
+      title: 'Write-Off Savings Reinvested',
+      badge: '£2.2bn Saved',
+      headline: 'Cutting commercial rent subsidies frees £2.2bn per cohort',
+      summary:
+        'Because students no longer have to borrow heavily just to pay commercial landlords, expected government loan write-offs fall from £6.57bn to £4.33bn per cohort—freeing £2.24bn every year inside the student finance system.',
+    },
+    4: {
+      title: 'Audited University Teaching Funding',
+      badge: '£6,265 Less Debt',
+      headline: 'Ends university deficits while lowering average debt to £38,925',
+      summary:
+        'Those write-off savings are reinvested into £2.77bn of direct university teaching grants and audited subject-level fees (£4,500 Nursing, £5,500 Allied Health)—ending university deficits while leaving typical graduates £6,265 better off than Plan 5.',
+    },
   },
 };
 
@@ -68,31 +232,45 @@ const pp3Stages =
 
   {meta.panelLayout === 'flow' && meta.chartId === 'pp2:figure_0' && (
     <div class="dc-flow-root">
-      <div class="pockets-flow" role="group" aria-label={displayAlt}>
+      <p class="dc-flow-hint">
+        Select any step below to inspect how the Two-Pockets mechanism works and view its locked Model v{meta.engineVersion} figures:
+      </p>
+      <div class="pockets-flow dc-pockets-grid" role="group" aria-label={displayAlt}>
         {pp2NodesRaw.map((node, idx) => {
-          const vInfo = pp2VariantMap[node.step] || { title: node.label, badge: `Step ${node.step}`, headline: '' };
+          const vInfo = pp2VariantMap[node.step] || {
+            title: node.label,
+            badge: `Step ${node.step}`,
+            headline: '',
+            summary: '',
+          };
           return (
-            <div class="pockets-stage-wrap">
-              <button
-                type="button"
-                class={`pocket-node pocket-node-${pp2Accents[idx % 4]} ${idx === 0 ? 'is-active' : ''}`}
-                data-flow-step={node.step}
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-              >
-                <span class="pocket-step-row">
-                  <span class="pocket-step-num">Step {node.step}</span>
-                  <span class="pocket-step-badge">{vInfo.badge}</span>
-                </span>
-                <span class="pocket-node-title">{vInfo.title}</span>
-                <span class="pocket-node-headline">{vInfo.headline}</span>
-              </button>
-              {idx < pp2NodesRaw.length - 1 && <span class="pocket-arrow" aria-hidden="true">&#8594;</span>}
-            </div>
+            <button
+              type="button"
+              class={`pocket-node pocket-node-${pp2Accents[idx % 4]} ${idx === 0 ? 'is-active' : ''}`}
+              data-flow-step={node.step}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="pocket-step-row">
+                <span class="pocket-step-num">Step {node.step}</span>
+                <span class="pocket-step-badge">{vInfo.badge}</span>
+              </span>
+              <span class="pocket-node-title">{vInfo.title}</span>
+              <span class="pocket-node-headline">{vInfo.headline}</span>
+            </button>
           );
         })}
       </div>
+      <div class="pockets-loop-caption">
+        Step 1 (Fair 2.45% Interest) &#8594; Step 2 (Non-Profit Housing) &#8594; Step 3 (£2.24bn Write-Off Saving) &#8594; Step 4 (£2.77bn University Grants)
+      </div>
       {pp2NodesRaw.map((node, idx) => {
-        const vInfo = pp2VariantMap[node.step] || { title: node.label, badge: '', headline: '' };
+        const vInfo = pp2VariantMap[node.step] || {
+          title: node.label,
+          badge: '',
+          headline: '',
+          summary: '',
+        };
+        const chips = pp2MetricsByStep[node.step] || [];
         return (
           <div
             class={`pocket-detail-panel pocket-detail-${pp2Accents[idx % 4]}`}
@@ -103,12 +281,13 @@ const pp3Stages =
               <strong class="pocket-detail-title">Step {node.step} — {vInfo.title}</strong>
               <span class="pocket-detail-badge">{vInfo.badge}</span>
             </div>
-            <p class="pocket-detail-summary">{vInfo.headline}</p>
+            <p class="pocket-detail-summary">{vInfo.summary}</p>
             <div class="pocket-metrics-row">
-              {Object.entries(node.metrics_exact || {}).slice(0, 3).map(([k, v]) => (
+              {chips.map((chip) => (
                 <div class="pocket-metric-chip">
-                  <span class="pocket-metric-label">{k.replace(/_/g, ' ')}</span>
-                  <span class="pocket-metric-value">{String(v)}</span>
+                  <span class="pocket-metric-label">{chip.label}</span>
+                  <span class="pocket-metric-value">{chip.value}</span>
+                  {chip.note && <span class="pocket-metric-note">{chip.note}</span>}
                 </div>
               ))}
             </div>

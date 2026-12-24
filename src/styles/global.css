@@ -2996,6 +2996,30 @@ select:focus-visible,
   margin-bottom: 0.75rem;
 }
 
+.dc-flow-hint {
+  margin: 0 0 0.85rem 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--color-muted);
+}
+
+/* Inside narrow 78ch document prose columns, display flow infographics as spacious 2-column grids */
+.dc-pockets-grid,
+.doc-prose .pockets-flow-5 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.doc-prose .pockets-flow-5 .pocket-arrow {
+  display: none;
+}
+
+.pocket-metric-note {
+  font-size: 0.74rem;
+  color: var(--color-muted);
+  line-height: 1.35;
+}
+
 .dc-caption {
   margin: 0.85rem 0 0.7rem 0;
   font-size: 0.88rem;
