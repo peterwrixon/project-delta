@@ -12,6 +12,8 @@ import {
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
   UC_REPO_URL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
   ZENODO_DOI,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
@@ -270,6 +272,11 @@ const normalizedActiveNav = isPillarNav
               </li>
               <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
               <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  {WHATSAPP_NUMBER} (WhatsApp only) &#8599;
+                </a>
+              </li>
+              <li>
                 <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                   LinkedIn &#8599;
                 </a>
@@ -279,7 +286,7 @@ const normalizedActiveNav = isPillarNav
         </div>
 
         <p class="footer-meta">
-          Project DELTA · Pillar 2 Release v2.1 (Model {MODEL_VERSION}) &amp; Pillar 3 Release v3.0 (Model {PILLAR3_MODEL_VERSION}) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
+          Project DELTA · Pillars 1, 2 &amp; 4 (Model {MODEL_VERSION}) &amp; Pillar 3 (Model {PILLAR3_MODEL_VERSION}) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
         </p>
       </div>
     </footer>
