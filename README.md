@@ -1,6 +1,6 @@
 # Project DELTA — Public Launch Pad & Publication Archive
 
-**Live Site:** [https://peterwrixon.github.io/project-delta/](https://peterwrixon.github.io/project-delta/)  
+**Live Site:** [https://deltapolicy.org.uk/](https://deltapolicy.org.uk/)  
 **Open-Source Fiscal Model:** [peterwrixon/delta-antigravity-engine](https://github.com/peterwrixon/delta-antigravity-engine)
 
 ## Published Zenodo Suites

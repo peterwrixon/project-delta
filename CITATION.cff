@@ -7,10 +7,10 @@ authors:
   - family-names: "Wrixon"
     given-names: "Peter"
 version: "2.1.0"
-date-released: "2026-12-24"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/peterwrixon/project-delta"
-url: "https://peterwrixon.github.io/project-delta/"
+url: "https://deltapolicy.org.uk"
 keywords:
   - "UK public finance"
   - "fiscal microsimulation"

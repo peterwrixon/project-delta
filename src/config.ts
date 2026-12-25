@@ -4,9 +4,9 @@ import modelRunManifest from './data/model_run_manifest.json';
 import documentsIndex from './data/documents-index.json';
 import publicationsManifest from './data/publications.json';
 
-export const SITE_ORIGIN = 'https://peterwrixon.github.io';
-export const SITE_BASE = '/project-delta';
-export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}/`;
+export const SITE_ORIGIN = 'https://deltapolicy.org.uk';
+export const SITE_BASE = '';
+export const SITE_URL = `${SITE_ORIGIN}/`;
 
 export const RELEASE_VERSION = 'Release Edition v2.1';
 export const MODEL_VERSION = `v${modelRunManifest.engine_version}`;
@@ -80,11 +80,12 @@ export const AUTHOR_BIO =
 
 /**
  * Prefix any internal route, hash anchor, asset, or download path with the configured
- * Astro base path (/project-delta) so links never 404 on GitHub Pages.
+ * Astro base path (root `/` on deltapolicy.org.uk) so links resolve cleanly everywhere.
  */
 export function withBase(inputPath: string): string {
   const rawBase = import.meta.env.BASE_URL || SITE_BASE;
-  const normalizedBase = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+  const normalizedBase =
+    rawBase === '/' ? '' : rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
 
   if (!inputPath || inputPath === '/') {
     return `${normalizedBase}/`;

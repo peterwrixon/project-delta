@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "basePath": "/project-delta",
+  "basePath": "",
   "pdfPublicDir": "public/pdfs",
   "markdownPublicDir": "public/markdown",
   "chartsPublicDir": "public/charts",

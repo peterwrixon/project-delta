@@ -149,7 +149,7 @@ function autoLinkParagraphRefs(line, validAnchors, basePath, currentDocId) {
   }
   const refRegex = /\b(RP-1|RP-2|RP-4|MN-2)\s+¶(\d+\.\d+)\b/g;
   // Avoid double-linking if already inside [...]
-  if (line.includes('](/project-delta/documents/')) {
+  if (line.includes(`](${basePath}/documents/`)) {
     return line;
   }
   return line.replace(refRegex, (match, docCode, paraNum) => {
