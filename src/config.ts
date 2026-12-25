@@ -58,8 +58,6 @@ export function getDocumentById(docId: string): SyncedDocumentMeta {
 
 export const AUTHOR_NAME = 'Peter Wrixon';
 export const CONTACT_EMAIL = 'peterwrixon@outlook.com';
-export const WHATSAPP_NUMBER = '+44 7300 308273';
-export const WHATSAPP_URL = 'https://wa.me/447300308273';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/peter-wrixon';
 
 export const HARVARD_PUBLICATION_CITATION = `Wrixon, P. (2026) Project DELTA: Ending University Insolvency, Student Poverty and Broken Student Finance — Higher Education Policy Suite (Release Edition v2.1, Model ${MODEL_VERSION}). Zenodo. https://doi.org/${ZENODO_DOI}`;
