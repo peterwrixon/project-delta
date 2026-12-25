@@ -1,65 +1,51 @@
 # Project DELTA — Public Launch Pad & Publication Archive
 
 **Live Site:** [https://deltapolicy.org.uk/](https://deltapolicy.org.uk/)  
-**Open-Source Fiscal Model:** [peterwrixon/delta-antigravity-engine](https://github.com/peterwrixon/delta-antigravity-engine)
+**Zenodo Community:** [https://zenodo.org/communities/project-delta](https://zenodo.org/communities/project-delta)  
+**Open-Source Fiscal Model:** [peterwrixon/delta-antigravity-engine](https://github.com/peterwrixon/delta-antigravity-engine)  
+**Contact:** `contact@deltapolicy.org.uk`
 
-## Published Zenodo Suites
+## Published Zenodo Suites (Document Suite `v1.0` — First Public Release, December 2026 | `Model v0.5.2`)
 
 | Pillar | Release & Model | Verification | Zenodo Concept DOI |
 |---|---|---|---|
-| **Pillar 2 — Higher Education Finance & Public Trust Student Housing** | Release Edition v2.1 · Model `v0.4.1` | 43/43 automated checks passing | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25068905.svg)](https://doi.org/10.5281/zenodo.25068905) (`10.5281/zenodo.25068905`) |
-| **Pillar 3 — Preventative Two-Tier Mortgage Protection** | Release Edition v3.0 · Model `v0.5.0` | 62/62 automated checks passing | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107772.svg)](https://doi.org/10.5281/zenodo.25107772) (`10.5281/zenodo.25107772`) |
-| **Reproducible Fiscal Microsimulation Engine (Software Archive)** | Open-Source Python RAP | Automated `pytest` suite | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25068831.svg)](https://doi.org/10.5281/zenodo.25068831) (`10.5281/zenodo.25068831`) |
+| **Pillar 1 — Working-Age Welfare Reform (Universal Credit Floor)** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633294](https://doi.org/10.5281/zenodo.25633294) |
+| **Pillar 2 — Higher Education Finance & Student Housing** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633486](https://doi.org/10.5281/zenodo.25633486) |
+| **Pillar 3 — Mortgage Arrears Protection** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633651](https://doi.org/10.5281/zenodo.25633651) |
+| **Pillar 4 — Macroeconomic Tax Governance (Unified Fiscal Envelope)** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633771](https://doi.org/10.5281/zenodo.25633771) |
+| **Reproducible Fiscal Microsimulation Engine (Software Archive)** | Open-Source Python RAP (`v0.5.2`) | Automated `pytest` suite | [10.5281/zenodo.25068831](https://doi.org/10.5281/zenodo.25068831) |
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
 ---
 
-## Pillar 2 — Higher Education Suite (`10.5281/zenodo.25068905`)
+## Hosted Publication Catalogue (`32` PDFs + `35` Lossless Markdown Files)
 
-| Code | Document | Pages | Local Path | Zenodo Download |
-|---|---|---:|---|---|
-| **PB-2A** | Parliamentary and Constituency Briefing | 4 | `public/downloads/PB-2A_Parliamentary_and_Constituency_Briefing.pdf` | [Zenodo PDF](https://zenodo.org/records/25068906/files/PB-2A_Parliamentary_and_Constituency_Briefing.pdf?download=1) |
-| **PB-2B** | Sector Solvency, Student Protection and OfS 2026.63 | 4 | `public/downloads/PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf` | [Zenodo PDF](https://zenodo.org/records/25068906/files/PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf?download=1) |
-| **PB-2C** | Fiscal Rules, Public Accounting and S.11001 Capital Delivery | 4 | `public/downloads/PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf` | [Zenodo PDF](https://zenodo.org/records/25068906/files/PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf?download=1) |
-| **PP-2** | Higher Education Policy Paper | 18 | `public/downloads/PP-2_Higher_Education_Policy_Paper.pdf` | [Zenodo PDF](https://zenodo.org/records/25068906/files/PP-2_Higher_Education_Policy_Paper.pdf?download=1) |
-| **RP-2** | Higher Education Research Paper | 58 | `public/downloads/RP-2_Higher_Education_Research_Paper.pdf` | [Zenodo PDF](https://zenodo.org/records/25068906/files/RP-2_Higher_Education_Research_Paper.pdf?download=1) |
-
-## Pillar 3 — Mortgage Protection Suite (`10.5281/zenodo.25107772`)
-
-| Code | Document | Pages | Local Path | Zenodo Download |
-|---|---|---:|---|---|
-| **PB-3A** | Parliamentary, Constituency and Local Government Briefing | 4 | `public/downloads/PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf?download=1) |
-| **PB-3B** | Prudential Lending and Regulatory Clearance Briefing | 4 | `public/downloads/PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf?download=1) |
-| **PB-3C** | Fiscal Rules, Public Accounting and Green Book Delivery | 4 | `public/downloads/PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf?download=1) |
-| **PB-3D** | A Better Mortgage Safety Net (Homeowner Brief) | 4 | `public/downloads/PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf?download=1) |
-| **PP-3** | Mortgage Protection Policy Paper | 30 | `public/downloads/PP-3_Mortgage_Protection_Policy_Paper.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/PP-3_Mortgage_Protection_Policy_Paper.pdf?download=1) |
-| **RP-3** | Mortgage Protection Research Paper | 50 | `public/downloads/RP-3_Mortgage_Protection_Research_Paper.pdf` | [Zenodo PDF](https://zenodo.org/records/25107773/files/RP-3_Mortgage_Protection_Research_Paper.pdf?download=1) |
+- **Pillar 1 (`11` documents):** `PB-1A`–`PB-1D`, `EX-1-1`–`EX-1-5`, `PP-1`, `RP-1` — served at `/universal-credit/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633294](https://doi.org/10.5281/zenodo.25633294))
+- **Pillar 2 (`11` documents):** `PB-2A`–`PB-2D`, `EX-2-1`–`EX-2-4`, `PP-2`, `RP-2`, `MN-2` — served at `/higher-education/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633486](https://doi.org/10.5281/zenodo.25633486))
+- **Pillar 3 (`6` documents):** `PB-3A`–`PB-3D`, `PP-3`, `RP-3` — served at `/mortgage-protection/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633651](https://doi.org/10.5281/zenodo.25633651))
+- **Pillar 4 (`4` documents):** `EX-4-1`, `PB-4A`, `PB-4B`, `RP-4` — served at `/fiscal-envelope/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633771](https://doi.org/10.5281/zenodo.25633771))
+- **Locked Reference Tables:** `DELTA_v0.5.2_Locked_Tables.md`, `DELTA_v0.5.2_Portfolio_B_Locked_Tables.md`, and `DELTA_v0.5.0_RP3_Tables.md` under `public/markdown/`.
 
 ---
 
 ## Development & Sync Commands
 
 ```bash
-# Sync and verify all Pillar 2 & Pillar 3 PDFs from Zenodo (MD5 + PDF page counts + manifest)
-npm run sync:zenodo
+# Sync all 32 PDFs, 35 Markdown exports, 41 PNGs, 10 JSON specs, and 32 MDX editions from sibling engine repo
+npm run sync:engine
 
-# Sync Pillar 3 only from Zenodo (DOI 10.5281/zenodo.25107772)
-npm run sync:rp3
-
-# Verify local files against Zenodo checksums without downloading
-python3 scripts/sync_from_zenodo.py --all --verify-only
-
-# Sync Pillar 2 PDFs and charts directly from sibling engine repo
-npm run sync
-
-# Build and preview the Astro static site
+# Type-check, build static site, and preview locally
+npm run check
 npm run build
 npm run preview
 ```
 
 ## Publication Manifest & Licensing
 
-- Central publication manifest: [`src/data/publications.json`](src/data/publications.json)
+- Central synced document index: [`src/data/documents-index.json`](src/data/documents-index.json)
+- Zenodo publication manifest: [`src/data/publications.json`](src/data/publications.json)
 - Site metadata and DOI registry: [`src/config.ts`](src/config.ts)
+- Machine-readable site index: [`public/llms.txt`](public/llms.txt)
+- Citation metadata: [`CITATION.cff`](CITATION.cff)
 - Dual Licence: **CC BY 4.0** for all papers, policy briefs, charts, and reference tables; **MIT Licence** for site code and scripts.

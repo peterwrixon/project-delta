@@ -2,7 +2,7 @@
 
 *How Existing Digital Gateways Replace the Five-Week Wait, Smooth Volatile Paydays and End State-Engineered Debt Deductions — Without an IT Fiasco*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 
@@ -31,7 +31,7 @@ Crucially, the entire pipeline is engineered around a hard **30-second API timeo
 
 ## Show Your Working: Live UK Rails and Anti-IT-Fiasco Engineering
 
-Sceptical readers rightly ask how a six-department digital pipeline can pay households within 48 hours without turning into another Whitehall IT fiasco. The answer is that Project DELTA does not invent a speculative megaproject—it connects live UK statutory and commercial rails already operating today, backed by hard fallback engineering.
+A central delivery challenge is how a six-department digital pipeline can pay households within 48 hours without repeating historic IT overruns. The answer is that Project DELTA does not invent a speculative megaproject—it connects live UK statutory and commercial rails already operating today, backed by hard fallback engineering.
 
 ### 1. Universal Access Without Digital Exclusion
 
@@ -58,7 +58,7 @@ In the same handshake, the engine queries DWP CIS and the **NHS Spine** to auto-
 
 ### Deferred Recovery Rather Than Free Write-Offs
 
-A fair objection from sceptical taxpayers is that freezing debt deductions could reward wilful default. Project DELTA resolves this cleanly by separating **balance-sheet recovery** from **monthly survival**.
+A core moral-hazard challenge is whether freezing debt deductions could reward wilful default. Project DELTA resolves this cleanly by separating **balance-sheet recovery** from **monthly survival**.
 
 As Figure 2 illustrates, the bulk of today's **£2.10bn/year** in-benefit debt deductions does not recover claimant fraud—it recovers state-engineered debt created by the five-week wait (**32%** repayable waiting-period loans), broken white goods (**23%** central government debts including repayable crisis loans and migrated Tax Credit overpayments), and housing or council tax shortfalls (**11%** third-party arrears). T+48h onboarding, Component 5 housing and central Council Tax support, and Component 6 48-hour appliance repair cut off these debt pipelines at source.
 

@@ -2,9 +2,9 @@
 
 **Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
-*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.1) | December 2026*
+*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.2) | December 2026*
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.1) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.2) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
 
 ## 1. The Perplexing Annual Statement
 
@@ -64,6 +64,6 @@ Because the PES rate updates once a year, a natural follow-up question is why st
 
 ![Two-panel bar chart showing average graduation debt falling from £45,190 to £38,925 alongside exact convergence between DfE RAB and ONS D.99 subsidy estimates under HM Treasury's floating PES rate.](../../outputs/locked_tables/charts/pp2_fig1_waterfall_debt_and_rab.png)
 
-*Figure 1: Average graduation debt reduction (£45,190 to £38,925) and exact convergence between DfE RAB and ONS D.99 National Accounts subsidy estimates under HM Treasury's floating PES rate (Project DELTA Model v0.5.1). (Memo: Plan 2, Layer 0, Layer 1, and Layer 3 map directly to the four scenarios compared in Section 3's table; Layer 2 isolates the intermediate housing-and-grants step.)*
+*Figure 1: Average graduation debt reduction (£45,190 to £38,925) and exact convergence between DfE RAB and ONS D.99 National Accounts subsidy estimates under HM Treasury's floating PES rate (Project DELTA Model v0.5.2). (Memo: Plan 2, Layer 0, Layer 1, and Layer 3 map directly to the four scenarios compared in Section 3's table; Layer 2 isolates the intermediate housing-and-grants step.)*
 
 *For the full mathematical proof of DfE-to-ONS convergence, 100-basis-point interest-rate stress tests, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2), alongside the 4-page Public Overview (PB-2D) and Pillar 2 Explainers (EX-2-1 to EX-2-4).*

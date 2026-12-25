@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "engine_version": "0.5.1",
-  "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md",
+  "engine_version": "0.5.2",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
   "presentation_standards_version": "1.3",
   "palette": {
     "dark_blue": "#12436D",
@@ -1094,7 +1094,7 @@
         "Table 3B",
         "Table 3D"
       ],
-      "alt_text": "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.5.1 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy (orange), and expected graduate loan repayment (dark blue).",
+      "alt_text": "Horizontal three-segment stacked bar chart comparing total lifetime course funding per completer across all 14 subject groups under Model v0.5.2 Layer 3 Choice B (2026 prices), ordered from Medicine and Dentistry (5-year) down to Law (3-year). Each bar splits total per-completer funding into non-repayable upfront grants (teal), expected Exchequer loan write-off subsidy (orange), and expected graduate loan repayment (dark blue).",
       "exact_data": {
         "subjects": [
           {

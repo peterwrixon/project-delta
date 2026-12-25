@@ -8,14 +8,19 @@ import {
   LINKEDIN_URL,
   MODEL_REPO_URL,
   MODEL_VERSION,
-  PILLAR3_MODEL_VERSION,
+  PILLAR1_ZENODO_DOI,
+  PILLAR1_ZENODO_URL,
+  PILLAR2_ZENODO_DOI,
+  PILLAR2_ZENODO_URL,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
+  PILLAR4_ZENODO_DOI,
+  PILLAR4_ZENODO_URL,
+  RELEASE_VERSION,
   UC_REPO_URL,
-  ZENODO_DOI,
+  ZENODO_COMMUNITY_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
-  ZENODO_URL,
   withBase,
   withSiteUrl,
 } from '../config';
@@ -62,11 +67,13 @@ const websiteJsonLd = {
   alternateName: 'Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite',
   url: withSiteUrl('/'),
   inLanguage: 'en-GB',
-  version: `Release Edition v2.1 | Model ${MODEL_VERSION}`,
+  version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
   datePublished: '2026-12',
+  sameAs: [ZENODO_COMMUNITY_URL, MODEL_REPO_URL],
   author: {
     '@type': 'Person',
     name: 'Peter Wrixon',
+    email: CONTACT_EMAIL,
     sameAs: [LINKEDIN_URL],
   },
   publisher: {
@@ -263,21 +270,39 @@ const normalizedActiveNav = isPillarNav
             <p class="author-bio">{AUTHOR_BIO}</p>
             <div class="footer-badges" aria-label="Published Zenodo DOI archives">
               <div class="footer-badge-link">
-                <span class="footer-badge-caption">Pillar 2 (HE)</span>
+                <span class="footer-badge-caption">Pillar 1 (UC)</span>
                 <DoiBadge
-                  doi={ZENODO_DOI}
-                  href={ZENODO_URL}
+                  doi={PILLAR1_ZENODO_DOI}
+                  href={PILLAR1_ZENODO_URL}
                   accent="dark"
-                  label={`Pillar 2 Higher Education Zenodo DOI ${ZENODO_DOI}`}
+                  label={`Pillar 1 Working-Age Welfare Reform Zenodo DOI ${PILLAR1_ZENODO_DOI}`}
                 />
               </div>
               <div class="footer-badge-link">
-                <span class="footer-badge-caption">Pillars 1, 3 &amp; 4</span>
+                <span class="footer-badge-caption">Pillar 2 (HE)</span>
+                <DoiBadge
+                  doi={PILLAR2_ZENODO_DOI}
+                  href={PILLAR2_ZENODO_URL}
+                  accent="dark"
+                  label={`Pillar 2 Higher Education Zenodo DOI ${PILLAR2_ZENODO_DOI}`}
+                />
+              </div>
+              <div class="footer-badge-link">
+                <span class="footer-badge-caption">Pillar 3 (Mortgage)</span>
                 <DoiBadge
                   doi={PILLAR3_ZENODO_DOI}
                   href={PILLAR3_ZENODO_URL}
                   accent="dark"
-                  label={`Pillars 1, 3 and 4 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+                  label={`Pillar 3 Mortgage Protection Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+                />
+              </div>
+              <div class="footer-badge-link">
+                <span class="footer-badge-caption">Pillar 4 (Fiscal)</span>
+                <DoiBadge
+                  doi={PILLAR4_ZENODO_DOI}
+                  href={PILLAR4_ZENODO_URL}
+                  accent="dark"
+                  label={`Pillar 4 Macroeconomic Tax Governance Zenodo DOI ${PILLAR4_ZENODO_DOI}`}
                 />
               </div>
               <div class="footer-badge-link">
@@ -298,7 +323,7 @@ const normalizedActiveNav = isPillarNav
               <li><a href={withBase('/')}>Programme Overview</a></li>
               <li><a href={withBase('/universal-credit/')}>Pillar 1: Universal Credit ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education ({MODEL_VERSION})</a></li>
-              <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({PILLAR3_MODEL_VERSION})</a></li>
+              <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/fiscal-envelope/')}>Pillar 4: Unified Fiscal Envelope ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/guides/')}>Plain-English Reader Guides</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
@@ -307,8 +332,13 @@ const normalizedActiveNav = isPillarNav
           </div>
 
           <div class="footer-col-links">
-            <p class="footer-heading">Code &amp; Contact</p>
+            <p class="footer-heading">Archives, Code &amp; Contact</p>
             <ul class="footer-nav-list">
+              <li>
+                <a href={ZENODO_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+                  Zenodo Community Archive &#8599;
+                </a>
+              </li>
               <li>
                 <a href={MODEL_REPO_URL} target="_blank" rel="noopener noreferrer">
                   delta-antigravity-engine (GitHub) &#8599;
@@ -330,7 +360,7 @@ const normalizedActiveNav = isPillarNav
         </div>
 
         <p class="footer-meta">
-          Project DELTA · Pillars 1, 2 &amp; 4 (Model {MODEL_VERSION}) &amp; Pillar 3 (Model {PILLAR3_MODEL_VERSION}) · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
+          Project DELTA · {RELEASE_VERSION} (First Public Release, December 2026) · Model {MODEL_VERSION} · Dual Licence: CC BY 4.0 (Publications) / MIT Licence (Code)
         </p>
       </div>
     </footer>

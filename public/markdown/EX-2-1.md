@@ -2,9 +2,9 @@
 
 **Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
-*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.1) | December 2026*
+*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.2) | December 2026*
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. The 50-year unit-economics comparison below is an open-source proof-of-concept reconciled to Project DELTA Research Paper 2 (Model v0.5.1) using publicly available UK data as of December 2026, designed to test viability in principle and invite revision and challenge.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. The 50-year unit-economics comparison below is an open-source proof-of-concept reconciled to Project DELTA Research Paper 2 (Model v0.5.2) using publicly available UK data as of December 2026, designed to test viability in principle and invite revision and challenge.
 
 ## 1. The Starting Principle
 
@@ -33,7 +33,7 @@ Shifting students out of converted private rentals into purpose-built non-profit
 
 For-profit student housing carries four unavoidable mathematical wedges: **higher upfront capital costs** (£150,000 to £222,000 per bed all-in, reflecting speculative land hope value, 15% to 20% developer margins, and 6.5%+ build finance), **perpetual 4.5% to 5.75% investor yields** ("forever rent" that never pays off the building for tenants), **49 to 51-week lease bloat**, and **silent Exchequer underwriting** via unrecovered maintenance loans.
 
-The breakdown below compares **like-for-like New-Build En-Suite student rooms outside London (National) versus Greater London**, reconciled 1:1 with Project DELTA Research Paper 2 (Model v0.5.1, constant 2026 prices):
+The breakdown below compares **like-for-like New-Build En-Suite student rooms outside London (National) versus Greater London**, reconciled 1:1 with Project DELTA Research Paper 2 (Model v0.5.2, constant 2026 prices):
 
 | Lifecycle Component *(Constant 2026 £, Per New-Build En-Suite Bed)* | National Public SPTSA *(EPC-A New Build)* | National Commercial PBSA *(For-Profit New Build)* | London Public SPTSA *(EPC-A High-Rise)* | London Commercial PBSA *(For-Profit New Build)* |
 |---|---:|---:|---:|---:|
@@ -79,6 +79,6 @@ Endorsing the economic principle does **not** require committing to an £84.72 b
 
 ![Two-panel chart showing the 9-year build and voluntary acquisition ramp to 1.02 million non-profit student beds alongside the unplaced private-rental queue falling to zero.](../../outputs/locked_tables/charts/pp2_fig2_spts_ramp_and_queue.png)
 
-*Figure 1: Phased 9-year build and turnkey acquisition ramp to 1.02 million non-profit beds, reducing the unplaced private-rental queue to zero while Years 1–9 transition credits protect early cohorts (Project DELTA Model v0.5.1).*
+*Figure 1: Phased 9-year build and turnkey acquisition ramp to 1.02 million non-profit beds, reducing the unplaced private-rental queue to zero while Years 1–9 transition credits protect early cohorts (Project DELTA Model v0.5.2).*
 
 *For full actuarial modelling, DfE RAB versus ONS D.99 accounting reconciliation, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2), alongside the 4-page Public Overview (PB-2D) and Pillar 2 Explainers (EX-2-1 to EX-2-4).*

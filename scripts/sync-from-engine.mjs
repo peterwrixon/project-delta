@@ -188,15 +188,19 @@ function autoLinkGuidePaths(line, basePath) {
  */
 function normalizePublishedMarkdown(text) {
   return text
-    .replace(/\bv0\.5\.0-dev\b/g, 'v0.5.0')
-    .replace(/\b0\.5\.0-dev\b/g, '0.5.0')
+    .replace(/\bv0\.5\.0-dev\b/g, 'v0.5.2')
+    .replace(/\b0\.5\.0-dev\b/g, '0.5.2')
     .replace(/\b24-hour mortgage arrears liquidity\b/g, '48-hour mortgage arrears liquidity')
     .replace(/\bPolicy Paper 4's\b/g, "RP-4's")
     .replace(/\bPolicy Paper 4’s\b/g, 'RP-4’s')
     .replace(/\bPolicy Paper 4\s*\(PP-4\)/g, 'Research Paper 4 (RP-4)')
     .replace(/\bPolicy Paper 4\b/g, 'Research Paper 4 (RP-4)')
     .replace(/\bPP-1 to PP-4\b/g, 'PP-1 to PP-3 and RP-4')
-    .replace(/\b97\.6%/g, 'above-97%');
+    .replace(/\b97\.6%/g, 'above-97%')
+    .replace(/https?:\/\/peterwrixon\.github\.io\/project-delta/g, 'https://deltapolicy.org.uk')
+    .replace(/http:\/\/deltapolicy\.org\.uk/g, 'https://deltapolicy.org.uk')
+    .replace(/peterwrixon@outlook\.com|pwcwrixon@gmail\.com/gi, 'contact@deltapolicy.org.uk')
+    .replace(/\bRelease Edition v2\.1\b/g, 'Document Suite v1.0');
 }
 function transformMarkdownToMdx(rawMd, docCfg, context) {
   const { chartMapping, validAnchors, basePath, pdfMeta, mdMeta, resolvedModelVersion, deterministicSyncTag } = context;
@@ -523,10 +527,11 @@ function main() {
   // 4. Write deterministic documents-index.json
   const indexPayload = {
     schemaVersion: '1.0',
+    releaseVersion: 'v1.0',
     engineVersion: activeEngineVersion,
     pillar1ModelVersion: activeEngineVersion,
     pillar2ModelVersion: activeEngineVersion,
-    pillar3ModelVersion: 'v0.5.0',
+    pillar3ModelVersion: activeEngineVersion,
     pillar4ModelVersion: activeEngineVersion,
     totalDocuments: docsIndex.length,
     totalParagraphAnchors: validAnchors.size,

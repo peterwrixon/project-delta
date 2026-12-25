@@ -13,6 +13,7 @@ import {
   OFS_DEADLINE_LABEL,
   PORTFOLIO_B_TABLES_URL,
   RELEASE_VERSION,
+  ZENODO_COMMUNITY_URL,
   ZENODO_DOI,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
@@ -57,7 +58,7 @@ const pillar2JsonLd = [
     inLanguage: 'en-GB',
     url: withSiteUrl('/higher-education/'),
     identifier: ZENODO_URL,
-    sameAs: [ZENODO_URL],
+    sameAs: [ZENODO_URL, ZENODO_COMMUNITY_URL],
     license: 'https://creativecommons.org/licenses/by/4.0/',
     encoding: [
       { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp2.pdfUrl) },
@@ -79,7 +80,7 @@ const pillar2JsonLd = [
     license: 'https://creativecommons.org/licenses/by/4.0/',
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp2_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md') },
     ],
   },
 ];
@@ -389,7 +390,7 @@ const pillar2JsonLd = [
       </div>
 
       <p class="pillar-context-note">
-        <strong>Two-Arm Programme Integration:</strong> Higher Education (Pillar 2, Model {MODEL_VERSION}) pairs directly with <a href={withBase('/mortgage-protection/')}>Preventative Mortgage Protection (Pillar 3, Model v0.5.0)</a> inside one reconciled UK fiscal envelope. New to public-accounting acronyms like PSNFL, RAB, or D.99? Read our <a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms &#8594;</a>
+        <strong>Four-Pillar Programme Integration:</strong> Higher Education (Pillar 2, Model {MODEL_VERSION}) pairs directly with <a href={withBase('/mortgage-protection/')}>Preventative Mortgage Protection (Pillar 3, Model {MODEL_VERSION})</a> inside one reconciled UK fiscal envelope. New to public-accounting acronyms like PSNFL, RAB, or D.99? Read our <a href={withBase('/fiscal-terms/')}>Plain-English Guide to Fiscal Terms &#8594;</a>
       </p>
 
       <div class="table-scroll">
@@ -462,7 +463,7 @@ const pillar2JsonLd = [
               <td class="doc-size">Markdown · GitHub</td>
               <td class="doc-action-cell">
                 <div class="action-links-stack">
-                  <a href={withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">
+                  <a href={withBase('/markdown/DELTA_v0.5.2_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">
                     Markdown (.md) &#8599;
                   </a>
                   <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
@@ -494,7 +495,7 @@ const pillar2JsonLd = [
         id="cite-contact"
         heading="Cite Pillar 2 (Higher Education Suite)"
         accent="teal"
-        primaryLabel={`Primary Citation — Higher Education Policy Suite (Release Edition v2.1, Model ${MODEL_VERSION})`}
+        primaryLabel={`Primary Citation — Higher Education Finance & Student Housing Suite (${RELEASE_VERSION}, Model ${MODEL_VERSION})`}
         primaryCitation={HARVARD_PUBLICATION_CITATION}
         primaryDoi={ZENODO_DOI}
         primaryDoiUrl={ZENODO_URL}

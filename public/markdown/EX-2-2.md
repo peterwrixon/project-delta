@@ -2,9 +2,9 @@
 
 **Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
-*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.1) | December 2026*
+*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.2) | December 2026*
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.1) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.2) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
 
 ## 1. The Everyday Contradiction at Age 18
 
@@ -74,6 +74,6 @@ Putting higher education finance on a sustainable footing is not just about toda
 
 ![Two-panel horizontal bar chart comparing the 67.1% non-graduate adult headcount against measured progressive tax shares (46.5% non-graduate versus 53.5% graduate) and 81.8% graduate self-funding, alongside family living-cost and debt relief.](../../outputs/locked_tables/charts/ex2_2_fairness_and_family_relief.png)
 
-*Figure 1: Core Higher Education funding shares—comparing the 67.1% non-graduate population headcount against measured tax incidence (46.5% non-graduate / 53.5% graduate) and 81.8% graduate self-funding, alongside family living-cost relief for £55,000-income households (Project DELTA Model v0.5.1).*
+*Figure 1: Core Higher Education funding shares—comparing the 67.1% non-graduate population headcount against measured tax incidence (46.5% non-graduate / 53.5% graduate) and 81.8% graduate self-funding, alongside family living-cost relief for £55,000-income households (Project DELTA Model v0.5.2).*
 
 *For full living-cost basket modelling, ESA 2010 national-accounts reconciliation, and open-source Python code, see Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2), alongside the 4-page Public Overview (PB-2D) and Pillar 2 Explainers (EX-2-1 to EX-2-4).*

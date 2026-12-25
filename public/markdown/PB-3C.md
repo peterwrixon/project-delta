@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3C: Fiscal Rules, Public Accounting and Green Book Delivery Briefing — ESA 2010 Partitioning, Optimism Bias and Stress Testing
 
 **Functional Brief 3C of 4 (HM Treasury, OBR, ONS, IPA, NAO, and Independent Fiscal Think Tanks)**  
-**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 

@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2A: Parliamentary and Constituency Briefing on Higher Education Reform
 
 **Functional Brief 2A of 4 (MPs, Peers, Select Committees, Devolved Legislators and Parliamentary Researchers)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (Independently Auditable)**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (Independently Auditable)**
 
 ## Page 1 Shared Spine: The Two-Pockets Higher Education Settlement
 
@@ -25,7 +25,7 @@ In December 2026, watchdogs confirmed that 136 English universities face operati
 
 **Four Hard Red Lines:** Zero estate recovery after death (no lifelong probate); zero forced land seizures (compulsory purchase orders); £0.0 billion in unverified future savings in the core budget (Ledger 1); and zero double-counting of £0.7 billion NHS Learning Support Fund grants or £1.8 billion DHSC clinical placement tariffs.
 
-*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.5.1 technical tables (DELTA_v0.5.1_Locked_Tables.md; 43 of 43 automated verification checks passing).*
+*Transparency Routing: Briefs 2A, 2B, and 2C share this identical Page 1 spine and reconcile to Policy Paper 2, Research Paper 2, and Model v0.5.2 technical tables (DELTA_v0.5.2_Locked_Tables.md; 43 of 43 automated verification checks passing).*
 
 ## How the Two Separate Pockets Work for Constituents
 
@@ -33,7 +33,7 @@ Constituency casework across university cities, coastal towns, and suburban comm
 
 ![Conceptual loop diagram showing how Layer 1 accounting alignment and Pocket 1 affordable student housing lower student loan debt and write-offs, generating the fiscal headroom that funds Pocket 2 audited Net TRAC university solvency grants inside one self-contained package.](../../outputs/locked_tables/charts/pb2a_fig1_two_pockets.png)
 
-*Figure 1: The Two Separate Pockets Architecture connects interest-rate alignment, self-funded public student housing and living-essentials support, and audited Net TRAC university solvency grants (DELTA_v0.5.1_Locked_Tables.md, Tables 3, 3B, 4 and 1A).*
+*Figure 1: The Two Separate Pockets Architecture connects interest-rate alignment, self-funded public student housing and living-essentials support, and audited Net TRAC university solvency grants (DELTA_v0.5.2_Locked_Tables.md, Tables 3, 3B, 4 and 1A).*
 
 > **Why Self-Funded Public Housing Cuts Debt Fairly:** Today, publicly financed maintenance loans flow straight to commercial developers and private landlords charging £190 to £462 per week—meaning either graduates spend decades paying off a private landlord's asset, or taxpayers absorb the write-off. Replacing those inflated private rents with a smaller, self-funding **Housing Loan** paid into a non-profit public trust gives domestic students fair at-cost accommodation while keeping the resulting housing asset in public hands.
 
@@ -45,16 +45,16 @@ Every major constituent group receives concrete statutory relief without forced 
 * **Students Living Away and Commuting:** Universal living grants (£2,300 food, £480 personal care, £350 clothing) pair with free NHS HC2 care, electricity, water, broadband, and a 50GB 5G study SIM. Automated 19°C heating credits end winter rationing, backed by a **Landlord Thermal Penalty** recouping 100% of excess costs above EPC Band C via the May 2026 PRS Database. Entrants receive a universal **£350 Starter Pack** and an optional **£1,000 per year** study and personal-extras loan, separated from the **£1,080 per year** commuter transport (season-ticket) loan base serving 32% of students overall (52% from the most deprived areas). Living-away students pay 40-week public rents (ex-utilities, paired with automated energy grants) of **£127.50 per week nationally** or **£172.50 per week in London** via their smaller Housing Loan, with free fair-use laundry saving £240 to £590 per year. In Years 1 to 9, capped year-end loan credits equalise excess private rent up to £170 per week nationally (£265 per week in London) for unplaced students.
 * **Middle-Income Graduates:** Monthly loan repayments remain fixed at 9% above £25,000 while actively repaying, while mean debt drops £6,300 below Plan 5 to £38,900 on the floating 2.45% discount rate so typical full repayers clear sooner (unlike standalone fee rises without housing relief). Middle-income graduates see expected loan write-offs fall from 23% to 16%, while lower-earning graduates retain 92% downside protection.
 
-## Four Flagship Constituency Personas (Model v0.5.1 Central Estimates)
+## Four Flagship Constituency Personas (Model v0.5.2 Central Estimates)
 
-| Flagship Constituency Persona | December 2026 Baseline Position | Model v0.5.1 Combined Reform Position | Key Net Household Outcome |
+| Flagship Constituency Persona | December 2026 Baseline Position | Model v0.5.2 Combined Reform Position | Key Net Household Outcome |
 |---|---|---|---|
 | **1. Squeezed-Middle Parents (£55,000 combined)** | Frozen 2008 £25,000 threshold imposes £4,500 per year unlegislated post-tax parental top-up | Parental means-test abolished at age 18; universal living, 19°C utility, and £350 Starter Pack active | Saves £4,500 per year in parental cashflow (£13,500 over a 3-year degree) |
 | **2. Clinical Nursing Trainee (3-Year Degree)** | Flat £9,790 fee; OfS 2026.36 zeroed Nursing grant; Plan 5 mean debt £45,190 | Subject-tiered £4,500 fee (£8,970 Uni grant); £350 Starter Pack; NHS LSF and DHSC clinical placement tariffs intact; 52-week public housing | Blended debt cut to £21,507; saves £500 to £590 per year on clinical laundry |
 | **3. Low-Income 3-Year Engineering Student** | Flat £9,790 fee; Band D HMO heating stress; heavy shift work; Plan 5 mean £45,190 | Subject-tiered £12,000 fee (£3,440 grant); £350 Starter Pack plus optional £1,000 essentials loan; Year 1 rent-credit parity; Years 2 to 3 £5,100 public housing | Blended debt cut to £39,011 (even with £12,000 fee); saves £240 to £300 per year on laundry |
 | **4. Low- and Middle-Income Non-Graduate Family** | Pays 46.5% non-graduate tax share of Plan 5 (£95 per adult) while 136 universities run deficits | 81.8% graduate self-funding; statistical average non-graduate cost £101 per adult; £0 extra direct tax under RP-4 | £0 extra direct tax for 80% to 84% of households; £0 public housing debt Year 50 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 technical tables (DELTA_v0.5.1_Locked_Tables.md, Tables 3 and 3B). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national accounts (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort. Audited Net TRAC tuition funding eliminates England's £1.67 billion domestic teaching deficit; universities' separate £5.49 billion publicly funded research deficit sits outside tuition fees and requires parallel UKRI and Quality-Related research reform.*
+*Source: Project DELTA Fiscal Model v0.5.2 technical tables (DELTA_v0.5.2_Locked_Tables.md, Tables 3 and 3B). Cross-basis reconciliation: against Plan 5 DfE departmental budgets (£6.57 billion), Layer 3 (£5.17 billion, including optional essentials borrowing) saves £1.41 billion per cohort; against Plan 5 ONS national accounts (£6.16 billion), the ONS net investment saving is £0.99 billion per cohort. Audited Net TRAC tuition funding eliminates England's £1.67 billion domestic teaching deficit; universities' separate £5.49 billion publicly funded research deficit sits outside tuition fees and requires parallel UKRI and Quality-Related research reform.*
 
 ## Non-Graduate Fairness, Further Education Parity and Devolved Symmetry
 
@@ -64,7 +64,7 @@ Every major constituent group receives concrete statutory relief without forced 
 
 ![Two-panel horizontal bar chart on a plain white background using the UK Government Analysis Function accessible palette. Panel A titled Who Really Pays for Higher Education compares three bars: 67% Non-Graduate Adult Headcount, 46.5% Non-Graduate Share of Core Household Taxes versus 53.5% Graduate Share, and 81.8% Graduate Self-Funding Share of Core Higher Education Costs, with an annotation callout stating 80% to 84% of UK households pay £0 extra direct tax under Portfolios A+ and B (zero PAYE Income Tax, Employee NICs, VAT, or family-home Inheritance Tax rises). Panel B titled Concrete Relief for Local Families compares four horizontal bars on a £0 to £25,000 axis: £23,700 Graduation Debt Cut for Clinical Nursing Trainees from £45,200 down to £21,500, £13,500 Three-Year Cashflow Saved for Squeezed-Middle Parents earning £55,000, £7,500 Three-Year Away-from-Home Housing Loan Saving versus £190 per week regional commercial rents, and £6,300 Mean Graduation Debt Cut for Typical Students from £45,200 down to £38,900.](../../outputs/locked_tables/charts/pb2a_fig2_fairness_and_family_relief.png)
 
-*Figure 2: Panel A separates adult headcount (67% non-graduate) from actual progressive tax incidence (53.5% graduate versus 46.5% non-graduate) and 81.8% graduate self-funding, while Panel B summarises concrete household cashflow, Housing Loan, and debt relief (DELTA_v0.5.1_Locked_Tables.md, Tables 3 and 3B).*
+*Figure 2: Panel A separates adult headcount (67% non-graduate) from actual progressive tax incidence (53.5% graduate versus 46.5% non-graduate) and 81.8% graduate self-funding, while Panel B summarises concrete household cashflow, Housing Loan, and debt relief (DELTA_v0.5.2_Locked_Tables.md, Tables 3 and 3B).*
 
 ## Constituency Scrutiny Q&A
 
@@ -75,4 +75,4 @@ Every major constituent group receives concrete statutory relief without forced 
 
 > **Parliamentary Hooks (December 2026 to Spring 2027):** **(1) Written Questions and Debates:** Probe the DfE versus ONS subsidy split, the frozen 2008 £25,000 parental threshold, and HM Treasury's £700 million to £840 million Growth and Skills Levy top-slice. **(2) Live Scrutiny Windows:** Feed into the **4 February 2027 OfS 2026.63** consultation and Public Accounts Committee follow-up on the 9 December 2026 NAO provider-failure report. **(3) Near-Term Legislation:** Press for an official DfE and OBR stock-book costing on capping legacy Plan 2 interest at HM Treasury's floating PES rate and enact statutory Student Credit Portability.
 
-*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 3-Page Visual Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy, Research and Methodological Papers (PP-2, RP-2, MN-2, Model v0.5.1).*
+*Project DELTA Pillar 2 Pack: Public Overview (PB-2D) | 3-Page Visual Explainers (EX-2-1 Housing, EX-2-2 Grants, EX-2-3 TRAC Fees, EX-2-4 PES Interest) | Institutional Briefs (PB-2A MPs, PB-2B Universities and OfS, PB-2C HMT, OBR and ONS) | Full Policy, Research and Methodological Papers (PP-2, RP-2, MN-2, Model v0.5.2).*

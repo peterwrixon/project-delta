@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3B: Prudential, Lending and Regulatory Clearance Briefing — Basel 3.1, Statutory Subordination and Credit-File Integrity
 
 **Functional Brief 3B of 4 (PRA, FCA, UK Finance, Building Societies Association, Retail Mortgage Lenders, RMBS and Covered Bond Investors, and UK Conveyancers)**  
-**Release Edition v3.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 

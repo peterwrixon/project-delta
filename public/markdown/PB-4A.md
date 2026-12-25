@@ -2,7 +2,7 @@
 
 **Modular, Fully Costed Public Finance Without Broad-Based Tax Hikes**  
 **Audience:** MPs, Peers, Select Committees, Parliamentary Researchers and Political Editors  
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Checks Passing)**
+**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Checks Passing)**
 
 ---
 
@@ -12,7 +12,7 @@ UK public finance in December 2026 leaves virtually no room for uncosted pledges
 
 Research Paper 4 (RP-4) synthesises Project DELTA's three substantive pillars—Universal Credit subsistence reform (RP-1), Higher Education and non-profit student housing (RP-2), and Mortgage Arrears Liquidity (RP-3)—into one reconciled 50-year Exchequer ledger (RP-4, para. 1.2). Rather than forcing Parliament into an all-or-nothing fiscal bet, the framework is explicitly modular, obeys live post-Autumn Budget 2026 fiscal rules by Year 5, and refuses to count speculative future savings upfront (RP-4, para. 1.3).
 
-### Headline Fiscal and Distributional Benchmarks (Model v0.5.1)
+### Headline Fiscal and Distributional Benchmarks (Model v0.5.2)
 
 | >98% vs. ~80% to 84% | £0.00 | £0.0 billion | 0% |
 |---|---|---|---|
@@ -32,20 +32,20 @@ Credible parliamentary scrutiny starts with refusing to disguise who contributes
 
 ![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
 
-*Figure 1: Modular UK household direct-tax reach and mature Year 5+ revenue composition across Standalone Pillar 2 (£6.1bn) and Full 3-Pillar DELTA leads (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Tables 2.2 and 3.1).*
+*Figure 1: Modular UK household direct-tax reach and mature Year 5+ revenue composition across Standalone Pillar 2 (£6.1bn) and Full 3-Pillar DELTA leads (DELTA_v0.5.2_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Tables 2.2 and 3.1).*
 
-### Table 1: Modular Funding Comparison — Standalone Pillar 2 vs. Full 3-Pillar DELTA Portfolios (v0.5.1)
+### Table 1: Modular Funding Comparison — Standalone Pillar 2 vs. Full 3-Pillar DELTA Portfolios (v0.5.2)
 
 **Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ billion, constant 2026 prices unless stated.
 
-| Funding Envelope (Model v0.5.1) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB (£bn) | Yr 10 Post-Tax PSNB (£bn) | Yr 1 Track B Bridge (£bn) | Zero-Extra-Direct-Tax UK Households |
+| Funding Envelope (Model v0.5.2) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB (£bn) | Yr 10 Post-Tax PSNB (£bn) | Yr 1 Track B Bridge (£bn) | Zero-Extra-Direct-Tax UK Households |
 |---|---:|---:|---:|---:|---:|---|
 | **Standalone Pillar 2 (HE Only; 3 Corporate Levies)** | 6.1 | -0.8 | +11.4 | -3.2 | 1.6 | **>98%** (zero pension cap, CGT, or DST) |
 | **Portfolio A+ (Full DELTA — Active UK Lead)** | 30.7 | -2.1 | +10.2 | -4.7 | 10.4 | **~80% to 82%** (adds DST and Aviation) |
 | **Portfolio B (Full DELTA — Co-Lead)** | 29.6 | -0.9 | +11.3 | -3.4 | 10.2 | **~80% to 82%** (broad-base wealth mix) |
 | **Portfolio A (Full DELTA — England-Only Benchmark)** | 27.5 | +1.3 | +13.6 | -1.0 | 12.0 | **~82% to 84%** (US Sec. 301 insulated) |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Table 1.1, Table 1.1A and Table 2.2). Standalone Pillar 2 pairs Year 5 Standalone HE PSCBD (+£5.3bn) and PSNI (+£12.2bn Yr 5; -£1.8bn Yr 10) against three fast-ramping RP-4 levies (£2.80bn Bank Surcharge, £1.90bn LLP NICs, £1.40bn Buyback Levy; Yr 1 cash £2.35bn vs. +£3.9bn Yr 1 HE PSCBD). Exact Yr 5 PSCBD: Portfolio A+ -£2.05bn; Portfolio B -£0.95bn; Portfolio A +£1.34bn.*
+*Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables F1, 1 and 1A; RP-4 Table 1.1, Table 1.1A and Table 2.2). Standalone Pillar 2 pairs Year 5 Standalone HE PSCBD (+£5.3bn) and PSNI (+£12.2bn Yr 5; -£1.8bn Yr 10) against three fast-ramping RP-4 levies (£2.80bn Bank Surcharge, £1.90bn LLP NICs, £1.40bn Buyback Levy; Yr 1 cash £2.35bn vs. +£3.9bn Yr 1 HE PSCBD). Exact Yr 5 PSCBD: Portfolio A+ -£2.05bn; Portfolio B -£0.95bn; Portfolio A +£1.34bn.*
 
 ### Candid Assessment of the 30% Pension Tax Relief Cap
 
@@ -63,19 +63,19 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 ![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside SPTSA initial construction PWLB debt retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
 
-*Figure 2: Consolidated 50-year Post-Tax PSCBD, Post-Tax PSNB, and Track B hard sunset alongside self-amortising S.11001 SPTSA PWLB debt stock (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4).*
+*Figure 2: Consolidated 50-year Post-Tax PSCBD, Post-Tax PSNB, and Track B hard sunset alongside self-amortising S.11001 SPTSA PWLB debt stock (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 4).*
 
 ### Three Structural Locks Governing the 50-Year Path
 
 1. **Hard-Sunsetting Track B Bridge vs. Self-Amortising Public Housing:** During Years 1 to 3, spending ramps faster than capital and property taxes (the autumn 2027 Valuation Office Agency roll carries a 0.00 Year 1 cash ramp). This temporary gap is isolated inside a ringfenced **Track B Transition Bridge** (£10.4 billion in Year 1 under Portfolio A+, or 4.1% of DMO's £250.6 billion remit; £10.2 billion or 4.0% under Portfolio B) that **hard-sunsets legally to £0.0 billion from Year 4 onwards** (RP-4, para. 1.6, 4.5). From Year 4, post-tax current surpluses retire Track B stock completely before Year 20. Meanwhile, Track A capital borrowing funds **1.02 million** Zero-CPO S.11001 public student housing beds (SPTSA; £84.72 billion at £83,059 per bed; 40-week rents ex-utilities, paired with automated energy grants, capped at £127.50 per week nationally and £172.50 in London). Once construction completes in Year 9, consolidated borrowing flips permanently into surplus from **Year 10** (**£4.7 billion** surplus under Portfolio A+; **£3.4 billion** under Portfolio B) through **Year 50** (**£6.4 billion** and **£5.3 billion**), while initial SPTSA construction PWLB debt peaks at **£75.2 billion** in Year 10 and amortises to **£0.0 billion by Year 50** (a separate Year-25 refurbishment liquidity bridge extinguishes by Year 58) (RP-4, para. 1.4, 1.20, 4.11).
 2. **The Dual-Ledger Anti-Gimmick Firewall:** Ledger 1 (the Primary Funding Ledger) credits strictly **£0.00** of unverified NHS, justice, homelessness, or labour-market prevention savings (RP-4, para. 2.3). All conditional downstream savings are quarantined in **Ledger 2**, spanning a Central pathway of **£6.3 billion** in Year 5 rising to **£17.1 billion** by Year 50, with Temporary Accommodation savings strictly capped below MHCLG's **£2.93 billion** national English RO4 ceiling (reaching £2.87 billion in the High pathway at Year 50) (RP-4, para. 2.4, 6.10). Equally, RP-1's **Mechanical VAT Net of Financing Drag** (**£1.1 billion** in Year 1 scaling to **£1.7 billion per year** in Years 5 to 50) is excluded from Stability Rule verification and reported strictly as an uncredited memo (RP-4, para. 1.19, 6.4).
-3. **Explicit UK RDEL Barnett Honesty:** Rather than hiding devolved consequentials in a footnote, Model v0.5.1 scores **19.86% explicit UK RDEL Barnett consequentials**—**£0.7 billion** in Year 1 and **£1.01 billion** (£1.0 billion display) in Year 5 onwards—directly inside consolidated current spending (PSCBD) (RP-4, para. 1.24, 6.5). England's student-loan write-off savings and S.11001 PWLB capital sit outside Barnett, guaranteeing **£0.00 negative clawback** for Scotland, Wales, and Northern Ireland (RP-4, para. 6.5).
+3. **Explicit UK RDEL Barnett Honesty:** Rather than hiding devolved consequentials in a footnote, Model v0.5.2 scores **19.86% explicit UK RDEL Barnett consequentials**—**£0.7 billion** in Year 1 and **£1.01 billion** (£1.0 billion display) in Year 5 onwards—directly inside consolidated current spending (PSCBD) (RP-4, para. 1.24, 6.5). England's student-loan write-off savings and S.11001 PWLB capital sit outside Barnett, guaranteeing **£0.00 negative clawback** for Scotland, Wales, and Northern Ireland (RP-4, para. 6.5).
 
 ---
 
 ## Constituency Scrutiny Questions and Answers and Parliamentary Action Hooks
 
-### Four Sharp Doorstep and Select Committee Questions
+### Four Key Fiscal and Political-Economy Challenges
 
 * **Q1: Won't corporate levies on banks, buybacks, and digital platforms just be passed on to ordinary shoppers and savers?**  
   *Candid Answer:* Economic honesty requires acknowledging modest indirect pass-through—corporate levies are shared between foreign and domestic equity shareholders, employees, and customers via small margin adjustments (RP-4, para. 3.11). However, UK retail investors hold a modest minority of FTSE equity, meaning a large share of the 4% buyback levy and 8% bank surcharge is exported to non-UK institutional investors, while lower- and middle-income households receive large net gains from Universal Credit subsistence, affordable student housing, and zero rises in everyday taxes (RP-4, para. 3.11, 3.12).
@@ -96,4 +96,4 @@ A frequent objection to ambitious social and capital reform is that early defici
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*
+*Project DELTA Pillar 4 Pack (Document Suite v1.0, Model v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.2; 62 of 62 automated checks passing) | Plain-English Fiscal Terms Guide: /fiscal-terms.*

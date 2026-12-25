@@ -13,6 +13,7 @@ import {
   PILLAR3_RELEASE_VERSION,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
+  ZENODO_COMMUNITY_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   getDocumentById,
@@ -23,7 +24,7 @@ import {
 const pageTitle =
   'Project DELTA — Protecting Homes Before Crisis: Preventative Two-Tier Mortgage Protection (Pillar 3)';
 const pageDescription =
-  'Pillar 3 (Preventative Mortgage Protection, Model v0.5.0, DOI 10.5281/zenodo.25107772): A preventative two-tier mortgage bridge with earnings-linked repayment recovering 94.4% in present value at £90.7m/yr Managed OBC net cost (£776 per assisted family) and 30 months of continuous housing protection.';
+  `Pillar 3 (Preventative Mortgage Protection, ${PILLAR3_RELEASE_VERSION}, Model ${PILLAR3_MODEL_VERSION}, DOI ${PILLAR3_ZENODO_DOI}): A preventative two-tier mortgage bridge with earnings-linked repayment recovering 94.4% in present value at £90.7m/yr Managed OBC net cost (£776 per assisted family) and 30 months of continuous housing protection.`;
 
 const pb3d = getDocumentById('PB-3D');
 const pb3a = getDocumentById('PB-3A');
@@ -48,7 +49,7 @@ const pillar3JsonLd = [
     inLanguage: 'en-GB',
     url: withSiteUrl('/mortgage-protection/'),
     identifier: PILLAR3_ZENODO_URL,
-    sameAs: [PILLAR3_ZENODO_URL],
+    sameAs: [PILLAR3_ZENODO_URL, ZENODO_COMMUNITY_URL],
     license: 'https://creativecommons.org/licenses/by/4.0/',
     encoding: [
       { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp3.pdfUrl) },
@@ -82,7 +83,7 @@ const pillar3JsonLd = [
   activeNav="mortgage-protection"
   canonicalPath="/mortgage-protection/"
   ogImagePath="/charts/pp3_fig6_incidence_vs_counterfactuals.png"
-  ogImageAlt="Project DELTA Model v0.5.0 RP-3 Option 2B unit cost (£776 per household) compared against Temporary Accommodation (£39,000) and UC LHA"
+  ogImageAlt={`Project DELTA Model ${PILLAR3_MODEL_VERSION} RP-3 Option 2B unit cost (£776 per household) compared against Temporary Accommodation (£39,000) and UC LHA`}
   breadcrumbs={breadcrumbs}
   jsonLd={pillar3JsonLd}
 >
@@ -222,7 +223,7 @@ const pillar3JsonLd = [
         ))}
       </div>
 
-      <!-- FULL PAPERS & MODEL v0.5.0 REFERENCE TABLES -->
+      <!-- FULL PAPERS & MODEL REFERENCE TABLES -->
       <div class="table-scroll">
         <table class="library-table">
           <thead>
@@ -286,7 +287,7 @@ const pillar3JsonLd = [
             </tr>
             <tr>
               <td>
-                <span class="doc-title">Open-Source Model v0.5.0 Codebase</span>
+                <span class="doc-title">Open-Source Model {PILLAR3_MODEL_VERSION} Codebase</span>
                 <span class="doc-sub">Python RAP · {PILLAR3_CHECKS_PASSING} automated pytest checks passing</span>
               </td>
               <td>
@@ -376,7 +377,7 @@ const pillar3JsonLd = [
               <strong>How is RP-3 funded?</strong> At £90.7 million per year steady-state Managed OBC net cost (£95.3 million Dual-Gate including 6,600 employed refinancing-shock claims, or 0.64% of OBR's £15.0 billion Stability Rule headroom), Pillar 3 can be funded completely standalone via <strong>Incremental HMRC Tax-Gap Compliance</strong>—imposing £0 extra direct tax on 100% of compliant households and businesses. Alternatively, it fits with huge margin inside Pillar 2's £800 million standalone surplus or consolidated Project DELTA Portfolios A+ and B.
             </p>
             <p>
-              <strong>Why not raise borrower interest to ~3.3%–3.5% so the scheme self-funds admin?</strong> Model v0.5.0 solves that exact self-financing spread sensitivity (~3.25%–3.45% nominal) and rejects it: exceeding the 2.5% CPI ceiling would recreate SMI's compounding debt trap and destroy voluntary take-up. Funding lean digital admin transparently through RDEL preserves the Zero Real Compounding Guarantee while keeping net Exchequer cost to £776 per assisted family.
+              <strong>Why not raise borrower interest to ~3.3%–3.5% so the scheme self-funds admin?</strong> Model {PILLAR3_MODEL_VERSION} solves that exact self-financing spread sensitivity (~3.25%–3.45% nominal) and rejects it: exceeding the 2.5% CPI ceiling would recreate SMI's compounding debt trap and destroy voluntary take-up. Funding lean digital admin transparently through RDEL preserves the Zero Real Compounding Guarantee while keeping net Exchequer cost to £776 per assisted family.
             </p>
           </div>
         </details>
@@ -420,7 +421,7 @@ const pillar3JsonLd = [
         id="cite-contact"
         heading="Cite Pillar 3 (Mortgage Protection Suite)"
         accent="plum"
-        primaryLabel="Primary Citation — 6-PDF Mortgage Protection Policy Suite (Release Edition v3.0, Model v0.5.0)"
+        primaryLabel={`Primary Citation — 6-PDF Mortgage Arrears Protection Suite (${PILLAR3_RELEASE_VERSION}, Model ${PILLAR3_MODEL_VERSION})`}
         primaryCitation={HARVARD_PILLAR3_CITATION}
         primaryDoi={PILLAR3_ZENODO_DOI}
         primaryDoiUrl={PILLAR3_ZENODO_URL}

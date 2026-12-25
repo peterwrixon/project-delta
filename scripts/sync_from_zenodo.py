@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sync and verify published Project DELTA PDF suites from Zenodo into public/downloads/.
+"""Sync and verify published Project DELTA PDF suites from Zenodo into public/pdfs/.
 
-Supports Pillar 2 (RP-2 / Higher Education, DOI 10.5281/zenodo.25068905) and
-Pillar 3 (RP-3 / Mortgage Protection, DOI 10.5281/zenodo.25107772).
+Supports Pillar 2 (RP-2 / Higher Education, DOI 10.5281/zenodo.25633486) and
+Pillar 3 (RP-3 / Mortgage Protection, DOI 10.5281/zenodo.25633651).
 
 Usage:
     python3 scripts/sync_from_zenodo.py --pillar rp3
@@ -35,12 +35,12 @@ PILLAR_CONFIG: Dict[str, Dict[str, Any]] = {
         "pillar": "Pillar 2",
         "slug": "rp2",
         "name": "Higher Education Finance & Public Trust Student Housing",
-        "concept_record_id": "25068905",
-        "concept_doi": "10.5281/zenodo.25068905",
-        "release_version": "Release Edition v2.1",
-        "model_version": "v0.4.1",
-        "checks_passing": "43/43",
-        "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.4.1_Locked_Tables.md",
+        "concept_record_id": "25633486",
+        "concept_doi": "10.5281/zenodo.25633486",
+        "release_version": "Document Suite v1.0",
+        "model_version": "v0.5.2",
+        "checks_passing": "62/62",
+        "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
         "documents": [
             {
                 "code": "PB-2A",
@@ -78,10 +78,10 @@ PILLAR_CONFIG: Dict[str, Dict[str, Any]] = {
         "pillar": "Pillar 3",
         "slug": "rp3",
         "name": "Preventative Two-Tier Mortgage Protection",
-        "concept_record_id": "25107772",
-        "concept_doi": "10.5281/zenodo.25107772",
-        "release_version": "Release Edition v3.0",
-        "model_version": "v0.5.0",
+        "concept_record_id": "25633651",
+        "concept_doi": "10.5281/zenodo.25633651",
+        "release_version": "Document Suite v1.0",
+        "model_version": "v0.5.2",
         "checks_passing": "62/62",
         "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
         "documents": [

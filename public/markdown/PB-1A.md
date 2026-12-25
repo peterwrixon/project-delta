@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1A: Ending Deep Poverty and Work Traps — A Reconciled Subsistence Floor With a Clear Stopping Point
 
 **Functional Brief 1A of 4 (MPs, Peers, Select Committees, Devolved Legislators, Local Councillors, and Political Editors)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -29,13 +29,13 @@ MPs' constituency surgeries confront the same four structural failures every wee
 Crucially, this same whole-life floor protects **working non-graduate constituents** too: Policy Paper 2 applies the identical living and 19°C utility floor to students (£446–£450/year in 19 m² heated public halls), while **Policy Paper 3's 48-hour mortgage protection bridge** shields working homeowners from sudden redundancy or illness with earnings-linked repayment coordinated cleanly across both pillars (RP-1, para. 1.5, 5.14).
 
 ![Zero-residual decomposition of DWP's £87.65 billion 2026/27 Great Britain Universal Credit perimeter into Components 1 to 7](../../outputs/locked_tables/charts/pp1_fig0_subsistence_architecture.png)
-*Figure 1: Zero-residual decomposition of DWP's £87.65 billion 2026/27 Great Britain Universal Credit perimeter into replaced ordinary allowances (£42.80bn), untouched specialist protections (£18.65bn), and rebased housing support (£26.20bn), flowing into Components 1 to 7. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 2 and 2A) and RP-1 Section 1.4.*
+*Figure 1: Zero-residual decomposition of DWP's £87.65 billion 2026/27 Great Britain Universal Credit perimeter into replaced ordinary allowances (£42.80bn), untouched specialist protections (£18.65bn), and rebased housing support (£26.20bn), flowing into Components 1 to 7. Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 2 and 2A) and RP-1 Section 1.4.*
 
 ---
 
 ## Page 3: Council Relief, Voluntary Hubs and 1.2 Million MP Casework Hours Reclaimed
 
-Local government leaders across every region warn that reactive homelessness spending is crowding out core municipal services. MHCLG's 2025/26 Revenue Outturn (RO4) confirms English councils spent **£2.93 billion gross (£8 million per day, up 88% in five years)** on Temporary Accommodation—comprising **£1.47 billion** in net council General Fund shortfall plus £1.46 billion in frozen central Housing Benefit subsidy—supporting **136,280 households** and **178,690 children** by June 2026 (RP-1, para. 1.16, 4.13).
+Across England, rising reactive homelessness expenditure is increasingly crowding out core municipal services. MHCLG's 2025/26 Revenue Outturn (RO4) confirms English councils spent **£2.93 billion gross (£8 million per day, up 88% in five years)** on Temporary Accommodation—comprising **£1.47 billion** in net council General Fund shortfall plus £1.46 billion in frozen central Housing Benefit subsidy—supporting **136,280 households** and **178,690 children** by June 2026 (RP-1, para. 1.16, 4.13).
 
 Component 5 (+£3.3 billion per year net marginal outlay, rebased transparently on the verified £26.20 billion status-quo Housing Element) tackles the three direct drivers of council caseload pressure (RP-1, para. 3.3, 3.14):
 
@@ -48,7 +48,7 @@ On employment support (*EX-1-5: Cognitive Headspace, Voluntary Library Hubs and 
 Under Project DELTA's **two separate ledgers**, **£0.0 billion** of conditional Ledger 2 health, Temporary Accommodation (hard-capped below MHCLG's £2.93 billion outturn), or child-poverty savings are counted in Ledger 1. Likewise, reclaimed human and institutional time—**980 million household coping hours**, **3.5 million food-bank and voluntary-sector hours**, and **1.2 million MP and constituency office casework hours** per year—is tracked strictly as three separate, unaggregated, non-monetised civic-capacity streams carrying **£0.0 billion** Ledger 1 credit (RP-1, para. 1.13, 5.9, 6.6).
 
 ![Quarantined Ledger 2 conditional prevention pathways and unaggregated civic-capacity hours](../../outputs/locked_tables/charts/pp1_fig5_ledger2_prevention.png)
-*Figure 2: Quarantined Ledger 2 conditional prevention pathways across Years 1 to 50 with the hard £2.93 billion MHCLG RO4 Temporary Accommodation ceiling (Panel A), and the three unaggregated non-monetised civic-capacity hour streams carrying £0.0 billion Ledger 1 credit (Panel B). Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
+*Figure 2: Quarantined Ledger 2 conditional prevention pathways across Years 1 to 50 with the hard £2.93 billion MHCLG RO4 Temporary Accommodation ceiling (Panel A), and the three unaggregated non-monetised civic-capacity hour streams carrying £0.0 billion Ledger 1 credit (Panel B). Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 6 and 7) and RP-1 Tables 5.1 and 6.1.*
 
 ---
 
@@ -56,7 +56,7 @@ Under Project DELTA's **two separate ledgers**, **£0.0 billion** of conditional
 
 **Sign convention:** Positive (+) increases public sector borrowing or day-to-day deficit; negative (-) reduces borrowing or creates a surplus; exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices, Great Britain 6.70 million paid Universal Credit lead cohort unless stated.
 
-| Locked Model v0.5.1 Constituency and Fiscal Metric | Amount (£bn per year) | Scope and Fiscal-Discipline Note |
+| Locked Model v0.5.2 Constituency and Fiscal Metric | Amount (£bn per year) | Scope and Fiscal-Discipline Note |
 |---|---:|---|
 | 1. DWP 2026/27 GB Universal Credit Statutory Perimeter | 87.65 | 100% reconciled (£0.00bn unallocated residual; 6.70m paid HHs, 5.35m children) |
 | 2. Less: Matched Ordinary Allowances Replaced | -42.80 | Standard Allowance (£29.80bn) and Child Element (£13.00bn incl. 2CL repeal) |
@@ -67,7 +67,7 @@ Under Project DELTA's **two separate ledgers**, **£0.0 billion** of conditional
 | 7. UK Households Paying £0 Extra Direct Tax | 80% to 84% | 0% rise in PAYE Income Tax, Employee NICs, standard VAT, or family-home IHT |
 | 8. Unverified NHS, Council, or Casework Savings in Ledger 1 | 0.0 | Hard Dual-Ledger discipline; mechanical VAT memo (-£1.7bn) also excluded |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1, 1A, 2, 2A, and Portfolio B companion tables; RP-1 Tables 1.1–1.3). Clears HM Treasury's Stability Rule alongside OBR October 2026 £15.0 billion Stability Rule and £24.0 billion Investment Rule headroom.*
+*Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1, 1A, 2, 2A, and Portfolio B companion tables; RP-1 Tables 1.1–1.3). Clears HM Treasury's Stability Rule alongside OBR October 2026 £15.0 billion Stability Rule and £24.0 billion Investment Rule headroom.*
 
 ### Four-Question Constituency Scrutiny Questions and Answers
 
@@ -83,4 +83,4 @@ Under Project DELTA's **two separate ledgers**, **£0.0 billion** of conditional
 3. **Automated PRS Thermal Accountability:** *To ask the Secretary of State for Energy Security and Net Zero and the Secretary of State for Work and Pensions whether they have assessed using Section 36 of the Digital Economy Act 2017 and the MHCLG Private Rented Sector Database to pair direct 19°C tenant meter payments with an automated landlord LHA adjustment on EPC Band D to G properties.*
 
 ---
-*Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1A — Parliamentary, Constituency and Local Government Briefing (Document Suite v1.0 | Model v0.5.2) | Page 4 of 4*

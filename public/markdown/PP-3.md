@@ -1,8 +1,8 @@
 # Project DELTA Policy Paper 3: Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity
 
-**Release Edition v3.0 | Model v0.5.0 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.0 (62 of 62 Automated Verification Checks Passing)**
 
-**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Release Edition v3.0)
+**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Document Suite v1.0)
 
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Research Paper 4 (RP-4) (Consolidated UK Fiscal Envelope and Tax Portfolios)
 
@@ -506,20 +506,20 @@ Accounting transparently for HM Treasury Green Book's 54% upper works-duration o
 
 *Source: RP-3.md Section 6.1 Table 6.1 aligned to HM Treasury Green Book (October 2026) Supplementary Optimism Bias Guidance.*
 
-### Institutional Scrutiny, Pre-Enactment Verification and Open Audit
+### Pre-Enactment Empirical Verification and Open Audit
 
 Before any Bill reaches Second Reading, transparent governance requires verifying six bounded empirical and regulatory details directly with official custodians:
 
 * **Microdata and administrative cross-checks:** Extracting regional payment quantiles from the late-2027 English Housing Survey microdata release, running a custom Family Resources Survey savings-by-income mortgagor cross-tabulation (replacing the suspended Wealth and Assets Survey), and linking HMRC RTI separation data to spell duration during Phase 0 Discovery.
 * **Formal fiscal and prudential confirmations:** Securing formal HM Treasury and ONS confirmation of the 2.45% PES financial-instrument discount curve, completing pre-enactment technical engagement with Fitch, Moody's, and S&P confirming zero RMBS stressed-LTV penalty on £0-payment income-contingent repayment charges, and publishing the joint HM Treasury and PRA Stage 2 Supervisory Statement.
 
-To withstand rigorous scrutiny from HM Treasury, the OBR, Select Committees, mortgage lenders, and debt-advice charities alike, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 62 of 62 automated checks passing.
+To support rigorous independent fiscal, prudential, and household-protection audit, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 62 of 62 automated checks passing.
 
 ---
 
 ## Annex: Plain-English Questions, Answers and Key Terms
 
-### Frequently Asked Questions (Select Committee and Public Scrutiny)
+### Frequently Asked Questions and Core Policy Challenges
 
 **1. Does this bail out reckless banks or subsidise luxury mansions?**
 No. Buy-to-let investors are 100% excluded, and Architecture C automatically filters out roughly 80% of top-decile households who hold ample cash buffers. Existing family mortgages are grandfathered cleanly, while future newly originated luxury jumbo loans face a prospective regional boundary. Crucially, if any home sells in negative equity within 36 months, the senior bank must rebate 100% of the mortgage principal funded by RP-3 across Months 1 to 18—cutting residual lender exposure to just £1 per assisted household.

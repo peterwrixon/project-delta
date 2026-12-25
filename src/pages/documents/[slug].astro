@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { DOCUMENTS_INDEX, withBase, withSiteUrl } from '../../config';
+import { DOCUMENTS_INDEX, ZENODO_COMMUNITY_URL, withBase, withSiteUrl } from '../../config';
 import 'katex/dist/katex.min.css';
 
 export async function getStaticPaths() {
@@ -82,7 +82,7 @@ const reportJsonLd = {
   inLanguage: 'en-GB',
   url: withSiteUrl(`/documents/${d.slug}/`),
   identifier: d.zenodoUrl,
-  sameAs: [d.zenodoUrl],
+  sameAs: [d.zenodoUrl, ZENODO_COMMUNITY_URL],
   license: 'https://creativecommons.org/licenses/by/4.0/',
   numberOfPages: d.pageCount,
   encoding: [
