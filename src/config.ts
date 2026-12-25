@@ -46,7 +46,6 @@ export const PILLAR4_ZENODO_DOI = '10.5281/zenodo.25633771';
 export const PILLAR4_ZENODO_URL = `https://doi.org/${PILLAR4_ZENODO_DOI}`;
 
 export const MODEL_REPO_URL = 'https://github.com/peterwrixon/delta-antigravity-engine';
-export const UC_REPO_URL = 'https://github.com/peterwrixon/DELTA_UC_Welfare_Modelling';
 export const LOCKED_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_${MODEL_VERSION}_Locked_Tables.md`;
 export const PORTFOLIO_B_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/portfolio_b/DELTA_${MODEL_VERSION}_Locked_Tables.md`;
 

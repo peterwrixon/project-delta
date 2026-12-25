@@ -78,7 +78,6 @@
 - [Open Code & Methodology](https://deltapolicy.org.uk/methodology/): Modelling governance, HM Treasury Aqua Book / Green Book / Duck Book assurance, and GitHub repositories.
 - [Project DELTA Zenodo Community](https://zenodo.org/communities/project-delta): Curated Zenodo archival community containing all four pillar suites and software archive.
 - [delta-antigravity-engine (GitHub)](https://github.com/peterwrixon/delta-antigravity-engine): Open-source Python microsimulation engine (MIT Licence, Software Concept DOI `10.5281/zenodo.25068831`).
-- [DELTA_UC_Welfare_Modelling (GitHub)](https://github.com/peterwrixon/DELTA_UC_Welfare_Modelling): Open-source Universal Credit microsimulation repository (MIT Licence).
 
 ## Cross-Suite Plain-English Reader Guides
 
