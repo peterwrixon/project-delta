@@ -68,6 +68,10 @@ const STATIC_TITLES: Record<string, { title: string; tables: string[] }> = {
     title: 'Voluntary Co-Located Library Employment Hub Rollout Waves and Capital Estate Taper',
     tables: ['RP-1 §3.7'],
   },
+  pb1d_fig2_fairness_and_relief: {
+    title: 'Who Pays Zero Extra Direct Tax and Concrete Household Relief Under Pillar 1',
+    tables: ['Table 1', 'Table 2', 'RP-1 §5'],
+  },
 };
 
 const PP1_META: Record<
@@ -240,10 +244,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
     throw new Error(`Unknown chartId "${chartId}" — not found in ${suite}_charts_spec.json`);
   }
 
-  const engineVersion = String(rootSpec.engine_version || (suite === 'pp2' ? '0.5.1' : '0.5.0')).replace(
-    /-dev$/,
-    ''
-  );
+  const engineVersion = String(rootSpec.engine_version || (suite === 'pp2' ? '0.5.1' : '0.5.0'));
   const sourceTables: string[] = Array.isArray(fig.source_tables) ? fig.source_tables : [];
 
   let panelLayout: 'flow' | 'single' | 'dual' = 'single';

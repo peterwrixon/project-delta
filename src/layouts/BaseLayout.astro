@@ -38,6 +38,8 @@ interface Props {
   canonicalPath?: string;
   ogImagePath?: string;
   ogImageAlt?: string;
+  breadcrumbs?: { name: string; path: string }[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -47,16 +49,61 @@ const {
   canonicalPath = '/',
   ogImagePath = '/charts/pb2_fig_course_funding_split.png',
   ogImageAlt = 'Project DELTA independent UK public policy microsimulation charts and fiscal tables',
+  breadcrumbs,
+  jsonLd,
 } = Astro.props;
 
 const canonicalUrl = withSiteUrl(canonicalPath);
 const ogImageUrl = withSiteUrl(ogImagePath);
 const faviconUrl = withBase('/favicon.svg');
 
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Project DELTA',
+  alternateName: 'Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite',
+  url: withSiteUrl('/'),
+  inLanguage: 'en-GB',
+  version: `Release Edition v2.1 | Model ${MODEL_VERSION}`,
+  datePublished: '2026-12',
+  author: {
+    '@type': 'Person',
+    name: 'Peter Wrixon',
+    sameAs: [LINKEDIN_URL],
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Peter Wrixon',
+  },
+};
+
+const breadcrumbJsonLd =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: withSiteUrl(crumb.path),
+        })),
+      }
+    : null;
+
+const extraJsonLdList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const jsonLdBlocks = [
+  websiteJsonLd,
+  ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []),
+  ...extraJsonLdList,
+];
+const serializeJsonLd = (obj: Record<string, unknown>) =>
+  JSON.stringify(obj).replace(/</g, '\\u003c');
+
 const pillarSubItems = [
   {
     label: 'Pillar 1: Universal Credit Reform',
-    sub: 'Essential Living Standards Floor · 7 PDFs',
+    sub: 'Essential Living Standards Floor · 11 PDFs',
     href: withBase('/universal-credit/'),
   },
   {
@@ -137,6 +184,10 @@ const normalizedActiveNav = isPillarNav
     <meta name="twitter:image" content={ogImageUrl} />
 
     <meta name="theme-color" content="#12436D" />
+
+    {jsonLdBlocks.map((block) => (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(block)} />
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

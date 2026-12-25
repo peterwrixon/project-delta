@@ -25,8 +25,11 @@ const pageTitle =
 const pageDescription =
   `Independent, open-source UK public policy models audited to HM Treasury Green Book, Aqua Book, and ONS standards — covering all four live Pillars: Universal Credit Reform (Pillar 1), Higher Education (Pillar 2), Mortgage Protection (Pillar 3), and Unified Fiscal Envelope (Pillar 4, Model ${MODEL_VERSION}).`;
 
+const pb1a = getDocumentById('PB-1A');
+const pb1b = getDocumentById('PB-1B');
+const pb1c = getDocumentById('PB-1C');
+const pb1d = getDocumentById('PB-1D');
 const ex11 = getDocumentById('EX-1-1');
-const pp1 = getDocumentById('PP-1');
 const rp1 = getDocumentById('RP-1');
 const pb2a = getDocumentById('PB-2A');
 const pb2b = getDocumentById('PB-2B');
@@ -111,7 +114,7 @@ const audienceTabs = [
         <!-- PILLAR 1 — UNIVERSAL CREDIT REFORM -->
         <article class="arm-card arm-card-navy" aria-labelledby="arm-uc-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-navy">Pillar 1 · Model {MODEL_VERSION} · 7 PDFs</span>
+            <span class="arm-pill arm-pill-navy">Pillar 1 · Model {MODEL_VERSION} · 11 PDFs</span>
             <DoiBadge
               doi={PILLAR3_ZENODO_DOI}
               href={PILLAR3_ZENODO_URL}
@@ -144,8 +147,8 @@ const audienceTabs = [
             <a class="btn btn-primary" href={withBase('/universal-credit/')}>
               Explore Pillar 1 Suite &#8594;
             </a>
-            <a class="btn btn-secondary" href={withBase(ex11.webPath)}>
-              Start Here: EX-1-1 &#8594;
+            <a class="btn btn-secondary" href={withBase(pb1d.webPath)}>
+              Read Overview PB-1D &#8594;
             </a>
           </div>
         </article>
@@ -294,7 +297,7 @@ const audienceTabs = [
               <span class="roadmap-code">Pillar 1</span>
               <span class="roadmap-status status-live-navy">Published · {MODEL_VERSION}</span>
             </div>
-            <div class="roadmap-name">Universal Credit &amp; Subsistence Floor (RP-1 / PP-1 / EX-1)</div>
+            <div class="roadmap-name">Universal Credit &amp; Subsistence Floor (RP-1 / PP-1 / PB-1 / EX-1)</div>
           </a>
           <a class="roadmap-item roadmap-item-published-teal roadmap-link" href={withBase('/higher-education/')}>
             <div class="roadmap-item-top">
@@ -355,17 +358,17 @@ const audienceTabs = [
         <div class="router-cards router-cards-3">
           <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>PB-4A &amp; PP-1 · Pillars 1 &amp; 4</span>
-              <span>{pb4a.pageCount} pp. &amp; {pp1.pageCount} pp.</span>
+              <span>PB-1A &amp; PB-4A · Pillars 1 &amp; 4</span>
+              <span>{pb1a.pageCount} pp. &amp; {pb4a.pageCount} pp.</span>
             </div>
-            <h3 class="router-doc-title">Political Economy (PB-4A) and UC Floor (PP-1)</h3>
+            <h3 class="router-doc-title">UC Floor (PB-1A) and Political Economy (PB-4A)</h3>
             <p class="router-doc-hook">
-              Who pays across modular UK funding routes, plus how the Essential Living Standards floor ends the 5-week wait and restores £53/mo deductions to 3.3m families.
+              Constituency relief from ending the 5-week wait and closing the Benefit Cap loop, paired with modular UK funding routes leaving 80%–84% of households paying £0 extra direct tax.
             </p>
             <div class="router-doc-actions">
+              <a href={withBase(pb1a.webPath)}>Read PB-1A &#8594;</a>
               <a href={withBase(pb4a.webPath)}>Read PB-4A &#8594;</a>
-              <a href={withBase(pp1.webPath)}>Read PP-1 &#8594;</a>
-              <a href={withBase(pb4a.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-4A PDF &#8599;</a>
+              <a href={withBase(pb1a.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-1A PDF &#8599;</a>
             </div>
           </article>
 
@@ -408,17 +411,17 @@ const audienceTabs = [
         <div class="router-cards router-cards-3">
           <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>PB-4B &amp; RP-4 · Pillar 4 Capstone</span>
-              <span>{pb4b.pageCount} pp. &amp; {rp4.pageCount} pp.</span>
+              <span>PB-4B &amp; PB-1C · Pillars 4 &amp; 1</span>
+              <span>{pb4b.pageCount} pp. &amp; {pb1c.pageCount} pp.</span>
             </div>
-            <h3 class="router-doc-title">HMT, OBR, HMRC and DMO Technical Brief (PB-4B / RP-4)</h3>
+            <h3 class="router-doc-title">HMT, OBR and Fiscal Governance (PB-4B / PB-1C)</h3>
             <p class="router-doc-hook">
-              50-year consolidated PSNB/PSCBD/PSNFL trajectories for Portfolios A+ (−£2.1bn Yr 5) and B (−£0.9bn), yield stress tests, HHI concentration, and Track B bridging stopping at Year 4.
+              50-year consolidated PSNB/PSCBD trajectories for Portfolios A+ (−£2.1bn Yr 5) and B (−£0.9bn), plus zero-residual £87.65bn DWP perimeter accounting and 10-channel macro stress tests.
             </p>
             <div class="router-doc-actions">
               <a href={withBase(pb4b.webPath)}>Read PB-4B &#8594;</a>
+              <a href={withBase(pb1c.webPath)}>Read PB-1C &#8594;</a>
               <a href={withBase(rp4.webPath)}>Read RP-4 &#8594;</a>
-              <a href={withBase(pb4b.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-4B PDF &#8599;</a>
             </div>
           </article>
 
@@ -461,17 +464,17 @@ const audienceTabs = [
         <div class="router-cards router-cards-3">
           <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>RP-1 · DWP, Local Councils &amp; Delivery</span>
-              <span>{rp1.pageCount} pages · {rp1.pdfSizeLabel}</span>
+              <span>PB-1B &amp; RP-1 · DWP, Councils &amp; Delivery</span>
+              <span>{pb1b.pageCount} pp. &amp; {rp1.pageCount} pp.</span>
             </div>
-            <h3 class="router-doc-title">Universal Credit Research Paper (RP-1)</h3>
+            <h3 class="router-doc-title">Delivery and Third-Sector Briefing (PB-1B / RP-1)</h3>
             <p class="router-doc-hook">
-              Zero-residual £87.65bn DWP perimeter audit, Delivery Neutrality rules, 19°C EPC landlord retrofit loop, T+48h operational rails, and 186 numbered paragraph anchors.
+              Ringfenced £18.65bn specialist tier, T+48h operational rails, 19°C EPC meter matching, RUC21 transport passes, voluntary Library Hub waves, and 186 numbered RP-1 audit anchors.
             </p>
             <div class="router-doc-actions">
-              <a href={withBase(rp1.webPath)}>Read Online &#8594;</a>
-              <a href={withBase(rp1.pdfUrl)} target="_blank" rel="noopener noreferrer">PDF &#8599;</a>
-              <a href={withBase('/universal-credit/')}>Pillar 1 Hub &#8594;</a>
+              <a href={withBase(pb1b.webPath)}>Read PB-1B &#8594;</a>
+              <a href={withBase(rp1.webPath)}>Read RP-1 &#8594;</a>
+              <a href={withBase(pb1b.pdfUrl)} target="_blank" rel="noopener noreferrer">PB-1B PDF &#8599;</a>
             </div>
           </article>
 
@@ -514,16 +517,17 @@ const audienceTabs = [
         <div class="router-cards router-cards-3">
           <article class="router-doc-card">
             <div class="router-doc-meta">
-              <span>EX-1-1 &amp; EX-4-1 · Visual Explainers</span>
-              <span>3 pages each · Plain English</span>
+              <span>PB-1D &amp; EX-4-1 · Public Overviews</span>
+              <span>4 pp. &amp; 3 pp. · Plain English</span>
             </div>
-            <h3 class="router-doc-title">Physical Floor (EX-1-1) and Who Pays (EX-4-1)</h3>
+            <h3 class="router-doc-title">Working Families Floor (PB-1D) and Who Pays (EX-4-1)</h3>
             <p class="router-doc-hook">
-              See how Universal Credit essentials work without flat-cash waste—and read our candid, kitchen-table breakdown of who pays and how the books balance over 50 years.
+              Plain-English overview of how the Universal Credit floor works without flat-cash waste—paired with a candid, kitchen-table breakdown of who pays and how the books balance over 50 years.
             </p>
             <div class="router-doc-actions">
-              <a href={withBase(ex11.webPath)}>Read EX-1-1 &#8594;</a>
+              <a href={withBase(pb1d.webPath)}>Read PB-1D &#8594;</a>
               <a href={withBase(ex41.webPath)}>Read EX-4-1 &#8594;</a>
+              <a href={withBase(ex11.webPath)}>EX-1-1 &#8594;</a>
             </div>
           </article>
 

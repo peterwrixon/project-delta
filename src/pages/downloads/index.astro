@@ -15,6 +15,7 @@ import {
   ZENODO_SOFTWARE_URL,
   ZENODO_URL,
   withBase,
+  withSiteUrl,
 } from '../../config';
 
 const pageTitle = `Downloads & Zenodo Archive — All ${DOCUMENTS_INDEX.totalDocuments} Project DELTA Publications`;
@@ -34,6 +35,7 @@ interface ArchiveItem {
   sizeLabel: string;
   webHref: string | null;
   pdfHref: string | null;
+  markdownHref: string | null;
   externalHref: string;
   externalLabel: string;
 }
@@ -58,6 +60,7 @@ const items: ArchiveItem[] = DOCUMENTS_INDEX.documents.map((d) => ({
   sizeLabel: d.pdfSizeLabel,
   webHref: withBase(d.webPath),
   pdfHref: withBase(d.pdfUrl),
+  markdownHref: withBase(d.markdownUrl),
   externalHref: d.zenodoUrl,
   externalLabel: `Zenodo (${d.zenodoDoi})`,
 }));
@@ -77,6 +80,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/pp1_charts_spec.json'),
+    markdownHref: null,
     externalHref: PILLAR3_ZENODO_URL,
     externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
   },
@@ -90,9 +94,10 @@ items.push(
     audience: 'Unrounded single-source markdown tables on GitHub (Portfolio A+ Lead)',
     pagesLabel: 'Markdown',
     modelVersion: MODEL_VERSION,
-    sizeLabel: 'GitHub',
+    sizeLabel: 'Synced',
     webHref: null,
     pdfHref: null,
+    markdownHref: withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md'),
     externalHref: LOCKED_TABLES_URL,
     externalLabel: 'View on GitHub',
   },
@@ -109,6 +114,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/pp2_charts_spec.json'),
+    markdownHref: null,
     externalHref: ZENODO_URL,
     externalLabel: `Zenodo (${ZENODO_DOI})`,
   },
@@ -122,9 +128,10 @@ items.push(
     audience: 'Unrounded single-source markdown tables on GitHub',
     pagesLabel: 'Markdown',
     modelVersion: PILLAR3_MODEL_VERSION,
-    sizeLabel: 'GitHub',
+    sizeLabel: 'Synced',
     webHref: null,
     pdfHref: null,
+    markdownHref: withBase('/markdown/DELTA_v0.5.0_RP3_Tables.md'),
     externalHref: PILLAR3_LOCKED_TABLES_URL,
     externalLabel: 'View on GitHub',
   },
@@ -141,6 +148,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/pp3_charts_spec.json'),
+    markdownHref: null,
     externalHref: PILLAR3_ZENODO_URL,
     externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
   },
@@ -154,9 +162,10 @@ items.push(
     audience: 'Unrounded 50-year Portfolio B fiscal tables on GitHub',
     pagesLabel: 'Markdown',
     modelVersion: MODEL_VERSION,
-    sizeLabel: 'GitHub',
+    sizeLabel: 'Synced',
     webHref: null,
     pdfHref: null,
+    markdownHref: withBase('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md'),
     externalHref: PORTFOLIO_B_TABLES_URL,
     externalLabel: 'View on GitHub',
   },
@@ -173,6 +182,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: withBase('/charts/p4_charts_spec.json'),
+    markdownHref: null,
     externalHref: PILLAR3_ZENODO_URL,
     externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
   }
@@ -182,6 +192,47 @@ const p1Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-1')
 const p2Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-2').length;
 const p3Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-3').length;
 const p4Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-4').length;
+
+const breadcrumbs = [
+  { name: 'Project DELTA Overview', path: '/' },
+  { name: 'Downloads & Zenodo Archive', path: '/downloads/' },
+];
+
+const archiveDatasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: `Project DELTA Publication and Reference Tables Archive (Model ${MODEL_VERSION})`,
+  description: pageDescription,
+  author: {
+    '@type': 'Person',
+    name: 'Peter Wrixon',
+  },
+  datePublished: '2026-12',
+  version: `Release Edition v2.1 | Model ${MODEL_VERSION}`,
+  inLanguage: 'en-GB',
+  url: withSiteUrl('/downloads/'),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/markdown',
+      name: 'DELTA_v0.5.1_Locked_Tables.md',
+      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md'),
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/markdown',
+      name: 'DELTA_v0.5.1_Portfolio_B_Locked_Tables.md',
+      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md'),
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/markdown',
+      name: 'DELTA_v0.5.0_RP3_Tables.md',
+      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.0_RP3_Tables.md'),
+    },
+  ],
+};
 ---
 
 <BaseLayout
@@ -191,6 +242,8 @@ const p4Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-4')
   canonicalPath="/downloads/"
   ogImagePath="/charts/pb2_fig_course_funding_split.png"
   ogImageAlt="Project DELTA complete downloads and Zenodo archival catalogue"
+  breadcrumbs={breadcrumbs}
+  jsonLd={archiveDatasetJsonLd}
 >
   <section class="hero" aria-labelledby="downloads-heading">
     <div class="container">
@@ -215,7 +268,7 @@ const p4Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-4')
             <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="navy" />
           </div>
           <p class="brief-meta" style="margin: 0;">
-            {p1Count} PDFs (EX-1-1 to EX-1-5, PP-1, RP-1) · Concept DOI {PILLAR3_ZENODO_DOI}
+            {p1Count} PDFs (PB-1A to PB-1D, EX-1-1 to EX-1-5, PP-1, RP-1) · Concept DOI {PILLAR3_ZENODO_DOI}
           </p>
         </div>
 
@@ -320,6 +373,11 @@ const p4Count = DOCUMENTS_INDEX.documents.filter((d) => d.pillar === 'pillar-4')
                     {item.pdfHref && (
                       <a href={item.pdfHref} target="_blank" rel="noopener noreferrer">
                         {item.docType === 'data' ? 'Open JSON ↗' : 'Download PDF ↗'}
+                      </a>
+                    )}
+                    {item.markdownHref && (
+                      <a href={item.markdownHref} target="_blank" rel="noopener noreferrer">
+                        Markdown (.md) &#8599;
                       </a>
                     )}
                     <a href={item.externalHref} target="_blank" rel="noopener noreferrer">

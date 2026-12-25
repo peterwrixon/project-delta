@@ -26,6 +26,8 @@ const documents = defineCollection({
     pdfFilename: z.string(),
     pdfSizeBytes: z.number().int().positive(),
     pdfSizeLabel: z.string(),
+    markdownUrl: z.string(),
+    markdownSizeLabel: z.string(),
     audience: z.string(),
     sortOrder: z.number().int(),
     hasMath: z.boolean().default(false),
