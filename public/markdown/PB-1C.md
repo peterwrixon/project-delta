@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1C: Zero-Residual Perimeter Accounting, Delivery Neutrality and Macroeconomic Stress Tests
 
 **Functional Brief 1C of 4 (HM Treasury, Office for Budget Responsibility, Institute for Fiscal Studies, Resolution Foundation, Treasury Committee, and Public Accounts Committee Clerks)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -9,7 +9,7 @@
 
 ## Page 1: Zero-Residual Baseline Closure and CBG 2026–27 Control Totals
 
-Project DELTA Pillar 1 is engineered from first principles to withstand HM Treasury Spending Review, OBR forecast, and ONS National Accounts scrutiny. Every outlay is scored on a strictly matched marginal basis against DWP's official **£87.65 billion** 2026–27 Great Britain Universal Credit forecast—independently corroborated by DWP's August 2026 paid run-rate (**6.70 million paid households × £1,090/month × 12 = £87.636 billion**, matching to within 0.015%), with OBR October 2026 Table 5.6 (+£0.30 billion listed UC revisions) carried transparently as an **£87.95 billion** Autumn memo (RP-1, para. 1.25–1.26).
+Project DELTA Pillar 1 is engineered from first principles to meet Spending Review, fiscal-forecasting, and National Accounts accounting standards. Every outlay is scored on a strictly matched marginal basis against DWP's official **£87.65 billion** 2026–27 Great Britain Universal Credit forecast—independently corroborated by DWP's August 2026 paid run-rate (**6.70 million paid households × £1,090/month × 12 = £87.636 billion**, matching to within 0.015%), with OBR October 2026 Table 5.6 (+£0.30 billion listed UC revisions) carried transparently as an **£87.95 billion** Autumn memo (RP-1, para. 1.25–1.26).
 
 Triangulating against late-2026 DWP outturns closes the £87.65 billion perimeter with a **£0.00 billion unallocated residual**: £42.80 billion in mechanically replaced ordinary allowances (Standard Allowance £29.80bn plus Child Element £13.00bn embedding the £2.4bn April 2026 two-child limit repeal), £26.20 billion in verified status-quo UC Housing Element (UCHE) carried symmetrically inside Component 5, and £18.65 billion in retained specialist and eroding protections (Pure LCWRA £12.60bn, Carer Element £1.90bn, Disabled Child Additions £2.00bn, UC Childcare £0.80bn, and Transitional Protection £1.35bn) held at £0.0 billion net marginal change (RP-1, para. 1.27–1.29).
 
@@ -28,7 +28,7 @@ Under **HM Treasury Consolidated Budgeting Guidance (CBG 2026–27)**, standalon
 | Capital: Comp 6B Appliance ICR (CAME £0.1bn) + Comp 7B Hub CapEx (CDEL £0.3bn, Years 1–4) | 0.00 | 0.4 | +0.4 | PSNI / CAME + CDEL |
 | **Memo: Unallocated DWP Perimeter Residual / Ledger 1 Prevention Credit** | **0.00** | — | **0.0** | **Firewall [A / E]** |
 
-*Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 2 and 2A; RP-1 Tables 1.1, 1.2 and 6.4A). Reformed gross current outlay £110.75bn minus £87.65bn matched status quo = +£23.1bn/yr PSCBD (displayed to £0.1bn precision).*
+*Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 2 and 2A; RP-1 Tables 1.1, 1.2 and 6.4A). Reformed gross current outlay £110.75bn minus £87.65bn matched status quo = +£23.1bn/yr PSCBD (displayed to £0.1bn precision).*
 
 ---
 
@@ -42,13 +42,13 @@ Four methodological guardrails protect National Accounts classification and fisc
 4. **Post-AB26 Consolidated Funding, Hard Track B Sunset and Excluded VAT Memo:** Funded inside post-October 2026 scrubbed **Portfolio A+** (**£30.70bn per year mature**, £8.54bn Year 1 cash; dropping RNRB abolition and passive rental NICs, fixing flat pension relief to a 30% higher/additional-rate cap) or co-lead **Portfolio B** (**£29.60bn per year mature**, £8.73bn Year 1 cash), the Combined Programme delivers a **Year 5 Post-Tax PSCBD surplus of -£2.05bn (-£2.1bn displayed)** under Portfolio A+ (**-£0.95bn / -£0.9bn** under Portfolio B) *after* absorbing **+£1.01bn** in explicit 19.86% UK RDEL Barnett consequentials, before turning **Year 10 Post-Tax PSNB to -£4.7bn** (-£3.4bn Portfolio B) with incremental **PSNFL/GDP peaking at +2.19%** (+1.78% Yr 5; +1.82% → +2.40% Portfolio B). Realistic Year 1 collection lags are bridged via a **Track B 3-year gilt bridge (£10.4bn Portfolio A+ / £10.2bn Portfolio B)** bound by a **hard statutory sunset to £0.0bn from Year 4+**. Roughly **80% to 84% of UK households pay £0 extra direct tax**, and **-£1.7bn per year of Mechanical First-Round VAT Net of Financing Drag** (-£1.1bn Yr 1) is isolated strictly outside Stability Rule compliance (RP-1, para. 1.32–1.33, 6.2, 6.11, 7.2–7.6).
 
 ![Zero-residual reconciliation bridge of DWP's £87.65 billion 2026/27 Great Britain Universal Credit forecast](../../outputs/locked_tables/charts/pp1_fig1_perimeter_bridge.png)
-*Figure 1: Zero-residual decomposition of DWP's £87.65 billion 2026–27 Great Britain Universal Credit perimeter into £42.80bn replaced ordinary allowances, £26.20bn status-quo UCHE, £18.65bn untouched specialist protections, and £0.00bn unallocated residual. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Table 2A) and RP-1 Table 1.1.*
+*Figure 1: Zero-residual decomposition of DWP's £87.65 billion 2026–27 Great Britain Universal Credit perimeter into £42.80bn replaced ordinary allowances, £26.20bn status-quo UCHE, £18.65bn untouched specialist protections, and £0.00bn unallocated residual. Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Table 2A) and RP-1 Table 1.1.*
 
 ---
 
 ## Page 3: Twelve-Channel Sensitivity Audit and Green Book Optimism Bias Discipline
 
-Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Model v0.5.1 stress-tests twelve behavioural, baseline, procurement, and macroeconomic channels alongside full **HM Treasury Green Book (October 2026) Optimism Bias** contingencies (RP-1, Section 8 and para. 9.9):
+Static steady-state scoring is insufficient for robust fiscal stress-testing. Model v0.5.2 stress-tests twelve behavioural, baseline, procurement, and macroeconomic channels alongside full **HM Treasury Green Book (October 2026) Optimism Bias** contingencies (RP-1, Section 8 and para. 9.9):
 
 * **Frozen April 2024 LHA Catch-Up (+£1.1bn to +£1.6bn per year):** Component 5's locked +£0.4bn net LHA line scores the incremental step from a live 30th-percentile benchmark to the live 34th percentile. Executing full Day-1 catch-up from frozen April 2024 nominal LHA ceilings across Great Britain PRS claims adds +£1.1bn to +£1.6bn per year—**absorbed cleanly inside Portfolio A+'s -£2.05bn Year 5 current-budget surplus** (sitting at the boundary of Portfolio B's -£0.95bn surplus) (RP-1, para. 3.7, 8.7).
 * **Component 1 £66.00/wk High-Basket Option (+£2.8bn to +£3.1bn per year):** Upgrading the single-adult floor by +10% (+£2.86bn exact) for wider medically prescribed or rural dietary headroom is explicitly gated on Portfolio A+ (plus the quarantined ~£4.9bn–£5.0bn Optional IHT Reform Reserve if combined with simultaneous Day-1 LHA catch-up) (RP-1, para. 2.6, 8.10–8.11).
@@ -57,15 +57,15 @@ Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Mo
 * **Green Book Optimism Bias Built In:** Phase 1 cross-department API onboarding carries the maximum **200% IT Optimism Bias** (£140m base → **£420m ceiling**), and Phase 2 Hub estate retrofits carry the maximum **51% Non-Standard Building Refurbishment Optimism Bias** (£1.1bn base → **£1.7bn ceiling**) (RP-1, para. 9.9, Table 9.2).
 
 ![Consolidated 50-year post-tax fiscal path and twelve-channel sensitivity bounds](../../outputs/locked_tables/charts/pp1_fig4_fiscal_and_sensitivities.png)
-*Figure 2: Consolidated Ledger 1 Post-Tax PSCBD and PSNB trajectories across Years 1 to 50 under Portfolio A+ and Portfolio B (Panel A), paired with annual Ledger 1 borrowing sensitivity deltas across parameter, procurement, caseload, and macroeconomic stress channels (Panel B). Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 1A) and RP-1 Table 8.1.*
+*Figure 2: Consolidated Ledger 1 Post-Tax PSCBD and PSNB trajectories across Years 1 to 50 under Portfolio A+ and Portfolio B (Panel A), paired with annual Ledger 1 borrowing sensitivity deltas across parameter, procurement, caseload, and macroeconomic stress channels (Panel B). Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 1A) and RP-1 Table 8.1.*
 
 ---
 
-## Page 4: Compact Sensitivity Table, Dual-Ledger Quarantine and HM Treasury and OBR Questions and Answers
+## Page 4: Compact Sensitivity Table, Dual-Ledger Quarantine and Technical Fiscal Challenges
 
-**Sign convention:** Positive (+) increases annual Ledger 1 borrowing (PSCBD/PSNB) relative to the central Model v0.5.1 baseline; negative (-) reduces borrowing (expands surplus); exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices.
+**Sign convention:** Positive (+) increases annual Ledger 1 borrowing (PSCBD/PSNB) relative to the central Model v0.5.2 baseline; negative (-) reduces borrowing (expands surplus); exact structural zeros display as 0.0. All figures in £ billion per year, constant 2026 prices.
 
-| Top Eight Sensitivity Channels (Model v0.5.1) | Perturbed Parameter Range | Low-Cost Delta (£bn) | High-Cost Delta (£bn) | Structural Mitigation and Governance Rule |
+| Top Eight Sensitivity Channels (Model v0.5.2) | Perturbed Parameter Range | Low-Cost Delta (£bn) | High-Cost Delta (£bn) | Structural Mitigation and Governance Rule |
 |---|---|---:|---:|---|
 | 1. Comp 1 High-Basket (£66/wk vs. £60/wk) | +10% dietary/rural headroom (£31.5bn gross) | 0.0 | +3.1 | Exact +£2.86bn; gated on Portfolio A+ / Optional IHT Reserve |
 | 2. LHA Frozen-2024 Catch-Up to Live 34th Pct | Full Day-1 catch-up across GB PRS | 0.0 | +1.6 | Range +£1.1–£1.6bn; absorbed inside Portfolio A+ (-£2.05bn Yr 5) |
@@ -76,19 +76,19 @@ Static steady-state scoring is insufficient for OBR and HM Treasury scrutiny. Mo
 | 7. Macro Shock B: +100 bps Unemp and Gilt Yield | -50 bps expansion to +100 bps recession | -0.9 | +1.8 | 25% Hub wave buffer + RP-3 mortgage ICR absorb downturn |
 | 8. RP-4 Tax Portfolio Behavioural Yield | +10% (£33.8bn) to -11% (£27.3bn) vs. £30.7bn | -3.1 | +3.4 | Cushioned by -£2.05bn Yr 5 surplus + Optional IHT Reserve |
 
-*Source: Project DELTA Fiscal Model v0.5.1 and RP-1 Table 8.1. Comp 4 ages 5–15 sensitivity (-£0.12bn) and OBR Oct 2026 UC memo (+£0.30bn) carried separately; Comp 6B and RP-3 ICRs stay >50% F.4 across all stress scenarios (<£0.05bn PSNB variance).*
+*Source: Project DELTA Fiscal Model v0.5.2 and RP-1 Table 8.1. Comp 4 ages 5–15 sensitivity (-£0.12bn) and OBR Oct 2026 UC memo (+£0.30bn) carried separately; Comp 6B and RP-3 ICRs stay >50% F.4 across all stress scenarios (<£0.05bn PSNB variance).*
 
 ### Dual-Ledger Quarantine, Reverse Break-Even Hurdles and Duck Book Auditability
 
 * **Quarantined Ledger 2 [E] Pathways (£0.0bn in Ledger 1):** Formula-driven cross-departmental prevention offsets track separately across **Low (-£0.6bn Yr 1 → -£6.0bn Yr 50)**, **Central (-£1.8bn → -£17.1bn)**, and **High (-£2.7bn → -£26.5bn)** curves, with avoided Temporary Accommodation mathematically capped **≤ £2.93 billion** (MHCLG RO4 outturn; High Yr 50 = £2.87bn) (RP-1, Table 6.1).
 * **Reverse Break-Even Hurdles and Separated Discounting:** Component 7A Voluntary Hubs (£2.3bn per year; *EX-1-5*) break even under DWP Working Paper 86 methodology at **~1.3 weeks (9 days) societal** or **~5.8 weeks (41 days) narrow cash** accelerated job entry (RP-1, para. 3.37, Table 6.2). Unaggregated civic-capacity hours (980m household, 3.5m voluntary, 1.2m MP casework) carry **£0.0bn** fiscal credit. Financial accounting uses **HMT PES (2025) 09 FReM** exclusively, strictly separated from **HM Treasury Green Book (October 2026) real STPR (3.0%/2.5%)** Economic CBA memos (25-year Lens B Central BCR **2.1:1 to 2.9:1**; Low **1.2:1 to 1.4:1**) (RP-1, para. 9.4, Table 9.1).
-* **Duck Book QA:** All tables are auto-generated from immutable YAML configs in Model v0.5.1 with **62 of 62 automated pytest checks passing** (enforcing £0.00bn perimeter residual, £0.0bn Ledger 1 prevention credits, and Year 4 Track B sunset) (RP-1, Section 10.1).
+* **Duck Book QA:** All tables are auto-generated from immutable YAML configs in Model v0.5.2 with **62 of 62 automated pytest checks passing** (enforcing £0.00bn perimeter residual, £0.0bn Ledger 1 prevention credits, and Year 4 Track B sunset) (RP-1, Section 10.1).
 
-### Three-Question HM Treasury and OBR Technical Questions and Answers
+### Three Core Fiscal and Budgeting Challenges
 
 1. **Why not raise the Universal Credit earnings taper from 55% to 58% to fund full Day-1 2024 LHA relinking?** Raising the earnings taper would directly increase effective marginal deduction rates on working families—undermining the core labour-supply dividend of centralising 100% CTR—whereas Portfolio A+'s built-in **-£2.05 billion** Year 5 current-budget surplus already absorbs full Day-1 2024 LHA catch-up (+£1.1bn–£1.6bn per year) cleanly without penalising in-work progression (RP-1, para. 8.3, 8.7).
 2. **Why exclude -£1.7 billion/year of mechanical first-round VAT from Stability Rule compliance?** Although transferring +£23.1bn per year to high-MPC deciles generates a genuine net first-round indirect tax flow even after netting financing drag and 0%-rated groceries/children's clothing/transit, keeping -£1.7bn per year strictly as an unadded memo line gives HM Treasury an additional prudence buffer against behavioural tax-yield or tariff shocks (RP-1, para. 6.2).
 3. **How does the 65%/85%/95%/100% staged ramp align with 100% Day-1 household protection?** Phase 0 protects **100% of 6.70 million paid households on Day 1** via live DWP rails (0% debt freeze, Bedroom Tax repeal, live LHA, Comp 1 cash, and interim proxies). The 65% → 85% → 95% → 100% macro expenditure ramp reflects the multi-year cutover of Section 36 utility pipes, ITSO transit contracts, Component 6 repair networks, and the 180,000-space Hub estate across Years 1 to 4 (RP-1, para. 9.11).
 
 ---
-*Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1C — HM Treasury, OBR and Fiscal Governance Briefing (Document Suite v1.0 | Model v0.5.2) | Page 4 of 4*

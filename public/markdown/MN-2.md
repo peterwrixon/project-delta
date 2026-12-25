@@ -1,7 +1,7 @@
 # Project DELTA Methodological Note MN-2: Open Methodological Inquiry on ESA 2010 Classification of Partitioned Student Maintenance Loans
 
 **Technical Discussion Note and Invitation to Peer Review (ESA 2010, MGDD, and Post-2025 SNA)**  
-**Release Edition v2.1 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.5.1) | December 2026**
+**Document Suite v1.0 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.5.2) | December 2026**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed this methodological note. All citations of ONS methodological guides, the European System of Accounts 2010 (ESA 2010), the Manual on Government Deficit and Debt (MGDD), and public Student Loans Company outturns reflect independent analysis of publicly available documents as of December 2026.
 
@@ -31,7 +31,7 @@
 4. **Step 4 — Core Conceptual Tension:** Under §4.165, genuine debt cancellation is booked as **D.99** precisely because an existing financial asset (**F.4**) on the creditor's balance sheet is being extinguished, effecting a bilateral wealth transfer. Because the at-inception partitioned transfer tranche **never enters the government's financial balance sheet as an F.4 loan asset in the first place**, classifying it as **D.99** on the analogy of disposing of a financial asset appears circular—privileging the legal label of the loan contract over economic substance.
 5. **Step 5 — Economic Destination Test (Maintenance vs. Tuition):** Once a tranche is recognised at inception as an unrequited transfer rather than subsequent cancellation of an existing **F.4** asset, a natural question is whether its economic destination ought to govern classification. Student maintenance loans exist expressly to finance routine household consumption (food, rent, heating, and everyday essentials), matching **D.759** maintenance grants under **§4.138(g)**. Tuition fee loans raise a distinct secondary conceptual question because human capital lies outside the SNA/ESA produced-asset boundary, making maintenance-loan consumption transfers the sharpest and narrowest test case.
 
-## 4. Anticipated Counter-Arguments and Four Specific Questions for Peer Review
+## 4. Core Methodological Challenges and Four Specific Questions for Peer Review
 
 <span class="para-num">4.1</span> Four legitimate counter-arguments warrant specialist scrutiny before drawing any firm conclusion:
 
@@ -56,8 +56,8 @@
 
 | Version | Date | Summary of Changes |
 |---|---|---|
-| **v1.0** | December 2026 | Initial public discussion note released alongside Project DELTA Research Paper 2 (Model v0.5.1). |
+| **v1.0** | December 2026 | Initial public discussion note released alongside Project DELTA Research Paper 2 (Model v0.5.2). |
 
 ---
 
-**Peter Wrixon** | Independent Researcher, Project DELTA | Open-Source Code and Locked Tables: Project DELTA Model v0.5.1 Repository
+**Peter Wrixon** | Independent Researcher, Project DELTA | Open-Source Code and Locked Tables: Project DELTA Model v0.5.2 Repository

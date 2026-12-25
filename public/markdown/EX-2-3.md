@@ -2,9 +2,9 @@
 
 **Project DELTA | Pillar 2 — Higher Education and Student Finance**
 
-*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.1) | December 2026*
+*Three-Page Visual Explainer | Reconciled to Research Paper 2 (Model v0.5.2) | December 2026*
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.1) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research workstream. No UK political party, government department, statutory regulator, or external institute has commissioned or endorsed this note. All figures below reconcile to Project DELTA Research Paper 2 (Model v0.5.2) using publicly available UK data as of December 2026, intended to test the case in principle and invite scrutiny.
 
 ## 1. How a Frozen Flat Fee Broke University Funding
 
@@ -73,6 +73,6 @@ If fees track audited costs without clear rules, unmitigated cost-plus inflation
 
 ![Horizontal stacked bar chart across all 14 subject groups showing lifetime course funding split into upfront non-repayable grants, expected 9% income-contingent Exchequer loan backing, and expected graduate loan repayment.](../../outputs/locked_tables/charts/ex2_3_course_funding_split.png)
 
-*Figure 1: Lifetime subject funding split across non-repayable grants (Direct University Teaching Grants plus universal living, 19°C utility, and £350 Starter Pack grants), 9% income-contingent public backing (including £1.22bn/cohort for Creative Arts), and graduate repayments (Project DELTA Model v0.5.1, constant 2026 prices).*
+*Figure 1: Lifetime subject funding split across non-repayable grants (Direct University Teaching Grants plus universal living, 19°C utility, and £350 Starter Pack grants), 9% income-contingent public backing (including £1.22bn/cohort for Creative Arts), and graduate repayments (Project DELTA Model v0.5.2, constant 2026 prices).*
 
 *Full modelling of alternative grant and fee-cap options, 14-subject earnings simulations, and open-source Python code are published in Project DELTA Research Paper 2 (RP-2) and Policy Paper 2 (PP-2), alongside the 4-page Public Overview (PB-2D) and Pillar 2 Explainers (EX-2-1 to EX-2-4).*

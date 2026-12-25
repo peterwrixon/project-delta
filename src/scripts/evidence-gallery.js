@@ -441,7 +441,7 @@ function buildFairnessCharts() {
               ...tooltipDefaults,
               callbacks: {
                 title: (items) => items[0].label.replace(/\n/g, ' '),
-                label: (ctx) => ` Exact Model ${'v0.5.1'} relief: ${fmtGBP(ctx.raw)}`,
+                label: (ctx) => ` Exact Model ${'v0.5.2'} relief: ${fmtGBP(ctx.raw)}`,
                 footer: (items) => reliefNotes[items[0].dataIndex],
               },
             },

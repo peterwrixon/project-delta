@@ -1,7 +1,7 @@
 # Project DELTA Visual Explainer EX-1-1: The Physical Floor and Delivery Neutrality
 *How Building Support From Real Physical Needs — And Testing Cash Against Bulk Buying — Solves Adequacy With a Clear Stopping Point*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 
@@ -23,7 +23,7 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 2. **Test every delivery method strictly on net cost and outcome:** For each need, test unrestricted cash side by side against collective bulk buying or direct supplier payments on identical household outcomes, strictly net of card-processing and administrative costs. Cash wins wherever markets are competitive; bulk buying wins wherever it strips out middleman markups or fixes a broken market.
 
 ![Horizontal process and decision matrix showing how five essential household needs—Food, Clothing, Urban Transit, Rural Mobility, and 19°C Energy—are tested under strict delivery neutrality into three winning modes (Unrestricted Cash, Hybrid Card plus Circular Cash, and Direct Bulk Pipes) before ending cleanly at the Explicit Stopping Point.](../../outputs/locked_tables/charts/ex1_1_delivery_neutrality_flow.png)
-*Figure 1: Delivery neutrality in action—matching each physical need to the lowest-cost, highest-dignity UK delivery mode, stopping cleanly at the Essential Living Standards floor. Source: Project DELTA Fiscal Model v0.5.1 (Locked Tables) and Policy Paper 1.*
+*Figure 1: Delivery neutrality in action—matching each physical need to the lowest-cost, highest-dignity UK delivery mode, stopping cleanly at the Essential Living Standards floor. Source: Project DELTA Fiscal Model v0.5.2 (Locked Tables) and Policy Paper 1.*
 
 ---
 
@@ -61,7 +61,7 @@ UK welfare debates usually stall between two ideological camps: those insisting 
 Every pound of today's **£87.65 billion** Universal Credit budget is accounted for with zero hidden gaps. Replacing **£42.8 billion** of inadequate ordinary allowances, carrying **£26.2 billion** of existing housing support symmetrically, and keeping **£18.65 billion** of disability, carer, childcare, and transitional protections **100% ringfenced and untouched** yields a clear **+£23.1 billion a year** net day-to-day investment.
 
 ![Left-to-right waterfall bridge reconciling Great Britain's £87.65 billion Universal Credit baseline across Components 1 to 7: £59.4 billion in gross essentials (Components 1 to 4) minus £42.8 billion in replaced ordinary allowances plus £6.5 billion net housing, voluntary hubs, NHS Pharmacy First, delivery administration, and appliance grants equals +£23.1 billion a year in net day-to-day investment, while £18.65 billion in specialist protections remains 100% untouched.](../../outputs/locked_tables/charts/ex1_1_budget_waterfall.png)
-*Figure 2: Whole-floor budget reconciliation—every pound of today's £87.65 billion Universal Credit baseline accounted for, yielding +£23.1 billion a year in net day-to-day investment. Source: Project DELTA Fiscal Model v0.5.1 (Locked Table 2) and Policy Paper 1.*
+*Figure 2: Whole-floor budget reconciliation—every pound of today's £87.65 billion Universal Credit baseline accounted for, yielding +£23.1 billion a year in net day-to-day investment. Source: Project DELTA Fiscal Model v0.5.2 (Locked Table 2) and Policy Paper 1.*
 
 ### Where Support Stops — And Why Paid Work Always Pays
 

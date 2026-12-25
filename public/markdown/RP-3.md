@@ -1,7 +1,7 @@
 # Project DELTA Research Paper 3 (RP-3)
 ## Preventative Two-Tier Mortgage Protection with Income-Contingent Repayment, Statutory Subordination and Priority Household Liquidity
 
-**Release Edition:** v3.0 (Ground-Up Rewrite, December 2026)  
+**Document Suite:** v1.0 (First Public Release, December 2026)  
 **Model Engine:** Project DELTA Model v0.5.0 (`src/delta_engine/mortgage_arrears.py`, configuration `config/rp3_mortgage_v050.yaml`)  
 **Appraisal and Statistical Standards:** HM Treasury Aqua Book, HM Treasury Green Book (October 2026), HM Treasury Consolidated Budgeting Guidance (CBG 2026-27), HM Treasury PES (2025) 09, and Office for National Statistics Government Analysis Function Service Manual Standard
 
@@ -949,7 +949,7 @@ Because pre-enactment arrears households skew toward lower income deciles (D1 to
 
 Rescuing **36,196** pre-enactment arrears households in the Central scenario (**47,608** under Upper Stress) requires a one-off net fiscal cost of just **£53.3 million** (**£70.5 million** Upper Stress), equating to **£1,471** to **£1,481** per rescued household `[D]`. Financed without touching a single pound of PP-2 Higher Education revenue, this one-off rescue absorbs merely **8.9%** (**11.8%** Upper) of Year 2 Incremental HMRC Tax-Gap Compliance receipts (£600 million) or **0.36%** (**0.47%** Upper) of the OBR October 2026 £15.0 billion Stability Rule headroom `[A]/[D]`. Ledger 1 credits exactly **£0.0 million** in unverified Temporary Accommodation savings; strictly inside Ledger 2, preventing just **3.77% to 3.80%** of rescued legacy households (1,366 to 1,808 families) from entering a two-year modal family Temporary Accommodation stay (£39,000) offsets the entire one-off transitional cost `[A]/[D]`.
 
-### 6.2 HM Treasury Green Book Five-Case Summary, Risk Register (R1 to R10) and Institutional Scrutiny Map
+### 6.2 HM Treasury Green Book Five-Case Summary, Risk Register (R1 to R10) and Analytical Challenge Map
 
 #### HM Treasury Green Book Five-Case Summary
 
@@ -978,15 +978,15 @@ Rescuing **36,196** pre-enactment arrears households in the Central scenario (**
 | R9 | HM Treasury or ONS classifies impairments on PES general-provisions curve | Low to Medium | Medium (ex-admin RAB rises to 14.14% at 3.64% or 17.77% at 4.22%) | Advance HM Treasury PES (2025) 09 financial-instrument classification confirmation; sensitivity budgets (£142.1m to £163.9m) already stress-tested transparently in Table 5C |
 | R10 | H-CLIC homelessness reporting gap obscures Ledger 2 prevention verification | Medium | Low (no Ledger 1 impact, but weakens Parliamentary PIR evidence) | Embed anonymised UPRN and H-CLIC data-sharing clause in Phase 2 sandbox and Month 31 to 36 evaluation to quantify exact avoided Temporary Accommodation placements `[A]/[D]/[E]` |
 
-#### Table 6.3: Institutional Appraisal Themes and Regulatory Assurance Map
+#### Table 6.3: Five-Lens Analytical Challenge and Regulatory Assurance Map
 
-| Institutional Cluster | Core Analytical Appraisal Theme | RP-3 Design Response and Verification Anchor |
+| Analytical Challenge Lens | Core Technical Challenge | RP-3 Design Response and Verification Anchor |
 |---|---|---|
-| HM Treasury, OBR and ONS | Key fiscal appraisal question: PSNB exposure from unrecoverable lending, operational admin benchmarking, and prevention-credit discipline | Conservative 94.43% F.4 and 5.57% D.99 partitioning under PES (2025) 09; SLC-benchmarked RDEL with Green Book Managed OBC; £0.0m Ledger 1 prevention credits; standalone zero-tax-rise funding via Incremental HMRC Tax-Gap Compliance |
-| PRA, FCA, UK Finance and Rating Agencies | Key prudential and conduct appraisal question: Basel 3.1 risk-weight neutrality, RMBS warranty continuity, IFRS 9 Stage 2 staging, and regulated-advice perimeter clarity | Unconditional LRA 2002 s. 50 exclusion preserves 55% LTV loan-splitting bucket; statutory negative-pledge override; PRA rebuttable Stage 2 presumption; RAO Art. 53A advice safe harbour; £0 automatic statutory postponement |
-| MHCLG, Local Government Association and Devolved Administrations | Key intergovernmental and housing appraisal question: devolved land-law alignment across Scotland and Northern Ireland, Barnett boundaries, and council-tax or homelessness interfaces | Tailored Sewel LCM instruments for Scotland (1970 Act s. 13) and NI (2022 c. 28); £0.0m Barnett clawback on UK-wide loans; April 2027 and 2028 council tax reform synchronisation; 1.99% to 7.07% Ledger 2 TA break-even hurdles |
-| Insolvency Service and Debt Advice Charities | Key household-protection appraisal question: Breathing Space credit-cap interaction, UC £16,001 savings cliff removal, and protection against SMI-style compounding debt | Express Breathing Space £500 carve-out; smooth Architecture C 10% excess co-pay eliminating £16,001 cliffs; floating 2.45% PES capped at CPI (0.99x real over 20 years); £10,000 non-recourse equity floor; 11% ICR stacking cap |
-| Parliamentary Select Committees and Think Tanks | Key public-value and auditability appraisal question: luxury-home and bank-subsidy boundaries, distributional fairness, and open analytical reproducibility | Prospective Regional P85 to P90 new-mortgage ceiling; 80% of D10 filtered by Architecture C; 36-month bank clawback cuts residual lender exposure to £1 per claim; open-source Python RAP (N = 40,000) and full `[A]` to `[E]` disclosure `[A]/[D]` |
+| 1. Fiscal Rules, Loan Partitioning and Prevention-Credit Discipline | Key fiscal appraisal question: PSNB exposure from unrecoverable lending, operational admin benchmarking, and prevention-credit discipline | Conservative 94.43% F.4 and 5.57% D.99 partitioning under PES (2025) 09; SLC-benchmarked RDEL with Green Book Managed OBC; £0.0m Ledger 1 prevention credits; standalone zero-tax-rise funding via Incremental HMRC Tax-Gap Compliance |
+| 2. Prudential Capital Weights, RMBS Continuity and Conduct Perimeter | Key prudential and conduct appraisal question: Basel 3.1 risk-weight neutrality, RMBS warranty continuity, IFRS 9 Stage 2 staging, and regulated-advice perimeter clarity | Unconditional LRA 2002 s. 50 exclusion preserves 55% LTV loan-splitting bucket; statutory negative-pledge override; PRA rebuttable Stage 2 presumption; RAO Art. 53A advice safe harbour; £0 automatic statutory postponement |
+| 3. Devolved Land-Law Alignment, Barnett Symmetry and Local Council Interfaces | Key intergovernmental and housing appraisal question: devolved land-law alignment across Scotland and Northern Ireland, Barnett boundaries, and council-tax or homelessness interfaces | Tailored Sewel LCM instruments for Scotland (1970 Act s. 13) and NI (2022 c. 28); £0.0m Barnett clawback on UK-wide loans; April 2027 and 2028 council tax reform synchronisation; 1.99% to 7.07% Ledger 2 TA break-even hurdles |
+| 4. Household Debt Protection, Savings Cliffs and Insolvency Interfaces | Key household-protection appraisal question: Breathing Space credit-cap interaction, UC £16,001 savings cliff removal, and protection against SMI-style compounding debt | Express Breathing Space £500 carve-out; smooth Architecture C 10% excess co-pay eliminating £16,001 cliffs; floating 2.45% PES capped at CPI (0.99x real over 20 years); £10,000 non-recourse equity floor; 11% ICR stacking cap |
+| 5. Public Value, Distributional Boundaries and Open Reproducibility | Key public-value and auditability appraisal question: luxury-home and bank-subsidy boundaries, distributional fairness, and open analytical reproducibility | Prospective Regional P85 to P90 new-mortgage ceiling; 80% of D10 filtered by Architecture C; 36-month bank clawback cuts residual lender exposure to £1 per claim; open-source Python RAP (N = 40,000) and full `[A]` to `[E]` disclosure `[A]/[D]` |
 
 ### 6.3 Technical Appendix — RAP Provenance (Model v0.5.0), Unresolved Primary-Source Boundaries, Plain-English Glossary and Master Harvard Bibliography
 

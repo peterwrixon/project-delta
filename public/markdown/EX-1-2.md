@@ -2,7 +2,7 @@
 
 *How Building-Physics Energy Quotas and an Automated Landlord Efficiency Charge Deliver Warm, Dry Homes Without Waiting on Council Inspectors*
 
-**Release Edition v2.1 | Model v0.5.1 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.0 | Model v0.5.2 (62 of 62 Automated Verification Checks Passing)**
 
 ---
 
@@ -21,7 +21,7 @@ Official English Housing Survey 2024–25 data confirm that **49% of English pri
 Instead of flat cash or slow council enforcement, Project DELTA builds a **protected basic floor** defined in **physical units—kWh and cubic metres**—rather than eroding currency. It sets a **19°C engineering target** (+1°C thermal buffer above the 18°C World Health Organization and UK Health Security Agency clinical standard, rising to **21°C** for severely disabled claimants) and pairs it with a self-enforcing **Two-Step Landlord Energy-Efficiency Charge** built straight into direct rent payments.
 
 ![Four-step automated process diagram showing how Project DELTA's 19°C direct meter payment and landlord energy-efficiency charge work together: (1) 12-digit OS UPRN address lookup; (2) MHCLG EPC Register and Met Office 18-region weather data compute exact 19°C kWh; (3) 100% direct meter payment protects the tenant upfront via Section 36 of the Digital Economy Act 2017; and (4) excess Band D to G heating cost (£230 to £1,200 per year) is deducted automatically from the landlord's direct LHA transfer, creating a clear commercial incentive to insulate to Band C (£7,040 mean private rented upgrade cost).](../../outputs/locked_tables/charts/ex1_2_19c_landlord_loop.png)
-*Figure 1: The four-step automated loop linking dwelling physics, upfront tenant meter protection, and a self-enforcing landlord energy-efficiency charge. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG English Housing Survey 2024–25, and RP-1 Table 2.2B.*
+*Figure 1: The four-step automated loop linking dwelling physics, upfront tenant meter protection, and a self-enforcing landlord energy-efficiency charge. Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG English Housing Survey 2024–25, and RP-1 Table 2.2B.*
 
 ---
 
@@ -45,7 +45,7 @@ Under Project DELTA's delivery-neutral rule, direct-to-meter bulk procurement mu
 **Built-In Safety Valve:** Where a household lives in an unmapped House in Multiple Occupation (HMO) or uses a legacy non-smart prepayment meter, the system automatically pays the exact cash equivalent while prioritising a free smart-meter upgrade.
 
 ![Two-panel chart across EPC Bands A through G. Left panel shows annual delivered heating energy rising more than fourfold from 5,600 kWh in Band A to 26,000 kWh in Band G alongside blended net utility costs rising from £1,900 to £3,400 per year. Right panel shows the automated landlord energy-efficiency charge: £0 for Bands A, B, and C, stepping up to £230 in Band D, £510 in Band E, £850 in Band F, and £1,200 per year in Band G.](../../outputs/locked_tables/charts/ex1_2_epc_heating_and_penalties.png)
-*Figure 2: Delivered 19°C heating demand, blended net utility cost, and the automated landlord energy-efficiency charge across EPC Bands A to G. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.*
+*Figure 2: Delivered 19°C heating demand, blended net utility cost, and the automated landlord energy-efficiency charge across EPC Bands A to G. Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md), MHCLG EHS 2024–25, and RP-1 Table 2.2B.*
 
 > **Why Working-Age Utilities (~£2,270/yr) Match Policy Paper 2 Student Halls (£446/yr, ~£450/yr):** Both figures obey the exact same building physics. Working-age households are funded for **52 weeks** rather than a **40-week** academic term; they heat standalone **67 m²** older homes (39% EPC Bands D to G) rather than **19 m²** shared EPC A/B student flats; they pay **~£1,110 per year** in unsplit gas, electricity, water, and broadband fixed standing charges; and they have higher daytime home occupancy (**0.68 to 0.92**).
 

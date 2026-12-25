@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 2D: A Fairer Deal for Students, Families, and Universities — Plain-English Overview
 
 **Functional Brief 2D of 4 (Prospective Students, Current Students, Graduates, Parents, and Taxpayers — Independent Plain-English Overview)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (Independently Auditable) | Companion to Policy Paper 2, Research Paper 2, and Explainers EX-2-1 to EX-2-4**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (Independently Auditable) | Companion to Policy Paper 2, Research Paper 2, and Explainers EX-2-1 to EX-2-4**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -20,7 +20,7 @@ Project DELTA connects all four problems into one joined-up settlement: replacin
 
 ![Conceptual diagram showing how fair loan interest and affordable non-profit public student housing cut loan debt and planned public subsidies, freeing headroom to fund audited university teaching costs in one joined-up package.](../../outputs/locked_tables/charts/pb2d_fig1_two_pockets.png)
 
-*Figure 1: Lowering commercial rent borrowing through non-profit public housing reduces student debt and loan write-offs, generating the headroom to stabilise university teaching while leaving typical graduates with £6,265 less debt (Project DELTA Model v0.5.1).*
+*Figure 1: Lowering commercial rent borrowing through non-profit public housing reduces student debt and loan write-offs, generating the headroom to stabilise university teaching while leaving typical graduates with £6,265 less debt (Project DELTA Model v0.5.2).*
 
 > **Why Raising Some Subject Fees Still Cuts Average Student Debt by £6,265:** Stripping roughly £10,000 of commercial rent and living borrowing out of student loans first lowers average graduation debt from **£45,190 down to £38,925** (£45,200 to £38,900 rounded). While actively repaying, monthly loan repayments stay fixed at 9% above the earnings threshold—so typical full repayers pay the exact same monthly sum and finish paying sooner. Even in Creative Arts (£14,485 audited studio cost), paired housing and living grants keep average graduation debt at **£44,942** (slightly below today's Plan 5 average), backed by roughly 52% (£1.22 billion per cohort) 9% income-contingent public protection.
 
@@ -72,8 +72,8 @@ No. Student rents and managed summer lets repay 100% of public infrastructure lo
 **Where can I read deeper—or verify every number myself?**
 * **Want the full "why?" on one topic (3 pages each)?** Read Visual Explainers **EX-2-1** (Public Housing), **EX-2-2** (Maintenance Grants), **EX-2-3** (Audited Tuition Fees), and **EX-2-4** (PES Loan Interest).
 * **Need parliamentary, university, or Treasury detail (4 pages each)?** Read **PB-2A** (MPs and Constituencies), **PB-2B** (Universities and OfS 2026.63), or **PB-2C** (HM Treasury, OBR, and ONS).
-* **Want every formula and open-source test?** Read **PP-2** (Policy Paper), **RP-2** (Research Paper), and the public Model v0.5.1 Python repository.
+* **Want every formula and open-source test?** Read **PP-2** (Policy Paper), **RP-2** (Research Paper), and the public Model v0.5.2 Python repository.
 
 ![Two-panel horizontal bar chart comparing the 67.1% non-graduate adult headcount against measured progressive tax shares (46.5% non-graduate versus 53.5% graduate) and 81.8% graduate self-funding, alongside family cashflow and debt relief.](../../outputs/locked_tables/charts/pb2d_fig2_fairness_and_family_relief.png)
 
-*Figure 2: Progressive tax incidence versus adult headcount (Panel A) and concrete cashflow, housing, and graduation-debt relief for local families (Panel B; Model v0.5.1).*
+*Figure 2: Progressive tax incidence versus adult headcount (Panel A) and concrete cashflow, housing, and graduation-debt relief for local families (Panel B; Model v0.5.2).*

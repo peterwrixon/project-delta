@@ -11,10 +11,10 @@ import {
   LOCKED_TABLES_URL,
   MODEL_REPO_URL,
   MODEL_VERSION,
-  PILLAR3_ZENODO_DOI,
-  PILLAR3_ZENODO_URL,
-  PORTFOLIO_B_TABLES_URL,
+  PILLAR4_ZENODO_DOI,
+  PILLAR4_ZENODO_URL,
   RELEASE_VERSION,
+  ZENODO_COMMUNITY_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   getDocumentById,
@@ -47,8 +47,8 @@ const pillar4JsonLd = [
     version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
     inLanguage: 'en-GB',
     url: withSiteUrl('/fiscal-envelope/'),
-    identifier: PILLAR3_ZENODO_URL,
-    sameAs: [PILLAR3_ZENODO_URL],
+    identifier: PILLAR4_ZENODO_URL,
+    sameAs: [PILLAR4_ZENODO_URL, ZENODO_COMMUNITY_URL],
     license: 'https://creativecommons.org/licenses/by/4.0/',
     encoding: [
       { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp4.pdfUrl) },
@@ -70,8 +70,8 @@ const pillar4JsonLd = [
     license: 'https://creativecommons.org/licenses/by/4.0/',
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/p4_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md') },
     ],
   },
 ];
@@ -121,10 +121,10 @@ const pillar4JsonLd = [
           Browse All 4 Pillar 4 Documents &#8595;
         </a>
         <DoiBadge
-          doi={PILLAR3_ZENODO_DOI}
-          href={PILLAR3_ZENODO_URL}
+          doi={PILLAR4_ZENODO_DOI}
+          href={PILLAR4_ZENODO_URL}
           accent="navy"
-          label={`Zenodo Publication Concept DOI ${PILLAR3_ZENODO_DOI}`}
+          label={`Pillar 4 Zenodo DOI ${PILLAR4_ZENODO_DOI}`}
         />
       </div>
 
@@ -319,8 +319,8 @@ const pillar4JsonLd = [
             Verify every unrounded 50-year PSNB, PSCBD, PSNFL, Barnett consequential, and stress-test cell directly in the open-source repository.
           </p>
           <div class="router-doc-actions">
-            <a href={withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio A+ (.md) &#8599;</a>
-            <a href={withBase('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio B (.md) &#8599;</a>
+            <a href={withBase('/markdown/DELTA_v0.5.2_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio A+ (.md) &#8599;</a>
+            <a href={withBase('/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio B (.md) &#8599;</a>
             <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
           </div>
         </article>
@@ -353,12 +353,12 @@ const pillar4JsonLd = [
 
       <CitationBox
         id="cite-pillar4"
-        heading="Cite Pillar 4 (Unified Fiscal Envelope Suite)"
+        heading="Cite Pillar 4 (Macroeconomic Tax Governance Suite)"
         accent="navy"
-        primaryLabel={`Primary Citation — Unified Fiscal Envelope & Tax Portfolios Suite (Model ${MODEL_VERSION})`}
+        primaryLabel={`Primary Citation — Macroeconomic Tax Governance & Unified Fiscal Envelope Suite (${RELEASE_VERSION}, Model ${MODEL_VERSION})`}
         primaryCitation={HARVARD_PILLAR4_CITATION}
-        primaryDoi={PILLAR3_ZENODO_DOI}
-        primaryDoiUrl={PILLAR3_ZENODO_URL}
+        primaryDoi={PILLAR4_ZENODO_DOI}
+        primaryDoiUrl={PILLAR4_ZENODO_URL}
         softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
         softwareCitation={HARVARD_SOFTWARE_CITATION}
         softwareDoi={ZENODO_SOFTWARE_DOI}

@@ -1,18 +1,27 @@
 # Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite
 
-> Independent, open-source UK public policy research and deterministic fiscal microsimulation suite by Peter Wrixon (Release Edition v2.1 | Model v0.5.1, December 2026). All figures are reconciled to HM Treasury Consolidated Budgeting Guidance 2026–27, PES (2025) 09, Green Book (October 2026), and ONS ESA 2010 national accounting standards. Dual licence: CC BY 4.0 (publications) and MIT Licence (code).
+> Independent, open-source UK public policy research and deterministic fiscal microsimulation suite by Peter Wrixon (Document Suite v1.0 — First Public Release, December 2026 | Model v0.5.2). All figures are reconciled to HM Treasury Consolidated Budgeting Guidance 2026–27, PES (2025) 09, Green Book (October 2026), and ONS ESA 2010 national accounting standards. Dual licence: CC BY 4.0 (publications) and MIT Licence (code).
 
-## Model v0.5.1 Verification and Core Parameters
+## Model v0.5.2 Verification and Core Parameters
 
+- **Document Suite Version:** v1.0 (First Public Release, December 2026)
+- **Microsimulation Engine & Locked Tables:** Model v0.5.2 (`DELTA_v0.5.2_Locked_Tables.md`)
 - **Automated Verification:** 62 of 62 deterministic Python unit, accounting, and calibration checks passing.
 - **Dual-Ledger Firewall:** £0.0bn in unverified prevention, homelessness, or behavioural savings credited in Ledger 1 (primary fiscal scorecards).
 - **Consolidated UK Funding Portfolios (Full 3-Pillar Programme):** Active UK Lead Portfolio A+ (£30.7bn mature; −£2.1bn Year 5 current surplus after explicit 19.86% UK RDEL Barnett consequentials) and Co-Lead Portfolio B (£29.6bn mature; −£0.9bn Year 5 current surplus).
 - **Household Tax Incidence:** ~80%–84% of UK households pay £0 extra direct tax under the full 3-pillar programme, rising to >98% under the standalone £6.1bn Higher Education 3-measure funding route (zero rises in Basic/Higher/Additional PAYE Income Tax, Employee NICs, standard VAT, or family-home IHT allowances).
 - **Two-Track Borrowing:** Track B temporary bridging reaches £0.0bn from Year 4; S.11001 public student housing loans peak at £75.2bn (Year 10) and amortise to £0.0bn by Year 50.
-- **Zenodo Concept DOIs:** Pillar 2 Higher Education (`10.5281/zenodo.25068905`), Pillars 1, 3 and 4 (`10.5281/zenodo.25107772`), Software Archive (`10.5281/zenodo.25068831`).
+- **Zenodo Community Archive:** https://zenodo.org/communities/project-delta
+- **Zenodo Concept DOIs:**
+  - Software Archive (`delta-antigravity-engine`): `10.5281/zenodo.25068831` (https://doi.org/10.5281/zenodo.25068831)
+  - Pillar 1 (Working-Age Welfare Reform): `10.5281/zenodo.25633294` (https://doi.org/10.5281/zenodo.25633294)
+  - Pillar 2 (Higher Education Finance & Student Housing): `10.5281/zenodo.25633486` (https://doi.org/10.5281/zenodo.25633486)
+  - Pillar 3 (Mortgage Arrears Protection): `10.5281/zenodo.25633651` (https://doi.org/10.5281/zenodo.25633651)
+  - Pillar 4 (Macroeconomic Tax Governance): `10.5281/zenodo.25633771` (https://doi.org/10.5281/zenodo.25633771)
 - **Site URL:** https://deltapolicy.org.uk/
+- **Contact:** contact@deltapolicy.org.uk
 
-## Pillar 1 — Universal Credit and Subsistence Floor (Model v0.5.1, 11 Documents)
+## Pillar 1 — Working-Age Welfare Reform & Universal Credit Floor (v1.0, Model v0.5.2, DOI 10.5281/zenodo.25633294, 11 Documents)
 
 - [Pillar 1 Hub](https://deltapolicy.org.uk/universal-credit/): Zero-residual £87.65bn DWP Universal Credit perimeter audit, +£23.1bn/yr net day-to-day Essential Living Standards floor, T+48h entry, 0% debt freeze, and £18.65bn ringfenced specialist protections.
 - [PB-1D Web](https://deltapolicy.org.uk/documents/pb-1d/) | [PDF](https://deltapolicy.org.uk/pdfs/PB-1D_Public_Working_Family_and_Household_Overview.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/PB-1D.md): Plain-English 4-page public overview for working families, claimants, and households.
@@ -27,7 +36,7 @@
 - [PP-1 Web](https://deltapolicy.org.uk/documents/pp-1/) | [PDF](https://deltapolicy.org.uk/pdfs/PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/PP-1.md): 23-page flagship Policy Paper 1 with 6 publication figures.
 - [RP-1 Web](https://deltapolicy.org.uk/documents/rp-1/) | [PDF](https://deltapolicy.org.uk/pdfs/RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/RP-1.md): 80-page technical Research Paper 1 with 186 numbered paragraph anchors.
 
-## Pillar 2 — Higher Education and Student Finance (Model v0.5.1, 11 Documents)
+## Pillar 2 — Higher Education Finance & Student Housing (v1.0, Model v0.5.2, DOI 10.5281/zenodo.25633486, 11 Documents)
 
 - [Pillar 2 Hub](https://deltapolicy.org.uk/higher-education/): Two-Pockets settlement aligning student loan interest to HM Treasury's 2.45% PES rate, 1.02m self-funded S.11001 public student beds, universal living grants, and 14-subject Net TRAC teaching funding.
 - [PB-2D Web](https://deltapolicy.org.uk/documents/pb-2d/) | [PDF](https://deltapolicy.org.uk/pdfs/PB-2D_Public_Student_and_Family_Overview.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/PB-2D.md): Plain-English 4-page overview for students, families, graduates, and taxpayers.
@@ -42,7 +51,7 @@
 - [RP-2 Web](https://deltapolicy.org.uk/documents/rp-2/) | [PDF](https://deltapolicy.org.uk/pdfs/RP-2_Higher_Education_Research_Paper.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/RP-2.md): 65-page technical Research Paper 2 with 118 numbered paragraph anchors.
 - [MN-2 Web](https://deltapolicy.org.uk/documents/mn-2/) | [PDF](https://deltapolicy.org.uk/pdfs/MN-2_Open_Methodological_Note_ESA2010_Student_Loans.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/MN-2.md): 2-page open methodological note on ESA 2010 classification of partitioned student maintenance loans.
 
-## Pillar 3 — Preventative Two-Tier Mortgage Protection (Model v0.5.0, 6 Documents)
+## Pillar 3 — Mortgage Arrears Protection (v1.0, Model v0.5.2, DOI 10.5281/zenodo.25633651, 6 Documents)
 
 - [Pillar 3 Hub](https://deltapolicy.org.uk/mortgage-protection/): Preventative two-tier mortgage bridge with earnings-linked repayment (94.43% FReM PV recovery, £90.7m/yr Managed OBC net cost or £776 per assisted family, 30 months continuous home stability).
 - [PB-3D Web](https://deltapolicy.org.uk/documents/pb-3d/) | [PDF](https://deltapolicy.org.uk/pdfs/PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/PB-3D.md): Plain-English 4-page homeowner proposal brief.
@@ -52,7 +61,7 @@
 - [PP-3 Web](https://deltapolicy.org.uk/documents/pp-3/) | [PDF](https://deltapolicy.org.uk/pdfs/PP-3_Mortgage_Protection_Policy_Paper.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/PP-3.md): 30-page flagship Policy Paper 3 with 8 publication charts.
 - [RP-3 Web](https://deltapolicy.org.uk/documents/rp-3/) | [PDF](https://deltapolicy.org.uk/pdfs/RP-3_Mortgage_Protection_Research_Paper.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/RP-3.md): 50-page technical Research Paper 3 with 10-decile Monte Carlo valuation (N = 40,000, seed 20261211).
 
-## Pillar 4 — Unified Fiscal Envelope and Tax Portfolios (Cross-Pillar Fiscal Capstone, Model v0.5.1, 4 Documents)
+## Pillar 4 — Macroeconomic Tax Governance & Unified Fiscal Envelope (Cross-Pillar Fiscal Capstone, v1.0, Model v0.5.2, DOI 10.5281/zenodo.25633771, 4 Documents)
 
 - [Pillar 4 Hub](https://deltapolicy.org.uk/fiscal-envelope/): Consolidated 50-year fiscal capstone reconciling Portfolios A+ and B, Barnett consequentials, DMO gilt remit, yield stress tests, and household incidence across all pillars.
 - [EX-4-1 Web](https://deltapolicy.org.uk/documents/ex-4-1/) | [PDF](https://deltapolicy.org.uk/pdfs/EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf) | [Markdown](https://deltapolicy.org.uk/markdown/EX-4-1.md): 3-page plain-English explainer on who pays and how the books balance over 50 years.
@@ -62,12 +71,13 @@
 
 ## Locked Reference Tables, Chart Specs and Open-Source Code
 
-- [Consolidated & Portfolio A+ Reference Tables (Model v0.5.1)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.1_Locked_Tables.md): Single-source unrounded Markdown reference tables for Pillars 1, 2, and 4 (Portfolio A+ Active UK Lead).
-- [Portfolio B Co-Lead Reference Tables (Model v0.5.1)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md): Single-source unrounded 50-year Markdown tables for Portfolio B Co-Lead.
-- [Pillar 3 Mortgage Protection Reference Tables (Model v0.5.0)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.0_RP3_Tables.md): Unrounded Tables 5 through 5F for RP-3 Option 2B and sensitivities.
-- [Downloads & Zenodo Archive](https://deltapolicy.org.uk/downloads/): Filterable catalogue of all 32 PDFs, 35 Markdown downloads, Chart.js JSON specifications, and Zenodo DOIs.
+- [Consolidated & Portfolio A+ Reference Tables (Model v0.5.2)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.2_Locked_Tables.md): Single-source unrounded Markdown reference tables for Pillars 1, 2, and 4 (Portfolio A+ Active UK Lead).
+- [Portfolio B Co-Lead Reference Tables (Model v0.5.2)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md): Single-source unrounded 50-year Markdown tables for Portfolio B Co-Lead.
+- [Pillar 3 Mortgage Protection Reference Tables (Tables 5–5F)](https://deltapolicy.org.uk/markdown/DELTA_v0.5.0_RP3_Tables.md): Unrounded Tables 5 through 5F for RP-3 Option 2B and sensitivities.
+- [Downloads & Zenodo Archive](https://deltapolicy.org.uk/downloads/): Filterable catalogue of all 32 PDFs, 35 Markdown downloads, Chart.js JSON specifications, and all 5 Zenodo Concept DOIs.
 - [Open Code & Methodology](https://deltapolicy.org.uk/methodology/): Modelling governance, HM Treasury Aqua Book / Green Book / Duck Book assurance, and GitHub repositories.
-- [delta-antigravity-engine (GitHub)](https://github.com/peterwrixon/delta-antigravity-engine): Open-source Python microsimulation engine (MIT Licence).
+- [Project DELTA Zenodo Community](https://zenodo.org/communities/project-delta): Curated Zenodo archival community containing all four pillar suites and software archive.
+- [delta-antigravity-engine (GitHub)](https://github.com/peterwrixon/delta-antigravity-engine): Open-source Python microsimulation engine (MIT Licence, Software Concept DOI `10.5281/zenodo.25068831`).
 - [DELTA_UC_Welfare_Modelling (GitHub)](https://github.com/peterwrixon/DELTA_UC_Welfare_Modelling): Open-source Universal Credit microsimulation repository (MIT Licence).
 
 ## Cross-Suite Plain-English Reader Guides

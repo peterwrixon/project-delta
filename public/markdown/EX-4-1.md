@@ -2,7 +2,7 @@
 
 **A Plain-English Guide to Funding Major Reforms Without Everyday Tax Hikes or Speculative Savings**
 
-**Release Edition v2.1 | Open-Source Model v0.5.1 (62 of 62 Automated Checks Passing)**
+**Document Suite v1.0 | Open-Source Model v0.5.2 (62 of 62 Automated Checks Passing)**
 
 ## How Do You Fund Major Reforms Without Raising Everyday Taxes or Relying on Speculative Savings?
 
@@ -16,7 +16,7 @@ Project DELTA is also **modular**, meaning Parliament does not have to take an a
 
 ![Two-panel horizontal bar chart comparing zero-extra-direct-tax UK household shares across Standalone Pillar 2 (over 98%) and Full 3-Pillar DELTA portfolios (80% to 84%) alongside mature annual tax yields by measure.](../../outputs/locked_tables/charts/fig_p4_who_pays.png)
 
-*Figure 1: Share of UK households paying £0 extra direct tax under Standalone Higher Education versus Full 3-Pillar DELTA, alongside mature Year 5+ revenue by measure (DELTA_v0.5.1_Locked_Tables.md, Tables F1, 1 and 1A).*
+*Figure 1: Share of UK households paying £0 extra direct tax under Standalone Higher Education versus Full 3-Pillar DELTA, alongside mature Year 5+ revenue by measure (DELTA_v0.5.2_Locked_Tables.md, Tables F1, 1 and 1A).*
 
 ### Two Clear Paths—and an Honest Answer on Who Pays
 
@@ -56,7 +56,7 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 
 ![Two-panel chart showing 50-year consolidated borrowing flipping permanently into surplus from Year 10 as Track B stops at Year 4, alongside initial public building loans for public student housing retiring from £75.2 billion peak to £0.0 billion by Year 50.](../../outputs/locked_tables/charts/fig_p4_50yr_trajectory.png)
 
-*Figure 2: 50-year consolidated public borrowing and self-amortising public student housing loans, showing temporary bridging stops at Year 4 and permanent surpluses from Year 10 (DELTA_v0.5.1_Locked_Tables.md, Tables 1 and 4).*
+*Figure 2: 50-year consolidated public borrowing and self-amortising public student housing loans, showing temporary bridging stops at Year 4 and permanent surpluses from Year 10 (DELTA_v0.5.2_Locked_Tables.md, Tables 1 and 4).*
 
 ### Lock 1: Two Separate Ledgers (Zero Speculative Savings Upfront) | Lock 2: Two-Track Borrowing (Short Bridge Stops Dead at Year 4)
 
@@ -66,4 +66,4 @@ Most big policy plans fail the credibility test in one of two ways: they either 
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
-*Project DELTA Pillar 4 Pack (Release Edition v2.1, Model v0.5.1): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.1; 62 of 62 automated checks passing).*
+*Project DELTA Pillar 4 Pack (Document Suite v1.0, Model v0.5.2): Parliamentary Brief (PB-4A) | Technical Brief (PB-4B HMT, OBR, HMRC and DMO) | 3-Page Public Explainer (EX-4-1) | Full Capstone Synthesis (RP-4, Model v0.5.2; 62 of 62 automated checks passing).*

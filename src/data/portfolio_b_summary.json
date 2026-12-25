@@ -104,7 +104,7 @@
     "table3b_rab_reconciliation_gap_pp": 0.0,
     "total_entrants": 450000
   },
-  "engine_version": "0.5.1",
+  "engine_version": "0.5.2",
   "fiscal_rules": {
     "psnfl_investment_rule_met": false,
     "stability_rule_met": true,

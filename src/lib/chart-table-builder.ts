@@ -170,7 +170,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
   if (suite === 'static') {
     const info = STATIC_TITLES[figKey] || {
       title: figKey.replace(/_/g, ' '),
-      tables: ['Model v0.5.1'],
+      tables: ['Model v0.5.2'],
     };
     return {
       chartId,
@@ -179,7 +179,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
       title: info.title,
       type: 'static_infographic',
       sourceTables: info.tables,
-      engineVersion: String(pp1Spec.engine_version || '0.5.1'),
+      engineVersion: String(pp1Spec.engine_version || '0.5.2'),
       altText: info.title,
       panelLayout: 'image',
       panelTitles: [info.title],
@@ -203,7 +203,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
       title: cfg.title,
       type: cfg.panelLayout,
       sourceTables: cfg.tables,
-      engineVersion: String(pp1Spec.engine_version || '0.5.1'),
+      engineVersion: String(pp1Spec.engine_version || '0.5.2'),
       altText: cfg.title,
       panelLayout: cfg.panelLayout,
       panelTitles: cfg.panelTitles,
@@ -227,7 +227,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
       title: cfg.title,
       type: 'dual',
       sourceTables: cfg.tables,
-      engineVersion: String(p4Spec.engine_version || '0.5.1'),
+      engineVersion: String(p4Spec.engine_version || '0.5.2'),
       altText: cfg.title,
       panelLayout: 'dual',
       panelTitles: cfg.panelTitles,
@@ -244,7 +244,7 @@ export function resolveChartMeta(chartId: string): ResolvedChartMeta {
     throw new Error(`Unknown chartId "${chartId}" — not found in ${suite}_charts_spec.json`);
   }
 
-  const engineVersion = String(rootSpec.engine_version || (suite === 'pp2' ? '0.5.1' : '0.5.0'));
+  const engineVersion = String(rootSpec.engine_version || '0.5.2');
   const sourceTables: string[] = Array.isArray(fig.source_tables) ? fig.source_tables : [];
 
   let panelLayout: 'flow' | 'single' | 'dual' = 'single';
@@ -300,7 +300,7 @@ function buildAccessibleTable(chartId: string, fig: any): DataTableModel {
   switch (chartId) {
     case 'pp1:figure_0': {
       return {
-        headers: ['Pillar 1 Headline Anchor', 'Locked Model v0.5.1 Value'],
+        headers: ['Pillar 1 Headline Anchor', 'Locked Model v0.5.2 Value'],
         rows: [
           ['DWP 2026–27 GB UC Forecast Total', `£${ed.dwp_total}bn`],
           ['Replaced Ordinary Allowances (SA + Child)', `£${ed.ord_rep}bn`],
@@ -514,7 +514,7 @@ function buildAccessibleTable(chartId: string, fig: any): DataTableModel {
     case 'pp3:figure_0': {
       const m = fig.exact_metrics || {};
       return {
-        headers: ['Metric', 'Locked Model v0.5.0 Value'],
+        headers: ['Metric', 'Locked Model v0.5.2 Value'],
         rows: [
           ['Gross Annual Gate 1 Outlay', `£${m.gross_outlay_m}m`],
           ['All-In Managed OBC Net Cost', `£${m.net_obc_m}m/yr`],

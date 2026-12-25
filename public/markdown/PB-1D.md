@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 1D: A Fairer Basic Floor for Working Families, Children, and Households — Plain-English Overview
 
 **Functional Brief 1D of 4 (General Public, Working Non-Universal Credit and Non-Graduate Households, and Universal Credit Claimants)**  
-**Release Edition v2.1 | Open-Source Analytical Model v0.5.1 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
+**Document Suite v1.0 | Open-Source Analytical Model v0.5.2 (62 of 62 Checks Passing) | Companion to Policy Paper 1, Research Paper 1, and Explainers EX-1-1 to EX-1-5**
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -26,7 +26,7 @@ Yet today's Universal Credit system spends **£87.65 billion a year** while fail
 ## Page 2: How the Basic Floor Works for Real Families and Working Households
 
 ![How today's £87.65 billion Universal Credit budget is rebuilt into a protected Essential Living Standards floor](../../outputs/locked_tables/charts/pp1_fig0_subsistence_architecture.png)
-*Figure 1: Every pound of today's £87.65 billion Universal Credit budget accounted for—replacing £42.80 billion of flat cash with a verified physical floor while keeping £18.65 billion of disability, carer, childcare, and transitional support 100% ringfenced and untouched. Source: Project DELTA Fiscal Model v0.5.1 (DELTA_v0.5.1_Locked_Tables.md, Tables 2 and 2A) and RP-1 Section 1.4.*
+*Figure 1: Every pound of today's £87.65 billion Universal Credit budget accounted for—replacing £42.80 billion of flat cash with a verified physical floor while keeping £18.65 billion of disability, carer, childcare, and transitional support 100% ringfenced and untouched. Source: Project DELTA Fiscal Model v0.5.2 (DELTA_v0.5.2_Locked_Tables.md, Tables 2 and 2A) and RP-1 Section 1.4.*
 
 > **Where Support Stops — And Why Paid Work Always Pays:** State support ends strictly at the verified basic floor—food, 19°C warmth, durable clothing, local transport, and secure housing. Discretionary luxuries, dining out, and alcohol are permanently excluded. Crucially, the new physical floor **replaces and is exempt from the frozen Benefit Cap**, while centralising Council Tax Reduction cuts stacking 75% to 85% work penalties down to a single **55% earnings taper** above a **£450/month Work Allowance**—with 19°C meter payments and free NHS Pharmacy First care withdrawn last so extra hours always leave families better off (RP-1, para. 1.5, 3.38, 8.3).
 
@@ -79,10 +79,10 @@ Four everyday household scenarios illustrate the concrete annual impact (**all t
 
 * **Want the 3-page visual walk-through on one topic?** Read **EX-1-1** (*The Physical Floor and Delivery Neutrality*), **EX-1-2** (*19°C Warm Homes, Meter Matching and Fair Landlords*), **EX-1-3** (*48-Hour Entry, Smooth Pay and Ending the 47% Debt Trap*), **EX-1-4** (*48-Hour Right-to-Repair and Circular Appliances*), and **EX-1-5** (*Cognitive Headspace, Voluntary Library Hubs and Reclaimed Time*).
 * **Need parliamentary, delivery, or Treasury detail (4 pages each)?** Read **PB-1A** (MPs and Councils), **PB-1B** (DWP, Councils and Delivery Leads), or **PB-1C** (HM Treasury, OBR and ONS).
-* **Want every formula, locked table, and plain-English fiscal term?** Read **PP-1** (Policy Paper), **RP-1** (Research Paper), our Plain-English Fiscal Terms Guide at **/fiscal-terms**, and the open-source Model v0.5.1 repository.
+* **Want every formula, locked table, and plain-English fiscal term?** Read **PP-1** (Policy Paper), **RP-1** (Research Paper), our Plain-English Fiscal Terms Guide at **/fiscal-terms**, and the open-source Model v0.5.2 repository.
 
 ![Fairness, strict fiscal discipline, and concrete annual relief for local households in constant 2026 pounds per year](../../outputs/locked_tables/charts/pb1d_fig2_fairness_and_relief.png)
-*Figure 2: Fairness and strict fiscal discipline on Ledger 1 (Panel A) paired with concrete annual relief for local households expressed on one identical £/year scale (Panel B; Model v0.5.1, constant 2026 prices).*
+*Figure 2: Fairness and strict fiscal discipline on Ledger 1 (Panel A) paired with concrete annual relief for local households expressed on one identical £/year scale (Panel B; Model v0.5.2, constant 2026 prices).*
 
 ---
-*Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Release Edition v2.1 | Model v0.5.1) | Page 4 of 4*
+*Project DELTA Policy Brief 1D — Public, Working Family and Household Overview (Document Suite v1.0 | Model v0.5.2) | Page 4 of 4*

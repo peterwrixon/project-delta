@@ -5,15 +5,21 @@ import {
   DOCUMENTS_INDEX,
   LOCKED_TABLES_URL,
   MODEL_VERSION,
+  PILLAR1_ZENODO_DOI,
+  PILLAR1_ZENODO_URL,
+  PILLAR2_ZENODO_DOI,
+  PILLAR2_ZENODO_URL,
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
+  PILLAR4_ZENODO_DOI,
+  PILLAR4_ZENODO_URL,
   PORTFOLIO_B_TABLES_URL,
-  ZENODO_DOI,
+  RELEASE_VERSION,
+  ZENODO_COMMUNITY_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
-  ZENODO_URL,
   withBase,
   withSiteUrl,
 } from '../../config';
@@ -81,8 +87,8 @@ items.push(
     webHref: null,
     pdfHref: withBase('/charts/pp1_charts_spec.json'),
     markdownHref: null,
-    externalHref: PILLAR3_ZENODO_URL,
-    externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
+    externalHref: PILLAR1_ZENODO_URL,
+    externalLabel: `Zenodo (${PILLAR1_ZENODO_DOI})`,
   },
   {
     pillar: 'pillar-2',
@@ -97,7 +103,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: null,
-    markdownHref: withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md'),
+    markdownHref: withBase('/markdown/DELTA_v0.5.2_Locked_Tables.md'),
     externalHref: LOCKED_TABLES_URL,
     externalLabel: 'View on GitHub',
   },
@@ -115,8 +121,8 @@ items.push(
     webHref: null,
     pdfHref: withBase('/charts/pp2_charts_spec.json'),
     markdownHref: null,
-    externalHref: ZENODO_URL,
-    externalLabel: `Zenodo (${ZENODO_DOI})`,
+    externalHref: PILLAR2_ZENODO_URL,
+    externalLabel: `Zenodo (${PILLAR2_ZENODO_DOI})`,
   },
   {
     pillar: 'pillar-3',
@@ -165,7 +171,7 @@ items.push(
     sizeLabel: 'Synced',
     webHref: null,
     pdfHref: null,
-    markdownHref: withBase('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md'),
+    markdownHref: withBase('/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md'),
     externalHref: PORTFOLIO_B_TABLES_URL,
     externalLabel: 'View on GitHub',
   },
@@ -183,8 +189,8 @@ items.push(
     webHref: null,
     pdfHref: withBase('/charts/p4_charts_spec.json'),
     markdownHref: null,
-    externalHref: PILLAR3_ZENODO_URL,
-    externalLabel: `Zenodo (${PILLAR3_ZENODO_DOI})`,
+    externalHref: PILLAR4_ZENODO_URL,
+    externalLabel: `Zenodo (${PILLAR4_ZENODO_DOI})`,
   }
 );
 
@@ -201,29 +207,37 @@ const breadcrumbs = [
 const archiveDatasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
-  name: `Project DELTA Publication and Reference Tables Archive (Model ${MODEL_VERSION})`,
+  name: `Project DELTA Publication and Reference Tables Archive (${RELEASE_VERSION}, Model ${MODEL_VERSION})`,
   description: pageDescription,
   author: {
     '@type': 'Person',
     name: 'Peter Wrixon',
   },
   datePublished: '2026-12',
-  version: `Release Edition v2.1 | Model ${MODEL_VERSION}`,
+  version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
   inLanguage: 'en-GB',
   url: withSiteUrl('/downloads/'),
+  sameAs: [
+    ZENODO_COMMUNITY_URL,
+    PILLAR1_ZENODO_URL,
+    PILLAR2_ZENODO_URL,
+    PILLAR3_ZENODO_URL,
+    PILLAR4_ZENODO_URL,
+    ZENODO_SOFTWARE_URL,
+  ],
   license: 'https://creativecommons.org/licenses/by/4.0/',
   distribution: [
     {
       '@type': 'DataDownload',
       encodingFormat: 'text/markdown',
-      name: 'DELTA_v0.5.1_Locked_Tables.md',
-      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md'),
+      name: 'DELTA_v0.5.2_Locked_Tables.md',
+      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md'),
     },
     {
       '@type': 'DataDownload',
       encodingFormat: 'text/markdown',
-      name: 'DELTA_v0.5.1_Portfolio_B_Locked_Tables.md',
-      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md'),
+      name: 'DELTA_v0.5.2_Portfolio_B_Locked_Tables.md',
+      contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md'),
     },
     {
       '@type': 'DataDownload',
@@ -254,7 +268,7 @@ const archiveDatasetJsonLd = {
       </nav>
 
       <div class="hero-eyebrow">
-        Verified Publication Catalogue · {DOCUMENTS_INDEX.totalDocuments} Release PDFs &amp; Interactive Web Editions · 2 Zenodo Concept DOIs
+        Verified Publication Catalogue · {RELEASE_VERSION} · Model {MODEL_VERSION} · {DOCUMENTS_INDEX.totalDocuments} Release PDFs &amp; Interactive Web Editions · 5 Zenodo Concept DOIs
       </div>
       <h1 id="downloads-heading" class="hero-title">Downloads and Zenodo Archive</h1>
       <p class="hero-summary">
@@ -265,20 +279,20 @@ const archiveDatasetJsonLd = {
         <div class="roadmap-item roadmap-item-published-navy" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-navy">Pillar 1 · Universal Credit · Model {MODEL_VERSION}</span>
-            <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="navy" />
+            <DoiBadge doi={PILLAR1_ZENODO_DOI} href={PILLAR1_ZENODO_URL} accent="navy" />
           </div>
           <p class="brief-meta" style="margin: 0;">
-            {p1Count} PDFs (PB-1A to PB-1D, EX-1-1 to EX-1-5, PP-1, RP-1) · Concept DOI {PILLAR3_ZENODO_DOI}
+            {p1Count} PDFs (PB-1A to PB-1D, EX-1-1 to EX-1-5, PP-1, RP-1) · Concept DOI {PILLAR1_ZENODO_DOI}
           </p>
         </div>
 
         <div class="roadmap-item roadmap-item-published-teal" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-teal">Pillar 2 · Higher Education · Model {MODEL_VERSION}</span>
-            <DoiBadge doi={ZENODO_DOI} href={ZENODO_URL} accent="teal" />
+            <DoiBadge doi={PILLAR2_ZENODO_DOI} href={PILLAR2_ZENODO_URL} accent="teal" />
           </div>
           <p class="brief-meta" style="margin: 0;">
-            {p2Count} PDFs (PB-2A to PB-2D, EX-2-1 to EX-2-4, PP-2, RP-2, MN-2) · Concept DOI {ZENODO_DOI}
+            {p2Count} PDFs (PB-2A to PB-2D, EX-2-1 to EX-2-4, PP-2, RP-2, MN-2) · Concept DOI {PILLAR2_ZENODO_DOI}
           </p>
         </div>
 
@@ -295,10 +309,10 @@ const archiveDatasetJsonLd = {
         <div class="roadmap-item roadmap-item-published-navy" style="padding: 1rem 1.15rem;">
           <div class="arm-card-top" style="margin-bottom: 0.4rem;">
             <span class="arm-pill arm-pill-navy">Pillar 4 · Unified Fiscal Envelope · Model {MODEL_VERSION}</span>
-            <DoiBadge doi={PILLAR3_ZENODO_DOI} href={PILLAR3_ZENODO_URL} accent="navy" />
+            <DoiBadge doi={PILLAR4_ZENODO_DOI} href={PILLAR4_ZENODO_URL} accent="navy" />
           </div>
           <p class="brief-meta" style="margin: 0;">
-            {p4Count} PDFs (EX-4-1, PB-4A, PB-4B, RP-4) · Concept DOI {PILLAR3_ZENODO_DOI}
+            {p4Count} PDFs (EX-4-1, PB-4A, PB-4B, RP-4) · Concept DOI {PILLAR4_ZENODO_DOI}
           </p>
         </div>
       </div>
@@ -392,7 +406,8 @@ const archiveDatasetJsonLd = {
       </div>
 
       <div class="pillar-context-note">
-        <strong>Software Archive DOI:</strong> The underlying open-source Python microsimulation codebase is permanently archived on Zenodo under Software Concept DOI{' '}
+        <strong>Zenodo Community &amp; Software Archive DOI:</strong> Browse all four curated pillar suites inside the{' '}
+        <a href={ZENODO_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Project DELTA Zenodo Community &#8599;</a>. The underlying open-source Python microsimulation codebase (Model {MODEL_VERSION}) is permanently archived under Software Concept DOI{' '}
         <DoiBadge doi={ZENODO_SOFTWARE_DOI} href={ZENODO_SOFTWARE_URL} accent="navy" />
       </div>
     </div>

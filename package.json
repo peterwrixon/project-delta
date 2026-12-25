@@ -1,9 +1,9 @@
 {
   "name": "project-delta",
   "type": "module",
-  "version": "2.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Project DELTA Release Suite (Pillar 2 Model v0.5.1, Pillar 3 Model v0.5.0) — Independent UK Public Policy Research & Fiscal Models",
+  "description": "Project DELTA Document Suite v1.0 (Model v0.5.2) — Independent UK Public Policy Research & Fiscal Models",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",

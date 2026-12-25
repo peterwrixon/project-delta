@@ -11,9 +11,10 @@ import {
   LOCKED_TABLES_URL,
   MODEL_REPO_URL,
   MODEL_VERSION,
-  PILLAR3_ZENODO_DOI,
-  PILLAR3_ZENODO_URL,
+  PILLAR1_ZENODO_DOI,
+  PILLAR1_ZENODO_URL,
   RELEASE_VERSION,
+  ZENODO_COMMUNITY_URL,
   ZENODO_SOFTWARE_DOI,
   ZENODO_SOFTWARE_URL,
   getDocumentById,
@@ -64,8 +65,8 @@ const pillar1JsonLd = [
     version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
     inLanguage: 'en-GB',
     url: withSiteUrl('/universal-credit/'),
-    identifier: PILLAR3_ZENODO_URL,
-    sameAs: [PILLAR3_ZENODO_URL],
+    identifier: PILLAR1_ZENODO_URL,
+    sameAs: [PILLAR1_ZENODO_URL, ZENODO_COMMUNITY_URL],
     license: 'https://creativecommons.org/licenses/by/4.0/',
     encoding: [
       { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp1.pdfUrl) },
@@ -87,7 +88,7 @@ const pillar1JsonLd = [
     license: 'https://creativecommons.org/licenses/by/4.0/',
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp1_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md') },
     ],
   },
 ];
@@ -137,10 +138,10 @@ const pillar1JsonLd = [
           Browse All 11 Pillar 1 Documents &#8595;
         </a>
         <DoiBadge
-          doi={PILLAR3_ZENODO_DOI}
-          href={PILLAR3_ZENODO_URL}
+          doi={PILLAR1_ZENODO_DOI}
+          href={PILLAR1_ZENODO_URL}
           accent="navy"
-          label={`Zenodo Publication Concept DOI ${PILLAR3_ZENODO_DOI}`}
+          label={`Pillar 1 Zenodo DOI ${PILLAR1_ZENODO_DOI}`}
         />
       </div>
 
@@ -444,12 +445,12 @@ const pillar1JsonLd = [
 
       <CitationBox
         id="cite-pillar1"
-        heading="Cite Pillar 1 (Universal Credit Reform Suite)"
+        heading="Cite Pillar 1 (Working-Age Welfare Reform Suite)"
         accent="navy"
-        primaryLabel={`Primary Citation — Universal Credit Subsistence Floor Suite (Model ${MODEL_VERSION})`}
+        primaryLabel={`Primary Citation — Working-Age Welfare Reform Suite (${RELEASE_VERSION}, Model ${MODEL_VERSION})`}
         primaryCitation={HARVARD_PILLAR1_CITATION}
-        primaryDoi={PILLAR3_ZENODO_DOI}
-        primaryDoiUrl={PILLAR3_ZENODO_URL}
+        primaryDoi={PILLAR1_ZENODO_DOI}
+        primaryDoiUrl={PILLAR1_ZENODO_URL}
         softwareLabel={`Reproducible Model & Code Archive (${MODEL_VERSION}) — Technical Model Citation`}
         softwareCitation={HARVARD_SOFTWARE_CITATION}
         softwareDoi={ZENODO_SOFTWARE_DOI}

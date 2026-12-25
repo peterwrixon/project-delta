@@ -1,5 +1,6 @@
 ---
 import DoiBadge from './DoiBadge.astro';
+import { ZENODO_COMMUNITY_URL } from '../config';
 
 interface Props {
   id?: string;
@@ -65,6 +66,14 @@ const boxId = `cite-box-${id}`;
       rel="noopener noreferrer"
     >
       View Zenodo Archive ({primaryDoi}) &#8599;
+    </a>
+    <a
+      class="btn btn-secondary btn-small"
+      href={ZENODO_COMMUNITY_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Project DELTA Zenodo Community &#8599;
     </a>
     <span id={`${boxId}-primary-status`} class="copy-feedback" role="status" aria-live="polite"></span>
   </div>

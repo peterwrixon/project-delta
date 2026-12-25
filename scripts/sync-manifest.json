@@ -8,12 +8,12 @@
   "contentDir": "src/content/documents",
   "markdownTableFiles": [
     {
-      "src": "outputs/locked_tables/DELTA_v0.5.1_Locked_Tables.md",
-      "dest": "public/markdown/DELTA_v0.5.1_Locked_Tables.md"
+      "src": "outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+      "dest": "public/markdown/DELTA_v0.5.2_Locked_Tables.md"
     },
     {
-      "src": "outputs/portfolio_b/DELTA_v0.5.1_Locked_Tables.md",
-      "dest": "public/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md"
+      "src": "outputs/portfolio_b/DELTA_v0.5.2_Locked_Tables.md",
+      "dest": "public/markdown/DELTA_v0.5.2_Portfolio_B_Locked_Tables.md"
     },
     {
       "src": "outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
@@ -87,47 +87,170 @@
     }
   ],
   "chartMapping": {
-    "pp1_fig0_subsistence_architecture.png": { "chartId": "pp1:figure_0", "variant": "default" },
-    "pp1_fig1_perimeter_bridge.png": { "chartId": "pp1:figure_1", "variant": "default" },
-    "pp1_fig2_components_breakdown.png": { "chartId": "pp1:figure_2", "variant": "default" },
-    "pp1_fig3_transport_and_epc.png": { "chartId": "pp1:figure_3", "variant": "default" },
-    "pp1_fig4_fiscal_and_sensitivities.png": { "chartId": "pp1:figure_4", "variant": "default" },
-    "pp1_fig5_ledger2_prevention.png": { "chartId": "pp1:figure_5", "variant": "default" },
-    "ex1_1_delivery_neutrality_flow.png": { "chartId": "static:ex1_1_delivery_neutrality_flow", "variant": "default" },
-    "ex1_1_budget_waterfall.png": { "chartId": "static:ex1_1_budget_waterfall", "variant": "default" },
-    "ex1_2_19c_landlord_loop.png": { "chartId": "static:ex1_2_19c_landlord_loop", "variant": "default" },
-    "ex1_2_epc_heating_and_penalties.png": { "chartId": "static:ex1_2_epc_heating_and_penalties", "variant": "default" },
-    "ex1_3_48hr_onboarding_and_fallback.png": { "chartId": "static:ex1_3_48hr_onboarding_and_fallback", "variant": "default" },
-    "ex1_3_debt_deduction_composition.png": { "chartId": "static:ex1_3_debt_deduction_composition", "variant": "default" },
-    "ex1_4_three_stage_appliance_portal.png": { "chartId": "static:ex1_4_three_stage_appliance_portal", "variant": "default" },
-    "ex1_4_appliance_economics_and_recovery.png": { "chartId": "static:ex1_4_appliance_economics_and_recovery", "variant": "default" },
-    "ex1_5_ledger2_and_reclaimed_time.png": { "chartId": "static:ex1_5_ledger2_and_reclaimed_time", "variant": "default" },
-    "ex1_5_hub_waves_and_estate_taper.png": { "chartId": "static:ex1_5_hub_waves_and_estate_taper", "variant": "default" },
-    "pb1d_fig2_fairness_and_relief.png": { "chartId": "static:pb1d_fig2_fairness_and_relief", "variant": "default" },
-    "pp2_fig0_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pp2" },
-    "pb2a_fig1_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pb2a" },
-    "pb2d_fig1_two_pockets.png": { "chartId": "pp2:figure_0", "variant": "pb2d" },
-    "pp2_fig1_waterfall_debt_and_rab.png": { "chartId": "pp2:figure_1", "variant": "default" },
-    "pp2_fig2_spts_ramp_and_queue.png": { "chartId": "pp2:figure_2", "variant": "default" },
-    "pp2_fig3_choice_b_net_trac.png": { "chartId": "pp2:figure_3", "variant": "default" },
-    "pp2_fig4_decile_rab_incidence.png": { "chartId": "pp2:figure_4", "variant": "default" },
-    "pp2_fig5_debt_and_fiscal.png": { "chartId": "pp2:figure_5", "variant": "default" },
-    "pb2a_fig2_fairness_and_family_relief.png": { "chartId": "pp2:pb2a_figure_2", "variant": "pb2a" },
-    "pb2d_fig2_fairness_and_family_relief.png": { "chartId": "pp2:pb2a_figure_2", "variant": "pb2d" },
-    "ex2_2_fairness_and_family_relief.png": { "chartId": "pp2:pb2a_figure_2", "variant": "ex2_2" },
-    "pb2_fig_course_funding_split.png": { "chartId": "pp2:pb2_course_funding_split", "variant": "pb2b" },
-    "ex2_3_course_funding_split.png": { "chartId": "pp2:pb2_course_funding_split", "variant": "ex2_3" },
-    "pp3_fig0_two_tier_bridge.png": { "chartId": "pp3:figure_0", "variant": "default" },
-    "pp3_fig1_regional_payments_vs_caps.png": { "chartId": "pp3:figure_1", "variant": "default" },
-    "pp3_fig2_savings_gate_cliff.png": { "chartId": "pp3:figure_2", "variant": "default" },
-    "pp3_fig3_emtr_stacking_cap.png": { "chartId": "pp3:figure_3", "variant": "default" },
-    "pp3_fig4_decile_recovery_mix.png": { "chartId": "pp3:figure_4", "variant": "default" },
-    "pp3_fig5_sensitivity_scorecard.png": { "chartId": "pp3:figure_5", "variant": "default" },
-    "pp3_fig6_incidence_vs_counterfactuals.png": { "chartId": "pp3:figure_6", "variant": "default" },
-    "pp3_fig7_transitional_legacy_rescue.png": { "chartId": "pp3:figure_7", "variant": "default" },
-    "fig_p4_who_pays.png": { "chartId": "p4:who_pays", "variant": "default" },
-    "fig_p4_50yr_trajectory.png": { "chartId": "p4:trajectory", "variant": "default" },
-    "fig_p4_stress_matrix.png": { "chartId": "p4:stress_matrix", "variant": "default" }
+    "pp1_fig0_subsistence_architecture.png": {
+      "chartId": "pp1:figure_0",
+      "variant": "default"
+    },
+    "pp1_fig1_perimeter_bridge.png": {
+      "chartId": "pp1:figure_1",
+      "variant": "default"
+    },
+    "pp1_fig2_components_breakdown.png": {
+      "chartId": "pp1:figure_2",
+      "variant": "default"
+    },
+    "pp1_fig3_transport_and_epc.png": {
+      "chartId": "pp1:figure_3",
+      "variant": "default"
+    },
+    "pp1_fig4_fiscal_and_sensitivities.png": {
+      "chartId": "pp1:figure_4",
+      "variant": "default"
+    },
+    "pp1_fig5_ledger2_prevention.png": {
+      "chartId": "pp1:figure_5",
+      "variant": "default"
+    },
+    "ex1_1_delivery_neutrality_flow.png": {
+      "chartId": "static:ex1_1_delivery_neutrality_flow",
+      "variant": "default"
+    },
+    "ex1_1_budget_waterfall.png": {
+      "chartId": "static:ex1_1_budget_waterfall",
+      "variant": "default"
+    },
+    "ex1_2_19c_landlord_loop.png": {
+      "chartId": "static:ex1_2_19c_landlord_loop",
+      "variant": "default"
+    },
+    "ex1_2_epc_heating_and_penalties.png": {
+      "chartId": "static:ex1_2_epc_heating_and_penalties",
+      "variant": "default"
+    },
+    "ex1_3_48hr_onboarding_and_fallback.png": {
+      "chartId": "static:ex1_3_48hr_onboarding_and_fallback",
+      "variant": "default"
+    },
+    "ex1_3_debt_deduction_composition.png": {
+      "chartId": "static:ex1_3_debt_deduction_composition",
+      "variant": "default"
+    },
+    "ex1_4_three_stage_appliance_portal.png": {
+      "chartId": "static:ex1_4_three_stage_appliance_portal",
+      "variant": "default"
+    },
+    "ex1_4_appliance_economics_and_recovery.png": {
+      "chartId": "static:ex1_4_appliance_economics_and_recovery",
+      "variant": "default"
+    },
+    "ex1_5_ledger2_and_reclaimed_time.png": {
+      "chartId": "static:ex1_5_ledger2_and_reclaimed_time",
+      "variant": "default"
+    },
+    "ex1_5_hub_waves_and_estate_taper.png": {
+      "chartId": "static:ex1_5_hub_waves_and_estate_taper",
+      "variant": "default"
+    },
+    "pb1d_fig2_fairness_and_relief.png": {
+      "chartId": "static:pb1d_fig2_fairness_and_relief",
+      "variant": "default"
+    },
+    "pp2_fig0_two_pockets.png": {
+      "chartId": "pp2:figure_0",
+      "variant": "pp2"
+    },
+    "pb2a_fig1_two_pockets.png": {
+      "chartId": "pp2:figure_0",
+      "variant": "pb2a"
+    },
+    "pb2d_fig1_two_pockets.png": {
+      "chartId": "pp2:figure_0",
+      "variant": "pb2d"
+    },
+    "pp2_fig1_waterfall_debt_and_rab.png": {
+      "chartId": "pp2:figure_1",
+      "variant": "default"
+    },
+    "pp2_fig2_spts_ramp_and_queue.png": {
+      "chartId": "pp2:figure_2",
+      "variant": "default"
+    },
+    "pp2_fig3_choice_b_net_trac.png": {
+      "chartId": "pp2:figure_3",
+      "variant": "default"
+    },
+    "pp2_fig4_decile_rab_incidence.png": {
+      "chartId": "pp2:figure_4",
+      "variant": "default"
+    },
+    "pp2_fig5_debt_and_fiscal.png": {
+      "chartId": "pp2:figure_5",
+      "variant": "default"
+    },
+    "pb2a_fig2_fairness_and_family_relief.png": {
+      "chartId": "pp2:pb2a_figure_2",
+      "variant": "pb2a"
+    },
+    "pb2d_fig2_fairness_and_family_relief.png": {
+      "chartId": "pp2:pb2a_figure_2",
+      "variant": "pb2d"
+    },
+    "ex2_2_fairness_and_family_relief.png": {
+      "chartId": "pp2:pb2a_figure_2",
+      "variant": "ex2_2"
+    },
+    "pb2_fig_course_funding_split.png": {
+      "chartId": "pp2:pb2_course_funding_split",
+      "variant": "pb2b"
+    },
+    "ex2_3_course_funding_split.png": {
+      "chartId": "pp2:pb2_course_funding_split",
+      "variant": "ex2_3"
+    },
+    "pp3_fig0_two_tier_bridge.png": {
+      "chartId": "pp3:figure_0",
+      "variant": "default"
+    },
+    "pp3_fig1_regional_payments_vs_caps.png": {
+      "chartId": "pp3:figure_1",
+      "variant": "default"
+    },
+    "pp3_fig2_savings_gate_cliff.png": {
+      "chartId": "pp3:figure_2",
+      "variant": "default"
+    },
+    "pp3_fig3_emtr_stacking_cap.png": {
+      "chartId": "pp3:figure_3",
+      "variant": "default"
+    },
+    "pp3_fig4_decile_recovery_mix.png": {
+      "chartId": "pp3:figure_4",
+      "variant": "default"
+    },
+    "pp3_fig5_sensitivity_scorecard.png": {
+      "chartId": "pp3:figure_5",
+      "variant": "default"
+    },
+    "pp3_fig6_incidence_vs_counterfactuals.png": {
+      "chartId": "pp3:figure_6",
+      "variant": "default"
+    },
+    "pp3_fig7_transitional_legacy_rescue.png": {
+      "chartId": "pp3:figure_7",
+      "variant": "default"
+    },
+    "fig_p4_who_pays.png": {
+      "chartId": "p4:who_pays",
+      "variant": "default"
+    },
+    "fig_p4_50yr_trajectory.png": {
+      "chartId": "p4:trajectory",
+      "variant": "default"
+    },
+    "fig_p4_stress_matrix.png": {
+      "chartId": "p4:stress_matrix",
+      "variant": "default"
+    }
   },
   "documents": [
     {
@@ -138,13 +261,13 @@
       "docType": "brief",
       "docTypeLabel": "Public Overview Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Working Families, Claimants, Households and General Readers",
       "summary": "Plain-English 4-page overview showing how the Essential Living Standards floor replaces flat cash with Eatwell nutrition, 19°C warmth, T+48h entry, 0% debt freeze, and £0 extra direct tax for 80%–84% of households.",
       "sourceMd": "manuscripts/PB-1/pb_1d_public_working_family_and_household_overview.md",
       "pdfFile": "PB-1D_Public_Working_Family_and_Household_Overview.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 1
     },
     {
@@ -155,13 +278,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Claimants, MPs, Anti-Poverty Charities and General Readers",
       "summary": "How building Universal Credit from real physical needs—Eatwell nutrition, 19°C warmth, clothing, and mobility—and testing cash against bulk buying solves adequacy with a clear stopping point.",
       "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_1.md",
       "pdfFile": "EX-1-1_The_Physical_Floor_and_Delivery_Neutrality.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 2
     },
     {
@@ -172,13 +295,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Tenants, Landlords, Fuel-Poverty Charities and Housing Officers",
       "summary": "How tenure- and EPC-calibrated 19°C heating allowances, direct supplier meter matching, and fair private-landlord retrofit incentives end fuel poverty without subsidising cold homes.",
       "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_2.md",
       "pdfFile": "EX-1-2_19C_Warm_Homes_Meter_Matching_and_Fair_Landlords.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 3
     },
     {
@@ -189,13 +312,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Claimants, Debt Advice Charities, DWP Policy and Parliamentarians",
       "summary": "Ending the 5-week wait with T+48h provisional entry, smooth pay-cycle alignment, and a 0% interest debt freeze restoring £53/month in average deductions to 3.3 million families.",
       "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_3.md",
       "pdfFile": "EX-1-3_48_Hour_Entry_Smooth_Pay_and_Ending_the_Debt_Trap.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 4
     },
     {
@@ -206,13 +329,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Households, Councils, Circular-Economy Operators and Welfare Analysts",
       "summary": "How a 48-hour Right-to-Repair portal, circular refurbished white goods, and low-cost replacement grants eliminate rent-to-own poverty premiums and emergency breakdown shocks.",
       "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_4.md",
       "pdfFile": "EX-1-4_48_Hour_Right_to_Repair_and_Circular_Appliances.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 5
     },
     {
@@ -223,13 +346,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Local Councils, Libraries, Jobcentres and Employment Policy Analysts",
       "summary": "How voluntary co-located Library Employment Hubs with £15 Rewarded Sessions (First 10/mo), reclaimed household coping time, and strictly quarantined Ledger 2 prevention unlock re-employment.",
       "sourceMd": "manuscripts/EX-1/project_delta_visual_explainer_ex_1_5.md",
       "pdfFile": "EX-1-5_Cognitive_Headspace_Voluntary_Library_Hubs_and_Reclaimed_Time.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 6
     },
     {
@@ -240,13 +363,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "MPs, Peers, Select Committees, Local Councils and Parliamentary Researchers",
       "summary": "Ending deep poverty and work traps: constituency casework relief, closing the April 2026 Benefit Cap loop, explicit stopping point, and quarantined Ledger 2 prevention savings.",
       "sourceMd": "manuscripts/PB-1/pb_1a_parliamentary_constituency_and_local_government_briefing.md",
       "pdfFile": "PB-1A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 7
     },
     {
@@ -257,13 +380,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "DWP Operations, Local Authorities, Housing Associations and Third-Sector Charities",
       "summary": "Operational delivery blueprint: ringfenced £18.65bn specialist tier, T+48h onboarding rails, 19°C EPC meter matching, RUC21 transport passes, and voluntary Library Hub waves.",
       "sourceMd": "manuscripts/PB-1/pb_1b_delivery_local_government_and_third_sector_briefing.md",
       "pdfFile": "PB-1B_Delivery_Local_Government_and_Third_Sector_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 8
     },
     {
@@ -274,13 +397,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, OBR, ONS, NAO and Fiscal Think Tanks",
       "summary": "Zero-residual £87.65bn DWP perimeter accounting, Delivery Neutrality net-cost tests, +£23.1bn/yr Ledger 1 PSCBD costing, 10-channel macro stress tests, and CBG / ESA 2010 scoring.",
       "sourceMd": "manuscripts/PB-1/pb_1c_hm_treasury_obr_and_fiscal_governance_briefing.md",
       "pdfFile": "PB-1C_HMT_OBR_and_Fiscal_Governance_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 9
     },
     {
@@ -291,13 +414,13 @@
       "docType": "policy-paper",
       "docTypeLabel": "Flagship Policy Paper",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Policy Makers, DWP, Anti-Poverty Organisations and Public Scrutiny",
       "summary": "Flagship Universal Credit Subsistence Floor policy paper with 6 publication figures: 100% £87.65bn zero-residual perimeter reconciliation, 7 essential physical components, and +£23.1bn/yr net Ledger 1 costing.",
       "sourceMd": "manuscripts/PP-1/PP-1.md",
       "pdfFile": "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 10
     },
     {
@@ -308,13 +431,13 @@
       "docType": "research-paper",
       "docTypeLabel": "Technical Research Monograph",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, DWP, OBR, ONS, Academics and Microsimulation Auditors",
       "summary": "Complete technical monograph with 186 numbered paragraph anchors (RP-1 ¶1.1–¶10.x): zero-residual £87.65bn DWP perimeter bridge, component micro-costing, statutory drafting, and Ledger 2 quarantine audit.",
       "sourceMd": "manuscripts/RP-1/RP-1.md",
       "pdfFile": "RP-1_Universal_Credit_Subsistence_Floor_Research_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633294",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633294",
       "sortOrder": 11
     },
     {
@@ -325,13 +448,13 @@
       "docType": "brief",
       "docTypeLabel": "Public Overview Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Prospective Students, Current Students, Graduates, Parents & Taxpayers",
       "summary": "Plain-English 4-page overview connecting public student housing, universal living grants, audited university funding, and fair PES loan interest—with five straight answers for taxpayers and families.",
       "sourceMd": "manuscripts/PB-2/policy_brief_2d_public_student_and_family_overview.md",
       "pdfFile": "PB-2D_Public_Student_and_Family_Overview.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 20
     },
     {
@@ -342,13 +465,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Students, Parents, Housing Analysts & General Readers",
       "summary": "First-principles 50-year unit-economics comparison showing why non-profit public student housing halves rents versus commercial PBSA and retires 100% of building debt to £0 by Year 50.",
       "sourceMd": "manuscripts/EX-2/EX-2-1 why_public_trust_student_housing_two_page_explainer.md",
       "pdfFile": "EX-2-1_Why_Public_Trust_Student_Housing_Explainer.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 21
     },
     {
@@ -359,13 +482,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Students, Parents, Welfare Analysts & General Readers",
       "summary": "Why abolishing parental means-testing at age 18 and replacing forced living-cost loans with JRF-anchored living and 19°C utility grants saves £55,000 parents £4,500/year while cutting debt.",
       "sourceMd": "manuscripts/EX-2/EX-2-2 why_maintenance_grants_beat_living_cost_loans_two_page_explainer.md",
       "pdfFile": "EX-2-2_Why_Maintenance_Grants_Beat_Living_Cost_Loans_Explainer.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 22
     },
     {
@@ -376,13 +499,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Students, Universities, OfS Stakeholders & General Readers",
       "summary": "Why replacing England's eroded £9,790 flat fee cap with audited 14-subject Net TRAC costs and £2.77bn targeted teaching grants ends university deficits while still cutting average debt by £6,265.",
       "sourceMd": "manuscripts/EX-2/EX-2-3 why_tuition_fees_should_track_true_teaching_costs_two_page_explainer.md",
       "pdfFile": "EX-2-3_Why_Tuition_Fees_Should_Track_True_Teaching_Costs_Explainer.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 23
     },
     {
@@ -393,13 +516,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Graduates, Economists, Policy Analysts & General Readers",
       "summary": "Why linking student loan interest directly to HM Treasury's floating 2.45% PES discount rate ends Whitehall's conflicting subsidy estimates, removes stealth surcharges on full repayers, and protects low earners.",
       "sourceMd": "manuscripts/EX-2/EX-2-4 why_student_loan_interest_should_track_hm_treasury_s_pes_rate_two_page_explainer.md",
       "pdfFile": "EX-2-4_Why_Student_Loan_Interest_Should_Track_PES_Rate_Explainer.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 24
     },
     {
@@ -410,13 +533,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "MPs, Peers, Select Committees, Devolved Legislators & Parliamentary Researchers",
       "summary": "Constituency relief personas, £4,500/year savings for £55,000 parents, why >98% of households pay £0 extra direct tax standalone, £700m–£840m adult FE restoration, and £1.0bn UK Barnett consequentials.",
       "sourceMd": "manuscripts/PB-2/policy_brief_2a_parliamentary_and_constituency_briefing.md",
       "pdfFile": "PB-2A_Parliamentary_and_Constituency_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 31
     },
     {
@@ -427,13 +550,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Vice-Chancellors, Finance Directors, OfS 2026.63 Respondents, DfE, Clinical Colleges & Unions",
       "summary": "Choice B 14-subject Net TRAC solvency (£0 domestic deficit), Table 3D lifetime funding split, Five Anti-Inflation Regulatory Guardrails, January 2027 LLE modular viability, and statutory student credit portability.",
       "sourceMd": "manuscripts/PB-2/policy_brief_2b_sector_solvency_and_ofs_2026_63_consultation.md",
       "pdfFile": "PB-2B_Sector_Solvency_and_OfS_2026_63_Consultation.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 32
     },
     {
@@ -444,13 +567,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, OBR, ONS, NAO, IFS, Resolution Foundation, MHCLG & GLA",
       "summary": "0.00pp DfE–ONS RAB convergence under floating 2.45% PES (2025) 09, two-track ESA 2010 maintenance reform, Split-Spec S.11001 SPTSA PIM consolidation, and full 50-year CBG 2026–27 fiscal scorecard.",
       "sourceMd": "manuscripts/PB-2/policy_brief_2c_fiscal_rules_public_accounting_and_s_11001_capital_delivery.md",
       "pdfFile": "PB-2C_Fiscal_Rules_Public_Accounting_and_S11001_Capital_Delivery.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 33
     },
     {
@@ -461,13 +584,13 @@
       "docType": "policy-paper",
       "docTypeLabel": "Flagship Policy Paper",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Policy Makers, Sector Leaders, Economists & Public Scrutiny",
       "summary": "Flagship Higher Education narrative policy paper featuring all 7 interactive publication charts, Four-Group Impact Walkthrough, constituency personas, and full OfS 2026.63 consultation annex.",
       "sourceMd": "manuscripts/PP-2/PP-2.md",
       "pdfFile": "PP-2_Higher_Education_Policy_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 41
     },
     {
@@ -478,13 +601,13 @@
       "docType": "research-paper",
       "docTypeLabel": "Technical Research Monograph",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, DfE, ONS, OBR, OfS & Academic Researchers",
       "summary": "Complete technical monograph with 118 numbered paragraph anchors: 75,000-borrower DfE LEO microsimulation, 14-subject Net TRAC tables, S.11001 engineering & encumbrance audit, legal draft parts, and risk register.",
       "sourceMd": "manuscripts/RP-2/RP-2.md",
       "pdfFile": "RP-2_Higher_Education_Research_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 42
     },
     {
@@ -495,13 +618,13 @@
       "docType": "methodological-note",
       "docTypeLabel": "Open Methodological Note",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "ONS, Eurostat, IMF GFSM, OBR & National-Accounts Specialists",
       "summary": "Two-page peer-review inquiry examining ESA 2010 §4.165 vs. §4.138(g) classification of partitioned student maintenance loans (D.99 vs. D.759), with 11 numbered paragraph anchors and illustrative clauses.",
       "sourceMd": "manuscripts/MN-2/MN-2_Open_Methodological_Note_ESA2010_Student_Loans.md",
       "pdfFile": "MN-2_Open_Methodological_Note_ESA2010_Student_Loans.pdf",
-      "zenodoDoi": "10.5281/zenodo.25068905",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25068905",
+      "zenodoDoi": "10.5281/zenodo.25633486",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633486",
       "sortOrder": 43
     },
     {
@@ -511,14 +634,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "brief",
       "docTypeLabel": "Homeowner Overview Brief",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "UK Homeowners, First-Time Buyers & Taxpayers (Plain-English Proposal Brief)",
       "summary": "Plain-English guide to the repay-as-you-earn mortgage bridge: 48-hour digital payments, protected £10,000 home equity floor, CPI interest cap, and £0 switching fees when remortgaging.",
       "sourceMd": "manuscripts/PB-3/policy_brief_3d_a_better_mortgage_safety_net.md",
       "pdfFile": "PB-3D_A_Better_Mortgage_Safety_Net_Homeowner_Brief.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 110
     },
     {
@@ -528,14 +651,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "MPs, Peers, Select Committees, Devolved Legislators, Councils & Charities",
       "summary": "Constituency casework relief, Day-1 Urgent Interim Bridge, One-Off Legacy Arrears Cure Window (36,200–47,600 rescued families), and £776 vs. £39,000 council Temporary Accommodation counterfactuals.",
       "sourceMd": "manuscripts/PB-3/policy_brief_3a_parliamentary_constituency_and_local_government_briefing.md",
       "pdfFile": "PB-3A_Parliamentary_Constituency_and_Local_Government_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 121
     },
     {
@@ -545,14 +668,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "PRA, FCA, UK Finance, BSA, Mortgage Lenders, RMBS/CB Investors & Conveyancers",
       "summary": "Zero statutory super-priority preserving Basel 3.1 risk weights, zero IFRS 9 Stage 2 cliff, RAO Art. 53A safe harbour, Help to Buy Junior-Ranking Rule, £0 switching, and 36-month SPV-isolated clawback.",
       "sourceMd": "manuscripts/PB-3/policy_brief_3b_prudential_lending_and_regulatory_clearance_briefing.md",
       "pdfFile": "PB-3B_Prudential_Lending_and_Regulatory_Clearance_Briefing.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 122
     },
     {
@@ -562,14 +685,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, OBR, ONS, IPA, NAO & Fiscal Think Tanks",
       "summary": "94.43% PES 2.45% FReM PV recovery, Green Book +100% Managed OBC contingencies (£90.7m/yr all-in), Joint Recession stress test (£139.5m/yr), and £0.0m Ledger 1 prevention firewall.",
       "sourceMd": "manuscripts/PB-3/policy_brief_3c_hm_treasury_obr_and_ons_fiscal_actuarial_and_budgeting_briefing.md",
       "pdfFile": "PB-3C_Fiscal_Rules_Public_Accounting_and_Green_Book_Delivery.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 123
     },
     {
@@ -579,14 +702,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "policy-paper",
       "docTypeLabel": "Flagship Policy Paper",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Policy Makers, Housing Sector, Regulators & Public Readers",
       "summary": "Executive Mortgage Protection policy paper with all 8 interactive UK Analysis Function charts, Architecture C savings gate, bank interest audit, Day-1 urgent bridge, and zero-tax-rise funding.",
       "sourceMd": "manuscripts/PP-3/PP-3.md",
       "pdfFile": "PP-3_Mortgage_Protection_Policy_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 131
     },
     {
@@ -596,14 +719,14 @@
       "pillarLabel": "Pillar 3 — Preventative Mortgage Protection",
       "docType": "research-paper",
       "docTypeLabel": "Technical Research Monograph",
-      "modelVersion": "v0.5.0",
-      "releaseVersion": "Release Edition v3.0",
+      "modelVersion": "from-manifest",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Actuaries, HM Treasury, PRA, FCA, UK Finance & Academic Researchers",
       "summary": "Full technical monograph: stratified 10-decile Monte Carlo model (N = 40,000, seed 20261211), prudential Basel 3.1 / IFRS 9 / RMBS clearance, 3-nation statutory drafting, and risk register.",
       "sourceMd": "manuscripts/RP-3/RP-3.md",
       "pdfFile": "RP-3_Mortgage_Protection_Research_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633651",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633651",
       "sortOrder": 132
     },
     {
@@ -614,13 +737,13 @@
       "docType": "explainer",
       "docTypeLabel": "3-Page Visual Explainer",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "Voters, MPs, Journalists & General Readers",
       "summary": "Plain-English guide to who pays and how the books balance over 50 years: >98% untouched under standalone Higher Education, 80%–84% untouched under full DELTA, and Track B bridging ending at Year 4.",
       "sourceMd": "manuscripts/EX-4/ex_4_1_who_pays_and_how_the_books_balance_explainer.md",
       "pdfFile": "EX-4-1_Who_Pays_and_How_the_Books_Balance_Explainer.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633771",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633771",
       "sortOrder": 141
     },
     {
@@ -631,13 +754,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "MPs, Peers, Shadow Treasury Teams, Party Policy Units & Journalists",
       "summary": "Parliamentary and political-economy brief comparing modular standalone Pillar 2 (£6.1bn) against full 3-pillar Portfolio A+ (£30.7bn) and Portfolio B (£29.6bn) with candid household incidence.",
       "sourceMd": "manuscripts/PB-4/pb_4a_parliamentary_and_political_economy_brief.md",
       "pdfFile": "PB-4A_Parliamentary_and_Political_Economy_Brief.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633771",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633771",
       "sortOrder": 142
     },
     {
@@ -648,13 +771,13 @@
       "docType": "brief",
       "docTypeLabel": "4-Page Policy Brief",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, OBR, HMRC, UK DMO, ONS & Fiscal Think Tanks",
       "summary": "Technical fiscal-rules, yield stress-testing (-5%/-10%/+10pp CGT shocks), Herfindahl revenue concentration (HHI), gilt issuance profile, and 50-year PSNB/PSCBD/PSNFL scorecard.",
       "sourceMd": "manuscripts/PB-4/pb_4b_hmt_obr_hmrc_and_dmo_technical_brief.md",
       "pdfFile": "PB-4B_HMT_OBR_HMRC_and_DMO_Technical_Brief.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633771",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633771",
       "sortOrder": 143
     },
     {
@@ -665,13 +788,13 @@
       "docType": "research-paper",
       "docTypeLabel": "Capstone Research Monograph",
       "modelVersion": "from-manifest",
-      "releaseVersion": "Release Edition v2.1",
+      "releaseVersion": "Document Suite v1.0",
       "audience": "HM Treasury, OBR, HMRC, DMO, ONS, IFS & Academic Economists",
       "summary": "Capstone consolidated fiscal monograph with 138 numbered paragraph anchors (RP-4 ¶1.1–¶8.x): unified 50-year UK accounting spine, Portfolios A+/B/A, Barnett consequentials, DMO gilt remit, and stress matrix.",
       "sourceMd": "manuscripts/RP-4/RP-4.md",
       "pdfFile": "RP-4_Unified_Fiscal_Envelope_Research_Paper.pdf",
-      "zenodoDoi": "10.5281/zenodo.25107772",
-      "zenodoUrl": "https://doi.org/10.5281/zenodo.25107772",
+      "zenodoDoi": "10.5281/zenodo.25633771",
+      "zenodoUrl": "https://doi.org/10.5281/zenodo.25633771",
       "sortOrder": 144
     }
   ]

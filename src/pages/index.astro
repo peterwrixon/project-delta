@@ -8,12 +8,17 @@ import {
   LINKEDIN_URL,
   LOCKED_TABLES_URL,
   MODEL_VERSION,
+  PILLAR1_ZENODO_DOI,
+  PILLAR1_ZENODO_URL,
+  PILLAR2_ZENODO_DOI,
+  PILLAR2_ZENODO_URL,
   PILLAR3_LOCKED_TABLES_URL,
   PILLAR3_MODEL_VERSION,
   PILLAR3_ZENODO_DOI,
   PILLAR3_ZENODO_URL,
-  ZENODO_DOI,
-  ZENODO_URL,
+  PILLAR4_ZENODO_DOI,
+  PILLAR4_ZENODO_URL,
+  RELEASE_VERSION,
   getDocumentById,
   withBase,
 } from '../config';
@@ -63,7 +68,7 @@ const audienceTabs = [
   <section class="home-hero" aria-labelledby="home-hero-heading">
     <div class="container">
       <div class="home-hero-kicker">
-        Independent UK Public Policy Programme · Open-Source Microsimulation Suite
+        Independent UK Public Policy Programme · {RELEASE_VERSION} (First Public Release, December 2026) · Model {MODEL_VERSION}
       </div>
       <h1 id="home-hero-heading" class="home-hero-title">
         Costed, Reproducible UK Public Policy Models Built for Parliamentary and Treasury Scrutiny
@@ -112,12 +117,12 @@ const audienceTabs = [
         <!-- PILLAR 1 — UNIVERSAL CREDIT REFORM -->
         <article class="arm-card arm-card-navy" aria-labelledby="arm-uc-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-navy">Pillar 1 · Model {MODEL_VERSION} · 11 PDFs</span>
+            <span class="arm-pill arm-pill-navy">Pillar 1 · {RELEASE_VERSION} · Model {MODEL_VERSION} · 11 PDFs</span>
             <DoiBadge
-              doi={PILLAR3_ZENODO_DOI}
-              href={PILLAR3_ZENODO_URL}
+              doi={PILLAR1_ZENODO_DOI}
+              href={PILLAR1_ZENODO_URL}
               accent="navy"
-              label={`Pillar 1 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+              label={`Pillar 1 Zenodo DOI ${PILLAR1_ZENODO_DOI}`}
             />
           </div>
 
@@ -154,12 +159,12 @@ const audienceTabs = [
         <!-- PILLAR 2 — HIGHER EDUCATION -->
         <article class="arm-card arm-card-teal" aria-labelledby="arm-he-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-teal">Pillar 2 · Model {MODEL_VERSION} · 11 PDFs</span>
+            <span class="arm-pill arm-pill-teal">Pillar 2 · {RELEASE_VERSION} · Model {MODEL_VERSION} · 11 PDFs</span>
             <DoiBadge
-              doi={ZENODO_DOI}
-              href={ZENODO_URL}
+              doi={PILLAR2_ZENODO_DOI}
+              href={PILLAR2_ZENODO_URL}
               accent="teal"
-              label={`Pillar 2 Zenodo DOI ${ZENODO_DOI}`}
+              label={`Pillar 2 Zenodo DOI ${PILLAR2_ZENODO_DOI}`}
             />
           </div>
 
@@ -196,7 +201,7 @@ const audienceTabs = [
         <!-- PILLAR 3 — MORTGAGE PROTECTION -->
         <article class="arm-card arm-card-plum" aria-labelledby="arm-mp-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-plum">Pillar 3 · Model {PILLAR3_MODEL_VERSION} · 6 PDFs</span>
+            <span class="arm-pill arm-pill-plum">Pillar 3 · {RELEASE_VERSION} · Model {PILLAR3_MODEL_VERSION} · 6 PDFs</span>
             <DoiBadge
               doi={PILLAR3_ZENODO_DOI}
               href={PILLAR3_ZENODO_URL}
@@ -241,12 +246,12 @@ const audienceTabs = [
         <!-- PILLAR 4 — UNIFIED FISCAL ENVELOPE -->
         <article class="arm-card arm-card-navy" aria-labelledby="arm-p4-title">
           <div class="arm-card-top">
-            <span class="arm-pill arm-pill-navy">Pillar 4 · Model {MODEL_VERSION} · 4 PDFs</span>
+            <span class="arm-pill arm-pill-navy">Pillar 4 · {RELEASE_VERSION} · Model {MODEL_VERSION} · 4 PDFs</span>
             <DoiBadge
-              doi={PILLAR3_ZENODO_DOI}
-              href={PILLAR3_ZENODO_URL}
+              doi={PILLAR4_ZENODO_DOI}
+              href={PILLAR4_ZENODO_URL}
               accent="navy"
-              label={`Pillar 4 Zenodo DOI ${PILLAR3_ZENODO_DOI}`}
+              label={`Pillar 4 Zenodo DOI ${PILLAR4_ZENODO_DOI}`}
             />
           </div>
 
