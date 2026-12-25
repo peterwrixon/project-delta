@@ -19,6 +19,7 @@ import {
   ZENODO_SOFTWARE_URL,
   getDocumentById,
   withBase,
+  withSiteUrl,
 } from '../../config';
 
 const pageTitle =
@@ -30,6 +31,50 @@ const ex41 = getDocumentById('EX-4-1');
 const pb4a = getDocumentById('PB-4A');
 const pb4b = getDocumentById('PB-4B');
 const rp4 = getDocumentById('RP-4');
+const breadcrumbs = [
+  { name: 'Project DELTA Overview', path: '/' },
+  { name: 'Pillar 4: Unified Fiscal Envelope & Tax Portfolios', path: '/fiscal-envelope/' },
+];
+
+const pillar4JsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Report',
+    name: pageTitle,
+    description: pageDescription,
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/fiscal-envelope/'),
+    identifier: PILLAR3_ZENODO_URL,
+    sameAs: [PILLAR3_ZENODO_URL],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp4.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(rp4.markdownUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(pb4a.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(pb4b.pdfUrl) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `Project DELTA Pillar 4 — Consolidated 50-Year Fiscal Envelope and Tax Portfolios (Model ${MODEL_VERSION})`,
+    description: 'Consolidated 50-year PSNB, PSCBD, and PSNFL trajectories for Portfolio A+ (£30.7bn) and Portfolio B (£29.6bn), yield stress tests, HHI revenue concentration, and Chart.js specifications.',
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/fiscal-envelope/'),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/p4_charts_spec.json') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md') },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -39,6 +84,8 @@ const rp4 = getDocumentById('RP-4');
   canonicalPath="/fiscal-envelope/"
   ogImagePath="/charts/fig_p4_who_pays.png"
   ogImageAlt={`Project DELTA Pillar 4 Who Pays and 50-Year Consolidated UK Fiscal Envelope (Model ${MODEL_VERSION})`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={pillar4JsonLd}
 >
   <!-- HERO -->
   <section class="hero" aria-labelledby="p4-hero-heading">
@@ -50,7 +97,7 @@ const rp4 = getDocumentById('RP-4');
       </nav>
 
       <div class="hero-eyebrow">
-        Pillar 4 · {RELEASE_VERSION} | Model {MODEL_VERSION} — {ASSURANCE_SUMMARY} | Two Separate Ledgers · Two-Track Borrowing
+        Pillar 4 · Cross-Pillar Fiscal Capstone · {RELEASE_VERSION} | Model {MODEL_VERSION} — {ASSURANCE_SUMMARY}
       </div>
 
       <h1 id="p4-hero-heading" class="hero-title">
@@ -126,10 +173,10 @@ const rp4 = getDocumentById('RP-4');
   <section id="p4-documents" class="section section-tinted" aria-labelledby="p4-docs-heading">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker section-kicker-navy">Complete Pillar 4 Publication Suite · 4 Documents · Model {MODEL_VERSION}</span>
+        <span class="section-kicker section-kicker-navy">Cross-Pillar Fiscal Capstone Suite · 4 Documents · Model {MODEL_VERSION}</span>
         <h2 id="p4-docs-heading" class="section-title">Choose Your Reading Depth</h2>
         <p class="section-lead">
-          Every Pillar 4 publication is synced directly from the open-source engine and offers both an interactive web edition (with Chart.js figures and deep-linked RP-4 ¶X.Y citations) and a frozen release PDF.
+          Pillar 4 serves as Project DELTA’s Cross-Pillar Fiscal Capstone (EX-4-1, PB-4A, PB-4B, and RP-4)—synced directly from the open-source engine and available online, as frozen PDFs, and as lossless Markdown (.md).
         </p>
       </div>
 
@@ -144,7 +191,10 @@ const rp4 = getDocumentById('RP-4');
           <h4 class="brief-title">{ex41.title}</h4>
           <p class="brief-audience">{ex41.audience}</p>
           <p class="brief-desc">{ex41.summary}</p>
-          <p class="brief-meta">{ex41.pageCount} pages · {ex41.releaseVersion} · Model {ex41.modelVersion} · PDF ({ex41.pdfSizeLabel})</p>
+          <p class="brief-meta">
+            {ex41.pageCount} pages · {ex41.releaseVersion} · Model {ex41.modelVersion} · PDF ({ex41.pdfSizeLabel}) ·{' '}
+            <a href={withBase(ex41.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+          </p>
           <div class="card-dual-actions">
             <a class="btn btn-primary" href={withBase(ex41.webPath)}>Read Online &#8594;</a>
             <a class="btn btn-secondary" href={withBase(ex41.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -166,6 +216,10 @@ const rp4 = getDocumentById('RP-4');
             <h4 class="brief-title">Parliamentary and Political Economy Brief</h4>
             <p class="brief-audience">{pb4a.audience}</p>
             <p class="brief-desc">{pb4a.summary}</p>
+            <p class="brief-meta">
+              {pb4a.pageCount} pages · Model {pb4a.modelVersion} ·{' '}
+              <a href={withBase(pb4a.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary btn-small" href={withBase(pb4a.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(pb4a.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -182,6 +236,10 @@ const rp4 = getDocumentById('RP-4');
             <h4 class="brief-title">HMT, OBR, HMRC and DMO Technical Brief</h4>
             <p class="brief-audience">{pb4b.audience}</p>
             <p class="brief-desc">{pb4b.summary}</p>
+            <p class="brief-meta">
+              {pb4b.pageCount} pages · Model {pb4b.modelVersion} ·{' '}
+              <a href={withBase(pb4b.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-teal btn-small" href={withBase(pb4b.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(pb4b.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -198,6 +256,10 @@ const rp4 = getDocumentById('RP-4');
             <h4 class="brief-title">Unified Fiscal Envelope Research Paper</h4>
             <p class="brief-audience">{rp4.audience}</p>
             <p class="brief-desc">{rp4.summary}</p>
+            <p class="brief-meta">
+              {rp4.pageCount} pages · Model {rp4.modelVersion} ·{' '}
+              <a href={withBase(rp4.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary btn-small" href={withBase(rp4.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(rp4.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -257,8 +319,9 @@ const rp4 = getDocumentById('RP-4');
             Verify every unrounded 50-year PSNB, PSCBD, PSNFL, Barnett consequential, and stress-test cell directly in the open-source repository.
           </p>
           <div class="router-doc-actions">
-            <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">Portfolio A+ Tables &#8599;</a>
-            <a href={PORTFOLIO_B_TABLES_URL} target="_blank" rel="noopener noreferrer">Portfolio B Tables &#8599;</a>
+            <a href={withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio A+ (.md) &#8599;</a>
+            <a href={withBase('/markdown/DELTA_v0.5.1_Portfolio_B_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">Portfolio B (.md) &#8599;</a>
+            <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
           </div>
         </article>
 

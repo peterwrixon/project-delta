@@ -19,6 +19,7 @@ import {
   ZENODO_URL,
   getDocumentById,
   withBase,
+  withSiteUrl,
 } from '../../config';
 
 const pageTitle =
@@ -39,6 +40,49 @@ const pb2c = getDocumentById('PB-2C');
 const pp2 = getDocumentById('PP-2');
 const rp2 = getDocumentById('RP-2');
 const mn2 = getDocumentById('MN-2');
+const breadcrumbs = [
+  { name: 'Project DELTA Overview', path: '/' },
+  { name: 'Pillar 2: Higher Education & Student Finance', path: '/higher-education/' },
+];
+
+const pillar2JsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Report',
+    name: pageTitle,
+    description: pageDescription,
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/higher-education/'),
+    identifier: ZENODO_URL,
+    sameAs: [ZENODO_URL],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp2.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(rp2.markdownUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(pp2.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(pp2.markdownUrl) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `Project DELTA Pillar 2 — Higher Education and Student Finance Microsimulation Tables (Model ${MODEL_VERSION})`,
+    description: '14-subject Net TRAC lifetime funding splits, 75,000-borrower DfE LEO microsimulation outputs, S.11001 SPTSA 50-year projections, and Chart.js specifications.',
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/higher-education/'),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp2_charts_spec.json') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -48,6 +92,8 @@ const mn2 = getDocumentById('MN-2');
   canonicalPath="/higher-education/"
   ogImagePath="/charts/pb2_fig_course_funding_split.png"
   ogImageAlt={`Project DELTA Model ${MODEL_VERSION} lifetime course funding split per completer across 14 UK higher education subject groups`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={pillar2JsonLd}
 >
   <!-- HERO -->
   <section class="hero hero-teal" aria-labelledby="hero-heading">
@@ -149,7 +195,10 @@ const mn2 = getDocumentById('MN-2');
           <h4 class="brief-title">{pb2d.title}</h4>
           <p class="brief-audience">{pb2d.audience}</p>
           <p class="brief-desc">{pb2d.summary}</p>
-          <p class="brief-meta">{pb2d.pageCount} pages · {pb2d.releaseVersion} · Model {pb2d.modelVersion} · PDF ({pb2d.pdfSizeLabel})</p>
+          <p class="brief-meta">
+            {pb2d.pageCount} pages · {pb2d.releaseVersion} · Model {pb2d.modelVersion} · PDF ({pb2d.pdfSizeLabel}) ·{' '}
+            <a href={withBase(pb2d.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+          </p>
           <div class="card-dual-actions">
             <a class="btn btn-teal" href={withBase(pb2d.webPath)}>Read Online &#8594;</a>
             <a class="btn btn-secondary" href={withBase(pb2d.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -172,6 +221,10 @@ const mn2 = getDocumentById('MN-2');
               <h4 class="brief-title">{ex.title}</h4>
               <p class="brief-audience">{ex.audience}</p>
               <p class="brief-desc">{ex.summary}</p>
+              <p class="brief-meta">
+                {ex.pageCount} pages · Model {ex.modelVersion} ·{' '}
+                <a href={withBase(ex.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+              </p>
               <div class="card-dual-actions">
                 <a class="btn btn-teal btn-small" href={withBase(ex.webPath)}>Read Online &#8594;</a>
                 <a class="btn btn-secondary btn-small" href={withBase(ex.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -199,7 +252,10 @@ const mn2 = getDocumentById('MN-2');
               <li>Explains why over 98% of households pay £0 extra direct tax under standalone Higher Education funding (80% to 84% under full DELTA), paired with £700m–£840m recycled into adult FE.</li>
               <li>Explicit 19.86% UK Barnett consequentials (£1.0bn Year 5) with £0.00 devolved clawback.</li>
             </ul>
-            <p class="brief-meta">{pb2a.pageCount} pages · Model {pb2a.modelVersion} · PDF ({pb2a.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {pb2a.pageCount} pages · Model {pb2a.modelVersion} · PDF ({pb2a.pdfSizeLabel}) ·{' '}
+              <a href={withBase(pb2a.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary btn-small" href={withBase(pb2a.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(pb2a.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -221,7 +277,10 @@ const mn2 = getDocumentById('MN-2');
               <li>Makes January 2027 LLE 30-credit technical modules viable from Day 1, backed by Five Anti-Inflation Guardrails.</li>
               <li>One-page OfS 2026.63 response map and Three-Point Statutory Student Credit-Portability Guarantee.</li>
             </ul>
-            <p class="brief-meta">{pb2b.pageCount} pages · Model {pb2b.modelVersion} · PDF ({pb2b.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {pb2b.pageCount} pages · Model {pb2b.modelVersion} · PDF ({pb2b.pdfSizeLabel}) ·{' '}
+              <a href={withBase(pb2b.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary btn-small" href={withBase(pb2b.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(pb2b.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -242,7 +301,10 @@ const mn2 = getDocumentById('MN-2');
               <li>Two-track ESA 2010 maintenance-loan reform (linked to MN-2), Living-Essentials Rails 1 and 2, and S.11001 SPTSA PIM consolidation.</li>
               <li>Full 50-year CBG 2026–27 fiscal scorecard covering standalone £5.3bn HE current spend and consolidated Portfolios A+ and B.</li>
             </ul>
-            <p class="brief-meta">{pb2c.pageCount} pages · Model {pb2c.modelVersion} · PDF ({pb2c.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {pb2c.pageCount} pages · Model {pb2c.modelVersion} · PDF ({pb2c.pdfSizeLabel}) ·{' '}
+              <a href={withBase(pb2c.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary btn-small" href={withBase(pb2c.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary btn-small" href={withBase(pb2c.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -352,6 +414,7 @@ const mn2 = getDocumentById('MN-2');
                 <div class="action-links-stack">
                   <a href={withBase(pp2.webPath)}>Read Online &#8594;</a>
                   <a href={withBase(pp2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                  <a href={withBase(pp2.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -366,6 +429,7 @@ const mn2 = getDocumentById('MN-2');
                 <div class="action-links-stack">
                   <a href={withBase(rp2.webPath)}>Read Online &#8594;</a>
                   <a href={withBase(rp2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                  <a href={withBase(rp2.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -380,6 +444,7 @@ const mn2 = getDocumentById('MN-2');
                 <div class="action-links-stack">
                   <a href={withBase(mn2.webPath)}>Read Online &#8594;</a>
                   <a href={withBase(mn2.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                  <a href={withBase(mn2.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -396,9 +461,14 @@ const mn2 = getDocumentById('MN-2');
               </td>
               <td class="doc-size">Markdown · GitHub</td>
               <td class="doc-action-cell">
-                <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                  View Reference Tables &#8599;
-                </a>
+                <div class="action-links-stack">
+                  <a href={withBase('/markdown/DELTA_v0.5.1_Locked_Tables.md')} target="_blank" rel="noopener noreferrer">
+                    Markdown (.md) &#8599;
+                  </a>
+                  <a href={LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                    View on GitHub &#8599;
+                  </a>
+                </div>
               </td>
             </tr>
             <tr>

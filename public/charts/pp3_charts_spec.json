@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "engine_version": "0.5.0-dev",
+  "engine_version": "0.5.0",
   "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
   "source_rp3_manuscript": "manuscripts/RP-3/RP-3.md",
   "presentation_standards_version": "1.3",

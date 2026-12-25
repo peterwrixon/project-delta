@@ -1,28 +1,40 @@
 cff-version: 1.2.0
-message: "If you cite Project DELTA publications or use this launch pad repository, please cite the relevant Zenodo Concept DOI below."
+message: "If you cite Project DELTA publications, reference tables, or microsimulation code, please cite the relevant Zenodo Concept DOI below."
 type: software
-title: "Project DELTA — Public Policy Launch Pad & Publication Archive"
+title: "Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite (Release Edition v2.1, Model v0.5.1)"
+abstract: "Project DELTA is an independent, open-source UK public policy research and deterministic fiscal microsimulation suite covering Universal Credit and Essential Living Standards (Pillar 1), Higher Education and Student Finance (Pillar 2), Preventative Two-Tier Mortgage Protection (Pillar 3), and a Consolidated 50-Year UK Fiscal Envelope and Tax Portfolios (Pillar 4). All outputs reconcile to HM Treasury Consolidated Budgeting Guidance 2026-27, PES (2025) 09, Green Book (October 2026), and ONS ESA 2010 standards with 62 of 62 automated verification checks passing and zero unverified prevention savings credited in Ledger 1."
 authors:
   - family-names: "Wrixon"
     given-names: "Peter"
-version: "3.0.0"
-date-released: "2026-12-11"
+version: "2.1.0"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/peterwrixon/project-delta"
-url: "https://peterwrixon.github.io/project-delta/"
+url: "https://deltapolicy.org.uk"
+keywords:
+  - "UK public finance"
+  - "fiscal microsimulation"
+  - "Universal Credit"
+  - "higher education finance"
+  - "student loans"
+  - "mortgage protection"
+  - "ESA 2010"
+  - "HM Treasury Green Book"
+  - "Consolidated Budgeting Guidance"
+  - "Project DELTA"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25068905"
-    description: "Pillar 2 — Project DELTA Higher Education Suite (Release Edition v2.1, Model v0.4.1, Concept DOI)"
+    description: "Pillar 2 — Project DELTA Higher Education Suite (Release Edition v2.1, Model v0.5.1, Concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25107772"
-    description: "Pillar 3 — Project DELTA Mortgage Protection Suite (Release Edition v3.0, Model v0.5.0, Concept DOI)"
+    description: "Pillars 1, 3 and 4 — Project DELTA Universal Credit, Mortgage Protection and Unified Fiscal Envelope Suites (Model v0.5.0 / v0.5.1, Concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25068831"
-    description: "Project DELTA Fiscal Microsimulation Engine (Software Archive Concept DOI)"
+    description: "Project DELTA Fiscal Microsimulation Engine (Software Archive Concept DOI, Model v0.5.1)"
 references:
   - type: report
-    title: "Project DELTA Higher Education Suite — Release Edition v2.1 (Model v0.4.1)"
+    title: "Project DELTA Higher Education Suite — Release Edition v2.1 (Model v0.5.1)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
@@ -30,10 +42,18 @@ references:
     doi: "10.5281/zenodo.25068905"
     url: "https://doi.org/10.5281/zenodo.25068905"
   - type: report
-    title: "Project DELTA Mortgage Protection Suite — Release Edition v3.0 (Model v0.5.0)"
+    title: "Project DELTA Universal Credit, Preventative Mortgage Protection and Unified Fiscal Envelope Suites (Model v0.5.0 / v0.5.1)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
     year: 2026
     doi: "10.5281/zenodo.25107772"
     url: "https://doi.org/10.5281/zenodo.25107772"
+  - type: software
+    title: "Project DELTA Fiscal Microsimulation Engine (Model v0.5.1)"
+    authors:
+      - family-names: "Wrixon"
+        given-names: "Peter"
+    year: 2026
+    doi: "10.5281/zenodo.25068831"
+    url: "https://doi.org/10.5281/zenodo.25068831"

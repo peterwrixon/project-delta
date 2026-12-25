@@ -149,7 +149,7 @@ function autoLinkParagraphRefs(line, validAnchors, basePath, currentDocId) {
   }
   const refRegex = /\b(RP-1|RP-2|RP-4|MN-2)\s+¶(\d+\.\d+)\b/g;
   // Avoid double-linking if already inside [...]
-  if (line.includes('](/project-delta/documents/')) {
+  if (line.includes(`](${basePath}/documents/`)) {
     return line;
   }
   return line.replace(refRegex, (match, docCode, paraNum) => {
@@ -181,8 +181,25 @@ function autoLinkGuidePaths(line, basePath) {
     .replace(/\]\(\/budgeting-guide\/?\)/g, `](${basePath}/budgeting-guide/)`);
 }
 
+/**
+ * Apply deterministic web-edition presentation harmonisation (removing stale draft tags,
+ * retired PP-4 cross-references, and legacy phrasing) consistently across both MDX web editions
+ * and lossless public/markdown/*.md exports.
+ */
+function normalizePublishedMarkdown(text) {
+  return text
+    .replace(/\bv0\.5\.0-dev\b/g, 'v0.5.0')
+    .replace(/\b0\.5\.0-dev\b/g, '0.5.0')
+    .replace(/\b24-hour mortgage arrears liquidity\b/g, '48-hour mortgage arrears liquidity')
+    .replace(/\bPolicy Paper 4's\b/g, "RP-4's")
+    .replace(/\bPolicy Paper 4’s\b/g, 'RP-4’s')
+    .replace(/\bPolicy Paper 4\s*\(PP-4\)/g, 'Research Paper 4 (RP-4)')
+    .replace(/\bPolicy Paper 4\b/g, 'Research Paper 4 (RP-4)')
+    .replace(/\bPP-1 to PP-4\b/g, 'PP-1 to PP-3 and RP-4')
+    .replace(/\b97\.6%/g, 'above-97%');
+}
 function transformMarkdownToMdx(rawMd, docCfg, context) {
-  const { chartMapping, validAnchors, basePath, pdfMeta, resolvedModelVersion, deterministicSyncTag } = context;
+  const { chartMapping, validAnchors, basePath, pdfMeta, mdMeta, resolvedModelVersion, deterministicSyncTag } = context;
 
   // Normalise line endings
   const lines = rawMd.replace(/\r\n/g, '\n').split('\n');
@@ -304,10 +321,8 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
       );
     }
 
-    // Clean web-edition presentation parity (strip -dev tag & align RP-3 48-hour bridge reference)
-    line = line
-      .replace(/\bv0\.5\.0-dev\b/g, 'v0.5.0')
-      .replace(/\b24-hour mortgage arrears liquidity\b/g, '48-hour mortgage arrears liquidity');
+    // Clean web-edition presentation parity (applied identically to public/markdown/*.md exports)
+    line = normalizePublishedMarkdown(line);
 
     // Detect LaTeX math
     if (/\$(?!\s)[^$\n]+?(?<!\s)\$|\$\$/.test(line)) {
@@ -341,6 +356,8 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
     `pdfFilename: ${yamlQuote(docCfg.pdfFile)}`,
     `pdfSizeBytes: ${pdfMeta.sizeBytes}`,
     `pdfSizeLabel: ${yamlQuote(pdfMeta.sizeLabel)}`,
+    `markdownUrl: ${yamlQuote(mdMeta.url)}`,
+    `markdownSizeLabel: ${yamlQuote(mdMeta.sizeLabel)}`,
     `audience: ${yamlQuote(docCfg.audience)}`,
     `sortOrder: ${docCfg.sortOrder}`,
     `hasMath: ${hasMath}`,
@@ -379,6 +396,8 @@ function transformMarkdownToMdx(rawMd, docCfg, context) {
       pdfFilename: docCfg.pdfFile,
       pdfSizeBytes: pdfMeta.sizeBytes,
       pdfSizeLabel: pdfMeta.sizeLabel,
+      markdownUrl: mdMeta.url,
+      markdownSizeLabel: mdMeta.sizeLabel,
       audience: docCfg.audience,
       sortOrder: docCfg.sortOrder,
       hasMath,
@@ -419,10 +438,24 @@ function main() {
     if (!fs.existsSync(srcPath)) {
       throw new Error(`Missing required data file: ${srcPath}`);
     }
-    const buf = fs.readFileSync(srcPath);
+    let rawText = fs.readFileSync(srcPath, 'utf8');
+    if (df.src.endsWith('pp3_charts_spec.json') || df.src.endsWith('paragraph_index.json')) {
+      rawText = normalizePublishedMarkdown(rawText);
+    }
+    const buf = Buffer.from(rawText, 'utf8');
     for (const destRel of df.dests) {
       writeIfChanged(path.join(REPO_ROOT, destRel), buf, stats, stateHashes);
     }
+  }
+
+  // 1B. Sync locked Markdown technical tables -> public/markdown/
+  for (const tf of manifest.markdownTableFiles || []) {
+    const srcPath = path.join(engineDir, tf.src);
+    if (!fs.existsSync(srcPath)) {
+      throw new Error(`Missing required markdown table file: ${srcPath}`);
+    }
+    const cleanTable = normalizePublishedMarkdown(fs.readFileSync(srcPath, 'utf8'));
+    writeIfChanged(path.join(REPO_ROOT, tf.dest), Buffer.from(cleanTable, 'utf8'), stats, stateHashes);
   }
 
   // 2. Sync web-wide 300 DPI PNG charts (skip a4_print/) -> public/charts/
@@ -456,6 +489,12 @@ function main() {
       throw new Error(`Missing expected canonical manuscript: ${mdSrc}`);
     }
     const rawMd = fs.readFileSync(mdSrc, 'utf8');
+    const cleanPublicMd = normalizePublishedMarkdown(rawMd);
+    const mdFilename = `${docCfg.docId}.md`;
+    const mdBuf = Buffer.from(cleanPublicMd, 'utf8');
+    const mdDest = path.join(REPO_ROOT, manifest.markdownPublicDir || 'public/markdown', mdFilename);
+    writeIfChanged(mdDest, mdBuf, stats, stateHashes);
+
     const resolvedModelVersion =
       docCfg.modelVersion === 'from-manifest' ? activeEngineVersion : docCfg.modelVersion;
 
@@ -467,6 +506,10 @@ function main() {
         pageCount,
         sizeBytes: pdfBuf.length,
         sizeLabel: formatBytes(pdfBuf.length),
+      },
+      mdMeta: {
+        url: `/markdown/${mdFilename}`,
+        sizeLabel: formatBytes(mdBuf.length),
       },
       resolvedModelVersion,
       deterministicSyncTag,

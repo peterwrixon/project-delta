@@ -17,6 +17,7 @@ import {
   ZENODO_SOFTWARE_URL,
   getDocumentById,
   withBase,
+  withSiteUrl,
 } from '../../config';
 
 const pageTitle =
@@ -30,6 +31,49 @@ const pb3b = getDocumentById('PB-3B');
 const pb3c = getDocumentById('PB-3C');
 const pp3 = getDocumentById('PP-3');
 const rp3 = getDocumentById('RP-3');
+const breadcrumbs = [
+  { name: 'Project DELTA Overview', path: '/' },
+  { name: 'Pillar 3: Preventative Mortgage Protection', path: '/mortgage-protection/' },
+];
+
+const pillar3JsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Report',
+    name: pageTitle,
+    description: pageDescription,
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${PILLAR3_RELEASE_VERSION} | Model ${PILLAR3_MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/mortgage-protection/'),
+    identifier: PILLAR3_ZENODO_URL,
+    sameAs: [PILLAR3_ZENODO_URL],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp3.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(rp3.markdownUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(pp3.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(pp3.markdownUrl) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `Project DELTA Pillar 3 — Preventative Mortgage Protection Microsimulation Tables (Model ${PILLAR3_MODEL_VERSION})`,
+    description: '10-decile Monte Carlo mortgage protection valuation (N = 40,000, seed 20261211), Green Book optimism bias schedules, sensitivity stress tests, and Chart.js specifications.',
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${PILLAR3_RELEASE_VERSION} | Model ${PILLAR3_MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/mortgage-protection/'),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp3_charts_spec.json') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.0_RP3_Tables.md') },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -39,6 +83,8 @@ const rp3 = getDocumentById('RP-3');
   canonicalPath="/mortgage-protection/"
   ogImagePath="/charts/pp3_fig6_incidence_vs_counterfactuals.png"
   ogImageAlt="Project DELTA Model v0.5.0 RP-3 Option 2B unit cost (£776 per household) compared against Temporary Accommodation (£39,000) and UC LHA"
+  breadcrumbs={breadcrumbs}
+  jsonLd={pillar3JsonLd}
 >
   <!-- HERO -->
   <section class="hero hero-plum" aria-labelledby="mp-hero-heading">
@@ -155,7 +201,10 @@ const rp3 = getDocumentById('RP-3');
             <h3 class="brief-title">{doc.title}</h3>
             <p class="brief-audience brief-audience-plum">{doc.audience}</p>
             <p class="brief-desc">{doc.summary}</p>
-            <p class="brief-meta">{doc.pageCount} pages · {doc.releaseVersion} · PDF ({doc.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {doc.pageCount} pages · {doc.releaseVersion} · PDF ({doc.pdfSizeLabel}) ·{' '}
+              <a href={withBase(doc.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class={`btn ${featured ? 'btn-plum' : 'btn-primary'} btn-small`} href={withBase(doc.webPath)}>
                 Read Online &#8594;
@@ -196,6 +245,7 @@ const rp3 = getDocumentById('RP-3');
                 <div class="action-links-stack">
                   <a href={withBase(pp3.webPath)}>Read Online &#8594;</a>
                   <a href={withBase(pp3.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                  <a href={withBase(pp3.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -210,6 +260,7 @@ const rp3 = getDocumentById('RP-3');
                 <div class="action-links-stack">
                   <a href={withBase(rp3.webPath)}>Read Online &#8594;</a>
                   <a href={withBase(rp3.pdfUrl)} target="_blank" rel="noopener noreferrer">Download PDF &#8599;</a>
+                  <a href={withBase(rp3.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
                 </div>
               </td>
             </tr>
@@ -223,9 +274,14 @@ const rp3 = getDocumentById('RP-3');
               </td>
               <td class="doc-size">Markdown · GitHub</td>
               <td class="doc-action-cell">
-                <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
-                  View Tables 5–5F &#8599;
-                </a>
+                <div class="action-links-stack">
+                  <a href={withBase('/markdown/DELTA_v0.5.0_RP3_Tables.md')} target="_blank" rel="noopener noreferrer">
+                    Markdown (.md) &#8599;
+                  </a>
+                  <a href={PILLAR3_LOCKED_TABLES_URL} target="_blank" rel="noopener noreferrer">
+                    View on GitHub &#8599;
+                  </a>
+                </div>
               </td>
             </tr>
             <tr>

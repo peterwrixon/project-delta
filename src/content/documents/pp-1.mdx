@@ -13,10 +13,12 @@ releaseVersion: "Release Edition v2.1"
 pageCount: 23
 pdfUrl: "/pdfs/PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf"
 pdfFilename: "PP-1_Universal_Credit_Subsistence_Floor_Policy_Paper.pdf"
-pdfSizeBytes: 2752903
+pdfSizeBytes: 2754762
 pdfSizeLabel: "2.63 MB"
-audience: "Policy Makers, DWP, Anti-Poverty Organisations & Public Scrutiny"
-sortOrder: 6
+markdownUrl: "/markdown/PP-1.md"
+markdownSizeLabel: "80 KB"
+audience: "Policy Makers, DWP, Anti-Poverty Organisations and Public Scrutiny"
+sortOrder: 10
 hasMath: false
 hasParaAnchors: false
 zenodoDoi: "10.5281/zenodo.25107772"
@@ -33,7 +35,7 @@ import DeltaChart from '../../components/DeltaChart.astro';
 
 **Companion Technical Paper:** Project DELTA Research Paper 1 (RP-1, Release Edition v2.1)
 
-**Cross-References:** Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 3 (Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity), Policy Paper 4 (Consolidated UK Fiscal Envelope and Tax Portfolios)
+**Cross-References:** Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Policy Paper 3 (Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity), Research Paper 4 (RP-4: Unified Fiscal Envelope, Non-Double-Counted Tax Portfolios and Macroeconomic Governance) and Policy Briefs PB-4A and PB-4B
 
 **Active Fiscal and Delivery Architecture:** Replaces £42.8 billion in inadequate ordinary Universal Credit allowances with £59.4 billion in needs-based essentials—delivering a net steady-state investment of £23.1 billion per year in current spending (plus £0.4 billion per year in temporary Years 1 to 4 investment) across Great Britain's 6.7 million paid Universal Credit households. Reconciles 100% of DWP's £87.65 billion 2026 to 2027 baseline with £0.00 billion unallocated residual, holds £18.65 billion in disability, carer, childcare and transitional protections strictly untouched, and rebases housing reform onto £26.20 billion in existing housing support. Funded inside consolidated Portfolio A+ (£30.7 billion mature yield) or co-lead Portfolio B (£29.6 billion mature yield) with zero increases in headline Income Tax, Employee National Insurance or VAT and £0.0 billion in unverified prevention credits on Ledger 1.
 
@@ -183,7 +185,7 @@ Every component is appraised under strict **delivery neutrality**—testing unre
 
 > **Physics-Anchored Quotas vs. Cash Erosion:** A household's biological need for 19°C warmth, daytime power and clean water does not change between Year n and Year n+1—only retail prices do. Defining Component 2 in **non-currency physical units**—5,600 to 26,000 kWh per year of UPRN-calibrated space and water heat, 2,400 to 3,600 kWh per year of daytime baseload electricity (plus a 650 kWh per year medical-equipment uplift), 140 litres per day (~51 cubic metres per year) of water for a first adult plus 110 litres per day (~40 cubic metres per year) per extra occupant, and 50 Mbps FTTP plus 50GB 5G—structurally prevents Parliament from silently eroding adequacy through lagged inflation uprating (RP-1, para. 2.11–2.19).
 
-> **Why Household Utilities Differ From Student Halls (Policy Paper 2):** At first glance, Component 2's caseload mean (~£2,270 per household per year) looks much higher than Policy Paper 2's student utility grant (~£400 per student in Public Trust halls, or ~£190 in a parental home). The two entitlements are governed by the exact same building physics and reconcile cleanly across five factors: (1) working-age households are funded for **52 weeks** rather than a 40-week academic term; (2) they heat standalone **67 m² older homes** (39% EPC Bands D to G) rather than **25 m² shared EPC A/B flats**; (3) they cover an average **1.37 adult-equivalent units** and pay 100% of unsplit gas, electricity, water and broadband fixed charges (~£1,110 per year before heating); (4) unemployed claimants, carers and parents of under-fives spend far more daytime waking hours at home (occupancy factor 0.68 to 0.92); and (5) commuter students living with parents receive only their incremental marginal energy share (RP-1, para. 2.11–2.19).
+> **Why Household Utilities Differ From Student Halls (Policy Paper 2):** At first glance, Component 2's caseload mean (~£2,270 per household per year) looks much higher than Policy Paper 2's student utility grant (£446 per student—around £450 per year—in Public Trust halls, or £399—around £400 per year—in a parental home). The two entitlements are governed by the exact same building physics and reconcile cleanly across five factors: (1) working-age households are funded for **52 weeks** rather than a 40-week academic term; (2) they heat standalone **67 m² older homes** (39% EPC Bands D to G) rather than **19 m² shared EPC A/B flats**; (3) they cover an average **1.37 adult-equivalent units** and pay 100% of unsplit gas, electricity, water and broadband fixed charges (~£1,110 per year before heating); (4) unemployed claimants, carers and parents of under-fives spend far more daytime waking hours at home (occupancy factor 0.68 to 0.92); and (5) commuter students living with parents receive only their incremental marginal energy share (RP-1, para. 2.11–2.19).
 
 3. **Component 3 — Hybrid Circular Clothing (£6.1 billion gross):** Inverts legacy adult-to-child ratios to reflect rapid child growth and school uniforms, providing **£450 per year per adult** (7.80 million adults) and **£480 per year per dependent child** (5.35 million children). The central hybrid model pairs a zero-surcharge new-essentials card (£250 adult; £280 child) with £200 of circular cash deployable on second-hand platforms (Vinted, Depop, eBay, charity retail), saving £1.7 billion per year compared with a 100% high-street voucher while keeping 100% bi-annual seasonal cash in delivery-neutral parity for Phase 1 rollout (RP-1, para. 2.24–2.27).
 
@@ -235,13 +237,13 @@ Crucially, the phased expenditure profile across Years 1 to 4 does **not** mean 
 
 At steady state, standalone Pillar 1 requires **£23.1 billion per year in net marginal current spending** (£22.0 billion Resource AME demand-led transfers plus £1.1 billion Resource DEL for appliance grants, net Hub operations, DHSC passporting and delivery administration) alongside **£0.4 billion per year in investment** during Years 1 to 4 (£0.1 billion Capital AME for recoverable Component 6B appliance loans plus £0.3 billion Capital DEL for Hub estate retrofits) (RP-1, para. 6.13–6.14).
 
-### Funding Envelope Check: How £23.1 Billion Is Paid For (Full Detail in Policy Paper 4)
+### Funding Envelope Check: How £23.1 Billion Is Paid For (Full Detail in Research Paper 4 and Briefs PB-4A and PB-4B)
 
 Because Pillar 1 represents the largest current-budget commitment across Project DELTA, it is funded inside two non-double-counted post-October 2026 consolidated revenue portfolios—both engineered with **zero increases in headline Income Tax, Employee National Insurance or standard VAT**, and without abolishing the family-home Residence Nil-Rate Band:
 
 * **Active UK Consolidated Lead — Portfolio A+ (£30.7 billion mature yield; £8.54 billion Year 1 cash):** Funds Pillar 1 alongside Policy Papers 2 and 3 (and explicit UK RDEL Barnett consequentials) to deliver a **Year 5 consolidated current-budget surplus of £2.1 billion** (£2.05 billion exact), clearing HM Treasury's Stability Rule alongside the OBR's October 2026 £15.0 billion Stability Rule and £24.0 billion Investment Rule headroom, before turning consolidated Public Sector Net Borrowing into a **£4.7 billion surplus by Year 10** and **£6.4 billion by Year 50** (RP-1, para. 1.32, 6.11, 7.3).
 * **Co-Lead — Portfolio B (£29.6 billion mature yield; £8.73 billion Year 1 cash):** Delivers a **Year 5 consolidated current-budget surplus of £0.9 billion** (£0.95 billion exact) and a **Year 10 Public Sector Net Borrowing surplus of £3.4 billion**, deepening to £5.3 billion by Year 50 (RP-1, para. 1.33, 7.3).
-* **Taxpayer Incidence and Hard-Sunset Transition Bridge:** Roughly **80% to 84% of UK households pay £0 in extra direct tax** (80% to 82% under Portfolio A+ and Portfolio B), with direct contributions drawn from capital gains above a Rate-of-Return Allowance, senior LLP partnership profit shares above £125,000, higher-rate pension relief capped at 30%, super-prime residential property net of England's High Value Council Tax Surcharge, and permanent banking and share-buyback levies. Realistic Year 1 tax-collection lags are bridged transparently via a temporary 3-year Track B gilt bridge (£10.4 billion in Year 1 under Portfolio A+; £10.2 billion under Portfolio B) governed by a **hard statutory sunset to £0.0 billion from Year 4 onwards**. Full measure-by-measure tax costings, collection ramps, UK Barnett reconciliations and cross-pillar consolidation are set out in **Policy Paper 4 (PP-4)** (RP-1, para. 1.32, 6.11, 7.3, 7.6).
+* **Taxpayer Incidence and Hard-Sunset Transition Bridge:** Roughly **80% to 84% of UK households pay £0 in extra direct tax** (80% to 82% under Portfolio A+ and Portfolio B), with direct contributions drawn from capital gains above a Rate-of-Return Allowance, senior LLP partnership profit shares above £125,000, higher-rate pension relief capped at 30%, super-prime residential property net of England's High Value Council Tax Surcharge, and permanent banking and share-buyback levies. Realistic Year 1 tax-collection lags are bridged transparently via a temporary 3-year Track B gilt bridge (£10.4 billion in Year 1 under Portfolio A+; £10.2 billion under Portfolio B) governed by a **hard statutory sunset to £0.0 billion from Year 4 onwards**. Full measure-by-measure tax costings, collection ramps, UK Barnett reconciliations and cross-pillar consolidation are set out in **Research Paper 4 (RP-4)** and **Policy Briefs 4A and 4B (PB-4A and PB-4B)** (RP-1, para. 1.32, 6.11, 7.3, 7.6).
 
 ### Table 2: Pillar 1 CBG 2026 to 2027 Control Totals and Consolidated Ledger 1 Funding Check (Constant 2026 Prices)
 
@@ -256,7 +258,7 @@ Because Pillar 1 represents the largest current-budget commitment across Project
 | Capital DEL (CDEL — Comp 7B Hub Core Estate Retrofit, Years 1 to 4 Only) | 0.00 | 0.3 | +0.3 | PSNI |
 | **Total Standalone Pillar 1 Managed Expenditure (TME, Years 1 to 4)** | **87.65** | **111.2** | **+23.5** | **PSNB and TME** |
 
-| Consolidated Funding Envelope Check (PP-1 to PP-4, Active Lead Portfolio A+) | Year 1 (£bn) | Year 5 (£bn) | Year 10 (£bn) | Year 25 (£bn) | Year 50 (£bn) |
+| Consolidated Funding Envelope Check (RP-1 to RP-4, Active Lead Portfolio A+) | Year 1 (£bn) | Year 5 (£bn) | Year 10 (£bn) | Year 25 (£bn) | Year 50 (£bn) |
 |---|---:|---:|---:|---:|---:|
 | Combined Pre-Tax PSCBD (Incl. UK RDEL Barnett: +£0.7bn Yr 1; +£1.0bn Yr 5+) | +18.9 | +28.6 | +27.8 | +27.7 | +26.6 |
 | Active Lead Portfolio A+ Tax Yield (£30.70bn Mature; £8.54bn Yr 1 Cash) | -8.5 | -30.7 | -30.7 | -30.7 | -30.7 |
@@ -267,7 +269,7 @@ Because Pillar 1 represents the largest current-budget commitment across Project
 | Memo: Co-Lead Portfolio B Post-Tax PSNB (£29.60bn Mature) | +14.2 | +11.3 | -3.4 | -4.0 | -5.3 |
 | Memo: Mechanical First-Round VAT Net of Financing Drag (Unadded) | -1.1 | -1.7 | -1.7 | -1.7 | -1.7 |
 
-*Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1, 1A and 2; Portfolio B companion locked tables) and RP-1 Tables 6.3, 6.3A and 6.4A. Incremental consolidated PSNFL/GDP moves from +1.78% in Year 5 to +2.19% in Year 10 under Portfolio A+ (+1.82% to +2.40% under Portfolio B) before declining monotonically. Anchored against OBR October 2026 headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). Ledger 1 credits 0.0 from Ledger 2 prevention pathways. Full tax-measure and cross-pillar details appear in Policy Paper 4.*
+*Source: Project DELTA Fiscal Model v0.5.1 locked tables (Tables 1, 1A and 2; Portfolio B companion locked tables) and RP-1 Tables 6.3, 6.3A and 6.4A. Incremental consolidated PSNFL/GDP moves from +1.78% in Year 5 to +2.19% in Year 10 under Portfolio A+ (+1.82% to +2.40% under Portfolio B) before declining monotonically. Anchored against OBR October 2026 headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). Ledger 1 credits 0.0 from Ledger 2 prevention pathways. Full tax-measure and cross-pillar details appear in Research Paper 4 (RP-4) and Policy Briefs 4A and 4B.*
 
 ### Parameter, Baseline and Macroeconomic Sensitivities
 
@@ -412,7 +414,7 @@ No. Ledger 1 credits exactly £0.0 billion from NHS, Temporary Accommodation, ju
 No. Component 4 applies a strict two-stage empirical filter to Great Britain's 5.35 million paid-UC dependent children—excluding 24% aged 0 to 4 who already travel free and deducting 27.8% across London (TfL Zip Oyster), Scotland (Under-22s Free Bus Travel) and Greater Manchester (Our Pass 11 to 18) while retaining Wales's £1 fare-cap regime—funding exactly 2,935,652 net eligible 5 to 18 passes (£0.94 billion) and saving £1.32 billion per year against pre-audit estimates (RP-1, para. 2.29, 2.31–2.32).
 
 **6. How does Policy Paper 1 connect to Policy Papers 2 and 3?**
-All four Project DELTA papers share one coherent civic philosophy: a verified, needs-based floor with an explicit stopping point, backed by Dual-Ledger fiscal honesty. Policy Paper 1 establishes the working-age and child subsistence floor (nutrition, 19°C EPC-calibrated heating, clothing, mobility and housing); Policy Paper 2 applies the exact same living-essentials and 19°C utility floor to university students alongside self-amortising public student housing; and Policy Paper 3 extends time-limited, repayable liquidity to distressed working homeowners—all reconciled inside Policy Paper 4's consolidated UK fiscal envelope (RP-1, para. 1.4–1.5).
+All four Project DELTA papers share one coherent civic philosophy: a verified, needs-based floor with an explicit stopping point, backed by Dual-Ledger fiscal honesty. Policy Paper 1 establishes the working-age and child subsistence floor (nutrition, 19°C EPC-calibrated heating, clothing, mobility and housing); Policy Paper 2 applies the exact same living-essentials and 19°C utility floor to university students alongside self-amortising public student housing; and Policy Paper 3 extends time-limited, repayable liquidity to distressed working homeowners—all reconciled inside Research Paper 4's consolidated UK fiscal envelope (supported by Policy Briefs 4A and 4B) (RP-1, para. 1.4–1.5).
 
 ### Plain-English Glossary of Key Terms
 
@@ -437,6 +439,6 @@ All four Project DELTA papers share one coherent civic philosophy: a verified, n
 | Unaggregated Civic-Capacity Streams | Household coping time (980m hrs), food-bank effort (3.5m hrs) and MP casework (1.2m hrs) tracked separately without summing across groups or monetising into Treasury savings. |
 | Zero-Residual Perimeter Bridge | Reconciling 100% of DWP's £87.65 billion 2026 to 2027 GB UC forecast into replaced ordinary allowances (£42.80bn), UCHE (£26.20bn) and retained specialist protections (£18.65bn) with £0.00bn residual. |
 
-*For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at [/fiscal-terms](/project-delta/fiscal-terms/).*
+*For broader national-accounts and public-finance definitions (PSCBD, PSNI, PSNB, PSNFL, RDEL, CDEL, RAME and ESA 2010 codes), see the website's Plain-English Fiscal Terms Guide at [/fiscal-terms](/fiscal-terms/).*
 
-*Project DELTA Pillar 1 Pack: PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*
+*Project DELTA Pillar 1 Pack: Policy Briefs PB-1A to PB-1D | Visual Explainers EX-1-1 to EX-1-5 | Policy Paper PP-1 (Release Edition v2.1, Model v0.5.1, 62/62 automated verification checks passing) | Companion Technical Paper: RP-1 | Locked Tables: DELTA_v0.5.1_Locked_Tables.md | December 2026.*

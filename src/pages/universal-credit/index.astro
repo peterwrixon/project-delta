@@ -18,6 +18,7 @@ import {
   ZENODO_SOFTWARE_URL,
   getDocumentById,
   withBase,
+  withSiteUrl,
 } from '../../config';
 
 const pageTitle =
@@ -25,6 +26,10 @@ const pageTitle =
 const pageDescription =
   `Pillar 1 (Universal Credit Reform, Model ${MODEL_VERSION}): Zero-residual reconciliation of DWP's £87.65bn GB UC budget, +£23.1bn/yr net day-to-day Essential Living Standards floor, T+48h entry, 0% debt freeze, and £0.0bn Ledger 2 counted upfront.`;
 
+const pb1d = getDocumentById('PB-1D');
+const pb1a = getDocumentById('PB-1A');
+const pb1b = getDocumentById('PB-1B');
+const pb1c = getDocumentById('PB-1C');
 const explainers = [
   getDocumentById('EX-1-1'),
   getDocumentById('EX-1-2'),
@@ -43,6 +48,49 @@ const chartTabs = [
   { id: 'fiscal-stress', label: '50-Yr Trajectory & Sensitivities' },
   { id: 'ledger2', label: 'Ledger 2 & Reclaimed Time' },
 ];
+const breadcrumbs = [
+  { name: 'Project DELTA Overview', path: '/' },
+  { name: 'Pillar 1: Universal Credit Reform', path: '/universal-credit/' },
+];
+
+const pillar1JsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Report',
+    name: pageTitle,
+    description: pageDescription,
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/universal-credit/'),
+    identifier: PILLAR3_ZENODO_URL,
+    sameAs: [PILLAR3_ZENODO_URL],
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    encoding: [
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(rp1.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(rp1.markdownUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: withSiteUrl(pp1.pdfUrl) },
+      { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: withSiteUrl(pp1.markdownUrl) },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `Project DELTA Pillar 1 — Universal Credit Microsimulation Data and Charts (Model ${MODEL_VERSION})`,
+    description: 'Zero-residual £87.65bn DWP Universal Credit perimeter reconciliation, component costs, EPC/transport calibration, and Chart.js specifications.',
+    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    datePublished: '2026-12',
+    version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
+    inLanguage: 'en-GB',
+    url: withSiteUrl('/universal-credit/'),
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp1_charts_spec.json') },
+      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.1_Locked_Tables.md') },
+    ],
+  },
+];
 ---
 
 <BaseLayout
@@ -52,6 +100,8 @@ const chartTabs = [
   canonicalPath="/universal-credit/"
   ogImagePath="/charts/pp1_fig0_subsistence_architecture.png"
   ogImageAlt={`Project DELTA Pillar 1 Universal Credit Subsistence Floor architecture and zero-residual £87.65bn perimeter reconciliation (Model ${MODEL_VERSION})`}
+  breadcrumbs={breadcrumbs}
+  jsonLd={pillar1JsonLd}
 >
   <!-- HERO -->
   <section class="hero" aria-labelledby="uc-hero-heading">
@@ -80,11 +130,11 @@ const chartTabs = [
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href={withBase(explainers[0].webPath)}>
-          Start Here: EX-1-1 Physical Floor &#8594;
+        <a class="btn btn-primary" href={withBase(pb1d.webPath)}>
+          Start Here: Public Overview (PB-1D) &#8594;
         </a>
         <a class="btn btn-secondary" href="#uc-documents">
-          Browse All 7 Pillar 1 Documents &#8595;
+          Browse All 11 Pillar 1 Documents &#8595;
         </a>
         <DoiBadge
           doi={PILLAR3_ZENODO_DOI}
@@ -139,16 +189,40 @@ const chartTabs = [
   <section id="uc-documents" class="section section-tinted" aria-labelledby="uc-docs-heading">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker section-kicker-navy">Complete Pillar 1 Publication Suite · 7 Documents · Model {MODEL_VERSION}</span>
+        <span class="section-kicker section-kicker-navy">Complete Pillar 1 Publication Suite · 11 Documents · Model {MODEL_VERSION}</span>
         <h2 id="uc-docs-heading" class="section-title">Choose Your Reading Depth</h2>
         <p class="section-lead">
-          Start with the five concise 3-page visual explainers, dive into the 11,866-word flagship Policy Paper with interactive Chart.js figures, or audit every micro-costed clause in the paragraph-numbered Research Monograph.
+          Start with the 4-page public overview (PB-1D) or the five 3-page visual explainers, inspect the three 4-page institutional briefings (PB-1A to PB-1C), or audit the full Policy Paper and Research Monograph—every item available online, as a frozen PDF, and as lossless Markdown (.md).
         </p>
       </div>
 
-      <!-- TIER 1: FIVE 3-PAGE VISUAL EXPLAINERS -->
+      <!-- TIER 1: START HERE — PUBLIC OVERVIEW (PB-1D) -->
       <div class="tier-block">
-        <h3 class="tier-heading">1. Start Here — Five 3-Page Visual Explainers (EX-1-1 to EX-1-5)</h3>
+        <h3 class="tier-heading">1. Start Here — Public, Working-Family and Household Overview</h3>
+        <article class="brief-card brief-card-priority featured-overview-card">
+          <div class="brief-top">
+            <span class="brief-code">PB-1D</span>
+            <span class="priority-badge">Recommended First Read · {pb1d.pageCount} pages</span>
+          </div>
+          <h4 class="brief-title">{pb1d.title}</h4>
+          <p class="brief-audience">{pb1d.audience}</p>
+          <p class="brief-desc">{pb1d.summary}</p>
+          <p class="brief-meta">
+            {pb1d.pageCount} pages · {pb1d.releaseVersion} · Model {pb1d.modelVersion} · PDF ({pb1d.pdfSizeLabel}) ·{' '}
+            <a href={withBase(pb1d.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+          </p>
+          <div class="card-dual-actions">
+            <a class="btn btn-primary" href={withBase(pb1d.webPath)}>Read Online &#8594;</a>
+            <a class="btn btn-secondary" href={withBase(pb1d.pdfUrl)} target="_blank" rel="noopener noreferrer">
+              Download PDF ({pb1d.pdfSizeLabel}) &#8599;
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- TIER 2: FIVE 3-PAGE VISUAL EXPLAINERS -->
+      <div class="tier-block">
+        <h3 class="tier-heading">2. Five 3-Page Visual Explainers (EX-1-1 to EX-1-5)</h3>
         <div class="suite-grid-2">
           {explainers.map((ex) => (
             <article class="brief-card">
@@ -159,6 +233,10 @@ const chartTabs = [
               <h4 class="brief-title">{ex.title}</h4>
               <p class="brief-audience">{ex.audience}</p>
               <p class="brief-desc">{ex.summary}</p>
+              <p class="brief-meta">
+                {ex.pageCount} pages · Model {ex.modelVersion} ·{' '}
+                <a href={withBase(ex.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+              </p>
               <div class="card-dual-actions">
                 <a class="btn btn-primary btn-small" href={withBase(ex.webPath)}>Read Online &#8594;</a>
                 <a class="btn btn-secondary btn-small" href={withBase(ex.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -170,9 +248,37 @@ const chartTabs = [
         </div>
       </div>
 
-      <!-- TIER 2: FLAGSHIP POLICY PAPER & TECHNICAL MONOGRAPH -->
+      <!-- TIER 3: INSTITUTIONAL POLICY BRIEFS (PB-1A, PB-1B, PB-1C) -->
       <div class="tier-block">
-        <h3 class="tier-heading">2. Flagship Policy Paper and Technical Research Monograph</h3>
+        <h3 class="tier-heading">3. Institutional Policy Briefs (4 Pages Each — PB-1A to PB-1C)</h3>
+        <div class="briefs-grid">
+          {[pb1a, pb1b, pb1c].map((brief, idx) => (
+            <article class={`brief-card ${idx === 1 ? 'brief-card-teal' : ''}`}>
+              <div class="brief-top">
+                <span class="brief-code">{brief.docId}</span>
+                <span class="doc-size">{brief.pageCount}p · {brief.pdfSizeLabel}</span>
+              </div>
+              <h4 class="brief-title">{brief.title}</h4>
+              <p class="brief-audience">{brief.audience}</p>
+              <p class="brief-desc">{brief.summary}</p>
+              <p class="brief-meta">
+                {brief.pageCount} pages · Model {brief.modelVersion} · PDF ({brief.pdfSizeLabel}) ·{' '}
+                <a href={withBase(brief.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+              </p>
+              <div class="card-dual-actions">
+                <a class="btn btn-primary btn-small" href={withBase(brief.webPath)}>Read Online &#8594;</a>
+                <a class="btn btn-secondary btn-small" href={withBase(brief.pdfUrl)} target="_blank" rel="noopener noreferrer">
+                  PDF ({brief.pdfSizeLabel}) &#8599;
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- TIER 4: FLAGSHIP POLICY PAPER & TECHNICAL MONOGRAPH -->
+      <div class="tier-block">
+        <h3 class="tier-heading">4. Flagship Policy Paper and Technical Research Monograph</h3>
         <div class="suite-grid-2">
           <article class="brief-card brief-card-teal">
             <div class="brief-top">
@@ -182,7 +288,10 @@ const chartTabs = [
             <h4 class="brief-title">{pp1.title}</h4>
             <p class="brief-audience">{pp1.audience}</p>
             <p class="brief-desc">{pp1.summary}</p>
-            <p class="brief-meta">{pp1.pageCount} pages · {pp1.releaseVersion} · Model {pp1.modelVersion} · PDF ({pp1.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {pp1.pageCount} pages · {pp1.releaseVersion} · Model {pp1.modelVersion} · PDF ({pp1.pdfSizeLabel}) ·{' '}
+              <a href={withBase(pp1.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-teal" href={withBase(pp1.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary" href={withBase(pp1.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -199,7 +308,10 @@ const chartTabs = [
             <h4 class="brief-title">{rp1.title}</h4>
             <p class="brief-audience">{rp1.audience}</p>
             <p class="brief-desc">{rp1.summary}</p>
-            <p class="brief-meta">{rp1.pageCount} pages · {rp1.releaseVersion} · Model {rp1.modelVersion} · PDF ({rp1.pdfSizeLabel})</p>
+            <p class="brief-meta">
+              {rp1.pageCount} pages · {rp1.releaseVersion} · Model {rp1.modelVersion} · PDF ({rp1.pdfSizeLabel}) ·{' '}
+              <a href={withBase(rp1.markdownUrl)} target="_blank" rel="noopener noreferrer">Markdown (.md) &#8599;</a>
+            </p>
             <div class="card-dual-actions">
               <a class="btn btn-primary" href={withBase(rp1.webPath)}>Read Online &#8594;</a>
               <a class="btn btn-secondary" href={withBase(rp1.pdfUrl)} target="_blank" rel="noopener noreferrer">
@@ -207,10 +319,6 @@ const chartTabs = [
               </a>
             </div>
           </article>
-        </div>
-
-        <div class="pillar-context-note" style="margin-top: 1.25rem; margin-bottom: 0;">
-          <strong>Institutional 4-Page Policy Briefs (PB-1A to PB-1D):</strong> Scheduled for upcoming release—all underlying figures, statutory delivery mechanics, and distributional tables are already live and auditable inside <strong>PP-1</strong>, <strong>RP-1</strong>, and the five <strong>EX-1</strong> explainers above.
         </div>
       </div>
     </div>
