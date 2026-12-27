@@ -286,16 +286,16 @@
 }
 
 .sle-fiscal-col.is-plan2 {
-  border-top-color: var(--color-plum);
+  border-top: 3px solid #3D3D3D;
 }
 
 .sle-fiscal-col.is-plan5 {
-  border-top-color: var(--color-orange);
+  border-top: 3px solid #28A197;
 }
 
 .sle-fiscal-col.is-selected {
-  border: 1.5px solid var(--color-navy);
-  border-top: 3.5px solid var(--color-navy);
+  border: 1.5px solid #12436D;
+  border-top: 3px solid #12436D;
   background: #F6FAFE;
 }
 
@@ -492,31 +492,22 @@
 
 .sle-swatch {
   display: inline-block;
-  flex-shrink: 0;
-}
-
-.sle-swatch-bar {
   width: 13px;
   height: 10px;
   border-radius: 2px;
-  background: #12436D;
-}
-
-.sle-swatch-plan5 {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #F46A25;
-  border: 1.5px solid #FFFFFF;
-  box-shadow: 0 0 0 1px #F46A25;
+  flex-shrink: 0;
 }
 
 .sle-swatch-plan2 {
-  width: 0;
-  height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 10px solid #801650;
+  background: #3D3D3D;
+}
+
+.sle-swatch-plan5 {
+  background: #28A197;
+}
+
+.sle-swatch-selected {
+  background: #12436D;
 }
 
 .sle-png-btn {
@@ -558,11 +549,11 @@
 }
 
 .sle-canvas-wrap.is-decile {
-  height: 360px;
+  height: 380px;
 }
 
 .sle-canvas-wrap.is-subject {
-  height: 460px;
+  height: 620px;
 }
 
 .sle-takeaway {
@@ -572,6 +563,10 @@
   font-size: 0.86rem;
   line-height: 1.48;
   color: var(--color-text);
+}
+
+.sle-nowrap {
+  white-space: nowrap;
 }
 
 /* 5. Quiet 1-Line Provenance Footer */
@@ -633,6 +628,6 @@
   }
 
   .sle-canvas-wrap.is-subject {
-    height: 490px;
+    height: 640px;
   }
 }

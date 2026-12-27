@@ -4,9 +4,6 @@ import {
   CategoryScale,
   Chart,
   LinearScale,
-  LineController,
-  LineElement,
-  PointElement,
   Tooltip,
   type ChartDataset,
 } from 'chart.js';
@@ -15,9 +12,6 @@ import macroRaw from '../data/student_loans_macro_matrix_v0.6.0.json';
 Chart.register(
   BarController,
   BarElement,
-  LineController,
-  PointElement,
-  LineElement,
   CategoryScale,
   LinearScale,
   Tooltip
@@ -83,14 +77,15 @@ const PLAN2_KEY = macro.presets.live_plan2;
 const PLAN5 = macro.scenarios[PLAN5_KEY];
 const PLAN2 = macro.scenarios[PLAN2_KEY];
 
-// UK Government Analysis Function Accessible Palette
+// UK Government Analysis Function Accessible Categorical Palette (Plan 2 -> Plan 5 -> Selected)
 const COL = {
-  navy: '#12436D',
-  navyHover: '#0B2D4B',
-  orange: '#F46A25',
-  plum: '#801650',
-  grey: '#3D3D3D',
-  grid: '#E2E8F0',
+  plan2: '#3D3D3D',
+  plan2Hover: '#262626',
+  plan5: '#28A197',
+  plan5Hover: '#1D7A72',
+  selected: '#12436D',
+  selectedHover: '#0B2D4B',
+  grid: '#E5E7EB',
   ink: '#0F172A',
 };
 
@@ -158,7 +153,7 @@ let state: ExplorerState = {
 
 let subjectData: SubjectMatrix | null = null;
 let subjectPromise: Promise<SubjectMatrix> | null = null;
-let activeChart: Chart<'bar' | 'line', number[], string> | null = null;
+let activeChart: Chart<'bar', number[], string> | null = null;
 
 // Formatters
 const fmtGBP = (n: number) => `${n < 0 ? '−' : ''}£${Math.round(Math.abs(n)).toLocaleString('en-GB')}`;
@@ -243,7 +238,7 @@ function computeScenario(s: ExplorerState): ComputedScenario {
 
   return {
     key,
-    label: matchedPreset ? matchedPreset.label : 'Custom settings',
+    label: matchedPreset ? matchedPreset.label : 'Custom Selection',
     matchedPreset,
     raw,
     meanDebt: raw.mean_debt_gbp,
@@ -269,33 +264,35 @@ function getFundingSelectValue(s: ExplorerState): string {
   return 'spts_net_trac';
 }
 
-function getTakeawayText(m: ComputedScenario): string {
-  const deltaStr = fmtSignedBn(m.roundedDeltaVsPlan5Bn);
+const nw = (s: string) => `<span class="sle-nowrap">${s}</span>`;
+
+function getTakeawayHtml(m: ComputedScenario): string {
+  const deltaStr = nw(fmtSignedBn(m.roundedDeltaVsPlan5Bn));
   if (m.matchedPreset?.id === 'plan5') {
-    return 'Current Law (Plan 5) holds £9,790 fee caps and private-rent maintenance loans at £7.42bn total taxpayer subsidy, while leaving a −£1.67bn domestic university TRAC deficit and a −2.03pp DfE–ONS accounting gap.';
+    return `Current Law (Plan 5) holds ${nw('£9,790')} fee caps and private-rent maintenance loans at ${nw('£7.42bn')} total taxpayer subsidy, while leaving a ${nw('−£1.67bn')} domestic university TRAC deficit and a ${nw('−2.03pp')} DfE–ONS accounting gap.`;
   }
   if (m.matchedPreset?.id === 'delta') {
     return `Lower starting debt reduces expected repayments for middle- and upper-earning deciles while targeted teaching grants increase total taxpayer subsidy by ${deltaStr} and close the domestic university TRAC deficit.`;
   }
   if (m.matchedPreset?.id === 'zero') {
-    return `Removing interest reduces lifetime repayments most in upper-middle and top earnings deciles (D6–D10), while raising total taxpayer subsidy by ${deltaStr} via present-value discounting (−26.65pp DfE–ONS gap).`;
+    return `Removing interest reduces lifetime repayments most in upper-middle and top earnings deciles (D6–D10), while raising total taxpayer subsidy by ${deltaStr} via present-value discounting (${nw('−26.65pp')} DfE–ONS gap).`;
   }
   if (m.matchedPreset?.id === 'boe4') {
-    return `Charging a constant 4.0% rate increases lifetime repayments in upper-middle deciles (D6–D10) and lowers DfE-measured subsidy by ${fmtBn(Math.abs(m.roundedDeltaVsPlan5Bn))}, while widening ONS D.99 write-offs to 36.6% (+20.83pp accounting gap).`;
+    return `Charging a constant ${nw('4.0%')} rate increases lifetime repayments in upper-middle deciles (D6–D10) and lowers DfE-measured subsidy by ${nw(fmtBn(Math.abs(m.roundedDeltaVsPlan5Bn)))}, while widening ONS D.99 write-offs to ${nw('36.6%')} (${nw('+20.83pp')} accounting gap).`;
   }
   if (m.matchedPreset?.id === 'prog') {
-    return `A 6% / 12% progressive rate lowers lifetime repayments for lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
+    return `A ${nw('6% / 12%')} progressive rate lowers lifetime repayments for lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
   }
   if (m.matchedPreset?.id === 'awe') {
-    return `Indexing the £25,000 threshold to average earnings (+1.2% real) reduces lifetime repayments across lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
+    return `Indexing the ${nw('£25,000')} threshold to average earnings (${nw('+1.2%')} real) reduces lifetime repayments across lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
   }
   if (m.deficitBn < -0.004) {
-    return `These illustrative settings set total taxpayer subsidy at ${fmtBn(m.totalSubsidyBn)} (${deltaStr} vs. Plan 5) and mean debt at ${fmtGBP(m.meanDebt)}, while leaving ${fmtBn(m.deficitBn)} in unpaid domestic university TRAC deficit.`;
+    return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5) and mean debt at ${nw(fmtGBP(m.meanDebt))}, while leaving ${nw(fmtBn(m.deficitBn))} in unpaid domestic university TRAC deficit.`;
   }
   if (Math.abs(m.gap) >= 0.005) {
-    return `These illustrative settings set total taxpayer subsidy at ${fmtBn(m.totalSubsidyBn)} (${deltaStr} vs. Plan 5) and mean debt at ${fmtGBP(m.meanDebt)}, with an ONS D.99 write-off of ${m.onsD99.toFixed(1)}% (${fmtGap(m.gap)} DfE–ONS gap).`;
+    return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5) and mean debt at ${nw(fmtGBP(m.meanDebt))}, with an ONS D.99 write-off of ${nw(m.onsD99.toFixed(1) + '%')} (${nw(fmtGap(m.gap))} DfE–ONS gap).`;
   }
-  return `These illustrative settings set total taxpayer subsidy at ${fmtBn(m.totalSubsidyBn)} (${deltaStr} vs. Plan 5), mean starting debt at ${fmtGBP(m.meanDebt)}, and full repayment at ${m.fullRepay.toFixed(1)}% with zero unpaid domestic TRAC deficit.`;
+  return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5), mean starting debt at ${nw(fmtGBP(m.meanDebt))}, and full repayment at ${nw(m.fullRepay.toFixed(1) + '%')} with zero unpaid domestic TRAC deficit.`;
 }
 
 function buildPermalink(): string {
@@ -494,7 +491,8 @@ function updateFiscalStrip(m: ComputedScenario): void {
   }
 
   setText('sle-legend-selected', m.label);
-  setText('sle-takeaway', getTakeawayText(m));
+  const takeawayEl = document.getElementById('sle-takeaway');
+  if (takeawayEl) takeawayEl.innerHTML = getTakeawayHtml(m);
 }
 
 function renderDecileChart(m: ComputedScenario): void {
@@ -506,53 +504,58 @@ function renderDecileChart(m: ComputedScenario): void {
   if (activeChart) activeChart.destroy();
 
   const labels = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10'];
-  const selectedData = m.raw.decile_mean_lifetime_repaid_gbp;
-  const plan5Data = PLAN5.decile_mean_lifetime_repaid_gbp;
   const plan2Data = PLAN2.decile_mean_lifetime_repaid_gbp;
+  const plan5Data = PLAN5.decile_mean_lifetime_repaid_gbp;
+  const selectedData = m.raw.decile_mean_lifetime_repaid_gbp;
 
-  const datasets: ChartDataset<'bar' | 'line', number[]>[] = [
+  const datasets: ChartDataset<'bar', number[]>[] = [
     {
-      type: 'line',
-      label: 'Plan 2 (Live 2026–30)',
+      type: 'bar',
+      label: 'Live Plan 2',
       data: plan2Data,
-      showLine: false,
-      pointStyle: 'triangle',
-      pointRadius: 6.5,
-      pointHoverRadius: 8.5,
-      pointBackgroundColor: COL.plum,
-      pointBorderColor: '#FFFFFF',
-      pointBorderWidth: 1.5,
-      order: 1,
+      backgroundColor: COL.plan2,
+      hoverBackgroundColor: COL.plan2Hover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
     {
-      type: 'line',
-      label: 'Plan 5 (Current Law)',
+      type: 'bar',
+      label: 'Current Law (Plan 5)',
       data: plan5Data,
-      showLine: false,
-      pointStyle: 'circle',
-      pointRadius: 6,
-      pointHoverRadius: 8,
-      pointBackgroundColor: COL.orange,
-      pointBorderColor: '#FFFFFF',
-      pointBorderWidth: 1.5,
-      order: 2,
+      backgroundColor: COL.plan5,
+      hoverBackgroundColor: COL.plan5Hover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
     {
       type: 'bar',
       label: m.label,
       data: selectedData,
-      backgroundColor: COL.navy,
-      hoverBackgroundColor: COL.navyHover,
-      borderRadius: 3,
-      maxBarThickness: 46,
-      order: 3,
+      backgroundColor: COL.selected,
+      hoverBackgroundColor: COL.selectedHover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
   ];
 
-  activeChart = new Chart<'bar' | 'line', number[], string>(canvas, {
+  canvas.dataset.seriesTypes = datasets.map((d) => d.type || 'bar').join(',');
+  canvas.dataset.seriesLabels = datasets.map((d) => d.label || '').join('|');
+  canvas.dataset.selectedD10 = String(selectedData[9]);
+
+  activeChart = new Chart<'bar', number[], string>(canvas, {
     type: 'bar',
     data: { labels, datasets },
     options: {
+      indexAxis: 'x',
       responsive: true,
       maintainAspectRatio: false,
       animation: false,
@@ -563,7 +566,6 @@ function renderDecileChart(m: ComputedScenario): void {
         tooltip: {
           backgroundColor: COL.ink,
           padding: 10,
-          itemSort: (a, b) => b.datasetIndex - a.datasetIndex,
           callbacks: {
             title: (items) => {
               const i = items[0]?.dataIndex ?? 0;
@@ -584,12 +586,22 @@ function renderDecileChart(m: ComputedScenario): void {
       scales: {
         x: {
           grid: { display: false },
-          title: { display: true, text: 'Lifetime graduate earnings decile (D1 lowest to D10 highest)', color: '#475569', font: { size: 11.5, weight: 600 } },
+          title: {
+            display: true,
+            text: 'Lifetime graduate earnings decile (D1 lowest to D10 highest)',
+            color: '#475569',
+            font: { size: 11.5, weight: 600 },
+          },
         },
         y: {
           beginAtZero: true,
           grid: { color: COL.grid },
-          title: { display: true, text: 'Expected lifetime repayment (£)', color: '#475569', font: { size: 11.5, weight: 600 } },
+          title: {
+            display: true,
+            text: 'Expected lifetime repayment (£)',
+            color: '#475569',
+            font: { size: 11.5, weight: 600 },
+          },
           ticks: {
             callback: (val) => {
               const n = Number(val);
@@ -633,53 +645,54 @@ function renderSubjectChart(m: ComputedScenario, data: SubjectMatrix): void {
   combined.sort((a, b) => b.selectedRepaid - a.selectedRepaid);
 
   const labels = combined.map((c) => c.axisLabel);
-  const selectedData = combined.map((c) => c.selectedRepaid);
-  const plan5Data = combined.map((c) => c.plan5Repaid);
   const plan2Data = combined.map((c) => c.plan2Repaid);
+  const plan5Data = combined.map((c) => c.plan5Repaid);
+  const selectedData = combined.map((c) => c.selectedRepaid);
 
-  const datasets: ChartDataset<'bar' | 'line', number[]>[] = [
+  const datasets: ChartDataset<'bar', number[]>[] = [
     {
-      type: 'line',
-      label: 'Plan 2 (Live 2026–30)',
+      type: 'bar',
+      label: 'Live Plan 2',
       data: plan2Data,
-      indexAxis: 'y',
-      showLine: false,
-      pointStyle: 'triangle',
-      pointRadius: 6,
-      pointHoverRadius: 8,
-      pointBackgroundColor: COL.plum,
-      pointBorderColor: '#FFFFFF',
-      pointBorderWidth: 1.5,
-      order: 1,
+      backgroundColor: COL.plan2,
+      hoverBackgroundColor: COL.plan2Hover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
     {
-      type: 'line',
-      label: 'Plan 5 (Current Law)',
+      type: 'bar',
+      label: 'Current Law (Plan 5)',
       data: plan5Data,
-      indexAxis: 'y',
-      showLine: false,
-      pointStyle: 'circle',
-      pointRadius: 5.5,
-      pointHoverRadius: 7.5,
-      pointBackgroundColor: COL.orange,
-      pointBorderColor: '#FFFFFF',
-      pointBorderWidth: 1.5,
-      order: 2,
+      backgroundColor: COL.plan5,
+      hoverBackgroundColor: COL.plan5Hover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
     {
       type: 'bar',
       label: m.label,
       data: selectedData,
-      indexAxis: 'y',
-      backgroundColor: COL.navy,
-      hoverBackgroundColor: COL.navyHover,
-      borderRadius: 3,
-      maxBarThickness: 20,
-      order: 3,
+      backgroundColor: COL.selected,
+      hoverBackgroundColor: COL.selectedHover,
+      borderColor: '#FFFFFF',
+      borderWidth: 1,
+      borderRadius: 2,
+      categoryPercentage: 0.78,
+      barPercentage: 0.86,
     },
   ];
 
-  activeChart = new Chart<'bar' | 'line', number[], string>(canvas, {
+  canvas.dataset.seriesTypes = datasets.map((d) => d.type || 'bar').join(',');
+  canvas.dataset.seriesLabels = datasets.map((d) => d.label || '').join('|');
+  canvas.dataset.selectedTopSubject = `${combined[0].code}:${combined[0].selectedRepaid}`;
+
+  activeChart = new Chart<'bar', number[], string>(canvas, {
     type: 'bar',
     data: { labels, datasets },
     options: {
@@ -694,7 +707,6 @@ function renderSubjectChart(m: ComputedScenario, data: SubjectMatrix): void {
         tooltip: {
           backgroundColor: COL.ink,
           padding: 10,
-          itemSort: (a, b) => b.datasetIndex - a.datasetIndex,
           callbacks: {
             title: (items) => {
               const i = items[0]?.dataIndex ?? 0;
@@ -724,7 +736,12 @@ function renderSubjectChart(m: ComputedScenario, data: SubjectMatrix): void {
         x: {
           beginAtZero: true,
           grid: { color: COL.grid },
-          title: { display: true, text: 'Expected lifetime repayment (£)', color: '#475569', font: { size: 11.5, weight: 600 } },
+          title: {
+            display: true,
+            text: 'Expected lifetime repayment (£)',
+            color: '#475569',
+            font: { size: 11.5, weight: 600 },
+          },
           ticks: {
             callback: (val) => {
               const n = Number(val);
