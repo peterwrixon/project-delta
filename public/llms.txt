@@ -79,6 +79,10 @@
 - [Project DELTA Zenodo Community](https://zenodo.org/communities/project-delta): Curated Zenodo archival community containing all four pillar suites and software archive.
 - [delta-antigravity-engine (GitHub)](https://github.com/peterwrixon/delta-antigravity-engine): Open-source Python microsimulation engine (MIT Licence, Software Concept DOI `10.5281/zenodo.25068831`).
 
+## Interactive Analytical Tools
+
+- [UK Student Loans ICR Explorer (/tools/student-loans-ready-reckoner/)](https://deltapolicy.org.uk/tools/student-loans-ready-reckoner/): Illustrative, open-source microsimulation sandbox (Document Suite v1.1, Model v0.6.0, 75,000-borrower CRN cohort) exploring 521 pre-computed scenarios across 5 interest rails, 4 repayment rates, 3 write-off terms, 2 indexation rules, 5 accommodation and university funding structures, 10 earnings deciles, and 14 UK degree subject groups.
+
 ## Cross-Suite Plain-English Reader Guides
 
 - [Guide to UK Fiscal Terms and National Accounts (/fiscal-terms/)](https://deltapolicy.org.uk/fiscal-terms/): Plain-English guide to PSNB, PSND, PSNFL vs. PSNW, RAB charges, ONS ESA 2010 sector boundaries, and D.99 capital transfers.

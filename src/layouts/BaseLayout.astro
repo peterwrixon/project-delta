@@ -33,6 +33,7 @@ interface Props {
     | 'higher-education'
     | 'mortgage-protection'
     | 'fiscal-envelope'
+    | 'tools'
     | 'guides'
     | 'fiscal-terms'
     | 'downloads'
@@ -158,6 +159,7 @@ const guideSubItems = [
 const navItems = [
   { id: 'overview', label: 'Overview', href: withBase('/'), children: null },
   { id: 'pillars', label: 'Policy Pillars', href: withBase('/#policy-pillars'), children: pillarSubItems },
+  { id: 'tools', label: 'ICR Explorer', href: withBase('/tools/student-loans-ready-reckoner/'), children: null },
   { id: 'guides', label: 'Reader Guides', href: withBase('/guides/'), children: guideSubItems },
   { id: 'downloads', label: 'Downloads', href: withBase('/downloads/'), children: null },
   { id: 'methodology', label: 'Open Code & Methods', href: withBase('/methodology/'), children: null },
@@ -349,6 +351,7 @@ const normalizedActiveNav = isPillarNav
               <li><a href={withBase('/higher-education/')}>Pillar 2: Higher Education ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/mortgage-protection/')}>Pillar 3: Mortgage Protection ({MODEL_VERSION})</a></li>
               <li><a href={withBase('/fiscal-envelope/')}>Pillar 4: Unified Fiscal Envelope ({MODEL_VERSION})</a></li>
+              <li><a href={withBase('/tools/student-loans-ready-reckoner/')}>UK Student Loans ICR Explorer (Model v0.6.0)</a></li>
               <li><a href={withBase('/guides/')}>Plain-English Reader Guides</a></li>
               <li><a href={withBase('/downloads/')}>Downloads &amp; Zenodo Archive</a></li>
               <li><a href={withBase('/methodology/')}>Open Code &amp; Methods</a></li>
