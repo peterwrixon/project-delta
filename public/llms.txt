@@ -81,7 +81,7 @@
 
 ## Interactive Analytical Tools
 
-- [UK Student Loans ICR Explorer (/tools/student-loans-ready-reckoner/)](https://deltapolicy.org.uk/tools/student-loans-ready-reckoner/): Illustrative, open-source microsimulation sandbox (Document Suite v1.1, Model v0.6.0, 75,000-borrower CRN cohort) exploring 521 pre-computed scenarios across 5 interest rails, 4 repayment rates, 3 write-off terms, 2 indexation rules, 5 accommodation and university funding structures, 10 earnings deciles, and 14 UK degree subject groups.
+- [UK Student Loans Explorer (/tools/student-loans-ready-reckoner/)](https://deltapolicy.org.uk/tools/student-loans-ready-reckoner/): Illustrative explorer (Document Suite v1.1, Model v0.6.0, 75,000-borrower cohort, constant 2026 prices) showing how student-loan terms and university funding settings affect expected graduate lifetime repayments and total taxpayer subsidy across 521 pre-computed scenarios, 10 earnings deciles, and 14 UK degree subject groups.
 
 ## Cross-Suite Plain-English Reader Guides
 

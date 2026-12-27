@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import {
+  MODEL_REPO_URL,
   PILLAR2_ZENODO_URL,
   ZENODO_COMMUNITY_URL,
   withBase,
@@ -8,21 +9,23 @@ import {
 } from '../../../config';
 import '../../../styles/ready-reckoner.css';
 
-const pageTitle = 'UK Student Loans ICR Explorer (Model v0.6.0) — Project DELTA';
+const pageTitle = 'UK Student Loans Explorer (Model v0.6.0) — Project DELTA';
 const pageDescription =
-  'An illustrative, open-source microsimulation sandbox exploring how interest rails, repayment rates, write-off terms, and university funding choices trade off across a 75,000-borrower UK cohort (Document Suite v1.1, Model v0.6.0).';
+  'An illustrative explorer showing how student-loan terms and university funding settings affect expected graduate repayments and total taxpayer subsidy across a 75,000-borrower UK cohort (Document Suite v1.1, Model v0.6.0, constant 2026 prices).';
 
 const breadcrumbs = [
   { name: 'Project DELTA Overview', path: '/' },
   { name: 'Pillar 2: Higher Education', path: '/higher-education/' },
-  { name: 'UK Student Loans ICR Explorer', path: '/tools/student-loans-ready-reckoner/' },
+  { name: 'UK Student Loans Explorer', path: '/tools/student-loans-ready-reckoner/' },
 ];
+
+const modelDocsUrl = `${MODEL_REPO_URL}/blob/main/docs/models/he_student_loans.md`;
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'UK Student Loans ICR Explorer',
+    name: 'UK Student Loans Explorer',
     description: pageDescription,
     url: withSiteUrl('/tools/student-loans-ready-reckoner/'),
     applicationCategory: 'FinanceApplication',
@@ -39,7 +42,7 @@ const jsonLd = [
     '@type': 'Dataset',
     name: 'Project DELTA Student Loans 521-Scenario Microsimulation Matrices (Model v0.6.0)',
     description:
-      'Pre-computed 75,000-borrower Common Random Numbers (CRN) cohort outcomes spanning 10 earnings deciles and 14 UK higher education subject groups.',
+      'Pre-computed 75,000-borrower cohort outputs spanning 10 earnings deciles and 14 UK higher education subject groups in constant 2026 prices.',
     author: { '@type': 'Person', name: 'Peter Wrixon' },
     datePublished: '2026-12',
     version: 'Document Suite v1.1 | Model v0.6.0',
@@ -64,586 +67,245 @@ const jsonLd = [
   activeNav="tools"
   canonicalPath="/tools/student-loans-ready-reckoner/"
   ogImagePath="/charts/pb2_fig_course_funding_split.png"
-  ogImageAlt="UK Student Loans ICR Explorer comparing Plan 5, Live Plan 2, and Project DELTA Benchmark cohort outcomes"
+  ogImageAlt="UK Student Loans Explorer comparing Plan 5, Live Plan 2, and worked design options across earnings deciles and degree subjects"
   breadcrumbs={breadcrumbs}
   jsonLd={jsonLd}
 >
-  <!-- COMPACT HERO -->
-  <section class="rr-hero" aria-labelledby="rr-heading">
-    <div class="rr-container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href={withBase('/')}>Project DELTA Overview</a>
-        <span aria-hidden="true">/</span>
-        <a href={withBase('/higher-education/')}>Pillar 2: Higher Education</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">ICR Explorer</span>
-      </nav>
+  <div class="sle-page">
+    <div class="sle-container">
+      <!-- 1. MINIMAL HEADER -->
+      <header class="sle-header" aria-labelledby="sle-heading">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Project DELTA Overview</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase('/higher-education/')}>Pillar 2: Higher Education</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Student Loans Explorer</span>
+        </nav>
 
-      <h1 id="rr-heading" class="rr-hero-title">
-        UK Student Loans ICR Explorer
-      </h1>
+        <h1 id="sle-heading" class="sle-title">UK Student Loans Explorer</h1>
+        <p class="sle-subtitle">
+          An illustrative explorer showing how student-loan terms and university funding settings affect expected graduate repayments and total taxpayer subsidy (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices; not personal financial advice or an official DfE/OBR forecast).
+        </p>
+      </header>
 
-      <p class="rr-hero-lead">
-        An illustrative, open-source microsimulation sandbox exploring how interest rails, repayment rates, write-off terms, and university funding choices trade off across a 75,000-borrower UK cohort.
-      </p>
-
-      <p class="rr-disclaimer-pill">
-        Illustrative policy explorer only — shows 43-year cohort averages from Project DELTA Model v0.6.0 (constant 2026 prices); not personal financial advice or an official DfE/OBR forecast.
-      </p>
-    </div>
-  </section>
-
-  <!-- SLIM BENCHMARK PRESET & UTILITY BAR -->
-  <section class="rr-toolbar-wrap" aria-label="Benchmark presets and export tools">
-    <div class="rr-container">
-      <div class="rr-toolbar">
-        <div class="rr-presets" role="group" aria-label="Benchmark scenario presets">
-          <span class="rr-presets-label">Benchmarks:</span>
-          <button type="button" class="rr-preset-btn" data-preset="plan5" aria-pressed="false">
-            Current Law (Plan 5)
-          </button>
-          <button type="button" class="rr-preset-btn" data-preset="delta_lead" aria-pressed="true">
-            Project DELTA Benchmark
-          </button>
-          <button type="button" class="rr-preset-btn" data-preset="live_plan2" aria-pressed="false">
-            Live Plan 2 (2026–30)
-          </button>
-          <button type="button" class="rr-preset-btn" data-preset="zero_stress" aria-pressed="false">
-            0% Interest Stress
-          </button>
-        </div>
-
-        <div class="rr-actions">
-          <button type="button" id="rr-copy-link" class="rr-action-btn">Share Link</button>
-          <button type="button" id="rr-copy-fact" class="rr-action-btn">Copy Summary</button>
-          <button type="button" id="rr-download-csv" class="rr-action-btn">CSV</button>
-          <span id="rr-action-status" class="rr-action-status" role="status" aria-live="polite"></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2-COLUMN INTERACTIVE WORKSPACE -->
-  <div class="rr-container">
-    <div class="rr-shell">
-      <!-- MOBILE DRAWER TOGGLE -->
-      <button
-        type="button"
-        id="rr-mobile-controls-toggle"
-        class="rr-mobile-controls-toggle"
-        aria-expanded="false"
-        aria-controls="rr-controls"
-      >
-        <span>Adjust Model Levers</span>
-        <span id="rr-mobile-toggle-icon" aria-hidden="true">&#9662;</span>
-      </button>
-
-      <!-- LEFT STICKY SIDEBAR (~520px TALL) -->
-      <aside id="rr-controls" class="rr-sidebar" aria-label="Model lever controls">
-        <div class="rr-sidebar-head">
-          <h2>Model Levers</h2>
-          <button type="button" id="rr-reset-lead" class="rr-reset-btn">Reset</button>
-        </div>
-
-        <div id="rr-comparator-note" class="rr-comparator-note" hidden>
-          <strong>Live Plan 2 (2026–30) comparator active.</strong> Statutory Plan 2 terms (£29,385 threshold, RPI to RPI+3%). Change any lever below to explore custom settings.
-        </div>
-
-        <!-- 1. Funding & Accommodation -->
-        <fieldset class="rr-lever-group">
-          <legend class="rr-lever-legend">1. Funding &amp; Accommodation</legend>
-          <select id="rr-funding-select" class="rr-select" aria-label="Funding and accommodation structure">
-            <option value="plan5_private">Current Law (£9,790 Fee Cap + Private Maintenance)</option>
-            <option value="spts_cap_fee">Public Trust SPTSA + £9,790 Fee Cap</option>
-            <option value="spts_net_trac" selected>Public Trust SPTSA + Audited Net TRAC (DELTA Benchmark)</option>
-            <option value="full_14_subject_grants">Public Trust SPTSA + Full 14-Subject Grants (£4.06bn)</option>
-            <option value="capped_fees_only">Public Trust SPTSA + Capped Fees Only (−£1.29bn Deficit)</option>
-          </select>
-          <div id="rr-sidebar-solvency" class="rr-sidebar-solvency is-ok">£0.00bn Domestic TRAC Deficit</div>
-        </fieldset>
-
-        <!-- 2. Interest Rail (Neutral Ordered Scale) -->
-        <fieldset class="rr-lever-group">
-          <legend class="rr-lever-legend">2. Interest Rail</legend>
-          <div class="rr-ir-grid">
-            <button type="button" class="rr-opt-btn rr-ir-btn" data-lever="ir" data-value="zero_nominal" aria-pressed="false">
-              <span>0% Nominal</span>
+      <!-- 2. PRESET BAR + COLLAPSIBLE PARAMETER DRAWER -->
+      <section class="sle-controls-section" aria-label="Scenario presets and parameter controls">
+        <div class="sle-preset-bar">
+          <div class="sle-preset-group" role="group" aria-label="Worked design options and benchmarks">
+            <button type="button" class="sle-preset-btn" data-preset="plan5" aria-pressed="false">
+              Plan 5 (Current Law)
             </button>
-            <button type="button" class="rr-opt-btn rr-ir-btn" data-lever="ir" data-value="cpi_200" aria-pressed="false">
-              <span>2.0% CPI</span>
+            <button type="button" class="sle-preset-btn" data-preset="delta" aria-pressed="true">
+              DELTA Benchmark
             </button>
-            <button type="button" class="rr-opt-btn rr-ir-btn" data-lever="ir" data-value="pes_245" aria-pressed="true">
-              <span>2.45% PES</span>
-              <small class="rr-ir-sub">0.00pp gap</small>
+            <button type="button" class="sle-preset-btn" data-preset="zero" aria-pressed="false">
+              0% Interest
             </button>
-            <button type="button" class="rr-opt-btn rr-ir-btn" data-lever="ir" data-value="plan5_rpi" aria-pressed="false">
-              <span>Plan 5 RPI</span>
-              <small class="rr-ir-sub">Current law</small>
+            <button type="button" class="sle-preset-btn" data-preset="boe4" aria-pressed="false">
+              4.0% BoE Rate
             </button>
-            <button type="button" class="rr-opt-btn rr-ir-btn" data-lever="ir" data-value="boe_base_400" aria-pressed="false">
-              <span>4.0% BoE Rate</span>
-              <small class="rr-ir-sub">Nov 2026</small>
+            <button type="button" class="sle-preset-btn" data-preset="prog" aria-pressed="false">
+              Progressive 6% / 12%
+            </button>
+            <button type="button" class="sle-preset-btn" data-preset="awe" aria-pressed="false">
+              AWE Indexation
             </button>
           </div>
-          <p class="rr-helper-note">
-            Constant-rate rails (0%, 2% CPI, 4% BoE) illustrate rate-sensitivity dynamics rather than rate forecasts.
-          </p>
-        </fieldset>
 
-        <!-- 3. Repayment Rate -->
-        <fieldset class="rr-lever-group is-compact">
-          <legend class="rr-lever-legend">3. Repayment Rate</legend>
-          <div class="rr-option-grid-4">
-            <button type="button" class="rr-opt-btn" data-lever="rep" data-value="flat_8" aria-pressed="false">8%</button>
-            <button type="button" class="rr-opt-btn" data-lever="rep" data-value="flat_9" aria-pressed="true">9%</button>
-            <button type="button" class="rr-opt-btn" data-lever="rep" data-value="flat_10" aria-pressed="false">10%</button>
-            <button type="button" class="rr-opt-btn" data-lever="rep" data-value="prog_6_12" aria-pressed="false">6% / 12%</button>
+          <div class="sle-utility-group">
+            <button
+              type="button"
+              id="sle-toggle-params"
+              class="sle-util-btn sle-params-toggle"
+              aria-expanded="false"
+              aria-controls="sle-params-drawer"
+            >
+              <span>Customise parameters</span>
+              <span id="sle-custom-dot" class="sle-custom-dot" hidden title="Custom parameter settings active"></span>
+              <span class="sle-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+            <button type="button" id="sle-share-link" class="sle-util-btn">Share link</button>
+            <button type="button" id="sle-download-csv" class="sle-util-btn">CSV</button>
+            <span id="sle-action-status" class="sle-status-msg" role="status" aria-live="polite"></span>
           </div>
-          <p id="rr-prog-caption" class="rr-helper-note" hidden>
-            6% on £25k–£50,270; 12% above £50,270.
-          </p>
-        </fieldset>
+        </div>
 
-        <!-- 4. Write-Off Term -->
-        <fieldset class="rr-lever-group is-compact">
-          <legend class="rr-lever-legend">4. Write-Off Term</legend>
-          <div class="rr-option-grid-3">
-            <button type="button" class="rr-opt-btn" data-lever="term" data-value="35" aria-pressed="false">35 yrs</button>
-            <button type="button" class="rr-opt-btn" data-lever="term" data-value="40" aria-pressed="true">40 yrs</button>
-            <button type="button" class="rr-opt-btn" data-lever="term" data-value="spa_68" aria-pressed="false">SPA 68</button>
-          </div>
-        </fieldset>
+        <!-- Collapsible 2-Row Horizontal Parameter Drawer (Closed by Default) -->
+        <div id="sle-params-drawer" class="sle-params-drawer" hidden>
+          <div class="sle-params-grid">
+            <!-- Control 1: Funding & Accommodation -->
+            <fieldset class="sle-lever">
+              <legend class="sle-lever-label">Funding &amp; Accommodation</legend>
+              <select id="sle-funding-select" class="sle-select" aria-label="Funding and accommodation setting">
+                <option value="plan5_private">Current Law (£9,790 Fee Cap + Private Maintenance)</option>
+                <option value="spts_cap_fee">Public Trust SPTSA + £9,790 Fee Cap</option>
+                <option value="spts_net_trac" selected>Public Trust SPTSA + Audited Net TRAC (DELTA Benchmark)</option>
+                <option value="full_14_subject_grants">Public Trust SPTSA + Full 14-Subject Grants (£4.06bn)</option>
+                <option value="capped_fees_only">Public Trust SPTSA + Capped Fees Only (−£1.29bn Deficit)</option>
+              </select>
+            </fieldset>
 
-        <!-- Collapsed Secondary Controls -->
-        <details id="rr-advanced-details" class="rr-advanced-accordion">
-          <summary class="rr-adv-summary">
-            <span class="rr-adv-title-wrap">Advanced &amp; Sensitivity Controls</span>
-            <span id="rr-adv-badges" class="rr-adv-badges"></span>
-          </summary>
-          <div class="rr-adv-body">
-            <fieldset class="rr-lever-group is-compact">
-              <legend class="rr-lever-legend">Threshold Indexation</legend>
-              <div class="rr-option-grid-2">
-                <button type="button" class="rr-opt-btn" data-lever="idx" data-value="rpi" aria-pressed="true">RPI</button>
-                <button type="button" class="rr-opt-btn" data-lever="idx" data-value="awe_real_12" aria-pressed="false">AWE +1.2% real</button>
+            <!-- Control 2: Interest Rail -->
+            <fieldset class="sle-lever">
+              <legend class="sle-lever-label">Interest Rail</legend>
+              <div class="sle-pill-row">
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="zero_nominal" aria-pressed="false">0%</button>
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="cpi_200" aria-pressed="false">2.0% CPI</button>
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="pes_245" aria-pressed="true">2.45% PES</button>
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="plan5_rpi" aria-pressed="false">Plan 5 RPI</button>
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="boe_base_400" aria-pressed="false">4.0% BoE</button>
+              </div>
+              <p class="sle-lever-note">Constant-rate rails (0%, 2.0% CPI, 4.0% BoE) illustrate rate dynamics rather than rate forecasts.</p>
+            </fieldset>
+
+            <!-- Control 3: Repayment Rate -->
+            <fieldset class="sle-lever">
+              <legend class="sle-lever-label">Repayment Rate</legend>
+              <div class="sle-pill-row">
+                <button type="button" class="sle-opt-btn" data-lever="rep" data-value="flat_8" aria-pressed="false">8%</button>
+                <button type="button" class="sle-opt-btn" data-lever="rep" data-value="flat_9" aria-pressed="true">9%</button>
+                <button type="button" class="sle-opt-btn" data-lever="rep" data-value="flat_10" aria-pressed="false">10%</button>
+                <button type="button" class="sle-opt-btn" data-lever="rep" data-value="prog_6_12" aria-pressed="false">6% / 12%</button>
+              </div>
+              <p id="sle-prog-note" class="sle-lever-note" hidden>6% from £25,000 to £50,270; 12% above £50,270.</p>
+            </fieldset>
+
+            <!-- Control 4: Write-Off Term -->
+            <fieldset class="sle-lever">
+              <legend class="sle-lever-label">Write-Off Term</legend>
+              <div class="sle-pill-row">
+                <button type="button" class="sle-opt-btn" data-lever="term" data-value="35" aria-pressed="false">35 yrs</button>
+                <button type="button" class="sle-opt-btn" data-lever="term" data-value="40" aria-pressed="true">40 yrs</button>
+                <button type="button" class="sle-opt-btn" data-lever="term" data-value="spa_68" aria-pressed="false">SPA 68</button>
               </div>
             </fieldset>
 
-            <fieldset id="rr-rail2-group" class="rr-lever-group is-compact">
-              <legend class="rr-lever-legend">Optional Rail 2 Cap</legend>
-              <div class="rr-option-grid-3">
-                <button type="button" class="rr-opt-btn" data-lever="r2" data-value="0" aria-pressed="false">£0</button>
-                <button type="button" class="rr-opt-btn" data-lever="r2" data-value="750" aria-pressed="false">£750</button>
-                <button type="button" class="rr-opt-btn" data-lever="r2" data-value="1000" aria-pressed="true">£1,000</button>
+            <!-- Control 5: Threshold Indexation -->
+            <fieldset class="sle-lever">
+              <legend class="sle-lever-label">Threshold Indexation</legend>
+              <div class="sle-pill-row">
+                <button type="button" class="sle-opt-btn" data-lever="idx" data-value="rpi" aria-pressed="true">RPI</button>
+                <button type="button" class="sle-opt-btn" data-lever="idx" data-value="awe_real_12" aria-pressed="false">AWE +1.2% real</button>
               </div>
-              <p id="rr-rail2-note" class="rr-helper-note">
-                Optional study-essentials loan cap (60% take-up). £0 and £750 sensitivities are pre-computed on Audited Net TRAC (40-yr, RPI).
-              </p>
             </fieldset>
 
-            <fieldset class="rr-lever-group">
-              <legend class="rr-lever-legend">Non-Graduate Tax Share</legend>
-              <div class="rr-option-grid-3">
-                <button type="button" class="rr-opt-btn" data-lever="tax" data-value="low" aria-pressed="false">42.9%</button>
-                <button type="button" class="rr-opt-btn" data-lever="tax" data-value="central" aria-pressed="true">46.5%</button>
-                <button type="button" class="rr-opt-btn" data-lever="tax" data-value="high" aria-pressed="false">51.2%</button>
+            <!-- Control 6: Optional Rail 2 Cap -->
+            <fieldset id="sle-rail2-fieldset" class="sle-lever">
+              <legend class="sle-lever-label">Optional Rail 2 Cap</legend>
+              <div class="sle-pill-row">
+                <button type="button" class="sle-opt-btn" data-lever="r2" data-value="0" aria-pressed="false">£0</button>
+                <button type="button" class="sle-opt-btn" data-lever="r2" data-value="750" aria-pressed="false">£750</button>
+                <button type="button" class="sle-opt-btn" data-lever="r2" data-value="1000" aria-pressed="true">£1,000</button>
               </div>
-              <p class="rr-helper-note">
-                Overlay recalculating Non-Graduate Bill across 36.5m UK adults.
+              <p id="sle-rail2-note" class="sle-lever-note">
+                Optional study-essentials loan cap (60% take-up) on SPTSA settings.
               </p>
             </fieldset>
           </div>
-        </details>
-      </aside>
+        </div>
+      </section>
 
-      <!-- RIGHT MAIN WORKSPACE: 3 TABS -->
-      <main class="rr-main">
-        <div class="rr-tabs" role="tablist" aria-label="Explorer views">
-          <button
-            type="button"
-            class="rr-tab-btn"
-            role="tab"
-            id="rr-tab-macro"
-            aria-controls="rr-panel-macro"
-            aria-selected="true"
-            tabindex="0"
-            data-rr-tab="macro"
-          >
-            1. Macro &amp; Exchequer
-          </button>
-          <button
-            type="button"
-            class="rr-tab-btn"
-            role="tab"
-            id="rr-tab-subject"
-            aria-controls="rr-panel-subject"
-            aria-selected="false"
-            tabindex="-1"
-            data-rr-tab="subject"
-          >
-            2. Degree &amp; Graduate Explorer
-          </button>
-          <button
-            type="button"
-            class="rr-tab-btn"
-            role="tab"
-            id="rr-tab-walkthrough"
-            aria-controls="rr-panel-walkthrough"
-            aria-selected="false"
-            tabindex="-1"
-            data-rr-tab="walkthrough"
-          >
-            3. How ICR Mechanics Work
-          </button>
+      <!-- 3. PINNED 3-COLUMN TAXPAYER SUBSIDY STRIP -->
+      <section class="sle-fiscal-strip" aria-label="Pinned taxpayer subsidy comparison">
+        <!-- Column 1: Pinned Live Plan 2 -->
+        <article class="sle-fiscal-col is-plan2">
+          <div class="sle-col-eyebrow">Pinned &middot; Live Plan 2 (2026–30)</div>
+          <div class="sle-col-metric-label">Total Taxpayer Subsidy (Loans + Grants)</div>
+          <div class="sle-col-value-row">
+            <strong class="sle-col-value">£9.82bn</strong>
+          </div>
+          <p class="sle-col-cbg">Loan RAB (RAME): £8.97bn (38.3%) + Grants (RDEL): £0.85bn</p>
+          <p class="sle-col-foot">Mean starting debt: £52,000 &middot; Full repayers: 19.3%</p>
+        </article>
+
+        <!-- Column 2: Pinned Current Law (Plan 5) -->
+        <article class="sle-fiscal-col is-plan5">
+          <div class="sle-col-eyebrow">Pinned &middot; Current Law (Plan 5)</div>
+          <div class="sle-col-metric-label">Total Taxpayer Subsidy (Loans + Grants)</div>
+          <div class="sle-col-value-row">
+            <strong class="sle-col-value">£7.42bn</strong>
+          </div>
+          <p class="sle-col-cbg">Loan RAB (RAME): £6.57bn (32.3%) + Grants (RDEL): £0.85bn</p>
+          <p class="sle-col-foot">Mean starting debt: £45,190 &middot; Full repayers: 52.5%</p>
+        </article>
+
+        <!-- Column 3: Selected Option -->
+        <article class="sle-fiscal-col is-selected" aria-live="polite">
+          <div class="sle-col-eyebrow" id="sle-sel-label">Selected &middot; DELTA Benchmark</div>
+          <div class="sle-col-metric-label">Total Taxpayer Subsidy (Loans + Grants)</div>
+          <div class="sle-col-value-row">
+            <strong class="sle-col-value" id="sle-sel-subsidy">£7.94bn</strong>
+            <span class="sle-delta-pill is-higher" id="sle-sel-delta">+£0.52bn vs. Plan 5</span>
+          </div>
+          <p class="sle-col-cbg" id="sle-sel-cbg">
+            Loan RAB (RAME): £5.17bn (29.5%) + Grants (RDEL): £2.77bn
+          </p>
+          <p class="sle-col-subnote" id="sle-sel-ons-note" hidden></p>
+          <p class="sle-col-deficit" id="sle-sel-deficit-tag" hidden></p>
+          <p class="sle-col-foot" id="sle-sel-foot">
+            Mean starting debt: £38,925 &middot; Full repayers: 55.2%
+          </p>
+        </article>
+      </section>
+
+      <!-- 4. ONE WIDE BORROWER CONTRIBUTION CHART -->
+      <section class="sle-chart-card" aria-labelledby="sle-chart-heading">
+        <h2 id="sle-chart-heading" class="sle-chart-title">
+          Expected direct graduate lifetime repayment towards degree cost (£, constant 2026 prices)
+        </h2>
+        <div class="sle-chart-head">
+          <div class="sle-view-switch" role="group" aria-label="Chart breakdown view">
+            <button type="button" class="sle-seg-btn" data-view="decile" aria-pressed="true">
+              By Earnings Decile (D1–D10)
+            </button>
+            <button type="button" class="sle-seg-btn" data-view="subject" aria-pressed="false">
+              By Degree Subject (14)
+            </button>
+          </div>
+
+          <div class="sle-chart-head-right">
+            <div class="sle-legend" aria-label="Chart series legend">
+              <span class="sle-legend-item">
+                <span class="sle-swatch sle-swatch-bar" aria-hidden="true"></span>
+                <span id="sle-legend-selected">Selected option</span>
+              </span>
+              <span class="sle-legend-item">
+                <span class="sle-swatch sle-swatch-plan5" aria-hidden="true"></span>
+                <span>Plan 5</span>
+              </span>
+              <span class="sle-legend-item">
+                <span class="sle-swatch sle-swatch-plan2" aria-hidden="true"></span>
+                <span>Plan 2</span>
+              </span>
+            </div>
+            <button type="button" id="sle-download-png" class="sle-png-btn">Download PNG</button>
+          </div>
         </div>
 
-        <!-- TAB 1: MACRO & EXCHEQUER -->
-        <section id="rr-panel-macro" class="rr-panel" role="tabpanel" aria-labelledby="rr-tab-macro">
-          <!-- 4 Clean Hero KPI Cards -->
-          <div class="rr-kpi-grid" aria-label="Headline cohort metrics">
-            <div class="rr-kpi-card">
-              <div class="rr-kpi-label">Mean Graduation Debt</div>
-              <div class="rr-kpi-value" id="kpi-debt">£38,925</div>
-              <div class="rr-kpi-delta is-good" id="kpi-debt-delta">−£6,265 vs. Plan 5</div>
-            </div>
+        <div id="sle-chart-loading" class="sle-chart-loading" hidden>
+          Loading 14-subject matrix (Model v0.6.0)&hellip;
+        </div>
 
-            <div class="rr-kpi-card is-teal">
-              <div class="rr-kpi-label">DfE RAB / ONS D.99</div>
-              <div class="rr-kpi-value" id="kpi-rab">29.50%</div>
-              <div class="rr-kpi-delta is-good" id="kpi-rab-delta">0.00pp DfE–ONS gap</div>
-            </div>
+        <div id="sle-canvas-wrap" class="sle-canvas-wrap is-decile">
+          <canvas
+            id="sle-chart-canvas"
+            role="img"
+            aria-label="Expected direct graduate lifetime repayment in pounds comparing the selected option against Plan 5 and Live Plan 2"
+          ></canvas>
+        </div>
 
-            <div class="rr-kpi-card is-plum">
-              <div class="rr-kpi-label">Total Core HE Subsidy</div>
-              <div class="rr-kpi-value" id="kpi-subsidy">£7.94bn</div>
-              <div class="rr-kpi-delta is-warn" id="kpi-subsidy-delta">+£0.52bn vs. Plan 5</div>
-            </div>
+        <p id="sle-takeaway" class="sle-takeaway" aria-live="polite">
+          Lower starting debt reduces expected repayments for middle- and upper-earning deciles while targeted teaching grants increase total taxpayer subsidy by +£0.52bn and close the domestic university TRAC deficit.
+        </p>
+      </section>
 
-            <div class="rr-kpi-card">
-              <div class="rr-kpi-label">Non-Graduate Bill</div>
-              <div class="rr-kpi-value" id="kpi-nongrat">£101 / adult</div>
-              <div class="rr-kpi-delta is-warn" id="kpi-nongrat-delta">+£6 vs. Plan 5</div>
-            </div>
-          </div>
-
-          <!-- Collapsible Full Exchequer & University Solvency Strip -->
-          <details id="rr-accounting-details" class="rr-accounting-details">
-            <summary class="rr-accounting-summary">
-              <span>Full Exchequer &amp; University Solvency Breakdown</span>
-            </summary>
-            <div class="rr-accounting-grid">
-              <div class="rr-acc-item">
-                <span>Full Repayers (%)</span>
-                <strong id="acc-full-repay">55.2%</strong>
-              </div>
-              <div class="rr-acc-item">
-                <span>DfE Cohort RAB Outlay (£bn)</span>
-                <strong id="acc-dfe-outlay">£5.17bn</strong>
-              </div>
-              <div class="rr-acc-item">
-                <span>ONS D.99 PSNI Outlay (£bn)</span>
-                <strong id="acc-ons-outlay">£5.17bn</strong>
-              </div>
-              <div class="rr-acc-item">
-                <span>Direct University Grants (£bn)</span>
-                <strong id="acc-grants">£2.77bn</strong>
-              </div>
-              <div class="rr-acc-item">
-                <span>University Domestic TRAC Deficit (£bn)</span>
-                <div>
-                  <strong id="acc-deficit">£0.00bn</strong>
-                  <span id="acc-deficit-badge" class="rr-solvency-badge is-ok">Solvent</span>
-                </div>
-              </div>
-              <div class="rr-acc-item">
-                <span>Graduate-Funded Share (%)</span>
-                <strong id="acc-grad-share">81.8%</strong>
-              </div>
-            </div>
-          </details>
-
-          <!-- Concise Reactive Mechanism Card -->
-          <div id="rr-mechanism-banner" class="rr-mechanism-banner" role="status" aria-live="polite">
-            <p class="rr-mechanism-title" id="rr-mechanism-title">How this setting changes the numbers</p>
-            <p class="rr-mechanism-text" id="rr-mechanism-text">
-              Matching interest to HM Treasury’s 2.45% PES discount rate aligns DfE and ONS accounting (0.00pp gap), while public student housing reduces mean debt by £6,265 versus Plan 5. Audited Net TRAC fees plus priority grants clear the domestic university teaching deficit (£0.00bn).
-            </p>
-          </div>
-
-          <!-- Single Full-Width Primary Chart Card -->
-          <article class="rr-chart-card">
-            <div class="rr-chart-head">
-              <div class="rr-chart-views" role="group" aria-label="Select chart view">
-                <button type="button" class="rr-seg-btn" data-chart-view="decile" aria-pressed="true">
-                  10-Decile Distributional Impact
-                </button>
-                <button type="button" class="rr-seg-btn" data-chart-view="cost" aria-pressed="false">
-                  Exchequer Cost &amp; University Solvency (£bn)
-                </button>
-              </div>
-
-              <div class="rr-chart-tools">
-                <div id="rr-decile-metric-group" class="rr-decile-toggle" role="group" aria-label="Decile metric">
-                  <button type="button" class="rr-seg-btn" data-decile-metric="rab" aria-pressed="true">DfE RAB (%)</button>
-                  <button type="button" class="rr-seg-btn" data-decile-metric="cash" aria-pressed="false">Cash Repaid (£)</button>
-                </div>
-                <button type="button" id="rr-download-primary-png" class="rr-png-btn">Download PNG</button>
-              </div>
-            </div>
-
-            <div class="rr-canvas-wrap is-primary">
-              <canvas id="rr-chart-primary" role="img" aria-label="Interactive single-axis Chart.js visualisation showing student loan distributional or Exchequer impacts"></canvas>
-            </div>
-            <p class="rr-chart-source" id="rr-primary-source">
-              Source: Project DELTA Model v0.6.0 (43-year lifetime earnings deciles, DfE LEO 2023–24 calibrated, constant 2026 prices).
-            </p>
-          </article>
-        </section>
-
-        <!-- TAB 2: DEGREE & GRADUATE EXPLORER (LAZY-LOADED) -->
-        <section id="rr-panel-subject" class="rr-panel" role="tabpanel" aria-labelledby="rr-tab-subject" hidden>
-          <div id="rr-subject-loading" class="rr-loading-skeleton">
-            Loading 14-subject microsimulation matrix (Model v0.6.0)&hellip;
-          </div>
-
-          <div id="rr-subject-content" hidden>
-            <div class="rr-subject-controls">
-              <div class="rr-field">
-                <label for="rr-subject-select">Degree Subject Group (14 Groups)</label>
-                <select id="rr-subject-select" class="rr-select" data-testid="subject-select"></select>
-              </div>
-
-              <div class="rr-field">
-                <label for="rr-salary-slider">Illustrative Graduate Gross Salary</label>
-                <div class="rr-slider-row">
-                  <input type="range" id="rr-salary-slider" min="20000" max="100000" step="1000" value="35000" />
-                  <span id="rr-salary-readout" class="rr-salary-readout">£35,000</span>
-                </div>
-              </div>
-
-              <label class="rr-checkbox-label" for="rr-pgl-toggle">
-                <input type="checkbox" id="rr-pgl-toggle" />
-                <span>Postgraduate Loan (+6% &gt; £21,000)</span>
-              </label>
-            </div>
-
-            <div id="rr-myth4-callout" class="rr-myth4-callout" hidden></div>
-
-            <div class="rr-subject-grid">
-              <article class="rr-decomp-card">
-                <div class="rr-chart-head" style="margin-bottom: 0.4rem;">
-                  <div>
-                    <h3 class="rr-chart-title" id="rr-subj-card-title">Per-Completer Lifetime Funding</h3>
-                    <p class="rr-chart-sub" id="rr-subj-fee-note"></p>
-                  </div>
-                </div>
-                <table class="rr-decomp-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Component</th>
-                      <th scope="col">Plan 5</th>
-                      <th scope="col">Active</th>
-                      <th scope="col">Change</th>
-                    </tr>
-                  </thead>
-                  <tbody id="rr-subj-decomp-body"></tbody>
-                </table>
-              </article>
-
-              <article class="rr-monthly-card">
-                <h3 class="rr-chart-title">Monthly Take-Home Repayment (£/month)</h3>
-                <p class="rr-chart-sub" id="rr-monthly-sub">At £35,000 gross salary</p>
-                <div class="rr-monthly-grid">
-                  <div class="rr-monthly-tile">
-                    <span>Live Plan 2 (£29,385)</span>
-                    <strong id="rr-mo-plan2">£42</strong>
-                  </div>
-                  <div class="rr-monthly-tile">
-                    <span>Plan 5 (£25,000, 9%)</span>
-                    <strong id="rr-mo-plan5">£75</strong>
-                  </div>
-                  <div class="rr-monthly-tile is-active">
-                    <span id="rr-mo-active-label">DELTA Benchmark</span>
-                    <strong id="rr-mo-active">£75</strong>
-                  </div>
-                </div>
-                <p class="rr-helper-note" style="font-size: 0.81rem; margin-top: 0.65rem;">
-                  <strong>Why headline debt rarely changes your payslip:</strong> UK student loans are deducted as a percentage of earnings above the threshold. Lower debt mainly shortens repayment duration and reduces interest written off, rather than altering monthly deductions.
-                </p>
-              </article>
-            </div>
-
-            <article class="rr-chart-card" style="margin-bottom: 1rem;">
-              <div class="rr-chart-head">
-                <div>
-                  <h3 class="rr-chart-title" id="rr-subj-chart-title">Lifetime Funding Split: Plan 5 vs. Active Scenario (£/completer)</h3>
-                  <p class="rr-chart-sub">Single-axis stacked bar showing grants, loan write-off subsidy, and expected graduate repayment</p>
-                </div>
-                <div class="rr-chart-tools">
-                  <button type="button" class="rr-png-btn" data-download-chart="subject">Download PNG</button>
-                </div>
-              </div>
-              <div class="rr-canvas-wrap is-short">
-                <canvas id="rr-chart-subject" role="img" aria-label="Horizontal stacked bar chart comparing per-completer lifetime funding split for selected subject"></canvas>
-              </div>
-              <p class="rr-chart-source">Source: Project DELTA Model v0.6.0 (lazy-loaded 14-subject matrix, constant 2026 prices).</p>
-            </article>
-
-            <article class="rr-chart-card">
-              <div class="rr-chart-head">
-                <div>
-                  <h3 class="rr-chart-title">All 14 UK Subject Groups — Active Scenario Summary</h3>
-                  <p class="rr-chart-sub">Click any column header to sort, or click any row to inspect it above</p>
-                </div>
-              </div>
-              <div class="table-scroll">
-                <table class="rr-decomp-table" id="rr-subject-table">
-                  <thead>
-                    <tr>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="name">Subject Group</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="fee">Fee / yr</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="debt">Mean Debt</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="rab">RAB %</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="grants">All Grants</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="repaid">Repaid</button></th>
-                      <th scope="col"><button type="button" class="rr-sort-btn" data-sort="total">Total Funding</button></th>
-                    </tr>
-                  </thead>
-                  <tbody id="rr-subject-table-body"></tbody>
-                </table>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- TAB 3: HOW ICR MECHANICS WORK -->
-        <section id="rr-panel-walkthrough" class="rr-panel" role="tabpanel" aria-labelledby="rr-tab-walkthrough" hidden>
-          <div class="rr-stepper-card">
-            <h2 style="margin: 0 0 0.25rem; font-size: 1.12rem; color: var(--color-ink);">
-              How Each Component Shifts Debt, RAB, and University Solvency
-            </h2>
-            <p style="margin: 0 0 0.85rem; font-size: 0.85rem; color: var(--color-muted);">
-              A 4-step decomposition moving from Current Law (Plan 5) to the Project DELTA Benchmark to isolate the effect of accounting alignment, student housing, and teaching grants.
-            </p>
-
-            <div class="rr-step-pills" role="group" aria-label="Decomposition steps">
-              <button type="button" class="rr-step-pill" data-step="0" aria-pressed="true">
-                <strong>Step 0 — Baseline</strong>
-                <span>Current Law (Plan 5)</span>
-              </button>
-              <button type="button" class="rr-step-pill" data-step="1" aria-pressed="false">
-                <strong>Step 1 — Accounting</strong>
-                <span>Floating 2.45% PES</span>
-              </button>
-              <button type="button" class="rr-step-pill" data-step="2" aria-pressed="false">
-                <strong>Step 2 — Housing</strong>
-                <span>Public Trust SPTSA</span>
-              </button>
-              <button type="button" class="rr-step-pill" data-step="3" aria-pressed="false">
-                <strong>Step 3 — Solvency</strong>
-                <span>Audited Net TRAC</span>
-              </button>
-            </div>
-
-            <div class="rr-step-body">
-              <div>
-                <h3 id="rr-step-title" style="margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--color-navy-dark);">
-                  Step 0 — Baseline: Current Law (Plan 5)
-                </h3>
-                <p id="rr-step-desc" style="margin: 0; font-size: 0.88rem; line-height: 1.52; color: var(--color-text);"></p>
-                <div class="rr-step-metrics" id="rr-step-metrics"></div>
-                <div class="rr-step-nav">
-                  <button type="button" id="rr-step-prev" class="rr-action-btn">&larr; Previous</button>
-                  <button type="button" id="rr-step-next" class="rr-action-btn">Next &rarr;</button>
-                  <button type="button" id="rr-step-load" class="btn btn-teal btn-small">
-                    Load this step into Explorer
-                  </button>
-                </div>
-              </div>
-
-              <div class="rr-chart-card" style="box-shadow: none; margin: 0;">
-                <h4 style="margin: 0 0 0.4rem; font-size: 0.86rem; color: var(--color-ink);">
-                  Cohort Core HE Cost Across Steps (£bn)
-                </h4>
-                <div class="rr-canvas-wrap is-short">
-                  <canvas id="rr-chart-waterfall" role="img" aria-label="Single-axis bar chart showing cohort core HE cost across the four decomposition steps"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h2 style="margin: 0 0 0.3rem; font-size: 1.12rem; color: var(--color-ink);">
-            Four Counter-Intuitive ICR Mechanics
-          </h2>
-          <p style="margin: 0 0 0.85rem; font-size: 0.85rem; color: var(--color-muted);">
-            Select any example below to inspect how income-contingent loan design produces non-obvious distributional and accounting effects.
-          </p>
-
-          <div class="rr-myths-grid">
-            <article class="rr-myth-card is-orange">
-              <div>
-                <span class="rr-myth-tag">Interest Rates &amp; Incidence</span>
-                <h3 class="rr-myth-title">Why cutting interest to 0% mostly reduces payments for higher earners</h3>
-                <p class="rr-myth-body">
-                  Under 0% nominal interest, ONS D.99 falls to 19.93% (£3.49bn) while DfE FReM RAB rises to 46.58% (£8.16bn, a −26.65pp gap). Lower-earning Deciles 1–3 see minimal payment change, while Deciles 7–10 receive the largest lifetime cash reduction.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-small" data-myth="1">
-                View 0% Nominal decile cash repaid &rarr;
-              </button>
-            </article>
-
-            <article class="rr-myth-card is-plum">
-              <div>
-                <span class="rr-myth-tag">Public Accounting</span>
-                <h3 class="rr-myth-title">Why higher interest rates widen the DfE–ONS accounting gap</h3>
-                <p class="rr-myth-body">
-                  At 4.0% BoE Bank Rate (155 bps above 2.45% PES), full-repayer profits depress DfE FReM RAB to 15.79% even as compounding balances lower full repayment to 45.2% and raise ONS D.99 write-offs to 36.62% (+20.83pp wedge).
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-small" data-myth="2">
-                View 4.0% BoE accounting split &rarr;
-              </button>
-            </article>
-
-            <article class="rr-myth-card">
-              <div>
-                <span class="rr-myth-tag">Repayment Schedules</span>
-                <h3 class="rr-myth-title">Why a 6% / 12% progressive rate increases cohort cost</h3>
-                <p class="rr-myth-body">
-                  Lowering 9% to 6% between £25,000 and £50,270 cuts collections from middle earners who never clear their balance, while 12% above £50,270 mainly speeds up full repayers (PV-neutral at 2.45% PES) — adding +£0.83bn per cohort.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-small" data-myth="3">
-                View 6% / 12% cost impact &rarr;
-              </button>
-            </article>
-
-            <article class="rr-myth-card is-teal">
-              <div>
-                <span class="rr-myth-tag">Sticker Fees vs. Write-Offs</span>
-                <h3 class="rr-myth-title">How identical fee caps translate differently for Nursing vs. Creative Arts</h3>
-                <p class="rr-myth-body">
-                  Protected clinical grants leave Nursing at a £4,500/yr fee (£21,507 debt, 21.9% RAB), while Creative Arts carries a £14,485/yr fee (£44,942 debt, 52.2% RAB) — meaning the Exchequer writes off over half of Creative Arts balances automatically.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-small" data-myth="4">
-                Compare Nursing &amp; Creative Arts in Tab 2 &rarr;
-              </button>
-            </article>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <!-- UNDERSTATED PROVENANCE BAR (NO DUPLICATE COMMISSION NOTICE) -->
-    <div class="rr-footnote-bar">
-      <span><strong>Document Suite v1.1 &bull; Model v0.6.0</strong> (75,000-borrower CRN cohort, constant 2026 prices)</span>
-      <span>
-        For the full fiscal, legal, and public-trust accommodation appraisal behind the Project DELTA benchmark, see{' '}
-        <a href={withBase('/documents/rp-2/')}>Research Paper 2</a> and{' '}
-        <a href={withBase('/documents/pp-2/')}>Policy Paper 2</a>.
-      </span>
+      <!-- 5. QUIET 1-LINE PROVENANCE FOOTER NOTE (ZERO DUPLICATE COMMISSION NOTICE) -->
+      <p class="sle-provenance">
+        Document Suite v1.1 &bull; Model v0.6.0 (75,000-borrower cohort, constant 2026 prices) &bull; Central reference dataset &bull; Full methodology in{' '}
+        <a href={withBase('/higher-education/')}>Research Paper 2</a> and{' '}
+        <a href={modelDocsUrl} target="_blank" rel="noopener noreferrer">GitHub docs/models/he_student_loans.md</a>.
+      </p>
     </div>
   </div>
 
