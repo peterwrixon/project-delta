@@ -40,6 +40,17 @@
   color: var(--color-muted);
 }
 
+.sle-crosslink {
+  margin: 0.42rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.sle-crosslink a {
+  font-weight: 700;
+}
+
 /* 2. Preset Bar + Collapsible Parameter Drawer */
 .sle-controls-section {
   margin-bottom: 0.85rem;
