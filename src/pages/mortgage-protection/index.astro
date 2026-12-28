@@ -4,6 +4,7 @@ import MortgageEvidenceGallery from '../../components/MortgageEvidenceGallery.as
 import CitationBox from '../../components/CitationBox.astro';
 import DoiBadge from '../../components/DoiBadge.astro';
 import {
+  DATASET_CREATOR,
   HARVARD_PILLAR3_CITATION,
   HARVARD_SOFTWARE_CITATION,
   MODEL_REPO_URL,
@@ -63,15 +64,46 @@ const pillar3JsonLd = [
     '@type': 'Dataset',
     name: `Project DELTA Pillar 3 — Preventative Mortgage Protection Microsimulation Tables (Model ${PILLAR3_MODEL_VERSION})`,
     description: '10-decile Monte Carlo mortgage protection valuation (N = 40,000, seed 20261211), Green Book optimism bias schedules, sensitivity stress tests, and Chart.js specifications.',
-    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    creator: DATASET_CREATOR,
     datePublished: '2026-12',
     version: `${PILLAR3_RELEASE_VERSION} | Model ${PILLAR3_MODEL_VERSION}`,
     inLanguage: 'en-GB',
     url: withSiteUrl('/mortgage-protection/'),
+    identifier: PILLAR3_ZENODO_URL,
+    sameAs: [PILLAR3_ZENODO_URL, ZENODO_COMMUNITY_URL, MODEL_REPO_URL],
+    isAccessibleForFree: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    citation: HARVARD_PILLAR3_CITATION,
+    spatialCoverage: { '@type': 'Place', name: 'United Kingdom' },
+    temporalCoverage: '2026/2076',
+    keywords: [
+      'UK mortgage protection',
+      'Mortgage arrears',
+      'Support for Mortgage Interest',
+      'Income-contingent loans',
+      'HM Treasury Green Book appraisal',
+    ],
+    measurementTechnique:
+      '10-decile deterministic Monte Carlo actuarial simulation (N = 40,000, seed 20261211) discounted at HM Treasury PES (2025) 09 2.45% nominal rate.',
+    variableMeasured: [
+      'Present-value loan recovery rate (%)',
+      'Annual Managed OBC net Exchequer cost (GBP m)',
+      'Unit net cost per assisted household (GBP)',
+      'Preventable repossessions and stress-test sensitivities',
+    ],
     distribution: [
-      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp3_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.0_RP3_Tables.md') },
+      {
+        '@type': 'DataDownload',
+        name: 'pp3_charts_spec.json',
+        encodingFormat: 'application/json',
+        contentUrl: withSiteUrl('/charts/pp3_charts_spec.json'),
+      },
+      {
+        '@type': 'DataDownload',
+        name: 'DELTA_v0.5.0_RP3_Tables.md',
+        encodingFormat: 'text/markdown',
+        contentUrl: withSiteUrl('/markdown/DELTA_v0.5.0_RP3_Tables.md'),
+      },
     ],
   },
 ];

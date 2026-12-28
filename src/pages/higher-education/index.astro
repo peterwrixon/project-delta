@@ -5,6 +5,7 @@ import CitationBox from '../../components/CitationBox.astro';
 import DoiBadge from '../../components/DoiBadge.astro';
 import {
   ASSURANCE_SUMMARY,
+  DATASET_CREATOR,
   HARVARD_PUBLICATION_CITATION,
   HARVARD_SOFTWARE_CITATION,
   LOCKED_TABLES_URL,
@@ -72,15 +73,48 @@ const pillar2JsonLd = [
     '@type': 'Dataset',
     name: `Project DELTA Pillar 2 — Higher Education and Student Finance Microsimulation Tables (Model ${MODEL_VERSION})`,
     description: '14-subject Net TRAC lifetime funding splits, 75,000-borrower DfE LEO microsimulation outputs, S.11001 SPTSA 50-year projections, and Chart.js specifications.',
-    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    creator: DATASET_CREATOR,
     datePublished: '2026-12',
     version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
     inLanguage: 'en-GB',
     url: withSiteUrl('/higher-education/'),
+    identifier: ZENODO_URL,
+    sameAs: [ZENODO_URL, ZENODO_COMMUNITY_URL, MODEL_REPO_URL],
+    isAccessibleForFree: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    citation: HARVARD_PUBLICATION_CITATION,
+    spatialCoverage: { '@type': 'Place', name: 'England' },
+    temporalCoverage: '2026/2076',
+    keywords: [
+      'UK student loans',
+      'Higher education finance',
+      'Plan 5 student loans',
+      'RAB charge',
+      'Net TRAC teaching costs',
+      'Student accommodation',
+    ],
+    measurementTechnique:
+      '75,000-borrower Common Random Numbers student-loan microsimulation calibrated to DfE LEO 2023-24, DfE July 2026 forecasts, and ONS ESA 2010 standards.',
+    variableMeasured: [
+      'DfE FReM RAB charge (%)',
+      'ONS D.99 capital transfer (%)',
+      'Mean graduation debt by subject (GBP)',
+      'Expected graduate lifetime repayment (GBP)',
+      'S.11001 SPTSA 50-year debt trajectory (GBP bn)',
+    ],
     distribution: [
-      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp2_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md') },
+      {
+        '@type': 'DataDownload',
+        name: 'pp2_charts_spec.json',
+        encodingFormat: 'application/json',
+        contentUrl: withSiteUrl('/charts/pp2_charts_spec.json'),
+      },
+      {
+        '@type': 'DataDownload',
+        name: 'DELTA_v0.5.2_Locked_Tables.md',
+        encodingFormat: 'text/markdown',
+        contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md'),
+      },
     ],
   },
 ];
@@ -123,7 +157,10 @@ const pillar2JsonLd = [
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-teal" href={withBase(pb2d.webPath)}>
+        <a class="btn btn-teal" href={withBase('/tools/student-loans-ready-reckoner/')}>
+          Open UK Student Loans Explorer &#8594;
+        </a>
+        <a class="btn btn-secondary" href={withBase(pb2d.webPath)}>
           Start Here: Public Overview (PB-2D) &#8594;
         </a>
         <a class="btn btn-secondary" href="#policy-briefs">
