@@ -216,7 +216,7 @@ function renderThresholdChart(): void {
       labels,
       datasets: [
         {
-          label: 'S1: Enacted Freeze (2027–30, then RPI)',
+          label: 'S1: UK Gov. Enacted Freeze (2027–30, then RPI)',
           data: s1,
           borderColor: COL.grey,
           backgroundColor: COL.grey,

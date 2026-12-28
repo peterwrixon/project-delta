@@ -30,8 +30,22 @@
   margin-bottom: 1.75rem;
 }
 
+.p2f-status-badge {
+  display: inline-block;
+  margin: 0.25rem 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #943400;
+  background: #FEF2EB;
+  border: 1px solid #F7C7AB;
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+}
+
 .p2f-title {
-  margin: 0.18rem 0 0.35rem;
+  margin: 0.1rem 0 0.35rem;
   font-size: clamp(1.55rem, 2.6vw, 2.1rem);
   line-height: 1.16;
   font-weight: 800;
@@ -40,11 +54,31 @@
 }
 
 .p2f-subtitle {
-  margin: 0 0 1.1rem;
-  max-width: 84ch;
+  margin: 0 0 0.85rem;
+  max-width: 86ch;
   font-size: 0.93rem;
   line-height: 1.5;
   color: var(--color-muted);
+}
+
+.p2f-policy-notice {
+  margin: 0 0 1.05rem;
+  padding: 0.72rem 0.95rem;
+  background: #FEF8F4;
+  border: 1px solid #F7C7AB;
+  border-left: 4px solid #C44D12;
+  border-radius: var(--radius-md);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.p2f-policy-notice code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  background: rgba(196, 77, 18, 0.08);
+  padding: 0.04rem 0.26rem;
+  border-radius: 3px;
 }
 
 .p2f-kpi-strip {

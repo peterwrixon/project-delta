@@ -11,14 +11,14 @@ import {
 } from '../../config';
 import '../../styles/plan2-freeze.css';
 
-const pageTitle = 'The Plan 2 Threshold Freeze (2027–2030) — Project DELTA';
+const pageTitle = 'The UK Government’s Plan 2 Threshold Freeze (2027–2030): Independent Impact Analysis — Project DELTA';
 const pageDescription =
-  'How active post-uptake changes to Plan 2 repayment and interest thresholds reduce graduate take-home pay across earnings deciles and degree subjects (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).';
+  'Independent impact analysis of the UK Government’s scheduled April 2027–2030 Plan 2 student loan threshold freeze (SI 2026/1175) — not a Project DELTA policy proposal (Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).';
 
 const breadcrumbs = [
   { name: 'Project DELTA Overview', path: '/' },
   { name: 'Pillar 2: Higher Education', path: '/higher-education/' },
-  { name: 'Plan 2 Threshold Freeze', path: '/tools/plan2-threshold-freeze/' },
+  { name: 'UK Gov. Plan 2 Threshold Freeze Analysis', path: '/tools/plan2-threshold-freeze/' },
 ];
 
 const freezeDocsUrl = `${MODEL_REPO_URL}/blob/main/docs/models/plan2_threshold_freeze.md`;
@@ -27,7 +27,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'The Plan 2 Threshold Freeze (2027–2030)',
+    headline: 'The UK Government’s Plan 2 Threshold Freeze (2027–2030): Independent Impact Analysis',
     description: pageDescription,
     author: DATASET_CREATOR,
     datePublished: '2026-12',
@@ -104,10 +104,17 @@ const jsonLd = [
           <span aria-current="page">Plan 2 Threshold Freeze</span>
         </nav>
 
-        <h1 id="p2f-heading" class="p2f-title">The Plan 2 Threshold Freeze (2027–2030)</h1>
+        <span class="p2f-status-badge">Independent Impact Analysis &middot; Scheduled UK Government Policy (SI 2026/1175)</span>
+        <h1 id="p2f-heading" class="p2f-title">The UK Government&rsquo;s Plan 2 Threshold Freeze (2027–2030)</h1>
         <p class="p2f-subtitle">
-          How active post-uptake changes to Plan 2 repayment and interest thresholds reduce graduate take-home pay across earnings deciles and degree subjects (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).
+          Independent impact analysis of how the UK Government&rsquo;s scheduled April 2027–2030 freeze on Plan 2 repayment and interest thresholds affects graduate take-home pay across earnings deciles and degree subjects (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).
         </p>
+
+        <div class="p2f-policy-notice" role="note" aria-label="Policy attribution notice">
+          <strong>Scheduled UK Government Change &mdash; Not a Project DELTA Proposal:</strong> This explainer analyses an enacted UK Government measure (<em>Autumn Budget 2025</em> and <code>SI 2026/1175</code>) scheduled to take effect from 6 April 2027. <strong>Project DELTA does not recommend, propose, or endorse this threshold freeze.</strong> For Project DELTA&rsquo;s own worked higher education design options, see{' '}
+          <a href={withBase('/higher-education/')}>Pillar 2: Higher Education</a> and the{' '}
+          <a href={withBase('/tools/student-loans-ready-reckoner/')}>UK Student Loans Explorer</a>.
+        </div>
 
         <div class="p2f-kpi-strip" aria-label="Key facts summary">
           <section class="p2f-kpi-card is-grey">
@@ -265,7 +272,7 @@ const jsonLd = [
             <div class="p2f-legend" aria-label="Threshold path legend">
               <span class="p2f-legend-item">
                 <span class="p2f-line-swatch is-s1" aria-hidden="true"></span>
-                <span>S1: Enacted Freeze</span>
+                <span>S1: UK Gov. Enacted Freeze</span>
               </span>
               <span class="p2f-legend-item">
                 <span class="p2f-line-swatch is-s2" aria-hidden="true"></span>
