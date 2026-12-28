@@ -67,6 +67,13 @@ export const AUTHOR_NAME = 'Peter Wrixon';
 export const CONTACT_EMAIL = 'contact@deltapolicy.org.uk';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/peter-wrixon';
 
+export const DATASET_CREATOR = {
+  '@type': 'Person',
+  name: AUTHOR_NAME,
+  url: SITE_URL,
+  sameAs: [LINKEDIN_URL],
+};
+
 export const HARVARD_PILLAR1_CITATION = `Wrixon, P. (2026) Project DELTA Pillar 1: Working-Age Welfare Reform and Essential Living Standards Floor (${RELEASE_VERSION}, Model ${MODEL_VERSION}). Zenodo. https://doi.org/${PILLAR1_ZENODO_DOI}`;
 
 export const HARVARD_PUBLICATION_CITATION = `Wrixon, P. (2026) Project DELTA Pillar 2: Higher Education Finance and Public Trust Student Housing (${RELEASE_VERSION}, Model ${MODEL_VERSION}). Zenodo. https://doi.org/${PILLAR2_ZENODO_DOI}`;

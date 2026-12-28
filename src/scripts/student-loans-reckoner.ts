@@ -20,6 +20,7 @@ Chart.register(
 type GrantChoice = 'default' | 'full_14_subject_grants' | 'capped_fees_only';
 type ChartView = 'decile' | 'subject';
 type PresetId = 'plan5' | 'delta' | 'zero' | 'boe4' | 'prog' | 'awe';
+type SubjectSortKey = 'repaid' | 'delta' | 'debt' | 'name';
 
 interface MacroScenario {
   mean_debt_gbp: number;
@@ -37,6 +38,7 @@ interface MacroScenario {
 interface MacroMatrix {
   entrants: number;
   presets: Record<string, string>;
+  decile_mean_43yr_earnings_gbp: number[];
   scenarios: Record<string, MacroScenario>;
 }
 
@@ -153,7 +155,59 @@ let state: ExplorerState = {
 
 let subjectData: SubjectMatrix | null = null;
 let subjectPromise: Promise<SubjectMatrix> | null = null;
-let activeChart: Chart<'bar', number[], string> | null = null;
+let activeChart: Chart<'bar', number[], string | string[]> | null = null;
+let subjectSortKey: SubjectSortKey = 'repaid';
+let subjectSortDir: 1 | -1 = -1;
+const expandedSubjects = new Set<string>();
+
+const DECILE_AVG_ANNUAL_K = macro.decile_mean_43yr_earnings_gbp.map((tot) => Math.round(tot / 43 / 1000));
+
+const IR_LABELS: Record<string, string> = {
+  zero_nominal: '0% nominal',
+  cpi_200: '2.0% CPI',
+  pes_245: '2.45% PES',
+  plan5_rpi: 'Plan 5 RPI',
+  boe_base_400: '4.0% BoE rate',
+};
+const REP_LABELS: Record<string, string> = {
+  flat_8: '8% rate',
+  flat_9: '9% rate',
+  flat_10: '10% rate',
+  prog_6_12: '6% / 12% progressive',
+};
+const TERM_LABELS: Record<string, string> = {
+  '35': '35 yrs',
+  '40': '40 yrs',
+  spa_68: 'SPA 68',
+};
+const IDX_LABELS: Record<string, string> = {
+  rpi: 'RPI threshold',
+  awe_real_12: 'AWE +1.2% real threshold',
+};
+
+function getActiveSpecLine(s: ExplorerState): string {
+  const fundingLabel =
+    s.bs === 'plan5_private'
+      ? '£9,790 fee cap + private maintenance'
+      : s.bs === 'spts_cap_fee'
+        ? 'SPTSA + £9,790 fee cap'
+        : s.bs === 'spts_net_trac'
+          ? 'SPTSA + Audited Net TRAC'
+          : s.gc === 'capped_fees_only'
+            ? 'SPTSA + Capped fees only'
+            : 'SPTSA + Full 14-subject grants';
+  const parts = [
+    IR_LABELS[s.ir] || s.ir,
+    REP_LABELS[s.rep] || s.rep,
+    TERM_LABELS[s.term] || s.term,
+    IDX_LABELS[s.idx] || s.idx,
+    fundingLabel,
+  ];
+  if (s.bs !== 'plan5_private') {
+    parts.push(`£${Number(getEffectiveR2(s)).toLocaleString('en-GB')} Rail 2 cap`);
+  }
+  return `Active settings: ${parts.join(' · ')}`;
+}
 
 // Formatters
 const fmtGBP = (n: number) => `${n < 0 ? '−' : ''}£${Math.round(Math.abs(n)).toLocaleString('en-GB')}`;
@@ -378,7 +432,10 @@ function getEffectiveSubjectMetrics(data: SubjectMatrix, scenarioKey: string, id
   return {
     code: meta.code,
     fullName: meta.name,
+    fundingTier: meta.funding_tier,
     meanDebt: r[0],
+    writeOffPct: r[2],
+    fullRepayPct: Number((100 - r[2]).toFixed(1)),
     directUniGrant,
     expectedRepaid: r[6],
   };
@@ -432,10 +489,27 @@ function syncControls(m: ComputedScenario): void {
     }
   }
 
-  // Segmented chart view switch
+  // Segmented chart view switch & view-specific header chrome
   document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => {
     btn.setAttribute('aria-pressed', btn.dataset.view === state.view ? 'true' : 'false');
   });
+
+  const decileLegend = document.getElementById('sle-legend-decile');
+  const subjLegend = document.getElementById('sle-legend-subject');
+  const pngBtn = document.getElementById('sle-download-png');
+  const canvasWrap = document.getElementById('sle-canvas-wrap');
+  const tableWrap = document.getElementById('sle-subject-table-wrap');
+  const isSubject = state.view === 'subject';
+
+  if (decileLegend) decileLegend.hidden = isSubject;
+  if (subjLegend) subjLegend.hidden = !isSubject;
+  if (pngBtn) pngBtn.hidden = isSubject;
+  if (canvasWrap) canvasWrap.hidden = isSubject;
+  if (tableWrap) tableWrap.hidden = !isSubject;
+
+  // Quick Win 3: 1-line active settings summary
+  const specEl = document.getElementById('sle-active-spec');
+  if (specEl) specEl.textContent = getActiveSpecLine(state);
 }
 
 function updateFiscalStrip(m: ComputedScenario): void {
@@ -491,6 +565,7 @@ function updateFiscalStrip(m: ComputedScenario): void {
   }
 
   setText('sle-legend-selected', m.label);
+  setText('sle-legend-selected-subj', m.label);
   const takeawayEl = document.getElementById('sle-takeaway');
   if (takeawayEl) takeawayEl.innerHTML = getTakeawayHtml(m);
 }
@@ -503,7 +578,19 @@ function renderDecileChart(m: ComputedScenario): void {
   wrap.className = 'sle-canvas-wrap is-decile';
   if (activeChart) activeChart.destroy();
 
-  const labels = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10'];
+  // Quick Win 2: Subtle salary anchors on D1, D5, and D10 directly from Model v0.6.0
+  const labels: (string | string[])[] = [
+    ['D1', `~£${DECILE_AVG_ANNUAL_K[0]}k/yr`],
+    'D2',
+    'D3',
+    'D4',
+    ['D5', `~£${DECILE_AVG_ANNUAL_K[4]}k/yr`],
+    'D6',
+    'D7',
+    'D8',
+    'D9',
+    ['D10', `~£${DECILE_AVG_ANNUAL_K[9]}k/yr`],
+  ];
   const plan2Data = PLAN2.decile_mean_lifetime_repaid_gbp;
   const plan5Data = PLAN5.decile_mean_lifetime_repaid_gbp;
   const selectedData = m.raw.decile_mean_lifetime_repaid_gbp;
@@ -551,7 +638,7 @@ function renderDecileChart(m: ComputedScenario): void {
   canvas.dataset.seriesLabels = datasets.map((d) => d.label || '').join('|');
   canvas.dataset.selectedD10 = String(selectedData[9]);
 
-  activeChart = new Chart<'bar', number[], string>(canvas, {
+  activeChart = new Chart<'bar', number[], string | string[]>(canvas, {
     type: 'bar',
     data: { labels, datasets },
     options: {
@@ -569,7 +656,7 @@ function renderDecileChart(m: ComputedScenario): void {
           callbacks: {
             title: (items) => {
               const i = items[0]?.dataIndex ?? 0;
-              return `Earnings Decile D${i + 1}`;
+              return `Earnings Decile D${i + 1} (43-yr avg ~£${DECILE_AVG_ANNUAL_K[i]}k/yr)`;
             },
             label: (ctx) => {
               const idx = ctx.dataIndex;
@@ -588,7 +675,7 @@ function renderDecileChart(m: ComputedScenario): void {
           grid: { display: false },
           title: {
             display: true,
-            text: 'Lifetime graduate earnings decile (D1 lowest to D10 highest)',
+            text: 'Lifetime graduate earnings decile (43-yr average annual pay shown for D1, D5, D10)',
             color: '#475569',
             font: { size: 11.5, weight: 600 },
           },
@@ -614,152 +701,169 @@ function renderDecileChart(m: ComputedScenario): void {
   });
 }
 
-function renderSubjectChart(m: ComputedScenario, data: SubjectMatrix): void {
-  const canvas = document.getElementById('sle-chart-canvas') as HTMLCanvasElement | null;
-  const wrap = document.getElementById('sle-canvas-wrap');
-  if (!canvas || !wrap) return;
+function getTierBadge(tier: string): { label: string; cls: string } {
+  if (tier.includes('NHS')) return { label: 'NHS', cls: 'is-nhs' };
+  if (tier.includes('Priority')) return { label: 'STEM', cls: 'is-stem' };
+  return { label: 'Full-TRAC', cls: 'is-trac' };
+}
 
-  wrap.className = 'sle-canvas-wrap is-subject';
-  if (activeChart) activeChart.destroy();
+function renderSubjectVisualTable(m: ComputedScenario, data: SubjectMatrix): void {
+  const bodyEl = document.getElementById('sle-vbt-body');
+  const scaleEl = document.getElementById('sle-vbt-scale');
+  if (!bodyEl) return;
 
-  const isNarrow = window.innerWidth < 640;
-
-  const combined = data.subjects.map((subj, i) => {
+  const rows = data.subjects.map((subj, i) => {
     const sel = getEffectiveSubjectMetrics(data, m.key, i, true);
     const p5 = getEffectiveSubjectMetrics(data, PLAN5_KEY, i, false);
     const p2 = getEffectiveSubjectMetrics(data, PLAN2_KEY, i, false);
     const shortMap = SUBJECT_SHORT_LABELS[subj.code];
     return {
       code: subj.code,
-      axisLabel: shortMap ? (isNarrow ? shortMap.mobile : shortMap.desktop) : subj.name,
+      displayName: shortMap ? shortMap.desktop : subj.name,
       fullName: subj.name,
+      tier: getTierBadge(subj.funding_tier),
+      meanDebt: sel.meanDebt,
+      directUniGrant: sel.directUniGrant,
+      fullRepayPct: sel.fullRepayPct,
       selectedRepaid: sel.expectedRepaid,
       plan5Repaid: p5.expectedRepaid,
       plan2Repaid: p2.expectedRepaid,
-      meanDebt: sel.meanDebt,
-      directUniGrant: sel.directUniGrant,
+      deltaVsPlan5: sel.expectedRepaid - p5.expectedRepaid,
     };
   });
 
-  // Sort descending by selected option's expected repayment
-  combined.sort((a, b) => b.selectedRepaid - a.selectedRepaid);
-
-  const labels = combined.map((c) => c.axisLabel);
-  const plan2Data = combined.map((c) => c.plan2Repaid);
-  const plan5Data = combined.map((c) => c.plan5Repaid);
-  const selectedData = combined.map((c) => c.selectedRepaid);
-
-  const datasets: ChartDataset<'bar', number[]>[] = [
-    {
-      type: 'bar',
-      label: 'Live Plan 2',
-      data: plan2Data,
-      backgroundColor: COL.plan2,
-      hoverBackgroundColor: COL.plan2Hover,
-      borderColor: '#FFFFFF',
-      borderWidth: 1,
-      borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
-    },
-    {
-      type: 'bar',
-      label: 'Current Law (Plan 5)',
-      data: plan5Data,
-      backgroundColor: COL.plan5,
-      hoverBackgroundColor: COL.plan5Hover,
-      borderColor: '#FFFFFF',
-      borderWidth: 1,
-      borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
-    },
-    {
-      type: 'bar',
-      label: m.label,
-      data: selectedData,
-      backgroundColor: COL.selected,
-      hoverBackgroundColor: COL.selectedHover,
-      borderColor: '#FFFFFF',
-      borderWidth: 1,
-      borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
-    },
-  ];
-
-  canvas.dataset.seriesTypes = datasets.map((d) => d.type || 'bar').join(',');
-  canvas.dataset.seriesLabels = datasets.map((d) => d.label || '').join('|');
-  canvas.dataset.selectedTopSubject = `${combined[0].code}:${combined[0].selectedRepaid}`;
-
-  activeChart = new Chart<'bar', number[], string>(canvas, {
-    type: 'bar',
-    data: { labels, datasets },
-    options: {
-      indexAxis: 'y',
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      interaction: { mode: 'index', axis: 'y', intersect: false },
-      layout: { padding: { top: 6, right: 16, left: 2, bottom: 2 } },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: COL.ink,
-          padding: 10,
-          callbacks: {
-            title: (items) => {
-              const i = items[0]?.dataIndex ?? 0;
-              return combined[i]?.fullName || '';
-            },
-            label: (ctx) => {
-              const row = combined[ctx.dataIndex];
-              const val = Number(ctx.raw || 0);
-              if (ctx.datasetIndex === 2 && row) {
-                const diff = row.selectedRepaid - row.plan5Repaid;
-                return ` ${m.label}: ${fmtGBP(val)} (${fmtSignedGBP(diff)} vs. Plan 5)`;
-              }
-              return ` ${ctx.dataset.label}: ${fmtGBP(val)}`;
-            },
-            afterBody: (items) => {
-              const row = combined[items[0]?.dataIndex ?? 0];
-              if (!row) return [];
-              return [
-                ` Mean starting debt: ${fmtGBP(row.meanDebt)}`,
-                ` Direct university grant: ${fmtGBP(row.directUniGrant)}`,
-              ];
-            },
-          },
-        },
-      },
-      scales: {
-        x: {
-          beginAtZero: true,
-          grid: { color: COL.grid },
-          title: {
-            display: true,
-            text: 'Expected lifetime repayment (£)',
-            color: '#475569',
-            font: { size: 11.5, weight: 600 },
-          },
-          ticks: {
-            callback: (val) => {
-              const n = Number(val);
-              return n === 0 ? '£0' : `£${Math.round(n / 1000)}k`;
-            },
-          },
-        },
-        y: {
-          grid: { display: false },
-          ticks: {
-            autoSkip: false,
-            color: '#1D2B3A',
-            font: { size: isNarrow ? 10.5 : 11.5, weight: 600 },
-          },
-        },
-      },
-    },
+  // Sort rows based on active sort column & direction
+  rows.sort((a, b) => {
+    if (subjectSortKey === 'name') {
+      return a.displayName.localeCompare(b.displayName) * subjectSortDir;
+    }
+    if (subjectSortKey === 'debt') {
+      return (a.meanDebt - b.meanDebt) * subjectSortDir;
+    }
+    if (subjectSortKey === 'delta') {
+      // Ascending delta puts largest negative saving (-£12k) first when dir = 1
+      return (a.deltaVsPlan5 - b.deltaVsPlan5) * subjectSortDir;
+    }
+    return (a.selectedRepaid - b.selectedRepaid) * subjectSortDir;
   });
+
+  // Scale track cleanly to nearest £10k above the maximum Selected or Plan 5 repayment
+  const rawMax = Math.max(
+    ...rows.map((r) => Math.max(r.selectedRepaid, r.plan5Repaid)),
+    60000
+  );
+  const scaleMax = Math.ceil(rawMax / 10000) * 10000;
+
+  // Update sort headers and mobile pills
+  document.querySelectorAll<HTMLButtonElement>('.sle-vbt-th[data-vbt-sort]').forEach((th) => {
+    const active = th.dataset.vbtSort === subjectSortKey;
+    th.classList.toggle('is-sorted', active);
+    const arrow = th.querySelector('.sle-sort-arrow');
+    if (arrow) {
+      if (!active) arrow.textContent = '';
+      else arrow.textContent = subjectSortDir === -1 ? '▾' : '▴';
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>('.sle-vbt-sort-pill[data-vbt-sort]').forEach((pill) => {
+    pill.setAttribute('aria-pressed', pill.dataset.vbtSort === subjectSortKey ? 'true' : 'false');
+  });
+
+  bodyEl.innerHTML = rows
+    .map((r) => {
+      const barPct = Math.min(100, (r.selectedRepaid / scaleMax) * 100).toFixed(2);
+      const p5Pct = Math.min(100, (r.plan5Repaid / scaleMax) * 100).toFixed(2);
+      const isOpen = expandedSubjects.has(r.code);
+      const pillClass =
+        r.deltaVsPlan5 <= -50 ? 'is-saving' : r.deltaVsPlan5 >= 50 ? 'is-cost' : 'is-even';
+      const deltaLabel = Math.abs(r.deltaVsPlan5) < 50 ? '£0' : fmtSignedGBP(r.deltaVsPlan5);
+      const detailId = `sle-vbt-detail-${r.code}`;
+
+      return `
+        <div class="sle-vbt-item" data-subject-code="${r.code}">
+          <button
+            type="button"
+            class="sle-vbt-row-btn"
+            aria-expanded="${isOpen ? 'true' : 'false'}"
+            aria-controls="${detailId}"
+            data-expand-subject="${r.code}"
+          >
+            <span class="sle-vbt-subj-cell">
+              <span class="sle-vbt-chevron" aria-hidden="true">&#9656;</span>
+              <span class="sle-vbt-subj-text">
+                <span class="sle-vbt-name">${r.displayName}</span>
+                <span class="sle-tier-tag ${r.tier.cls}">${r.tier.label}</span>
+              </span>
+            </span>
+
+            <span class="sle-vbt-debt">${fmtGBP(r.meanDebt)}</span>
+
+            <span class="sle-vbt-bar-cell">
+              <span class="sle-vbt-track" title="Selected: ${fmtGBP(r.selectedRepaid)} | Plan 5: ${fmtGBP(r.plan5Repaid)}">
+                <span class="sle-vbt-fill" style="width:${barPct}%"></span>
+                <span class="sle-vbt-p5-tick" style="left:${p5Pct}%"></span>
+              </span>
+              <span class="sle-vbt-val">${fmtGBP(r.selectedRepaid)}</span>
+            </span>
+
+            <span class="sle-vbt-delta-cell">
+              <span class="sle-vbt-pill ${pillClass}">${deltaLabel}</span>
+            </span>
+
+            <span class="sle-vbt-mob-meta">Starting debt: ${fmtGBP(r.meanDebt)} &middot; Plan 5: ${fmtGBP(r.plan5Repaid)} &middot; Tap for details</span>
+          </button>
+
+          <div id="${detailId}" class="sle-vbt-detail" ${isOpen ? '' : 'hidden'}>
+            <div class="sle-vbt-detail-grid">
+              <div class="sle-vbt-metric">
+                <span>Live Plan 2 Repaid</span>
+                <strong>${fmtGBP(r.plan2Repaid)}</strong>
+              </div>
+              <div class="sle-vbt-metric">
+                <span>Current Law (Plan 5) Repaid</span>
+                <strong>${fmtGBP(r.plan5Repaid)}</strong>
+              </div>
+              <div class="sle-vbt-metric">
+                <span>Direct University Grant</span>
+                <strong>${fmtGBP(r.directUniGrant)}</strong>
+              </div>
+              <div class="sle-vbt-metric">
+                <span>Share Repaying in Full</span>
+                <strong>${r.fullRepayPct.toFixed(1)}%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  bodyEl.querySelectorAll<HTMLButtonElement>('[data-expand-subject]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.expandSubject;
+      if (!code) return;
+      const nextOpen = !expandedSubjects.has(code);
+      if (nextOpen) expandedSubjects.add(code);
+      else expandedSubjects.delete(code);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      const panel = document.getElementById(`sle-vbt-detail-${code}`);
+      if (panel) panel.hidden = !nextOpen;
+    });
+  });
+
+  if (scaleEl) {
+    const mid = Math.round(scaleMax / 2 / 1000);
+    const top = Math.round(scaleMax / 1000);
+    scaleEl.innerHTML = `
+      <span></span>
+      <span></span>
+      <span class="sle-vbt-scale-bar">
+        <span>£0</span>
+        <span>£${mid}k</span>
+        <span>£${top}k</span>
+      </span>
+      <span></span>
+    `;
+  }
 }
 
 async function renderAll(): Promise<void> {
@@ -771,7 +875,7 @@ async function renderAll(): Promise<void> {
     try {
       const data = await ensureSubjectData();
       if (state.view === 'subject') {
-        renderSubjectChart(m, data);
+        renderSubjectVisualTable(m, data);
       }
     } catch {
       const loadingEl = document.getElementById('sle-chart-loading');
@@ -931,14 +1035,22 @@ function bindEvents(): void {
   document.getElementById('sle-download-csv')?.addEventListener('click', downloadCsv);
   document.getElementById('sle-download-png')?.addEventListener('click', downloadChartPng);
 
-  // Re-adjust subject axis labels cleanly across mobile/desktop breakpoint
-  let lastNarrow = window.innerWidth < 640;
-  window.addEventListener('resize', () => {
-    const nowNarrow = window.innerWidth < 640;
-    if (nowNarrow !== lastNarrow && state.view === 'subject' && subjectData) {
-      lastNarrow = nowNarrow;
-      renderSubjectChart(computeScenario(state), subjectData);
-    }
+  // Subject Visual Bar Table sorting (both desktop header buttons & mobile pills)
+  document.querySelectorAll<HTMLButtonElement>('[data-vbt-sort]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.vbtSort as SubjectSortKey;
+      if (!key) return;
+      if (subjectSortKey === key) {
+        subjectSortDir = subjectSortDir === -1 ? 1 : -1;
+      } else {
+        subjectSortKey = key;
+        // Default: Repaid & Debt high-to-low (-1); Saving vs. Plan 5 largest saving first (1); Name A–Z (1)
+        subjectSortDir = key === 'name' || key === 'delta' ? 1 : -1;
+      }
+      if (subjectData) {
+        renderSubjectVisualTable(computeScenario(state), subjectData);
+      }
+    });
   });
 }
 

@@ -5,6 +5,7 @@ import CitationBox from '../../components/CitationBox.astro';
 import DoiBadge from '../../components/DoiBadge.astro';
 import {
   ASSURANCE_SUMMARY,
+  DATASET_CREATOR,
   HARVARD_PILLAR1_CITATION,
   HARVARD_SOFTWARE_CITATION,
   INDEPENDENT_COMMISSION_NOTICE,
@@ -80,15 +81,46 @@ const pillar1JsonLd = [
     '@type': 'Dataset',
     name: `Project DELTA Pillar 1 — Universal Credit Microsimulation Data and Charts (Model ${MODEL_VERSION})`,
     description: 'Zero-residual £87.65bn DWP Universal Credit perimeter reconciliation, component costs, EPC/transport calibration, and Chart.js specifications.',
-    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    creator: DATASET_CREATOR,
     datePublished: '2026-12',
     version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
     inLanguage: 'en-GB',
     url: withSiteUrl('/universal-credit/'),
+    identifier: PILLAR1_ZENODO_URL,
+    sameAs: [PILLAR1_ZENODO_URL, ZENODO_COMMUNITY_URL, MODEL_REPO_URL],
+    isAccessibleForFree: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    citation: HARVARD_PILLAR1_CITATION,
+    spatialCoverage: { '@type': 'Place', name: 'Great Britain' },
+    temporalCoverage: '2026/2076',
+    keywords: [
+      'Universal Credit',
+      'UK welfare reform',
+      'DWP benefit microsimulation',
+      'Essential Living Standards floor',
+      'UK public finances',
+    ],
+    measurementTechnique:
+      'Deterministic Python fiscal microsimulation reconciled to DWP 2026-27 GB Universal Credit expenditure and HM Treasury Consolidated Budgeting Guidance.',
+    variableMeasured: [
+      'GB Universal Credit perimeter spend (GBP bn)',
+      'Net annual day-to-day marginal cost (GBP bn)',
+      '19C EPC heating grant by band (GBP/yr)',
+      '50-year PSNB and debt trajectory (% GDP)',
+    ],
     distribution: [
-      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: withSiteUrl('/charts/pp1_charts_spec.json') },
-      { '@type': 'DataDownload', encodingFormat: 'text/markdown', contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md') },
+      {
+        '@type': 'DataDownload',
+        name: 'pp1_charts_spec.json',
+        encodingFormat: 'application/json',
+        contentUrl: withSiteUrl('/charts/pp1_charts_spec.json'),
+      },
+      {
+        '@type': 'DataDownload',
+        name: 'DELTA_v0.5.2_Locked_Tables.md',
+        encodingFormat: 'text/markdown',
+        contentUrl: withSiteUrl('/markdown/DELTA_v0.5.2_Locked_Tables.md'),
+      },
     ],
   },
 ];

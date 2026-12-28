@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import {
+  DATASET_CREATOR,
+  HARVARD_PUBLICATION_CITATION,
   MODEL_REPO_URL,
   PILLAR2_ZENODO_URL,
   ZENODO_COMMUNITY_URL,
@@ -43,12 +45,34 @@ const jsonLd = [
     name: 'Project DELTA Student Loans 521-Scenario Microsimulation Matrices (Model v0.6.0)',
     description:
       'Pre-computed 75,000-borrower cohort outputs spanning 10 earnings deciles and 14 UK higher education subject groups in constant 2026 prices.',
-    author: { '@type': 'Person', name: 'Peter Wrixon' },
+    creator: DATASET_CREATOR,
     datePublished: '2026-12',
     version: 'Document Suite v1.1 | Model v0.6.0',
     inLanguage: 'en-GB',
     url: withSiteUrl('/tools/student-loans-ready-reckoner/'),
+    identifier: PILLAR2_ZENODO_URL,
+    sameAs: [PILLAR2_ZENODO_URL, ZENODO_COMMUNITY_URL, MODEL_REPO_URL],
+    isAccessibleForFree: true,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    citation: HARVARD_PUBLICATION_CITATION,
+    spatialCoverage: { '@type': 'Place', name: 'England' },
+    temporalCoverage: '2026/2069',
+    keywords: [
+      'UK student loans',
+      'Income-contingent loans',
+      'Plan 5 student loans',
+      'Plan 2 student loans',
+      'RAB charge',
+      'Graduate lifetime repayments',
+    ],
+    measurementTechnique:
+      '75,000-borrower Common Random Numbers microsimulation across 521 parameter combinations calibrated to DfE LEO 2023-24 and DfE July 2026 forecasts.',
+    variableMeasured: [
+      'Total taxpayer subsidy (GBP bn)',
+      'Loan RAB RAME and Grants RDEL (GBP bn)',
+      'Expected direct graduate lifetime repayment by decile and degree subject (GBP)',
+      'Mean starting debt (GBP) and full-repayment share (%)',
+    ],
     distribution: [
       {
         '@type': 'DataDownload',
@@ -130,6 +154,11 @@ const jsonLd = [
             <span id="sle-action-status" class="sle-status-msg" role="status" aria-live="polite"></span>
           </div>
         </div>
+
+        <!-- Quick Win 3: 1-Line Active Settings Summary -->
+        <p id="sle-active-spec" class="sle-active-spec" aria-live="polite">
+          Active settings: 2.45% PES &middot; 9% rate &middot; 40 yrs &middot; RPI threshold &middot; SPTSA + Audited Net TRAC &middot; £1,000 Rail 2 cap
+        </p>
 
         <!-- Collapsible 2-Row Horizontal Parameter Drawer (Closed by Default) -->
         <div id="sle-params-drawer" class="sle-params-drawer" hidden>
@@ -249,10 +278,35 @@ const jsonLd = [
         </article>
       </section>
 
-      <!-- 4. ONE WIDE BORROWER CONTRIBUTION CHART -->
+      <!-- Quick Win 1: Plain-English Glossary Toggle (Closed by Default) -->
+      <details class="sle-glossary">
+        <summary class="sle-glossary-summary">
+          What do RAB, RAME, RDEL &amp; &ldquo;constant 2026 prices&rdquo; mean?
+        </summary>
+        <dl class="sle-glossary-grid">
+          <div class="sle-glossary-item">
+            <dt>Loan RAB (RAME)</dt>
+            <dd>Expected share of student loans written off after the repayment term, scored in HM Treasury&rsquo;s Resource AME budget.</dd>
+          </div>
+          <div class="sle-glossary-item">
+            <dt>Grants (RDEL)</dt>
+            <dd>Upfront cash grants paid directly to universities for teaching, scored in the Department for Education&rsquo;s Resource DEL budget.</dd>
+          </div>
+          <div class="sle-glossary-item">
+            <dt>Constant 2026 prices</dt>
+            <dd>Figures are adjusted to remove general inflation so repayments decades ahead can be compared directly in today&rsquo;s money.</dd>
+          </div>
+          <div class="sle-glossary-item">
+            <dt>ONS D.99 &amp; TRAC deficit</dt>
+            <dd>ONS D.99 is the national-accounts write-off measure; the TRAC deficit is the annual gap between university teaching costs and fee plus grant income.</dd>
+          </div>
+        </dl>
+      </details>
+
+      <!-- 4. ONE WIDE BORROWER CONTRIBUTION CHART / VISUAL BAR TABLE -->
       <section class="sle-chart-card" aria-labelledby="sle-chart-heading">
         <h2 id="sle-chart-heading" class="sle-chart-title">
-          Expected direct graduate lifetime repayment towards degree cost (£, constant 2026 prices)
+          Expected direct graduate lifetime repayment towards degree cost <span class="sle-title-sub">(undiscounted real cash, £ constant 2026 prices)</span>
         </h2>
         <div class="sle-chart-head">
           <div class="sle-view-switch" role="group" aria-label="Chart breakdown view">
@@ -265,7 +319,8 @@ const jsonLd = [
           </div>
 
           <div class="sle-chart-head-right">
-            <div class="sle-legend" aria-label="Chart series legend">
+            <!-- Legend for Decile Clustered Bar Chart -->
+            <div id="sle-legend-decile" class="sle-legend" aria-label="Decile chart legend">
               <span class="sle-legend-item">
                 <span class="sle-swatch sle-swatch-plan2" aria-hidden="true"></span>
                 <span>Live Plan 2</span>
@@ -279,6 +334,20 @@ const jsonLd = [
                 <span id="sle-legend-selected">DELTA Benchmark</span>
               </span>
             </div>
+
+            <!-- Legend for Subject Visual Bar Table -->
+            <div id="sle-legend-subject" class="sle-legend" aria-label="Subject bar table legend" hidden>
+              <span class="sle-legend-item">
+                <span class="sle-swatch sle-swatch-selected" aria-hidden="true"></span>
+                <span id="sle-legend-selected-subj">DELTA Benchmark</span>
+              </span>
+              <span class="sle-legend-item">
+                <span class="sle-swatch-tick" aria-hidden="true"></span>
+                <span>Plan 5 marker</span>
+              </span>
+              <span class="sle-legend-hint">Click any row for Plan 2 &amp; grant details</span>
+            </div>
+
             <button type="button" id="sle-download-png" class="sle-png-btn">Download PNG</button>
           </div>
         </div>
@@ -291,8 +360,42 @@ const jsonLd = [
           <canvas
             id="sle-chart-canvas"
             role="img"
-            aria-label="Expected direct graduate lifetime repayment in pounds comparing the selected option against Plan 5 and Live Plan 2"
+            aria-label="Expected direct graduate lifetime repayment in pounds comparing Live Plan 2, Current Law Plan 5, and the selected option across earnings deciles"
           ></canvas>
+        </div>
+
+        <!-- Option 1: Interactive Sortable Visual Bar Table (By Degree Subject) -->
+        <div id="sle-subject-table-wrap" class="sle-vbt-wrap" hidden>
+          <div class="sle-vbt-mobile-sort" role="group" aria-label="Sort subjects">
+            <span class="sle-vbt-sort-label">Sort by:</span>
+            <button type="button" class="sle-vbt-sort-pill" data-vbt-sort="repaid" aria-pressed="true">Repaid</button>
+            <button type="button" class="sle-vbt-sort-pill" data-vbt-sort="delta" aria-pressed="false">Saving vs. Plan 5</button>
+            <button type="button" class="sle-vbt-sort-pill" data-vbt-sort="debt" aria-pressed="false">Starting Debt</button>
+            <button type="button" class="sle-vbt-sort-pill" data-vbt-sort="name" aria-pressed="false">A–Z</button>
+          </div>
+
+          <div class="sle-vbt-head" role="row">
+            <button type="button" class="sle-vbt-th is-subj" data-vbt-sort="name">
+              <span>Subject</span>
+              <span class="sle-sort-arrow" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="sle-vbt-th is-debt" data-vbt-sort="debt">
+              <span>Starting Debt</span>
+              <span class="sle-sort-arrow" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="sle-vbt-th is-bar is-sorted" data-vbt-sort="repaid">
+              <span>Expected Lifetime Repaid</span>
+              <span class="sle-sort-arrow" aria-hidden="true">&#9662;</span>
+            </button>
+            <button type="button" class="sle-vbt-th is-delta" data-vbt-sort="delta">
+              <span>vs. Plan 5</span>
+              <span class="sle-sort-arrow" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div id="sle-vbt-body" class="sle-vbt-body"></div>
+
+          <div id="sle-vbt-scale" class="sle-vbt-scale" aria-hidden="true"></div>
         </div>
 
         <p id="sle-takeaway" class="sle-takeaway" aria-live="polite">

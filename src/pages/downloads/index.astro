@@ -2,8 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DoiBadge from '../../components/DoiBadge.astro';
 import {
+  DATASET_CREATOR,
   DOCUMENTS_INDEX,
+  HARVARD_SOFTWARE_CITATION,
   LOCKED_TABLES_URL,
+  MODEL_REPO_URL,
   MODEL_VERSION,
   PILLAR1_ZENODO_DOI,
   PILLAR1_ZENODO_URL,
@@ -209,14 +212,12 @@ const archiveDatasetJsonLd = {
   '@type': 'Dataset',
   name: `Project DELTA Publication and Reference Tables Archive (${RELEASE_VERSION}, Model ${MODEL_VERSION})`,
   description: pageDescription,
-  author: {
-    '@type': 'Person',
-    name: 'Peter Wrixon',
-  },
+  creator: DATASET_CREATOR,
   datePublished: '2026-12',
   version: `${RELEASE_VERSION} | Model ${MODEL_VERSION}`,
   inLanguage: 'en-GB',
   url: withSiteUrl('/downloads/'),
+  identifier: ZENODO_SOFTWARE_URL,
   sameAs: [
     ZENODO_COMMUNITY_URL,
     PILLAR1_ZENODO_URL,
@@ -224,8 +225,23 @@ const archiveDatasetJsonLd = {
     PILLAR3_ZENODO_URL,
     PILLAR4_ZENODO_URL,
     ZENODO_SOFTWARE_URL,
+    MODEL_REPO_URL,
   ],
+  isAccessibleForFree: true,
   license: 'https://creativecommons.org/licenses/by/4.0/',
+  citation: HARVARD_SOFTWARE_CITATION,
+  spatialCoverage: { '@type': 'Place', name: 'United Kingdom' },
+  temporalCoverage: '2026/2076',
+  keywords: [
+    'UK public policy',
+    'Fiscal microsimulation',
+    'Universal Credit',
+    'Higher education finance',
+    'Mortgage protection',
+    'UK tax portfolios',
+  ],
+  measurementTechnique:
+    'Reproducible Python microsimulation pipeline audited to HM Treasury Green Book, Aqua Book, and ONS ESA 2010 public-sector accounting standards.',
   distribution: [
     {
       '@type': 'DataDownload',
