@@ -5,15 +5,15 @@
 **Open-Source Fiscal Model:** [peterwrixon/delta-antigravity-engine](https://github.com/peterwrixon/delta-antigravity-engine)  
 **Contact:** `contact@deltapolicy.org.uk`
 
-## Published Zenodo Suites (Document Suite `v1.0` — First Public Release, December 2026 | `Model v0.5.2`)
+## Published Zenodo Suites (Document Suite `v1.1` — Public Release v1.1, December 2026 | `Model v0.6.0`)
 
 | Pillar | Release & Model | Verification | Zenodo Concept DOI |
 |---|---|---|---|
-| **Pillar 1 — Working-Age Welfare Reform (Universal Credit Floor)** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633294](https://doi.org/10.5281/zenodo.25633294) |
-| **Pillar 2 — Higher Education Finance & Student Housing** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633486](https://doi.org/10.5281/zenodo.25633486) |
-| **Pillar 3 — Mortgage Arrears Protection** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633651](https://doi.org/10.5281/zenodo.25633651) |
-| **Pillar 4 — Macroeconomic Tax Governance (Unified Fiscal Envelope)** | Document Suite `v1.0` · Model `v0.5.2` | 62/62 automated checks passing | [10.5281/zenodo.25633771](https://doi.org/10.5281/zenodo.25633771) |
-| **Reproducible Fiscal Microsimulation Engine (Software Archive)** | Open-Source Python RAP (`v0.5.2`) | Automated `pytest` suite | [10.5281/zenodo.25068831](https://doi.org/10.5281/zenodo.25068831) |
+| **Pillar 1 — Working-Age Welfare Reform (Universal Credit Floor)** | Document Suite `v1.1` · Model `v0.6.0` | 69/69 automated checks passing | [10.5281/zenodo.25633294](https://doi.org/10.5281/zenodo.25633294) |
+| **Pillar 2 — Higher Education Finance & Student Housing** | Document Suite `v1.1` · Model `v0.6.0` | 69/69 automated checks passing | [10.5281/zenodo.25633486](https://doi.org/10.5281/zenodo.25633486) |
+| **Pillar 3 — Mortgage Arrears Protection** | Document Suite `v1.1` · Model `v0.6.0` | 69/69 automated checks passing | [10.5281/zenodo.25633651](https://doi.org/10.5281/zenodo.25633651) |
+| **Pillar 4 — Macroeconomic Tax Governance (Unified Fiscal Envelope)** | Document Suite `v1.1` · Model `v0.6.0` | 69/69 automated checks passing | [10.5281/zenodo.25633771](https://doi.org/10.5281/zenodo.25633771) |
+| **Reproducible Fiscal Microsimulation Engine (Software Archive)** | Open-Source Python RAP (`v0.6.0`) | Automated `pytest` suite | [10.5281/zenodo.25068831](https://doi.org/10.5281/zenodo.25068831) |
 
 > **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
@@ -25,7 +25,7 @@
 - **Pillar 2 (`11` documents):** `PB-2A`–`PB-2D`, `EX-2-1`–`EX-2-4`, `PP-2`, `RP-2`, `MN-2` — served at `/higher-education/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633486](https://doi.org/10.5281/zenodo.25633486))
 - **Pillar 3 (`6` documents):** `PB-3A`–`PB-3D`, `PP-3`, `RP-3` — served at `/mortgage-protection/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633651](https://doi.org/10.5281/zenodo.25633651))
 - **Pillar 4 (`4` documents):** `EX-4-1`, `PB-4A`, `PB-4B`, `RP-4` — served at `/fiscal-envelope/`, `/pdfs/`, and `/markdown/` ([Zenodo DOI 10.5281/zenodo.25633771](https://doi.org/10.5281/zenodo.25633771))
-- **Locked Reference Tables:** `DELTA_v0.5.2_Locked_Tables.md`, `DELTA_v0.5.2_Portfolio_B_Locked_Tables.md`, and `DELTA_v0.5.0_RP3_Tables.md` under `public/markdown/`.
+- **Locked Reference Tables:** `DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md`, `DELTA_v0.6.0_PortfolioB_Locked_Tables.md`, and `DELTA_v0.5.0_RP3_Tables.md` under `public/markdown/`.
 
 ---
 

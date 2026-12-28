@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you cite Project DELTA publications, reference tables, or microsimulation code, please cite the relevant Zenodo Concept DOI below."
 type: software
-title: "Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite (Document Suite v1.0, Model v0.5.2)"
-abstract: "Project DELTA is an independent, open-source UK public policy research and deterministic fiscal microsimulation suite (Document Suite v1.0, First Public Release, December 2026; Model v0.5.2) covering Working-Age Welfare Reform and Essential Living Standards (Pillar 1), Higher Education Finance and Public Trust Student Housing (Pillar 2), Preventative Two-Tier Mortgage Arrears Protection (Pillar 3), and Macroeconomic Tax Governance and the Consolidated 50-Year UK Fiscal Envelope (Pillar 4). All outputs reconcile to HM Treasury Consolidated Budgeting Guidance 2026-27, PES (2025) 09, Green Book (October 2026), and ONS ESA 2010 standards with 62 of 62 automated verification checks passing and zero unverified prevention savings credited in Ledger 1."
+title: "Project DELTA — Independent UK Public Policy and Fiscal Microsimulation Suite (Document Suite v1.1, Model v0.6.0)"
+abstract: "Project DELTA is an independent, open-source UK public policy research and deterministic fiscal microsimulation suite (Document Suite v1.1, Public Release v1.1, December 2026; Model v0.6.0) covering Working-Age Welfare Reform and Essential Living Standards (Pillar 1), Higher Education Finance and Public Trust Student Housing (Pillar 2), Preventative Two-Tier Mortgage Arrears Protection (Pillar 3), and Macroeconomic Tax Governance and the Consolidated 50-Year UK Fiscal Envelope (Pillar 4). All outputs reconcile to HM Treasury Consolidated Budgeting Guidance 2026-27, PES (2025) 09, Green Book (October 2026), and ONS ESA 2010 standards with 69 of 69 automated verification checks passing and zero unverified prevention savings credited in Ledger 1."
 authors:
   - family-names: "Wrixon"
     given-names: "Peter"
     email: "contact@deltapolicy.org.uk"
-version: "1.0.0"
-date-released: "2026-12-25"
+version: "1.1.0"
+date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/peterwrixon/project-delta"
 url: "https://deltapolicy.org.uk"
@@ -29,22 +29,22 @@ identifiers:
     description: "Project DELTA Zenodo Community Archive"
   - type: doi
     value: "10.5281/zenodo.25068831"
-    description: "Project DELTA Fiscal Microsimulation Engine (delta-antigravity-engine, Software Concept DOI, Model v0.5.2)"
+    description: "Project DELTA Fiscal Microsimulation Engine (delta-antigravity-engine, Software Concept DOI, Model v0.6.0)"
   - type: doi
     value: "10.5281/zenodo.25633294"
-    description: "Pillar 1 — Working-Age Welfare Reform (Document Suite v1.0, Model v0.5.2, Concept DOI)"
+    description: "Pillar 1 — Working-Age Welfare Reform (Document Suite v1.1, Model v0.6.0, Concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25633486"
-    description: "Pillar 2 — Higher Education Finance & Student Housing (Document Suite v1.0, Model v0.5.2, Concept DOI)"
+    description: "Pillar 2 — Higher Education Finance & Student Housing (Document Suite v1.1, Model v0.6.0, Concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25633651"
-    description: "Pillar 3 — Mortgage Arrears Protection (Document Suite v1.0, Model v0.5.2, Concept DOI)"
+    description: "Pillar 3 — Mortgage Arrears Protection (Document Suite v1.1, Model v0.6.0, Concept DOI)"
   - type: doi
     value: "10.5281/zenodo.25633771"
-    description: "Pillar 4 — Macroeconomic Tax Governance (Document Suite v1.0, Model v0.5.2, Concept DOI)"
+    description: "Pillar 4 — Macroeconomic Tax Governance (Document Suite v1.1, Model v0.6.0, Concept DOI)"
 references:
   - type: report
-    title: "Project DELTA Pillar 1: Working-Age Welfare Reform and Essential Living Standards Floor (Document Suite v1.0, Model v0.5.2)"
+    title: "Project DELTA Pillar 1: Working-Age Welfare Reform and Essential Living Standards Floor (Document Suite v1.1, Model v0.6.0)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
@@ -52,7 +52,7 @@ references:
     doi: "10.5281/zenodo.25633294"
     url: "https://doi.org/10.5281/zenodo.25633294"
   - type: report
-    title: "Project DELTA Pillar 2: Higher Education Finance and Public Trust Student Housing (Document Suite v1.0, Model v0.5.2)"
+    title: "Project DELTA Pillar 2: Higher Education Finance and Public Trust Student Housing (Document Suite v1.1, Model v0.6.0)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
@@ -60,7 +60,7 @@ references:
     doi: "10.5281/zenodo.25633486"
     url: "https://doi.org/10.5281/zenodo.25633486"
   - type: report
-    title: "Project DELTA Pillar 3: Preventative Two-Tier Mortgage Arrears Protection (Document Suite v1.0, Model v0.5.2)"
+    title: "Project DELTA Pillar 3: Preventative Two-Tier Mortgage Arrears Protection (Document Suite v1.1, Model v0.6.0)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
@@ -68,7 +68,7 @@ references:
     doi: "10.5281/zenodo.25633651"
     url: "https://doi.org/10.5281/zenodo.25633651"
   - type: report
-    title: "Project DELTA Pillar 4: Macroeconomic Tax Governance and Unified Fiscal Envelope (Document Suite v1.0, Model v0.5.2)"
+    title: "Project DELTA Pillar 4: Macroeconomic Tax Governance and Unified Fiscal Envelope (Document Suite v1.1, Model v0.6.0)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"
@@ -76,7 +76,7 @@ references:
     doi: "10.5281/zenodo.25633771"
     url: "https://doi.org/10.5281/zenodo.25633771"
   - type: software
-    title: "Project DELTA Fiscal Microsimulation Engine (Model v0.5.2)"
+    title: "Project DELTA Fiscal Microsimulation Engine (Model v0.6.0)"
     authors:
       - family-names: "Wrixon"
         given-names: "Peter"

@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "release_version": "Document Suite v1.0",
-  "release_label": "First Public Release, December 2026",
-  "model_version": "v0.5.2",
-  "checks_passing": "62/62",
+  "release_version": "Document Suite v1.1",
+  "release_label": "Public Release v1.1, December 2026",
+  "model_version": "v0.6.0",
+  "checks_passing": "69/69",
   "site_url": "https://deltapolicy.org.uk",
   "contact_email": "contact@deltapolicy.org.uk",
   "zenodo_community_url": "https://zenodo.org/communities/project-delta",
   "software_archive": {
-    "title": "Project DELTA Fiscal Microsimulation Engine (Model v0.5.2)",
+    "title": "Project DELTA Fiscal Microsimulation Engine (Model v0.6.0)",
     "doi": "10.5281/zenodo.25068831",
     "doi_url": "https://doi.org/10.5281/zenodo.25068831",
     "repository_url": "https://github.com/peterwrixon/delta-antigravity-engine"
@@ -20,9 +20,9 @@
       "route": "/universal-credit/",
       "doi": "10.5281/zenodo.25633294",
       "doi_url": "https://doi.org/10.5281/zenodo.25633294",
-      "release_version": "Document Suite v1.0",
-      "model_version": "v0.5.2",
-      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+      "release_version": "Document Suite v1.1",
+      "model_version": "v0.6.0",
+      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
       "document_count": 11
     },
     "pillar-2": {
@@ -31,9 +31,9 @@
       "route": "/higher-education/",
       "doi": "10.5281/zenodo.25633486",
       "doi_url": "https://doi.org/10.5281/zenodo.25633486",
-      "release_version": "Document Suite v1.0",
-      "model_version": "v0.5.2",
-      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+      "release_version": "Document Suite v1.1",
+      "model_version": "v0.6.0",
+      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
       "document_count": 11
     },
     "pillar-3": {
@@ -42,8 +42,8 @@
       "route": "/mortgage-protection/",
       "doi": "10.5281/zenodo.25633651",
       "doi_url": "https://doi.org/10.5281/zenodo.25633651",
-      "release_version": "Document Suite v1.0",
-      "model_version": "v0.5.2",
+      "release_version": "Document Suite v1.1",
+      "model_version": "v0.6.0",
       "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
       "document_count": 6
     },
@@ -53,9 +53,9 @@
       "route": "/fiscal-envelope/",
       "doi": "10.5281/zenodo.25633771",
       "doi_url": "https://doi.org/10.5281/zenodo.25633771",
-      "release_version": "Document Suite v1.0",
-      "model_version": "v0.5.2",
-      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+      "release_version": "Document Suite v1.1",
+      "model_version": "v0.6.0",
+      "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
       "document_count": 4
     }
   }

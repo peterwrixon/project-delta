@@ -1,7 +1,7 @@
 # Project DELTA Policy Brief 3A: Parliamentary, Constituency and Local Government Briefing — Preventative Two-Tier Mortgage Protection
 
 **Functional Brief 3A of 4 (MPs, Peers, Select Committees, Devolved Legislators, Local Councillors, Housing and Debt-Advice Charities)**  
-**Document Suite v1.0 | Open-Source Analytical Model v0.5.0 (62 of 62 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
+**Document Suite v1.1 | Model v0.6.0 (Pillar 3 Engine v0.5.0 Unchanged; 69 of 69 Checks Passing) | Companion to Policy Paper 3 and Research Paper 3**
 
 ## Page 1 Shared Spine: Britain's Mortgage Protection Gap and the Proposed Option 2B Fix
 

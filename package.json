@@ -1,9 +1,9 @@
 {
   "name": "project-delta",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Project DELTA Document Suite v1.0 (Model v0.5.2) — Independent UK Public Policy Research & Fiscal Models",
+  "description": "Project DELTA Document Suite v1.1 (Model v0.6.0) — Independent UK Public Policy Research & Fiscal Models",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",

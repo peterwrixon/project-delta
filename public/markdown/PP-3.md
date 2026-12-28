@@ -1,8 +1,8 @@
 # Project DELTA Policy Paper 3: Protecting Homes Before Crisis — Preventative Two-Tier Mortgage Protection and Priority Household Liquidity
 
-**Document Suite v1.0 | Model v0.5.0 (62 of 62 Automated Verification Checks Passing)**
+**Document Suite v1.1 | Model v0.6.0 (Pillar 3 Engine v0.5.0 Unchanged; 69 of 69 Automated Verification Checks Passing)**
 
-**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Document Suite v1.0)
+**Companion Technical Paper:** Project DELTA Research Paper 3 (RP-3, Document Suite v1.1)
 
 **Cross-References:** Policy Paper 1 (Universal Credit and Household Subsistence Floor), Policy Paper 2 (Ending University Insolvency, Student Poverty and Broken Student Finance), Research Paper 4 (RP-4) (Consolidated UK Fiscal Envelope and Tax Portfolios)
 
@@ -16,7 +16,7 @@
 
 British homeowners face their sharpest mortgage squeeze in a generation without a functioning safety net. Following the Bank of England's November 2026 rise in Bank Rate to 4.00%, quoted two-year fixed mortgage rates sit between 5.3% and 6.0%. Between 2026 and 2029, 6.5 million UK households must refinance onto higher monthly repayments, while 76,080 homeowner mortgages are already in serious arrears. Yet both existing lines of defence have failed. Support for Mortgage Interest (SMI) stalled at just 14,234 Great Britain households in May 2026, commercial mortgage payment insurance collapsed after the payment protection mis-selling scandal, and English councils now spend £2.9 billion gross each year on emergency Temporary Accommodation.
 
-This paper proposes a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
+This paper examines a practical, repayable alternative: **RP-3 Option 2B**, a preventative two-tier mortgage bridge with earnings-linked repayment for working homeowners hit by sudden redundancy, acute sickness, or bereavement. Rather than waiting for arrears to wreck a family's credit file, Option 2B steps in after a one-month wait and pays uninterrupted contractual capital and interest directly to the mortgage lender for up to 18 months. Keeping contractual payments on time preserves clean Status 0 credit files and stops forced home sales before county court proceedings ever begin.
 
 Because the bridge is secured by a subordinated statutory charge and repaid through earnings-linked payroll deductions and voluntary property sales, modelling indicates 94% of gross advances are recovered in present value and 99.9% in nominal terms. Including full HM Treasury Green Book Outline Business Case (OBC) contingency—the central estimate incorporating formal public-sector cost buffers—the steady-state net cost to taxpayers is £91 million per year, or £776 per assisted family. To ensure households already in distress do not wait years for digital rollout, the proposed Act also activates a Day-1 Urgent Interim Bridge upon Royal Assent and a one-off transitional rescue window costing £53 million net.
 
@@ -270,7 +270,7 @@ Consistent with HM Treasury rules, this Resource Departmental Expenditure Limit 
 | Ex-Admin Loan RAB Impairment (RAME D.99 PSNI) | 33.4 | 33.4 | 33.4 | 5.57% of £599.8m gross outlay |
 | All-In Annual Net Fiscal Cost (Loan RAB plus PV Admin plus IT Amort) | 78.5 | 90.7 | 103.3 | 15.12% Managed OBC all-in RAB |
 | Memo: IT Build Works-Duration Optimism Bias | — | — | — | +54% upper duration bound (24m to 37m) |
-| Memo: DWP Live SMI Cash Outlay Comparator (2024-25 ARA) | 46.4 | 46.4 | 46.4 | ~14,500 active loans; £0.0m offset credited |
+| Memo: DWP Live SMI Cash Outlay Comparator (2024-25 ARA) | 46.4 | 46.4 | 46.4 | ≈14,500 active loans; £0.0m offset credited |
 | Memo: Unverified DWP SMI Admin Offset Credited in Ledger 1 | 0.0 | 0.0 | 0.0 | Hard Dual-Ledger Firewall |
 
 *Source: Project DELTA Model v0.5.0 locked tables (Table 5B), calibrated to HM Treasury Green Book (October 2026) Supplementary Optimism Bias Guidance, SLC Annual Report and Accounts 2025 to 2026, and DWP Annual Report and Accounts 2024 to 2025. Reconciles 1:1 with RP-3.md.*
@@ -325,25 +325,25 @@ Under Office for National Statistics (ONS) European System of Accounts (ESA 2010
 
 Because RP-3 operates as a single UK-wide, HMRC-collected statutory liquidity rail covering England, Wales, Scotland, and Northern Ireland equally, £0 in Barnett clawback applies to the £566 million F.4 loan asset or the £33 million D.99 loan impairment. Even if local assisted-digital hubs triggered minor devolved comparability, resulting Barnett consequentials would stay well below £10 million per year.
 
-Crucially, funding Option 2B requires zero double-counting of any tax measure already allocated to Policy Paper 2's Higher Education package. Policy Paper 2 already uses three fast-ramping corporate and financial levies raising £6.1 billion against £5.3 billion in Year 5 Higher Education current deficit, leaving an unallocated surplus of £800 million per year. Parliament can therefore finance RP-3 Option 2B's £91 million Gate 1 Managed OBC cost (£95 million including Gate 2) cleanly through three wholly independent modular routes:
+Crucially, funding Option 2B requires zero double-counting of any tax measure already allocated to Policy Paper 2's Higher Education package. Policy Paper 2 already uses three fast-ramping corporate and financial levies raising £6.1 billion against £5.3 billion in Year 5 Higher Education current deficit, leaving an unallocated surplus of £800 million per year. Parliament can therefore finance RP-3 Option 2B's £91 million Gate 1 Managed OBC cost (£95 million including Gate 2) cleanly through three wholly independent modular pathways:
 
-1. **Route 1 — Standalone Lead (Incremental HMRC Tax-Gap Compliance):** Uses £91 million (£95 million Dual-Gate) from incremental tax-gap compliance receipts—conservatively discounted by 25% to £225 million in Year 1, £600 million in Year 2, and £1.5 billion at maturity, strictly on top of compliance yields already booked in Autumn Budgets 2024 to 2026. At maturity, RP-3 absorbs just 6% of compliance yield while imposing **£0 in extra direct tax on 100% of compliant UK households and businesses**.
-2. **Route 2 — Paired Inside Policy Paper 2's £800 Million Surplus:** Enacted alongside Higher Education reform, RP-3 uses 11% of Policy Paper 2's Year 5 unallocated surplus (12% Dual-Gate) with zero additional tax legislation.
-3. **Route 3 — Existing OBR Fiscal Headroom or Consolidated Portfolios:** Absorbed within existing fiscal rules, Option 2B consumes just 0.6% of the OBR October 2026 £15.0 billion Stability Rule headroom (alongside £24.0 billion in Investment Rule headroom). Inside the full Project DELTA fiscal envelope, both active lead Portfolio A+ (£2.05 billion Year 5 surplus) and co-lead Portfolio B (£950 million Year 5 surplus) cover RP-3 effortlessly while keeping £0.0 billion in unverified prevention credits inside Ledger 1.
+1. **Pathway 1 — Standalone Lead (Incremental HMRC Tax-Gap Compliance):** Uses £91 million (£95 million Dual-Gate) from incremental tax-gap compliance receipts—conservatively discounted by 25% to £225 million in Year 1, £600 million in Year 2, and £1.5 billion at maturity, strictly on top of compliance yields already booked in Autumn Budgets 2024 to 2026. At maturity, RP-3 absorbs just 6% of compliance yield while imposing **£0 in extra direct tax on 100% of compliant UK households and businesses**.
+2. **Pathway 2 — Paired Inside Policy Paper 2's £800 Million Surplus:** Enacted alongside Higher Education reform, RP-3 uses 11% of Policy Paper 2's Year 5 unallocated surplus (12% Dual-Gate) with zero additional tax legislation.
+3. **Pathway 3 — Existing OBR Fiscal Headroom or Consolidated Portfolios:** Absorbed within existing fiscal rules, Option 2B consumes just 0.6% of the OBR October 2026 £15.0 billion Stability Rule headroom (alongside £24.0 billion in Investment Rule headroom). Inside the full Project DELTA fiscal envelope, both active lead Portfolio A+ (£830 million Year 5 surplus) and co-lead Portfolio B (£570 million Year 5 surplus) cover RP-3 effortlessly while keeping £0.0 billion in unverified prevention credits inside Ledger 1.
 
-### Table 5: Non-Double-Counted Modular Funding Routes for RP-3 Option 2B (Constant 2026 Prices)
+### Table 5: Non-Double-Counted Modular Funding Pathways for RP-3 Option 2B (Constant 2026 Prices)
 
-| Modular Funding Route (Zero Double-Counting with PP-2) | Available Annual Fiscal Capacity (£m) | Gate 1 Managed OBC Cost (£m) | Gate 1 Share of Capacity (%) | Dual-Gate Managed OBC Cost (£m) | Dual-Gate Share of Capacity (%) | Direct Tax Impact on Compliant Households and Firms |
+| Modular Funding Pathway (Zero Double-Counting with PP-2) | Available Annual Fiscal Capacity (£m) | Gate 1 Managed OBC Cost (£m) | Gate 1 Share of Capacity (%) | Dual-Gate Managed OBC Cost (£m) | Dual-Gate Share of Capacity (%) | Direct Tax Impact on Compliant Households and Firms |
 |---|---:|---:|---:|---:|---:|---|
-| Route 1: Standalone Incremental HMRC Tax-Gap Compliance (Year 1) | 225.0 | 90.7 | 40.3 | 95.3 | 42.4 | £0 extra direct tax on 100% of compliant taxpayers |
-| Route 1: Standalone Incremental HMRC Tax-Gap Compliance (Year 2) | 600.0 | 90.7 | 15.1 | 95.3 | 15.9 | £0 extra direct tax on 100% of compliant taxpayers |
-| Route 1: Standalone Incremental HMRC Tax-Gap Compliance (Mature) | 1,500.0 | 90.7 | 6.0 | 95.3 | 6.4 | £0 extra direct tax on 100% of compliant taxpayers |
-| Route 2: Paired Inside Standalone PP-2 Higher Education Surplus (Year 5) | 800.0 | 90.7 | 11.3 | 95.3 | 11.9 | Zero additional tax legislation beyond PP-2 package |
-| Route 3A: Existing OBR October 2026 Stability Rule Headroom | 15,000.0 | 90.7 | 0.60 | 95.3 | 0.64 | Funded inside existing fiscal envelope (Investment headroom £24.0bn) |
-| Route 3B: Consolidated Project DELTA Active Lead Portfolio A+ Surplus (Year 5) | 2,050.0 | 90.7 | 4.4 | 95.3 | 4.6 | Absorbed inside £30.7bn mature envelope after £1.01bn UK Barnett |
-| Route 3C: Consolidated Project DELTA Co-Lead Portfolio B Surplus (Year 5) | 950.0 | 90.7 | 9.5 | 95.3 | 10.0 | Absorbed inside £29.6bn mature envelope with £0.0bn Ledger 1 credits |
+| Pathway 1: Standalone Incremental HMRC Tax-Gap Compliance (Year 1) | 225.0 | 90.7 | 40.3 | 95.3 | 42.4 | £0 extra direct tax on 100% of compliant taxpayers |
+| Pathway 1: Standalone Incremental HMRC Tax-Gap Compliance (Year 2) | 600.0 | 90.7 | 15.1 | 95.3 | 15.9 | £0 extra direct tax on 100% of compliant taxpayers |
+| Pathway 1: Standalone Incremental HMRC Tax-Gap Compliance (Mature) | 1,500.0 | 90.7 | 6.0 | 95.3 | 6.4 | £0 extra direct tax on 100% of compliant taxpayers |
+| Pathway 2: Paired Inside Standalone PP-2 Higher Education Surplus (Year 5) | 800.0 | 90.7 | 11.3 | 95.3 | 11.9 | Zero additional tax legislation beyond PP-2 package |
+| Pathway 3A: Existing OBR October 2026 Stability Rule Headroom | 15,000.0 | 90.7 | 0.60 | 95.3 | 0.64 | Funded inside existing fiscal envelope (Investment headroom £24.0bn) |
+| Pathway 3B: Consolidated Project DELTA Active Lead Portfolio A+ Surplus (Year 5) | 830.0 | 90.7 | 10.9 | 95.3 | 11.5 | Absorbed inside £33.0bn mature envelope after £1.01bn UK Barnett |
+| Pathway 3C: Consolidated Project DELTA Co-Lead Portfolio B Surplus (Year 5) | 570.0 | 90.7 | 15.9 | 95.3 | 16.7 | Absorbed inside £32.7bn mature envelope with £0.0bn Ledger 1 credits |
 
-*Source: Project DELTA Model v0.5.0 locked tables (Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). All routes enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
+*Source: Project DELTA Model v0.5.0 locked tables (Table 5) reconciled against RP-3.md Table 4.2, RP-4 Table 3.1 revenue schedules, Model v0.6.0 Portfolio A+ and Portfolio B Locked Tables (Tables 1 and 1A), and OBR October 2026 fiscal-rule headroom (£15.0 billion Stability Rule; £24.0 billion Investment Rule). Pathway 1 (Incremental HMRC Tax-Gap Compliance, £1.50 billion per year) applies strictly when Pillar 3 is enacted standalone; under integrated three-pillar Project DELTA, 100% of HMRC Tax-Gap Compliance is already committed inside RP-4 Portfolios A, A+, and B, and Pillar 3 is absorbed inside Pathway 3B/3C Year 5 surpluses (£830 million Portfolio A+ or £570 million Portfolio B) with zero double-counting. All pathways enforce £0.0 million unverified Temporary Accommodation or DWP SMI offsets in Ledger 1.*
 
 ---
 
@@ -481,7 +481,7 @@ Modelling prices this one-off transitional cohort conservatively at a stressed 8
 | Memo: Share of OBR October 2026 Stability Rule Headroom (£15.0bn) | — | — | 0.36% Central to 0.47% Upper (Investment headroom £24.0bn) |
 | Memo: Ledger 2 Break-Even vs 1-Year Whole-of-Gov TA (£19,500) | — | — | 2,731 cases (7.55%) Central; 3,616 cases (7.59%) Upper |
 | Memo: Ledger 2 Break-Even vs 2-Year Modal Family TA (£39,000) | — | — | 1,366 cases (3.77%) Central; 1,808 cases (3.80%) Upper |
-| Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27) | — | — | 5,637 quarterly E&W claims; ~4,600 annual UK possessions via manual tokens |
+| Memo: Day-1 Urgent Interim Bridge Scope (Months 1 to 27) | — | — | 5,637 quarterly E&W claims; ≈4,600 annual UK possessions via manual tokens |
 
 *Source: Project DELTA Model v0.5.0 locked tables (Table 5F), calibrated to UK Finance Mortgage Arrears and Possessions Update Q3 2026 (12 November 2026) and Ministry of Justice Possession Statistics Q3 2026. Reconciles 1:1 with RP-3.md. Steady-state Tables 1 to 7 remain strictly isolated and unchanged.*
 
@@ -513,7 +513,7 @@ Before any Bill reaches Second Reading, transparent governance requires verifyin
 * **Microdata and administrative cross-checks:** Extracting regional payment quantiles from the late-2027 English Housing Survey microdata release, running a custom Family Resources Survey savings-by-income mortgagor cross-tabulation (replacing the suspended Wealth and Assets Survey), and linking HMRC RTI separation data to spell duration during Phase 0 Discovery.
 * **Formal fiscal and prudential confirmations:** Securing formal HM Treasury and ONS confirmation of the 2.45% PES financial-instrument discount curve, completing pre-enactment technical engagement with Fitch, Moody's, and S&P confirming zero RMBS stressed-LTV penalty on £0-payment income-contingent repayment charges, and publishing the joint HM Treasury and PRA Stage 2 Supervisory Statement.
 
-To support rigorous independent fiscal, prudential, and household-protection audit, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 62 of 62 automated checks passing.
+To support rigorous independent fiscal, prudential, and household-protection audit, every underlying assumption, Python simulation module, configuration file, and verification test in Model v0.5.0 is published openly with 69 of 69 automated checks passing.
 
 ---
 
@@ -525,7 +525,7 @@ To support rigorous independent fiscal, prudential, and household-protection aud
 No. Buy-to-let investors are 100% excluded, and Architecture C automatically filters out roughly 80% of top-decile households who hold ample cash buffers. Existing family mortgages are grandfathered cleanly, while future newly originated luxury jumbo loans face a prospective regional boundary. Crucially, if any home sells in negative equity within 36 months, the senior bank must rebate 100% of the mortgage principal funded by RP-3 across Months 1 to 18—cutting residual lender exposure to just £1 per assisted household.
 
 **2. Why not force struggling borrowers onto interest-only payments after Month 6 to save money?**
-Because exact 30-year modelling proves forced interest-only is a false economy that hurts young buyers to help commercial banks. Forcing a 95% LTV First-Time Buyer onto interest-only across Months 7 to 18 saves taxpayers just £0.1 million a year nationwide. Yet it modifies the mortgage contract, halts equity paydown, and transfers £3,750 in pure extra lifetime bank interest on a £280,000 UK home—or £6,242 on a £466,000 London home—straight to the commercial lender. Keeping full capital and interest swaps expensive 5.88% bank debt cleanly into 1.79%-mean earnings-linked sovereign debt, while voluntary interest-only remains strictly a personal borrower choice at Month 6.
+Because 30-year modelling indicates forced interest-only is a false economy that hurts young buyers to help commercial banks. Forcing a 95% LTV First-Time Buyer onto interest-only across Months 7 to 18 saves taxpayers just £0.1 million a year nationwide. Yet it modifies the mortgage contract, halts equity paydown, and transfers £3,750 in pure extra lifetime bank interest on a £280,000 UK home—or £6,242 on a £466,000 London home—straight to the commercial lender. Keeping full capital and interest swaps expensive 5.88% bank debt cleanly into 1.79%-mean earnings-linked sovereign debt, while voluntary interest-only remains strictly a personal borrower choice at Month 6.
 
 **3. Will this trap families in compounding government debt like Support for Mortgage Interest?**
 No. Legacy SMI charges roughly 4.50% compounding interest with no payroll repayment rail, causing balances to snowball to 1.47 times their real value over 20 years. Option 2B floats at HM Treasury's 2.45% PES rate and is capped each year at UK CPI inflation, averaging 1.79% nominal. Even if a low-income family pays £0 through payroll for 20 years, their real debt remains flat rather than growing, and any shortfall below the £10,000 equity floor upon voluntary sale is written off non-recourse.
@@ -534,7 +534,7 @@ No. Legacy SMI charges roughly 4.50% compounding interest with no payroll repaym
 They would be protected immediately from Royal Assent rather than waiting years for IT rollout. The proposed Day-1 Urgent Interim Bridge would activate an automatic statutory possession standstill and manual token casework team for active court claims across Months 1 to 27. Once the national portal launches, a One-Off 12-Month Transitional Legacy Arrears Cure Window would rescue an estimated 36,196 to 47,608 pre-enactment arrears households—clearing arrears back to £0 and resetting the 12-month Mortgage Charter clock—for a one-off net cost of £53 million to £71 million.
 
 **5. Does this require higher Income Tax or National Insurance for working families?**
-No. Funded standalone through Route 1—Incremental HMRC Tax-Gap Compliance strictly above existing Budget forecasts—RP-3 Option 2B imposes £0 in extra direct tax on 100% of compliant UK households and businesses. Alternatively, it fits easily inside 11% of Policy Paper 2's £800 million unallocated Higher Education surplus, or absorbs just 0.6% of the OBR's October 2026 £15.0 billion Stability Rule headroom.
+No. Funded standalone through Pathway 1—Incremental HMRC Tax-Gap Compliance strictly above existing Budget forecasts—RP-3 Option 2B imposes £0 in extra direct tax on 100% of compliant UK households and businesses. Alternatively, it fits easily inside 11% of Policy Paper 2's £800 million unallocated Higher Education surplus, or absorbs just 0.6% of the OBR's October 2026 £15.0 billion Stability Rule headroom.
 
 **6. What if house prices crash by 15% immediately after the scheme launches—or hit alongside a wider recession?**
 Model v0.5.0 stress-tests both an immediate Year-1 15% house-price collapse and a correlated Joint Recession combining a 1.5 times surge in involuntary shocks with a simultaneous 15% house-price fall across all 40,000 simulated paths. Under a standalone 15% crash, 99% of nominal principal is recovered and Managed OBC net cost rises by just £5 million to £96 million. Even under the Joint Recession stress test (175,195 claims), 98.8% of nominal principal is still repaid and Managed OBC net cost caps cleanly at £140 million—just 0.93% of OBR Stability Rule headroom—with cyclical impairment absorbed inside demand-led RAME without squeezing RDEL budgets.

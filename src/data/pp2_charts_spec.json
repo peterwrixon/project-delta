@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "engine_version": "0.5.2",
-  "source_locked_tables": "outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+  "engine_version": "0.6.0",
+  "source_locked_tables": "outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
   "presentation_standards_version": "1.3",
   "palette": {
     "dark_blue": "#12436D",
@@ -814,7 +814,7 @@
         "Table 4",
         "Table 1A"
       ],
-      "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £2.1 billion under Portfolio A+ and £0.9 billion under Portfolio B.",
+      "alt_text": "Two-panel chart showing SPTSA PWLB debt rising to a £75 billion peak in Year 10 before falling to £0 in Year 50, alongside Year 5 consolidated current-budget surpluses of £0.8 billion under Portfolio A+ and £0.6 billion under Portfolio B.",
       "exact_data": {
         "years": [
           1,
@@ -835,19 +835,19 @@
           0.0
         ],
         "portfolio_labels": [
-          "Portfolio A+\n(UK Lead, £30.7bn)",
-          "Portfolio B\n(Co-Lead, £29.6bn)",
+          "Portfolio A+\n(UK Lead, £33.0bn)",
+          "Portfolio B\n(Co-Lead, £32.7bn)",
           "Portfolio A\n(England-Only, £27.5bn)"
         ],
         "yr5_pscbd_incl_barnett_exact_bn": [
-          -2.05,
-          -0.95,
-          1.34
+          -0.83,
+          -0.57,
+          4.89
         ],
         "yr5_pscbd_incl_barnett_table1a_bn": [
-          -2.1,
-          -0.9,
-          1.3
+          -0.8,
+          -0.6,
+          4.9
         ]
       },
       "rounded_display_labels": {
@@ -859,9 +859,9 @@
           "£0 (Yr 50)"
         ],
         "yr5_pscbd_labels": [
-          "£2.1bn surplus",
-          "£0.9bn surplus",
-          "£1.3bn gap"
+          "£0.8bn surplus",
+          "£0.6bn surplus",
+          "£4.9bn gap"
         ]
       },
       "chartjs_panels": {
@@ -908,17 +908,17 @@
           "type": "bar",
           "data": {
             "labels": [
-              "Portfolio A+ (UK Lead, £30.7bn)",
-              "Portfolio B (Co-Lead, £29.6bn)",
+              "Portfolio A+ (UK Lead, £33.0bn)",
+              "Portfolio B (Co-Lead, £32.7bn)",
               "Portfolio A (England-Only, £27.5bn)"
             ],
             "datasets": [
               {
                 "label": "Year 5 Consolidated Post-Tax PSCBD incl. Barnett (£bn)",
                 "data": [
-                  -2.05,
-                  -0.95,
-                  1.34
+                  -0.83,
+                  -0.57,
+                  4.89
                 ],
                 "backgroundColor": [
                   "#28A197",
