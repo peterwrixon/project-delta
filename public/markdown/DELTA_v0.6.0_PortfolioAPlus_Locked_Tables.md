@@ -1,4 +1,4 @@
-# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v0.5.2)
+# Project DELTA — Locked Analytical Tables (`delta-antigravity-engine` v0.6.0, PortfolioAPlus)
 
 ## PROSE AND TABLE DRAFTING CONTRACT (Auto-Generated from `config/presentation_standards.yaml` v1.3)
 
@@ -13,7 +13,7 @@
 
 > **Auto-generated RAP output — never hand-edited.** Active UC Basket: **£60.00/wk** | Active Tax Portfolio: `portfolio_a_plus` | Active Student Arm: `REF-FREM-40` (Choice B, RPI threshold) | Active PBSA Pathway: `split_spec_s11001_v040` (£83,059/bed; £84.72bn).
 > **Dual-Ledger Discipline:** Ledger 1 credits strictly **0.0** (£ billion) unverified prevention or HMO-release offsets; Ledger 2 High Temporary Accommodation savings are capped at or below £2.93 billion (MHCLG RO4).
-> **Release v0.5.2 Provenance:** Numerical parity verified 1:1 against Model v0.5.1 (zero changes to underlying economic parameters, microsimulation equations, or locked table cells).
+> **Release v0.6.0 Provenance:** Upgrades Component 1 to the Lifecycle Child Consumables Schedule (£31.913bn/yr; +£3.28bn vs. v0.5.2), activates the £2.30bn/yr IHT Lifetime Gifting and Surplus-Income Loophole Closure (deducted from the Optional IHT Reserve with 100% RNRB, APR and BPR preserved), encodes the Two-Tier Work Allowance (£450 Standard / £710 Non-Housing), and adds Locked Table 2C.
 
 ## Table F0A: Split-Spec S.11001 SPTSA Capital Build-Up Card (1,020,000 Beds, Constant 2026 Prices)
 
@@ -25,7 +25,7 @@
 | **Core SPTSA Total (Zero-CPO, S.11001)** | 1,020,000 | A and B | 47 | 25.0 | 83,059 | 84.72 |
 | Memo: Model C2 Catering Hub (excluded from core) | 255,000 | Campus | — | — | 2,200 | 0.56 |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (+£22.4m/yr margin vs £19.8m/yr PWLB debt service) and reported strictly as a separate memo.*
+*Source: Project DELTA Fiscal Model v0.6.0 (`pbsa_capital.py`). Model C2 Summer-Flex Campus Catering Hub (£0.56bn across 25% of off-campus precincts) is self-financing at 113.1% DSCR (+£22.4m/yr margin vs £19.8m/yr PWLB debt service) and reported strictly as a separate memo.*
 
 ### Table F0A-2: Decoupled 9-Year SPTSA Delivery Ramp and Unplaced Living-Away Vector (Years 1 to 9)
 
@@ -59,7 +59,7 @@
 | Memo: CPIH-Indexed Lifecycle Sinking Fund (separate reserve) | 864 | 864 | 864 |
 | Memo: Initial Turnkey FF&E Capital Fit-Out (one-off, £19,200 per 6-bed flat) | 3,200 | 3,200 | 3,200 |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
+*Source: Project DELTA Fiscal Model v0.6.0 (`pbsa_capital.py`). Staffing totals ~19,000 permanent FTEs across 1.02m beds (~16.5 local site FTEs + ~2.1 HQ FTEs per 1,000 beds). Exact sinking fund = £863.78/bed/yr (£0.881bn/yr full estate) at Fisher 2.451% real. Turnkey FF&E = £1,850 bedroom + £1,350 shared kitchen-lounge per bed.*
 
 ### Table F0C: Hybrid Option T1-B, Living-Essentials Rails (1 and 2) and ONS S.11001 PIM P.51c Build-Up Card
 
@@ -84,7 +84,7 @@
 | Rail 2 Optional Study and Essentials ICR Cap (£/yr at 60% take-up) | 1,000 | Universal opt-in on floating 2.45% PES rail (£750/yr comparator in Table 3C) |
 | Rail 2 Cohort Gross Lending (£bn/yr, F.4 + D.99 RAME) | 0.660 | Mean increment £1,466/borrower (marginal D.99 RAB £0.295bn; £0 RDEL Barnett) |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`student_finance.py` and `pbsa_capital.py`).*
+*Source: Project DELTA Fiscal Model v0.6.0 (`student_finance.py` and `pbsa_capital.py`).*
 
 ## Table F1: Standalone Higher Education Pillar 5-Year Budget-Style Policy Decisions Scorecard (CBG 2026-27)
 
@@ -107,7 +107,7 @@
 | **Total Standalone HE PSNB ex (PSCBD ex + PSNI ex)** | PSNB ex | +7.7 | +11.4 | +15.4 | +16.9 | +17.5 | +68.9 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | Firewall | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort.*
+*Source: Project DELTA Fiscal Model v0.6.0 (`fiscal_reconciler.py`). Controls obey HM Treasury CBG 2026-27 (`RDEL`, `CDEL`, `RAME`, `AME`, and `S.11001` PNFC outside DfE CDEL). Exact identity `PSCBD ex + PSNI ex == PSNB ex` verified every year. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort.*
 
 ## Table F2: Standalone Higher Education Pillar ONS PSF and OBR Multi-Horizon Scorecard (Years 1 to 50)
 
@@ -135,7 +135,7 @@
 | Memo: OBR October 2026 Investment Rule Headroom (£bn level) | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 | 24.0 |
 | Memo: Ledger 1 Unverified Prevention or HMO Credits | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*
+*Source: Project DELTA Fiscal Model v0.6.0 (`fiscal_reconciler.py`). Anchored against OBR October 2026 headroom (£15.0bn Stability Rule; £24.0bn Investment Rule). SPTSA PWLB debt stock amortises to structural zero (0.0) by Year 50. Note: Against Plan 5 DfE FReM RAB (£6.57bn), Layer 3 (£5.17bn) saves £1.41bn/cohort; against Plan 5 ONS D.99 (£6.16bn, reflecting Plan 5's -2.03pp DfE-ONS gap), the ONS PSNI saving is £0.99bn/cohort. Standalone HE is scored pre-tax (excluding RP-4 revenue portfolios), so cumulative pre-tax PSNW ex reflects ongoing grant outlays; consolidated post-tax UK Public Sector Net Worth is reported in RP-4.*
 
 ## Table F3: Green Book 2026 Value-for-Money and Dual-Ledger Firewall Summary
 
@@ -143,13 +143,13 @@
 |---|---:|---|
 | Student Loan Financial Budgeting RAB (HMT PES 2025 09, 2.45% nominal) | 29.50 | 0.00pp DfE to ONS convergence; 0.00% surviving full-repayer RAB |
 | Student Loan Economic CBA NPV Gap Memo (Green Book Oct 2026 STPR) | 55.17 | 3.0% Yrs 1 to 30 and 2.5% Yrs 31 to 75 real STPR memo only |
-| Mortgage Arrears ICR Break-Even Hurdle (PES 2.45% nominal, £19,500 RO4 TA) | 10.3 | Financial break-even share of prevented repossessions (%) |
-| Mortgage Arrears Economic CBA Hurdle Memo (Green Book Real STPR) | 14.2 | Economic CBA break-even hurdle memo (%) |
+| Mortgage Arrears ICR Break-Even Hurdle (Option 2B, PES 2.45% nominal, £19,500 RO4 TA) | 3.98 | Gate 1 Managed OBC £90.7m (4,650 cases; 7.07% LA-only; 1.99% 2-yr modal family) |
+| Mortgage Arrears Economic CBA Hurdle Memo (Option 2B, Green Book Real STPR) | 8.44 | Economic CBA break-even hurdle memo on £192.3m all-in STPR cost (%) |
 | Ledger 1 Unverified Prevention or HMO-Release Credits (£bn) | 0.0 | Hard structural zero across all Years 1 to 50 |
 | Ledger 2 Year 50 Conditional Central Pathway (£bn, uncredited) | 17.1 | NHS, justice, labour hubs, child poverty and capped TA |
 | Ledger 2 Year 50 Capped High TA Component (£bn, cap 2.93) | 2.87 | Strictly capped at or below MHCLG RO4 £2.93bn English ceiling |
 
-*Source: Project DELTA Fiscal Model v0.5.2. Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*
+*Source: Project DELTA Fiscal Model v0.6.0. Financial budgeting (HMT PES 2025 09) and Economic CBA (Green Book Oct 2026 real STPR) are strictly separated.*
 
 ## 1. Ledger 1 — Consolidated Project DELTA Multi-Horizon Scorecard (Years 1 to 50)
 
@@ -157,27 +157,27 @@
 
 | Horizon | Pre-Tax PSCBD (£bn) | PSNI (£bn) | Tax Portfolio Yield (£bn) | Post-Tax PSCBD (£bn) | Post-Tax PSNB (£bn) | Track B Bridge (£bn) | Included RDEL Barnett (£bn) | Memo Mech. VAT Net Drag (£bn) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Year 1 | +18.9 | +4.1 | -8.5 | +10.4 | +14.4 | 10.4 | +0.7 | -1.1 |
-| Year 5 | +28.6 | +12.3 | -30.7 | -2.1 | +10.2 | 0.0 | +1.0 | -1.7 |
-| Year 10 | +27.8 | -1.7 | -30.7 | -2.9 | -4.7 | 0.0 | +1.0 | -1.7 |
-| Year 15 | +27.6 | -1.2 | -30.7 | -3.1 | -4.3 | 0.0 | +1.0 | -1.7 |
-| Year 20 | +27.4 | -1.6 | -30.7 | -3.3 | -4.9 | 0.0 | +1.0 | -1.7 |
-| Year 25 | +27.7 | -2.1 | -30.7 | -3.0 | -5.1 | 0.0 | +1.0 | -1.7 |
-| Year 50 | +26.6 | -2.2 | -30.7 | -4.1 | -6.4 | 0.0 | +1.0 | -1.7 |
+| Year 1 | +21.1 | +4.1 | -8.5 | +12.5 | +16.6 | 12.5 | +0.7 | -1.2 |
+| Year 5 | +32.2 | +12.3 | -33.0 | -0.8 | +11.4 | 0.0 | +1.0 | -1.8 |
+| Year 10 | +31.4 | -1.7 | -33.0 | -1.6 | -3.3 | 0.0 | +1.0 | -1.8 |
+| Year 15 | +31.1 | -1.2 | -33.0 | -1.9 | -3.1 | 0.0 | +1.0 | -1.8 |
+| Year 20 | +30.8 | -1.6 | -33.0 | -2.2 | -3.9 | 0.0 | +1.0 | -1.8 |
+| Year 25 | +31.0 | -2.1 | -33.0 | -2.0 | -4.1 | 0.0 | +1.0 | -1.8 |
+| Year 50 | +29.9 | -2.2 | -33.0 | -3.1 | -5.3 | 0.0 | +1.0 | -1.8 |
 
-*Active Tax Portfolio:* `portfolio_a_plus` (Portfolio A+ — Headroom & High-Basket Reserve (£30.7bn Mature; Adds DST/Aviation); Year 1 cash = £8.54bn, Mature = £30.70bn). *Track B Hard Sunset:* Year 4 (structural 0.0 from Year 4 onwards). *HMT Fiscal Rules:* Year 5 PSCBD = £-2.05bn; Incremental PSNFL/GDP: Yr5=+1.78% -> Yr10=+2.19%.
+*Active Tax Portfolio:* `portfolio_a_plus` (Portfolio A+ — Headroom and High-Basket Reserve (£33.0bn Mature; Adds DST/Aviation and IHT Lifetime Gifting Closure); Year 1 cash = £8.54bn, Mature = £33.00bn). *Track B Hard Sunset:* Year 4 (structural 0.0 from Year 4 onwards). *HMT Fiscal Rules:* Year 5 PSCBD = £-0.83bn; Incremental PSNFL/GDP: Yr5=+2.05% -> Yr10=+2.64%.
 
 ### Table 1A: Consolidated Project DELTA Portfolio Reconciliation — Explicit RDEL Barnett, Option T1-B and S.11001 P.51c Audit
 
 **Sign convention:** Positive (+) increases public sector borrowing or debt; negative (-) reduces borrowing or debt (surplus or saving). All figures in £ billion, constant 2026 prices unless stated.
 
-| Tax Portfolio (v0.5.2 Consolidated) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD excl. Barnett (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB incl. Barnett (£bn) | Yr 10 Post-Tax PSNB incl. Barnett (£bn) | Yr 5 PSNFL Delta (% GDP) | Yr 10 PSNFL Delta (% GDP) |
+| Tax Portfolio (v0.6.0 Consolidated) | Mature Tax Yield (£bn) | Yr 5 Post-Tax PSCBD excl. Barnett (£bn) | Yr 5 Post-Tax PSCBD incl. Barnett (£bn) | Yr 5 Post-Tax PSNB incl. Barnett (£bn) | Yr 10 Post-Tax PSNB incl. Barnett (£bn) | Yr 5 PSNFL Delta (% GDP) | Yr 10 PSNFL Delta (% GDP) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve) | 30.7 | -3.1 | -2.1 | +10.2 | -4.7 | +1.78 | +2.19 |
-| Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option) | 29.6 | -2.0 | -0.9 | +11.3 | -3.4 | +1.82 | +2.40 |
-| Portfolio A (England-Only Lean Benchmark — requires £1.3bn top-up for UK Barnett) | 27.5 | +0.3 | +1.3 | +13.6 | -1.0 | +2.24 | +3.14 |
+| Portfolio A+ (Active UK Consolidated Lead — Headroom and High-Basket Reserve) | 33.0 | -1.9 | -0.8 | +11.4 | -3.3 | +2.05 | +2.64 |
+| Portfolio B (Co-Lead — Broad-Base Wealth and Fairness Option) | 32.7 | -1.7 | -0.6 | +11.7 | -3.0 | +2.00 | +2.63 |
+| Portfolio A (England-Only Lean Benchmark — requires £4.9bn top-up for UK Barnett) | 27.5 | +3.8 | +4.9 | +17.2 | +2.5 | +2.73 | +4.11 |
 
-*Barnett and v0.5.2 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds **+£1.01bn** (of which Choice B Uni Grants = +£0.382bn, net student living/utility incl. Rail 1 = +£0.630bn [Rail 1 Starter Pack = +£0.032bn on £0.160bn RDEL], T1-B admin = +£0.003bn); Option T1-B adds **+£0.103bn** PSCBD (admin £0.014bn + trailing D.41 £0.089bn) and +£0.57bn D.99 PSNI; S.11001 Year 5 PIM P.51c wedge = +£0.215bn vs 40 bps NLF consolidation margin £0.118bn.
+*Barnett and v0.6.0 Year 5 PSCBD Driver Audit:* Explicit UK RDEL Barnett (19.86%) adds **+£1.01bn** (of which Choice B Uni Grants = +£0.382bn, net student living/utility incl. Rail 1 = +£0.630bn [Rail 1 Starter Pack = +£0.032bn on £0.160bn RDEL], T1-B admin = +£0.003bn); Option T1-B adds **+£0.103bn** PSCBD (admin £0.014bn + trailing D.41 £0.089bn) and +£0.57bn D.99 PSNI; S.11001 Year 5 PIM P.51c wedge = +£0.215bn vs 40 bps NLF consolidation margin £0.118bn.
 
 ## 2. RP-1 Universal Credit Components 1 to 7 (Steady-State Annual, Matched Counterfactual)
 
@@ -185,18 +185,18 @@
 
 | Component | Reformed Gross (£bn) | Status Quo Matched (£bn) | Net Marginal (£bn) | Fiscal Aggregate | Badge |
 |---|---:|---:|---:|---|---|
-| Comp 1: Food, Care & Cleaning | 28.6 | 0.0 | +28.6 | PSCBD | D |
-| Comp 2: 19C EHS Tenure-EPC Utilities & Digital (net PRS penalty) | 15.2 | 0.0 | +15.2 | PSCBD | B |
+| Comp 1: Food, Care and Cleaning (Lifecycle Child Consumables Schedule) | 31.9 | 0.0 | +31.9 | PSCBD | D |
+| Comp 2: 19°C EHS Tenure-EPC Utilities and Digital (net PRS penalty) | 15.2 | 0.0 | +15.2 | PSCBD | B |
 | Comp 3: Hybrid Circular Clothing | 6.1 | 0.0 | +6.1 | PSCBD | D |
-| Comp 4: Geographically Responsive RUC21 Transport & 5-18 Passes | 9.5 | 0.0 | +9.5 | PSCBD | B |
+| Comp 4: Geographically Responsive RUC21 Transport and 5-18 Passes | 9.5 | 0.0 | +9.5 | PSCBD | B |
 | Less: Matched Status Quo Ordinary UC Allowances Replaced (SA £29.8bn + Child £13.0bn) | 0.0 | 42.8 | -42.8 | PSCBD | A |
-| Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR & Deposit Calls | 29.5 | 26.2 | +3.3 | PSCBD | C |
+| Comp 5: Housing Security (Rebased on £26.2bn UCHE), CTR and Deposit Calls | 29.5 | 26.2 | +3.3 | PSCBD | C |
 | Comp 6A: Essential Appliance Grants | 0.1 | 0.0 | +0.1 | PSCBD | C |
 | Comp 6B: Appliance ICR Micro-Loan (D.99 PSNI / F.4 Asset) | 0.1 | 0.0 | +0.1 | PSNI | C |
-| Comp 7A: Voluntary Employment Hubs + D037 Residual Travel | 2.3 | 0.0 | +2.3 | PSCBD | D |
+| Comp 7A: Voluntary Employment Hubs + Residual Hub Travel | 2.3 | 0.0 | +2.3 | PSCBD | D |
 | Comp 7B: Hub Estate Retrofit Capex (Years 1-4) | 0.3 | 0.0 | +0.3 | PSNI | C |
-| DHSC Pharmacy First & Maternity Passporting | 0.5 | 0.0 | +0.5 | PSCBD | C |
-| Retained Specialist & Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn) | 18.7 | 18.7 | 0.0 | PSCBD | A |
+| DHSC Pharmacy First and Maternity Passporting | 0.5 | 0.0 | +0.5 | PSCBD | C |
+| Retained Specialist and Eroding Protection (LCWRA/Carer £14.5bn + DC £2.0bn + CC £0.8bn + TP £1.35bn) | 18.7 | 18.7 | 0.0 | PSCBD | A |
 | Delivery Administration Overhead | 0.3 | 0.0 | +0.3 | PSCBD | C |
 
 ### Table 2A: DWP 2026/27 GB UC Zero-Residual Spending Perimeter Bridge (£87.65bn Forecast)
@@ -226,6 +226,35 @@
 | TOTAL Comp 4 Transport (5-18 lead = £9.48bn; 5-15 sensitivity = £9.36bn) | 6,700,000 | 1,415 | 9.48 | 100.0 |
 
 *Audit Note:* Filtered 5 to 18 eligible passes = **2,935,652** (£0.94bn) out of 5,350,000 paid UC dependent children; 5 to 15 age-band sensitivity total = **£9.36bn**.
+
+### Table 2C (Part A): Monthly Cash vs. Total Package Entitlement Comparison — Out-of-Work Archetypes (£ per month, Excl. Housing and Specialist)
+
+| Out-of-Work Household Archetype | Current 2026-27 UC Cash | RP-1 Urban Cash Arm 3B | RP-1 Urban Cash Arm 3C | RP-1 Urban Direct Bills, Card and Pass | RP-1 Urban Total Value | RP-1 Urban Delta | RP-1 Rural Raw Cash | RP-1 Rural Total Value | RP-1 Rural Delta | RP-1 Urban Cash with 10 Hub Shifts | RP-1 Urban Total with 10 Hub Shifts |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Single adult, under 25 | 339 | 277 | 298 | 273 | 551 | +212 | 417 | 601 | +262 | 427 | 701 |
+| Single adult, 25+ | 425 | 277 | 298 | 273 | 551 | +126 | 417 | 601 | +176 | 427 | 701 |
+| Couple, both under 25 | 528 | 424 | 466 | 368 | 792 | +264 | 655 | 875 | +347 | 574 | 942 |
+| Couple, 25+ | 667 | 424 | 466 | 368 | 792 | +125 | 655 | 875 | +208 | 574 | 942 |
+| Single + 1 infant (age 0-2) | 729 | 450 | 495 | 325 | 775 | +46 | 590 | 825 | +96 | 600 | 925 |
+| Single + 2 children (ages 1 and 7) | 1,033 | 584 | 652 | 392 | 977 | -56 | 724 | 1,027 | -6 | 734 | 1,127 |
+| Single + 2 children (ages 7 and 12) | 1,033 | 598 | 665 | 419 | 1,016 | -16 | 738 | 1,066 | +34 | 748 | 1,166 |
+| Single + 2 teens (ages 12 and 15) | 1,033 | 650 | 717 | 419 | 1,069 | +36 | 790 | 1,119 | +86 | 800 | 1,219 |
+| Couple + 2 children (ages 7 and 12) | 1,275 | 745 | 833 | 511 | 1,255 | -20 | 976 | 1,338 | +63 | 895 | 1,405 |
+| Couple + 3 children (ages 2, 7 and 12, uncapped) | 1,579 | 918 | 1,029 | 544 | 1,462 | -117 | 1,149 | 1,544 | -34 | 1,068 | 1,612 |
+| Couple + 3 children (ages 2, 7 and 12, Benefit-Capped) | 1,233 | 918 | 1,029 | 544 | 1,462 | +229 | 1,149 | 1,544 | +312 | 1,068 | 1,612 |
+
+*Lifecycle Child Consumables Schedule and Band C Occupancy Memo:* Child subtotal = **£9.233bn/yr** (Ages 0-2 £36.00/wk, 3-10 £27.00/wk, 11-18 £39.00/wk; adult subtotal £22.680bn/yr; total Comp 1 £31.913bn/yr). Exact conversion: weekly x 365/84; annual / 12. Utilities use EPC Band C benchmark scaled by archetype floor area (0.55 + 0.45 x m² / mean m²) at occupancy 0.92. Benefit-Capped 3-child row applies DWP May 2026 mean monthly cap loss (£346/mo). Arm 3B pays £200/yr/person circular cash plus £250/adult or £280/child card; Arm 3C pays 100% clothing in seasonal cash parity (identical Total Value). Statutory child VAT mix = 2.65% effective (0% on food, formula, nappies and menstrual products).
+
+### Table 2C (Part B): In-Work Monthly Entitlement Comparison — Two-Tier Work Allowance (£450 Standard / £710 Non-Housing; £ per month)
+
+| In-Work Household Archetype | Net Monthly PAYE Pay | Status Quo Work Allowance | RP-1 Work Allowance | Status Quo UC Award | RP-1 Net Entitlement | Net Monthly Gain | Status Quo Total Income | RP-1 Total Income |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Single 25+, FT NLW (£24,500/yr, PRS £750 to £774/mo LHA) | 1,763 | 0 | 450 | 205 | 723 | +517 | 1,968 | 2,486 |
+| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, PRS £950 to £974/mo LHA) | 1,763 | 427 | 450 | 1,490 | 1,667 | +177 | 3,253 | 3,430 |
+| Couple + 2 children (7 and 12), £32,000/yr (PRS Profile 5, £950 to £974/mo LHA) | 2,213 | 427 | 450 | 1,242 | 1,420 | +177 | 3,456 | 3,633 |
+| Couple + 2 children (7 and 12), FT NLW (£24,500/yr, Homeowner No Housing Element) | 1,763 | 710 | 710 | 696 | 836 | +140 | 2,459 | 2,599 |
+
+*Method:* 2026-27 PAYE (£12,570 Personal Allowance, 20% Income Tax, 8% employee NICs) and 55% sequential taper above applicable Work Allowance. RP-1 integrates Component 5 Central 100% Council Tax Reduction (representative English Band C: £120/mo single 25% discount; £160/mo couple/family) and GB caseload-mean live 34th-percentile LHA uplift (+£24/mo on PRS rows: £750 to £774/mo single, £950 to £974/mo couple+2; regional Croydon BRMA uplifts reach +£48 to +£85/mo) inside one 55% tapered assessment with zero stacking municipal taper. Legacy English local CTR benchmark applies a 20% minimum-payment floor (max 80% of Band C) minus a 20% municipal taper on total assessed net income (net pay + UC) above applicable threshold, yielding £0 across £24,500 to £32,000 gross pay (Scottish and Welsh 100% CTR schemes omit the 20% floor but retain a 20% municipal taper). RP-1 Standard Work Allowance = £450/mo (£5,400/yr); Protected Higher Work Allowance = £710/mo (£8,520/yr) preserved identically to 2026-27 Regulation 22 for non-housing families (£0.0bn Ledger 1 impact).
 
 ## 3. RP-2 Student Finance — Central Recommended 4-Step Policy Waterfall and GraT Incidence Scorecard
 
@@ -311,7 +340,7 @@
 | 5. Economics (Standalone) | 3.0 | 40 | 0 | 13,226 | 13,226 | 4,611 | 33,713 | 51,550 |
 | 7. Law | 3.0 | 40 | 0 | 13,226 | 13,226 | 8,484 | 26,135 | 47,845 |
 
-*Source: Project DELTA Fiscal Model v0.5.2 (`student_finance.py`). Per course completer across all 14 subject groups, sorted descending by Total Course Funding. Non-Repayable Grants combine Choice B Direct University Teaching Grants over full course length, steady-state 68-32 SPTSA/parental living and 19°C utility grants (52-week clinical placement leases for Medicine, Nursing, and Allied Health; 40-week leases otherwise), and the universal £350 Rail 1 Starter Pack voucher. Loan Write-Off RAB Subsidy plus Expected Student Repaid equals Blended Mean Debt exactly within £1 across all 14 subject groups (cohort mean under 9% income-contingent repayment; individual outcomes vary around the mean).*
+*Source: Project DELTA Fiscal Model v0.6.0 (`student_finance.py`). Per course completer across all 14 subject groups, sorted descending by Total Course Funding. Non-Repayable Grants combine Choice B Direct University Teaching Grants over full course length, steady-state 68-32 SPTSA/parental living and 19°C utility grants (52-week clinical placement leases for Medicine, Nursing, and Allied Health; 40-week leases otherwise), and the universal £350 Rail 1 Starter Pack voucher. Loan Write-Off RAB Subsidy plus Expected Student Repaid equals Blended Mean Debt exactly within £1 across all 14 subject groups (cohort mean under 9% income-contingent repayment; individual outcomes vary around the mean).*
 
 ## 4. RP-2 SPTSA 50-Year Split-Spec S.11001 Capital and Declining-Debt Milestones
 
@@ -327,23 +356,26 @@
 | Year 25 | 1,020,000 | 0.0 | 3.2 | 1.7 | 1.1 | 50.8 | -1.3 | -2.5 |
 | Year 50 | 1,020,000 | 0.0 | 3.2 | 1.7 | 0.0 | 0.0 | -2.4 | -3.7 |
 
-*Active Pathway:* `v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
+*Active Pathway:* `Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey)` (1,020,000 beds @ £83,059/bed = £84.72bn; Year 50 closing debt = structural 0.0).
 
 ### Table 4A: Strictly Non-CPO PBSA Delivery Pathway Sensitivity (1.02m Beds, 50-Year PWLB Engine)
 
 | Non-CPO Delivery Pathway (2026 Prices) | Land (£/bed) | Build Fees and BSA (£/bed) | Blended All-In (£/bed) | Total CapEx (£bn) | Yield-on-Cost (%) | Yr 10 Peak Debt (£bn) | Yr 10 PBSA PSCBD (£bn) | Yr 50 Closing Debt (£bn) | Viability and Policy Note |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| v0.4.0 Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
+| Active Lead: Split-Spec S.11001 SPTSA (800k New + 180k Retrofit + 40k T3 Turnkey) | 5,255 | 77,804 | 83,059 | 84.72 | 3.78 | 75.2 | -1.2 | 0.0 | S.11001 PNFC; decoupled 9-yr ramp; £863.78/bed sinking fund; amortises to £0.0bn by Year 50. |
 | 1a. Low-Rise (<18m) Campus MMC Floor | 3,600 | 67,390 | 70,990 | 72.41 | 5.50 | 58.8 | -2.5 | 0.0 | Best-case peppercorn public land + <=6-storey (<18m) MMC avoiding HRB Gateway 2/3. |
 | 1b. Surplus Public/NHS/LA Land — 2026 QS Central (v0.3.2 Reference) | 6,200 | 75,600 | 81,800 | 83.44 | 4.78 | 71.2 | -2.2 | 0.0 | Self-amortising (>3.95% 40-yr PWLB annuity); 80% Reg <18m MMC + 20% Lon HRB. |
 | 4. Voluntary Open-Market Brownfield (80% Reg / 20% Lon — Mandatory Sensitivity) | 20,800 | 82,200 | 103,000 | 105.06 | 3.79 | 95.5 | -1.6 | 0.0 | Clears 2.45% PWLB interest comfortably; modest GLA grant or 45-50yr term closes principal gap. |
 | 3. Standalone London Open-Market HRB Memo (>=18m, G2/3 + 2nd Staircase) | 42,000 | 113,000 | 155,000 | 158.10 | 2.52 | 155.3 | -0.2 | 143.2 | YoC < 3.95% 40-yr PWLB annuity — requires public/TfL land transfer or GLA capital grant. |
 
-## 5. RP-3 Mortgage Arrears ICR Summary (FCA MCOB 13 / PS24/2 Tailored Forbearance Gate and PES FReM)
+## 5. RP-3 Mortgage Protection ICR Summary (Option 2B Primary Lead — Model v0.5.0)
 
-- Eligible Borrowers/yr: **20,000** court-claim / >10% severe-arrears lead cohort (Tranche 1 cured at Month-6 FCA MCOB 13 / PS24/2 Gate [55%]: 11,000; Tranche 2 [45%]: 9,000; upper sensitivity: 35,000 borrowers)
-- Mean Advance: **£6,300** | Gross Lending: **£0.1bn/yr** | Upfront Admin: **£5.0m/yr** | PV Ongoing Servicing (PES): **£6.4m/cohort**
-- **Primary Financial Valuation (`PES (2025) 09 Nominal 2.45%`):** PV Recovery = **77.0%** (PES FReM RAB = **23.0%**); Break-Even Prevention Hurdle (£19,500 MHCLG RO4 TA) = **10.3%** (LA-Only £10,987: **18.3%**; 2-Yr Modal £39,000: **5.2%**)
+- **Volume:** **116,797** Gate 1 annual claims (1-month wait, cliff-free Architecture C savings gate, 62% voluntary opt-in take-up; 100% eligible cap: 188,382 / £967.5m) plus **6,600** Gate 2 refinancing-shock backstop claims (£33.9m gross) = **123,397 Dual-Gate claims** (£633.7m gross). Separate one-off 12-month transitional legacy arrears rescue window: **36,196 to 47,608** households (£426.8m to £567.1m gross; £53.3m to £70.5m Managed OBC).
+- **Outlay and Recovery (`PES (2025) 09` 2.45% nominal capped stochastically at UK CPI; 1.79% mean effective rate):** Mean advance **£5,136** over **6.6** months | Gate 1 gross lending: **£599.8m/yr** | Recoverable F.4 asset: **£566.4m** (**94.43%** PV) | Ex-admin RAME D.99 impairment: **£33.4m** (**5.57%** ex-admin RAB) | Full nominal repayment: **99.9%**.
+- **All-In Net Fiscal Cost (incl. Lean Civic Infrastructure — £49.3m Managed OBC PV RDEL admin plus £8.0m 10-yr IT CDEL amortisation):** Gate 1 **£78.5m Base / £90.7m Managed OBC** (15.12% all-in Managed OBC RAB); Dual-Gate **£82.7m Base / £95.3m Managed OBC**. Green Book Oct 2026 STPR CBA memo (3.0% real / 5.06% nominal): **£192.3m** all-in CBA equivalent (77.49% PV / 22.51% ex-admin RAB / **8.44%** 1-yr whole-of-gov TA hurdle).
+- **Ledger 2 TA Break-Even Hurdles (Gate 1 Managed OBC £90.7m):** **3.98%** (4,650 cases at £19,500 1-yr whole-of-gov net TA) | **7.07%** (8,252 cases at £10,987 LA-only) | **1.99%** (2,325 cases at £39,000 2-yr modal family stay).
+- **Workflow and Repayment Rail:** 48-hour GOV.UK One Login digital workflow using a neutral **Lender Verification Token**, uninterrupted Months 1 to 18 full C&I (`Status 0` CRA reporting; 30-month combined Mortgage Charter stacking), HMRC RTI-verified variable Direct Debit (3% on £24,500 to £45,000, 6% above £45,000, DWP DEA backstop only) with an **11% Combined Undergraduate-ICR Stacking Cap**, £10,000 protected borrower equity floor, and 36-month senior-bank principal clawback.
+- **Reconciler Boundary and Modular Funding Note:** Consolidated Tables 1 and 1A retain the legacy £0.04bn reconciler placeholder to preserve exact parity with `RP-3` Table 4.2's modular funding pathways (6.0% of Incremental HMRC Tax-Gap Compliance or absorption inside Portfolio A+ £830.0m / Portfolio B £570.0m Year 5 surpluses). Absorbing the incremental +£0.05bn directly into Table 1 leaves Portfolio A+ (-£0.79bn, still -£0.8bn rounded) and Portfolio B (-£0.53bn) firmly in Year 5 current-budget surplus.
 
 ## 6. Ledger 2 — Conditional Prevention Pathways (Not Credited in Ledger 1; TA Capped at £2.93bn MHCLG RO4)
 

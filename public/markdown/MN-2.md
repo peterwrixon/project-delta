@@ -1,9 +1,9 @@
 # Project DELTA Methodological Note MN-2: Open Methodological Inquiry on ESA 2010 Classification of Partitioned Student Maintenance Loans
 
 **Technical Discussion Note and Invitation to Peer Review (ESA 2010, MGDD, and Post-2025 SNA)**  
-**Document Suite v1.0 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.5.2) | December 2026**
+**Document Suite v1.1 | Companion to Research Paper 2 (RP-2) and Policy Brief 2C (Model v0.6.0) | December 2026**
 
-> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed this methodological note. All citations of ONS methodological guides, the European System of Accounts 2010 (ESA 2010), the Manual on Government Deficit and Debt (MGDD), and public Student Loans Company outturns reflect independent analysis of publicly available documents as of December 2026.
+> **Independent Commission Notice:** Project DELTA is an independent analytical research and policy-design workstream. No UK political party, government department, statutory regulator, or external research institute has commissioned, reviewed, or endorsed these papers. All comparisons against HM Treasury, OBR, ONS, or regulatory appraisal standards—and against published party manifestos or think-tank frameworks—reflect the author's independent analysis of publicly available documents as of December 2026. All underlying code, configurations, and automated verification tests are published openly for independent audit.
 
 ## 1. Purpose and Framing (An Open Request for Correction)
 
@@ -50,14 +50,14 @@
 
 ## 6. Invitation to Peer Review and Document Revision Log
 
-<span class="para-num">6.1</span> This methodological note is published openly to invite technical critique, counter-arguments, and methodological citations from national-accounts specialists, academic economists, and relevant statistical bodies. To avoid any ambiguity, this note seeks purely to test and understand existing national-accounts classification principles and makes zero request for any statistical authority to pre-score, validate, or endorse hypothetical policy proposals.
+<span class="para-num">6.1</span> This methodological note is published openly to invite technical critique, counter-arguments, and methodological citations from national-accounts specialists, academic economists, and relevant statistical bodies. To avoid any ambiguity, this note seeks purely to test and understand existing national-accounts classification principles and makes zero request for any statistical authority to pre-score, validate, or endorse hypothetical policy options.
 
 <span class="para-num">6.2</span> Substantive technical clarifications, citations, or corrections received during peer review will be incorporated transparently into updated editions of this note—with attribution strictly where explicitly permitted, or summarised on an unattributed methodological basis otherwise—so that any errors in the author's reasoning are openly corrected.
 
 | Version | Date | Summary of Changes |
 |---|---|---|
-| **v1.0** | December 2026 | Initial public discussion note released alongside Project DELTA Research Paper 2 (Model v0.5.2). |
+| **v1.1** | December 2026 | Public discussion note synced to Document Suite v1.1 alongside Project DELTA Research Paper 2 (Model v0.6.0). |
 
 ---
 
-**Peter Wrixon** | Independent Researcher, Project DELTA | Open-Source Code and Locked Tables: Project DELTA Model v0.5.2 Repository
+**Peter Wrixon** | Independent Researcher, Project DELTA | Open-Source Code and Locked Tables: Project DELTA Model v0.6.0 Repository

@@ -37,10 +37,10 @@ PILLAR_CONFIG: Dict[str, Dict[str, Any]] = {
         "name": "Higher Education Finance & Public Trust Student Housing",
         "concept_record_id": "25633486",
         "concept_doi": "10.5281/zenodo.25633486",
-        "release_version": "Document Suite v1.0",
-        "model_version": "v0.5.2",
-        "checks_passing": "62/62",
-        "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.2_Locked_Tables.md",
+        "release_version": "Document Suite v1.1",
+        "model_version": "v0.6.0",
+        "checks_passing": "69/69",
+        "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.6.0_PortfolioAPlus_Locked_Tables.md",
         "documents": [
             {
                 "code": "PB-2A",
@@ -80,9 +80,9 @@ PILLAR_CONFIG: Dict[str, Dict[str, Any]] = {
         "name": "Preventative Two-Tier Mortgage Protection",
         "concept_record_id": "25633651",
         "concept_doi": "10.5281/zenodo.25633651",
-        "release_version": "Document Suite v1.0",
-        "model_version": "v0.5.2",
-        "checks_passing": "62/62",
+        "release_version": "Document Suite v1.1",
+        "model_version": "v0.6.0",
+        "checks_passing": "69/69",
         "locked_tables_url": "https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_v0.5.0_RP3_Tables.md",
         "documents": [
             {

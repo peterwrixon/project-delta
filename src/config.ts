@@ -8,11 +8,11 @@ export const SITE_ORIGIN = 'https://deltapolicy.org.uk';
 export const SITE_BASE = '';
 export const SITE_URL = `${SITE_ORIGIN}/`;
 
-export const RELEASE_VERSION = 'Document Suite v1.0';
-export const RELEASE_LABEL = 'First Public Release, December 2026';
+export const RELEASE_VERSION = 'Document Suite v1.1';
+export const RELEASE_LABEL = 'Public Release v1.1, December 2026';
 export const MODEL_VERSION = `v${modelRunManifest.engine_version}`;
 export const RELEASE_DATE = 'December 2026';
-export const ASSURANCE_SUMMARY = '62/62 Automated Verification Checks Passing';
+export const ASSURANCE_SUMMARY = '69/69 Automated Verification Checks Passing';
 export const OFS_DEADLINE_LABEL = 'Priority Ahead of 4 Feb 2027 OfS 2026.63 Deadline';
 
 // Authoritative Zenodo Community & Concept DOIs
@@ -35,7 +35,7 @@ export const ZENODO_URL = PILLAR2_ZENODO_URL;
 // Pillar 3 Concept DOI (Mortgage Arrears Protection)
 export const PILLAR3_RELEASE_VERSION = RELEASE_VERSION;
 export const PILLAR3_MODEL_VERSION = MODEL_VERSION;
-export const PILLAR3_CHECKS_PASSING = '62/62';
+export const PILLAR3_CHECKS_PASSING = '69/69';
 export const PILLAR3_ZENODO_DOI = '10.5281/zenodo.25633651';
 export const PILLAR3_ZENODO_URL = `https://doi.org/${PILLAR3_ZENODO_DOI}`;
 export const PILLAR3_LOCKED_TABLES_URL =
@@ -46,8 +46,8 @@ export const PILLAR4_ZENODO_DOI = '10.5281/zenodo.25633771';
 export const PILLAR4_ZENODO_URL = `https://doi.org/${PILLAR4_ZENODO_DOI}`;
 
 export const MODEL_REPO_URL = 'https://github.com/peterwrixon/delta-antigravity-engine';
-export const LOCKED_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_${MODEL_VERSION}_Locked_Tables.md`;
-export const PORTFOLIO_B_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/portfolio_b/DELTA_${MODEL_VERSION}_Locked_Tables.md`;
+export const LOCKED_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/locked_tables/DELTA_${MODEL_VERSION}_PortfolioAPlus_Locked_Tables.md`;
+export const PORTFOLIO_B_TABLES_URL = `https://github.com/peterwrixon/delta-antigravity-engine/blob/main/outputs/portfolio_b/DELTA_${MODEL_VERSION}_PortfolioB_Locked_Tables.md`;
 
 export const PUBLICATIONS_MANIFEST = publicationsManifest;
 export const DOCUMENTS_INDEX = documentsIndex;
