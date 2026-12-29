@@ -13,6 +13,7 @@
     "sync": "node scripts/sync-from-engine.mjs",
     "sync:zenodo": "python3 scripts/sync_from_zenodo.py --all --write-manifest",
     "sync:rp3": "python3 scripts/sync_from_zenodo.py --pillar rp3 --write-manifest",
+    "board": "node scripts/render_prompt_board.mjs",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro"
   },
   "dependencies": {

@@ -93,7 +93,7 @@ const COL = {
   navyHover: '#0B2D4B',
   orange: '#F46A25',
   orangeHover: '#C44D12',
-  grid: '#E5E7EB',
+  grid: '#F1F5F9',
   zeroLine: '#94A3B8',
   ink: '#0F172A',
 };
@@ -120,6 +120,27 @@ const SUBJECT_SHORT: Record<string, { desktop: string; mobile: string }> = {
   '11': { desktop: 'Nursing & Midwifery', mobile: 'Nursing' },
   '12': { desktop: 'Allied Health (ex-Nursing)', mobile: 'Allied Health' },
 };
+
+const MP_LETTER_TEMPLATE = `Subject: Concern over retrospective Plan 2 student loan threshold freeze (SI 2026/1175)
+
+Dear [MP Name],
+
+I am writing as a constituent to raise serious concerns about The Education (Student Loans) (Repayment) (Amendment) Regulations 2026 (SI 2026/1175), laid on 11 November 2026 and scheduled to take effect on 6 April 2027. By freezing the Plan 2 repayment threshold at £29,385 and upper interest threshold at £52,885 for three years until April 2030, the regulations impose a permanent 8.5% real-terms cut in the threshold (to £26,891 in 2026 prices), taking an extra £224 a year through PAYE from earners above £29,385 by 2029-30.
+
+When Plan 2 loans were introduced, students were told thresholds would rise annually with average earnings. Across the 14 repayment years from 2016 to 2030, successive governments—both Conservative and Labour—will have actively frozen the threshold for 8 years and uprated it with ONS Average Weekly Earnings (EARN01) for just 3. Independent microsimulation modelling (Project DELTA Model v0.6.0, constant 2026 prices) shows that while every decile pays more in 2027-30 cash, the permanent lifetime burden falls heavily on middle-earning graduates and public-sector professions such as Nursing & Midwifery (+£3,525 vs. unfrozen RPI; +£11,807 vs. the original 2010 earnings commitment), whereas the highest-earning 10% of graduates (D10) can break even or pay less (-£41 to -£709) because faster repayment trims RPI + 3% compounding.
+
+The House of Lords Secondary Legislation Scrutiny Committee formally drew both SI 2022/1335 and SI 2026/1175 to Parliament's special attention because negative-resolution Statutory Instruments under Section 22 of the Teaching and Higher Education Act 1998 alter loan terms retrospectively without a binding Commons vote. Please will you oppose retrospective freezes to Plan 2 thresholds before 6 April 2027, ask ministers to review SI 2026/1175, and support requiring primary legislation before any government changes repayment terms for existing borrowers after they have signed up?
+
+Yours sincerely,
+[Your Name]
+[Your Postcode]`;
+
+const KEY_STATS_SUMMARY = `The UK Government's April 2027-2030 Plan 2 Student Loan Threshold Freeze (SI 2026/1175) — Verified Key Facts (Project DELTA Model v0.6.0, constant 2026 prices):
+
+• 8 of 14 repayment years (2016-2030) frozen across successive Conservative and Labour governments — only 3 years uprated by ONS Average Weekly Earnings (EARN01) as promised in 2010.
+• From 6 April 2027, a 3-year freeze cuts the real threshold permanently by 8.5% (£29,385 -> £26,891 in 2026 prices), adding +£224/yr in extra PAYE by 2029-30 (+£453 over 3 years vs. unfrozen RPI).
+• Regressive lifetime impact: every earnings decile pays more in 2027-30 cash and Deciles 1-9 pay permanently more — led by Nursing & Midwifery (+£3,525 vs. RPI; +£11,807 vs. 2010 AWE) — while top 10% earners (D10) break even or save -£41 to -£709 as faster repayment trims RPI + 3% compounding.
+• Full interactive charts, statutory record, and open CSV data: https://deltapolicy.org.uk/tools/plan2-threshold-freeze`;
 
 let activeCohort: CohortId = 'midcareer_22yr_45k';
 let activeDecileView: DecileView = 'lifetime';
@@ -172,7 +193,7 @@ function updateBannerAndControls(): void {
   const s3yrEl = document.getElementById('p2f-stat-3yr');
 
   if (s2El) s2El.innerHTML = nw(fmtSignedGBP(h.extra_lifetime_repaid_vs_s2_gbp));
-  if (s2Sub) s2Sub.textContent = `Pure 2027–30 freeze impact — ${COHORT_SHORT[activeCohort]}`;
+  if (s2Sub) s2Sub.textContent = `Pure 2027–30 freeze — ${COHORT_SHORT[activeCohort]}`;
   if (s3El) s3El.innerHTML = nw(fmtSignedGBP(h.extra_lifetime_repaid_vs_s3_gbp));
   if (s3yrEl) {
     s3yrEl.innerHTML = `${nw(fmtSignedGBP(h.cum_3yr_real_cash_hit_2027_30_vs_s2_gbp))} <small class="p2f-banner-alt">vs. RPI (${nw(fmtSignedGBP(h.cum_3yr_real_cash_hit_2027_30_vs_s3_gbp))} vs. AWE)</small>`;
@@ -192,7 +213,7 @@ function updateBannerAndControls(): void {
     if (s2Swatch) s2Swatch.className = 'p2f-bar-swatch is-navy';
   } else {
     if (l1) l1.textContent = 'Pure 2027–30 Freeze (S1 − S2)';
-    if (l2) l2.textContent = 'Freeze + AWE Abandonment (S1 − S3)';
+    if (l2) l2.textContent = 'Freeze + AWE Scrapped (S1 − S3)';
     if (s2Swatch) s2Swatch.className = 'p2f-bar-swatch is-navy';
   }
 }
@@ -258,7 +279,7 @@ function renderThresholdChart(): void {
         legend: { display: false },
         tooltip: {
           backgroundColor: COL.ink,
-          padding: 10,
+          padding: 12,
           callbacks: {
             title: (items) => `Tax Year ${rows[items[0]?.dataIndex ?? 0]?.fiscal_year || ''}`,
             label: (ctx) => ` ${ctx.dataset.label}: ${fmtGBP(Number(ctx.raw || 0))}`,
@@ -278,18 +299,26 @@ function renderThresholdChart(): void {
       scales: {
         x: {
           grid: { display: false },
+          border: { color: '#E2E8F0' },
+          ticks: {
+            color: '#475569',
+            font: { size: 12 },
+          },
         },
         y: {
           min: 25000,
           max: 34000,
+          border: { display: false },
           grid: { color: COL.grid },
           title: {
             display: true,
             text: 'Real repayment threshold (£, constant 2026 prices)',
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
           },
           ticks: {
+            color: '#475569',
+            font: { size: 12 },
             callback: (val) => `£${(Number(val) / 1000).toFixed(0)}k`,
           },
         },
@@ -324,7 +353,7 @@ function getDecileTakeawayHtml(rows: DecileRow[]): string {
   }
   return (
     `Every decile pays more in immediate 2027–30 cash, and D1–D9 pay permanently more over their remaining term—peaking in D${peakS2.decile} at ${nw(fmtSignedGBP(peakS2.extra_lifetime_s1_minus_s2_gbp))} vs. RPI and in D${peakS3.decile} at ${nw(fmtSignedGBP(peakS3.extra_lifetime_s1_minus_s3_gbp))} vs. 2010 AWE. ` +
-    `By contrast, top earners in D10 (${nw(d10.full_repay_s1_pct.toFixed(1) + '%')} full clearance) show ${nw(fmtSignedGBP(d10.extra_lifetime_s1_minus_s2_gbp))} vs. RPI (${nw(fmtSignedGBP(d10.extra_lifetime_s1_minus_s3_gbp))} vs. AWE) because faster early principal amortisation trims years of RPI + 3% interest compounding.`
+    `By contrast, top earners in D10 (${nw(d10.full_repay_s1_pct.toFixed(1) + '%')} full clearance) show ${nw(fmtSignedGBP(d10.extra_lifetime_s1_minus_s2_gbp))} vs. RPI (${nw(fmtSignedGBP(d10.extra_lifetime_s1_minus_s3_gbp))} vs. AWE) because faster early repayment trims years of RPI + 3% compounding.`
   );
 }
 
@@ -337,7 +366,7 @@ function renderDecileChart(): void {
   const labels = rows.map((r) => `D${r.decile}`);
 
   let ds1Label = 'Pure 2027–30 Freeze (S1 − S2)';
-  let ds2Label = 'Freeze + AWE Abandonment (S1 − S3)';
+  let ds2Label = 'Freeze + AWE Scrapped (S1 − S3)';
   let ds1Data = rows.map((r) => Math.round(r.extra_lifetime_s1_minus_s2_gbp));
   let ds2Data = rows.map((r) => Math.round(r.extra_lifetime_s1_minus_s3_gbp));
   let ds2Color = COL.navy;
@@ -378,8 +407,8 @@ function renderDecileChart(): void {
           borderColor: '#FFFFFF',
           borderWidth: 1,
           borderRadius: 2,
-          categoryPercentage: 0.78,
-          barPercentage: 0.88,
+          categoryPercentage: 0.74,
+          barPercentage: 0.84,
         },
         {
           label: ds2Label,
@@ -389,8 +418,8 @@ function renderDecileChart(): void {
           borderColor: '#FFFFFF',
           borderWidth: 1,
           borderRadius: 2,
-          categoryPercentage: 0.78,
-          barPercentage: 0.88,
+          categoryPercentage: 0.74,
+          barPercentage: 0.84,
         },
       ],
     },
@@ -404,7 +433,7 @@ function renderDecileChart(): void {
         legend: { display: false },
         tooltip: {
           backgroundColor: COL.ink,
-          padding: 10,
+          padding: 12,
           callbacks: {
             title: (items) => {
               const r = rows[items[0]?.dataIndex ?? 0];
@@ -437,25 +466,34 @@ function renderDecileChart(): void {
       scales: {
         x: {
           grid: { display: false },
+          border: { color: '#E2E8F0' },
+          ticks: {
+            color: '#475569',
+            font: { size: 12, weight: 500 },
+          },
           title: {
             display: true,
             text: 'Lifetime graduate earnings decile (D1 lowest to D10 highest)',
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
+            padding: { top: 8 },
           },
         },
         y: {
+          border: { display: false },
           grid: {
             color: (ctx) => (ctx.tick.value === 0 ? COL.zeroLine : COL.grid),
-            lineWidth: (ctx) => (ctx.tick.value === 0 ? 1.6 : 1),
+            lineWidth: (ctx) => (ctx.tick.value === 0 ? 1.5 : 1),
           },
           title: {
             display: true,
             text: yTitle,
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
           },
           ticks: {
+            color: '#475569',
+            font: { size: 12 },
             callback: (val) => {
               const n = Number(val);
               if (n === 0) return '£0';
@@ -487,8 +525,8 @@ function renderSubjectChart(): void {
   const note52 = document.getElementById('p2f-subj-52k-note');
   if (titleEl) {
     titleEl.textContent = isFresh
-      ? '3. Lifetime Extra Repayment Across All 14 Degree Subjects (Fresh 30-Yr Cohort, Constant 2026 £)'
-      : '3. Lifetime Extra Repayment Across All 14 Degree Subjects (Mid-Career £45k Balance, Constant 2026 £)';
+      ? 'Extra lifetime repayment across all 14 degree subjects (Fresh 30-year cohort, constant 2026 prices), sorted by combined impact.'
+      : 'Extra lifetime repayment across all 14 degree subjects (Mid-Career £45k balance, constant 2026 prices), sorted by combined impact.';
   }
   if (note52) note52.hidden = !isMid52;
 
@@ -533,19 +571,19 @@ function renderSubjectChart(): void {
           borderColor: '#FFFFFF',
           borderWidth: 1,
           borderRadius: 2,
-          categoryPercentage: 0.78,
-          barPercentage: 0.88,
+          categoryPercentage: 0.74,
+          barPercentage: 0.84,
         },
         {
-          label: 'Freeze + AWE Abandonment (S1 − S3)',
+          label: 'Freeze + AWE Scrapped (S1 − S3)',
           data: rows.map((r) => r.s1MinusS3),
           backgroundColor: COL.navy,
           hoverBackgroundColor: COL.navyHover,
           borderColor: '#FFFFFF',
           borderWidth: 1,
           borderRadius: 2,
-          categoryPercentage: 0.78,
-          barPercentage: 0.88,
+          categoryPercentage: 0.74,
+          barPercentage: 0.84,
         },
       ],
     },
@@ -560,7 +598,7 @@ function renderSubjectChart(): void {
         legend: { display: false },
         tooltip: {
           backgroundColor: COL.ink,
-          padding: 10,
+          padding: 12,
           callbacks: {
             title: (items) => rows[items[0]?.dataIndex ?? 0]?.fullName || '',
             label: (ctx) => ` ${ctx.dataset.label}: ${fmtSignedGBP(Number(ctx.raw || 0))}`,
@@ -578,14 +616,17 @@ function renderSubjectChart(): void {
       scales: {
         x: {
           beginAtZero: true,
+          border: { display: false },
           grid: { color: COL.grid },
           title: {
             display: true,
             text: 'Extra lifetime repayment (£, constant 2026 prices)',
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
           },
           ticks: {
+            color: '#475569',
+            font: { size: 12 },
             callback: (val) => {
               const n = Number(val);
               return n === 0 ? '£0' : `+£${Math.round(n / 1000)}k`;
@@ -594,10 +635,11 @@ function renderSubjectChart(): void {
         },
         y: {
           grid: { display: false },
+          border: { color: '#E2E8F0' },
           ticks: {
             autoSkip: false,
             color: '#1D2B3A',
-            font: { size: isNarrow ? 10.5 : 11.5, weight: 600 },
+            font: { size: 12, weight: 600 },
           },
         },
       },
@@ -678,6 +720,63 @@ function downloadCsv(): void {
   URL.revokeObjectURL(url);
 }
 
+function fallbackCopyText(text: string): boolean {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyWithFeedback(
+  button: HTMLButtonElement,
+  text: string,
+  confirmedLabel: string,
+  announcement: string
+): Promise<void> {
+  const defaultLabel = button.dataset.defaultLabel || button.textContent?.trim() || 'Copy';
+  button.dataset.defaultLabel = defaultLabel;
+
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {
+    copied = false;
+  }
+  if (!copied) {
+    copied = fallbackCopyText(text);
+  }
+
+  button.textContent = confirmedLabel;
+  button.classList.add('is-copied');
+  button.dataset.copied = 'true';
+
+  const statusEl = document.getElementById('p2f-action-status');
+  if (statusEl) statusEl.textContent = announcement;
+
+  const prevTimer = Number(button.dataset.copyTimer || 0);
+  if (prevTimer) window.clearTimeout(prevTimer);
+  const timer = window.setTimeout(() => {
+    button.textContent = defaultLabel;
+    button.classList.remove('is-copied');
+    delete button.dataset.copied;
+  }, 2400);
+  button.dataset.copyTimer = String(timer);
+}
+
 function renderDynamic(): void {
   updateBannerAndControls();
   renderDecileChart();
@@ -708,6 +807,27 @@ function bindEvents(): void {
 
   document.getElementById('p2f-download-png')?.addEventListener('click', downloadDecilePng);
   document.getElementById('p2f-download-csv')?.addEventListener('click', downloadCsv);
+  document.getElementById('p2f-action-csv')?.addEventListener('click', downloadCsv);
+
+  const mpBtn = document.getElementById('p2f-copy-mp') as HTMLButtonElement | null;
+  mpBtn?.addEventListener('click', () => {
+    void copyWithFeedback(
+      mpBtn,
+      MP_LETTER_TEMPLATE,
+      'MP letter copied ✓',
+      'MP letter template copied to clipboard.'
+    );
+  });
+
+  const statsBtn = document.getElementById('p2f-copy-stats') as HTMLButtonElement | null;
+  statsBtn?.addEventListener('click', () => {
+    void copyWithFeedback(
+      statsBtn,
+      KEY_STATS_SUMMARY,
+      'Key stats copied ✓',
+      'Key statistics summary copied to clipboard.'
+    );
+  });
 
   let lastNarrow = window.innerWidth < 640;
   window.addEventListener('resize', () => {

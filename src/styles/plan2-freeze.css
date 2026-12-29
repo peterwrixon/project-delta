@@ -1,19 +1,21 @@
 /* Scoped styles for /tools/plan2-threshold-freeze/
-   Matches Project DELTA / UK Student Loans Explorer editorial design system */
+   Editorial journalism standard (docs/DESIGN_SYSTEM.md): FT / IFS / OWID
+   Canvas: #FFFFFF | Column: 1040px | Palette: UK Government Analysis Function */
 
 .p2f-page [hidden] {
   display: none !important;
 }
 
 .p2f-page {
-  padding: 1.15rem 0 2.25rem;
+  background: #FFFFFF;
+  padding: 2.5rem 0 4rem;
 }
 
 .p2f-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
 .p2f-nowrap {
@@ -22,79 +24,102 @@
 
 .p2f-muted {
   color: var(--color-muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
-/* Section 1: Header & Key-Facts Strip */
+.p2f-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Section 1: Editorial Header, Policy Attribution & 3-Card Strip */
 .p2f-header {
-  margin-bottom: 1.75rem;
+  margin-bottom: 3.5rem;
 }
 
 .p2f-status-badge {
   display: inline-block;
-  margin: 0.25rem 0 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  margin: 0.75rem 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: #943400;
   background: #FEF2EB;
-  border: 1px solid #F7C7AB;
   border-radius: 999px;
-  padding: 0.18rem 0.65rem;
+  padding: 0.25rem 0.75rem;
 }
 
 .p2f-title {
-  margin: 0.1rem 0 0.35rem;
-  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  margin: 0 0 1.125rem;
+  font-size: clamp(2rem, 3.2vw, 2.375rem);
   line-height: 1.16;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--color-ink);
   letter-spacing: -0.02em;
+  max-width: 28ch;
 }
 
-.p2f-subtitle {
-  margin: 0 0 0.85rem;
-  max-width: 86ch;
-  font-size: 0.93rem;
-  line-height: 1.5;
-  color: var(--color-muted);
+.p2f-lead {
+  margin: 0 0 1.5rem;
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
 }
 
 .p2f-policy-notice {
-  margin: 0 0 1.05rem;
-  padding: 0.72rem 0.95rem;
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
   background: #FEF8F4;
-  border: 1px solid #F7C7AB;
   border-left: 4px solid #C44D12;
-  border-radius: var(--radius-md);
-  font-size: 0.84rem;
-  line-height: 1.5;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--color-ink);
 }
 
-.p2f-policy-notice code {
+.p2f-policy-notice code,
+.p2f-lead code,
+.p2f-kpi-sub code,
+.p2f-callout-box code,
+.p2f-table code,
+.p2f-glossary-disclosure code,
+.p2f-action-section code,
+.p2f-caveats-card code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.86em;
-  background: rgba(196, 77, 18, 0.08);
-  padding: 0.04rem 0.26rem;
-  border-radius: 3px;
+  font-size: 0.875em;
+  background: #F1F5F9;
+  color: var(--color-ink);
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+}
+
+.p2f-policy-notice code {
+  background: rgba(196, 77, 18, 0.1);
 }
 
 .p2f-kpi-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 1.25rem;
 }
 
 .p2f-kpi-card {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background: #F8FAFC;
+  border: 0;
   border-top: 3px solid #3D3D3D;
-  border-radius: var(--radius-md);
-  padding: 0.82rem 0.95rem;
-  box-shadow: var(--shadow-xs);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .p2f-kpi-card.is-grey {
@@ -107,107 +132,108 @@
 
 .p2f-kpi-card.is-navy {
   border-top-color: #12436D;
+  background: #F4F8FC;
 }
 
 .p2f-kpi-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.8125rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--color-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .p2f-kpi-value {
-  font-size: 1.48rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.18;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 0.35rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.625rem;
 }
 
-.p2f-kpi-body {
+.p2f-kpi-sub {
   margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--color-text);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-muted);
 }
 
-/* Section Typography */
+/* Section Rhythm */
 .p2f-section {
-  margin-bottom: 1.9rem;
+  margin-bottom: 3.75rem;
 }
 
 .p2f-section-title {
-  margin: 0 0 0.75rem;
-  font-size: 1.22rem;
-  font-weight: 800;
-  line-height: 1.28;
+  margin: 0 0 1rem;
+  font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--color-ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-.p2f-prose {
-  max-width: 78ch;
-  margin-bottom: 1rem;
-  font-size: 0.92rem;
-  line-height: 1.62;
+.p2f-section-intro {
+  margin: 0 0 1.5rem;
+  max-width: 70ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+/* Active Legislation Callout Box */
+.p2f-callout-box {
+  background: #F8FAFC;
+  border-left: 4px solid #12436D;
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.p2f-callout-title {
+  margin: 0 0 0.875rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.p2f-callout-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--color-text);
 }
 
-.p2f-prose p {
-  margin: 0 0 0.75rem;
-}
-
-.p2f-index-list {
-  margin: 0.35rem 0 0.25rem;
-  padding-left: 1.2rem;
-}
-
-.p2f-index-list li {
-  margin-bottom: 0.45rem;
-}
-
-.p2f-prose code,
-.p2f-table code,
-.p2f-caveats-card code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.84em;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  padding: 0.06rem 0.3rem;
-  border-radius: 3px;
-}
-
-/* Tables (Timeline & IFS Benchmark) */
+/* Tables (Statutory Timeline & IFS Benchmark) */
 .p2f-table-card {
   background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-  overflow: hidden;
-  margin-bottom: 1rem;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 1.5rem;
 }
 
 .p2f-table-header {
-  padding: 0.75rem 1rem 0.65rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-canvas);
+  padding: 1.125rem 0 0.875rem;
 }
 
 .p2f-table-header h3 {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 1.0625rem;
+  font-weight: 700;
   color: var(--color-ink);
 }
 
 .p2f-table-sub {
   display: block;
-  margin-top: 0.15rem;
-  font-size: 0.78rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
   color: var(--color-muted);
 }
 
@@ -221,28 +247,28 @@
   width: 100%;
   min-width: 640px;
   border-collapse: collapse;
-  font-size: 0.83rem;
-  line-height: 1.48;
+  font-size: 0.875rem;
+  line-height: 1.55;
   font-variant-numeric: tabular-nums;
 }
 
 .p2f-table th {
   text-align: left;
-  padding: 0.58rem 0.85rem;
-  font-size: 0.75rem;
-  font-weight: 800;
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.025em;
-  background: #FFFFFF;
-  border-bottom: 2px solid var(--color-border-strong);
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
   white-space: nowrap;
 }
 
 .p2f-table td {
-  padding: 0.68rem 0.85rem;
+  padding: 0.9rem 1rem;
   vertical-align: top;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid #F1F5F9;
   color: var(--color-text);
 }
 
@@ -250,23 +276,63 @@
   border-bottom: 0;
 }
 
+/* ONS Index Glossary Disclosure */
+.p2f-glossary-disclosure {
+  background: #F8FAFC;
+  border-radius: 8px;
+}
+
+.p2f-glossary-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #12436D;
+  cursor: pointer;
+}
+
+.p2f-glossary-summary::-webkit-details-marker {
+  display: none;
+}
+
+.p2f-caret {
+  color: var(--color-muted);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.p2f-glossary-disclosure[open] .p2f-caret {
+  transform: rotate(90deg);
+}
+
+.p2f-index-list {
+  margin: 0;
+  padding: 1rem 1.5rem 1.25rem 2.25rem;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
 /* Section 3: Cohort Switcher & Dynamic Banner */
 .p2f-cohort-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem 0.75rem;
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0.6rem 0.8rem;
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 0.85rem;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .p2f-cohort-label {
-  font-size: 0.74rem;
-  font-weight: 800;
+  font-size: 0.8125rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--color-muted);
@@ -276,50 +342,47 @@
 .p2f-cohort-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .p2f-pill-btn {
   appearance: none;
-  background: var(--color-canvas);
+  background: #F3F4F6;
   color: var(--color-text);
-  border: 1px solid var(--color-border-strong);
+  border: 0;
   border-radius: 999px;
-  padding: 0.32rem 0.75rem;
+  padding: 0.5rem 1rem;
   font-family: inherit;
-  font-size: 0.79rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .p2f-pill-btn:hover {
-  border-color: var(--color-navy);
-  background: var(--color-surface-alt);
-  color: var(--color-navy-dark);
+  background: #E5E7EB;
+  color: var(--color-ink);
 }
 
 .p2f-pill-btn[aria-pressed='true'] {
   background: #12436D;
-  border-color: #12436D;
   color: #FFFFFF;
 }
 
 .p2f-banner-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1rem;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
 }
 
 .p2f-banner-card {
-  background: #FFFFFF;
-  border: 1px solid var(--color-border);
+  background: #F8FAFC;
+  border: 0;
   border-top: 3px solid #3D3D3D;
-  border-radius: var(--radius-md);
-  padding: 0.75rem 0.9rem;
-  box-shadow: var(--shadow-xs);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -331,7 +394,7 @@
 
 .p2f-banner-card.is-navy {
   border-top-color: #12436D;
-  background: #F6FAFE;
+  background: #F4F8FC;
 }
 
 .p2f-banner-card.is-grey {
@@ -339,132 +402,133 @@
 }
 
 .p2f-banner-label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: var(--color-muted);
-  margin-bottom: 0.22rem;
+  margin-bottom: 0.5rem;
 }
 
 .p2f-banner-val {
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.18;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .p2f-banner-alt {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
 .p2f-banner-sub {
-  font-size: 0.74rem;
-  line-height: 1.38;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--color-muted);
 }
 
-/* Chart Cards */
-.p2f-chart-card {
+/* Editorial Chart Blocks (Takeaway Above Chart) */
+.p2f-chart-block {
   background: #FFFFFF;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-xs);
-  padding: 1rem 1.15rem 1.05rem;
-  margin-bottom: 1rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid #E2E8F0;
   min-width: 0;
 }
 
-.p2f-chart-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.65rem 1rem;
-  margin-bottom: 0.8rem;
+.p2f-chart-header {
+  margin-bottom: 1.25rem;
 }
 
-.p2f-chart-title {
-  margin: 0 0 0.28rem;
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.3;
+.p2f-chart-takeaway {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--color-ink);
+  max-width: 64ch;
 }
 
 .p2f-chart-sub {
   margin: 0;
-  font-size: 0.79rem;
-  line-height: 1.4;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--color-muted);
+}
+
+.p2f-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .p2f-view-switch {
   display: inline-flex;
   flex-wrap: wrap;
-  margin-top: 0.45rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  background: #F3F4F6;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
 }
 
 .p2f-seg-btn {
   appearance: none;
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: transparent;
+  color: var(--color-muted);
   border: 0;
-  padding: 0.34rem 0.7rem;
+  border-radius: 6px;
+  padding: 0.4375rem 0.8125rem;
   font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
-}
-
-.p2f-seg-btn + .p2f-seg-btn {
-  border-left: 1px solid var(--color-border-strong);
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .p2f-seg-btn:hover {
-  background: var(--color-surface-alt);
-  color: var(--color-navy);
+  color: var(--color-ink);
 }
 
 .p2f-seg-btn[aria-pressed='true'] {
-  background: #12436D;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #12436D;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 .p2f-chart-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem 0.75rem;
+  gap: 0.625rem 0.875rem;
 }
 
 .p2f-legend {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 0.77rem;
-  font-weight: 600;
+  gap: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text);
 }
 
 .p2f-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   white-space: nowrap;
 }
 
 .p2f-bar-swatch {
   display: inline-block;
-  width: 13px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border-radius: 2px;
   flex-shrink: 0;
 }
@@ -501,34 +565,36 @@
   border-top-color: #12436D;
 }
 
-.p2f-util-btn {
+.p2f-ghost-btn {
   appearance: none;
-  background: #FFFFFF;
-  color: var(--color-navy);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 0.3rem 0.58rem;
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 0.375rem 0.6875rem;
   font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-.p2f-util-btn:hover {
-  border-color: var(--color-navy);
-  background: var(--color-surface-alt);
+.p2f-ghost-btn:hover {
+  background: #F8FAFC;
+  border-color: #12436D;
+  color: #12436D;
 }
 
 .p2f-inline-note {
-  margin: 0 0 0.65rem;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.77rem;
-  line-height: 1.4;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--color-navy-dark);
-  background: var(--color-surface-alt);
+  background: #F4F8FC;
   border-left: 3px solid #12436D;
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
 }
 
 .p2f-canvas-wrap {
@@ -539,7 +605,7 @@
 }
 
 .p2f-canvas-wrap.is-threshold {
-  height: 300px;
+  height: 320px;
 }
 
 .p2f-canvas-wrap.is-decile {
@@ -547,78 +613,192 @@
 }
 
 .p2f-canvas-wrap.is-subject {
-  height: 600px;
+  height: 620px;
 }
 
-.p2f-takeaway {
-  margin: 0.85rem 0 0;
-  padding-top: 0.72rem;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.86rem;
-  line-height: 1.5;
+.p2f-chart-footnote {
+  margin: 1.125rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 78ch;
+}
+
+.p2f-chart-footnote strong {
+  color: var(--color-ink);
+}
+
+/* Section 4: What You Can Do Before 6 April 2027 (Action CTAs) */
+.p2f-action-section {
+  padding-top: 2.5rem;
+  border-top: 1px solid #E2E8F0;
+}
+
+.p2f-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.p2f-action-card {
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.p2f-action-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #12436D;
+  margin-bottom: 0.5rem;
+}
+
+.p2f-action-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.p2f-action-body {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.58;
   color: var(--color-text);
+  flex: 1;
 }
 
-/* Section 4: Caveats & Provenance */
+.p2f-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: auto;
+}
+
+.p2f-btn-primary,
+.p2f-btn-secondary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.6875rem 1rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.p2f-btn-primary {
+  background: #12436D;
+  color: #FFFFFF;
+  border: 1px solid #12436D;
+}
+
+.p2f-btn-primary:hover {
+  background: #0B2D4B;
+  border-color: #0B2D4B;
+  color: #FFFFFF;
+}
+
+.p2f-btn-primary.is-copied {
+  background: #28A197;
+  border-color: #28A197;
+  color: #FFFFFF;
+}
+
+.p2f-btn-secondary {
+  background: #FFFFFF;
+  color: #12436D;
+  border: 1px solid #CBD5E1;
+}
+
+.p2f-btn-secondary:hover {
+  background: #F1F5F9;
+  border-color: #12436D;
+  color: #0B2D4B;
+}
+
+/* Section 5: Caveats & Provenance */
 .p2f-caveats-card {
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background: #F8FAFC;
   border-left: 4px solid #12436D;
-  border-radius: var(--radius-md);
-  padding: 0.95rem 1.15rem;
-  box-shadow: var(--shadow-xs);
+  border-radius: 8px;
+  padding: 1.5rem 1.75rem;
 }
 
 .p2f-caveats-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 800;
+  margin: 0 0 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
   color: var(--color-ink);
 }
 
 .p2f-caveats-card ul {
   margin: 0;
-  padding-left: 1.15rem;
-  font-size: 0.86rem;
-  line-height: 1.56;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--color-text);
 }
 
-.p2f-caveats-card li {
-  margin-bottom: 0.48rem;
-}
-
-.p2f-caveats-card li:last-child {
-  margin-bottom: 0;
-}
-
 .p2f-provenance {
-  margin: 1rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.52;
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #E2E8F0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   color: var(--color-muted);
 }
 
-/* Responsive */
+/* Responsive Breakpoints */
 @media (max-width: 920px) {
   .p2f-kpi-strip,
-  .p2f-banner-grid {
+  .p2f-banner-grid,
+  .p2f-action-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .p2f-container {
-    padding: 0 0.85rem;
+  .p2f-page {
+    padding: 1.75rem 0 3rem;
   }
 
-  .p2f-chart-card {
-    padding: 0.85rem 0.75rem 0.95rem;
+  .p2f-container {
+    padding: 0 1rem;
+  }
+
+  .p2f-header,
+  .p2f-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .p2f-kpi-card,
+  .p2f-banner-card,
+  .p2f-action-card,
+  .p2f-callout-box,
+  .p2f-caveats-card {
+    padding: 1.25rem 1.25rem;
   }
 
   .p2f-pill-btn {
-    font-size: 0.75rem;
-    padding: 0.3rem 0.62rem;
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.85rem;
   }
 
   .p2f-view-switch {
@@ -633,13 +813,8 @@
     white-space: normal;
   }
 
-  .p2f-seg-btn + .p2f-seg-btn {
-    border-left: 0;
-    border-top: 1px solid var(--color-border-strong);
-  }
-
   .p2f-canvas-wrap.is-threshold {
-    height: 270px;
+    height: 280px;
   }
 
   .p2f-canvas-wrap.is-decile {
