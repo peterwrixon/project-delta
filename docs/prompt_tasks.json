@@ -1,0 +1,119 @@
+{
+  "project": "project-delta",
+  "board_title": "Project DELTA — Web Tool & v1.1 Launch Prompt Board",
+  "tasks": [
+    {
+      "id": "WEB-01",
+      "title": "Design system (docs/DESIGN_SYSTEM.md) + Prompt Board renderer",
+      "branch": "feat/plan2-threshold-freeze-explainer",
+      "area": "Design System",
+      "priority": "P0",
+      "status": "done",
+      "verify_paths": [
+        "docs/DESIGN_SYSTEM.md",
+        "docs/prompt_tasks.json",
+        "scripts/render_prompt_board.mjs",
+        "docs/PROMPT_TASKS.md",
+        "docs/internal/PROMPT_BOARD.html"
+      ],
+      "done_criteria": [
+        "docs/DESIGN_SYSTEM.md exists (<120 lines), reconciles with src/styles/global.css and AGENTS.md, and locks editorial layout, typography, card cap, UK Analysis Function palette, and copy-register rules",
+        "docs/prompt_tasks.json stores WEB-01 through WEB-05 with full copy-paste execution prompts",
+        "scripts/render_prompt_board.mjs uses Node built-ins only and generates docs/internal/PROMPT_BOARD.html and docs/PROMPT_TASKS.md",
+        "docs/internal/ is ignored in .gitignore and package.json defines the npm run board script",
+        "npm run board and npm run build both exit 0"
+      ],
+      "prompt_text": "Create docs/DESIGN_SYSTEM.md (<120 lines), docs/prompt_tasks.json, and zero-dependency scripts/render_prompt_board.mjs in project-delta. Add docs/internal/ to .gitignore and \"board\": \"node scripts/render_prompt_board.mjs\" to package.json. Verify with npm run board, npm run build, and git status."
+    },
+    {
+      "id": "WEB-02",
+      "title": "Visual-only simplification of /tools/student-loans-ready-reckoner following docs/DESIGN_SYSTEM.md",
+      "branch": "feat/student-loans-ready-reckoner",
+      "area": "Ready Reckoner",
+      "priority": "P0",
+      "status": "done",
+      "verify_paths": [
+        "docs/DESIGN_SYSTEM.md",
+        "src/pages/tools/student-loans-ready-reckoner/index.astro",
+        "src/styles/ready-reckoner.css"
+      ],
+      "done_criteria": [
+        "Branch feat/student-loans-ready-reckoner is rebased or fast-forwarded onto main (PR #3 already merged) before editing",
+        "Single centred editorial column (max-width: 1040px), #FFFFFF page canvas, soft #F8FAFC / #F3F4F6 surfaces without heavy 1px dark box grids, and 48px–64px section spacing",
+        "Typography matches docs/DESIGN_SYSTEM.md (h1 32–38px bold, dynamic plain-English takeaway chart headline 20–22px semibold above each chart, body 16px / 1.6, captions 13–14px, zero sub-12px text)",
+        "Every summary KPI card obeys the <=2 headline numbers + 1 short sub-line (<=15 words) cap, with RAME / RDEL / ONS D.99 / F.4 technical splits tucked into a closed-by-default <details> drawer",
+        "Charts remain strictly single-axis Chart.js on #FFFFFF using UK Analysis Function palette (#3D3D3D, #28A197, #12436D, #F46A25) and locked model JSON data is untouched",
+        "Zero horizontal overflow at 1440x900 desktop and 390x844 mobile; npm run check and npm run build pass with 0 errors"
+      ],
+      "prompt_text": "Task WEB-02: Visual-only editorial simplification of /tools/student-loans-ready-reckoner in project-delta.\n\nGit setup:\n- Note that origin/feat/student-loans-ready-reckoner was previously merged into main (PR #3). Fast-forward or rebase feat/student-loans-ready-reckoner onto main first (do NOT push to main).\n\nStrict guardrails:\n- Read docs/DESIGN_SYSTEM.md and AGENTS.md before editing.\n- Visual & layout simplification ONLY: do NOT alter locked Model v0.6.0 JSON files, calculation formulas, or delta-antigravity-engine.\n- Operate strictly in src/pages/tools/student-loans-ready-reckoner/index.astro and src/styles/ready-reckoner.css.\n\nRequired visual refinements:\n1. Editorial canvas & layout: pure #FFFFFF page canvas, single centred column (max-width: 1040px), 48px–64px vertical section rhythm, 24px–32px card padding, soft #F8FAFC / #F3F4F6 tinted surfaces instead of harsh 1px dark borders.\n2. Typography hierarchy: h1 32px–38px bold, dynamic 20px–22px semibold chart headlines above each chart stating the plain-English takeaway of the selected scenario, 16px body (line-height 1.6), 13px–14px captions (eliminate any sub-12px copy).\n3. Card density cap: cap every KPI card at max 2 headline numbers + 1 short sub-line (<=15 words). Move RAME, RDEL, ONS D.99, F.4, and technical public-accounts breakdowns into a closed-by-default collapsible <details> disclosure drawer.\n4. Palette & charts: enforce single-axis Chart.js on #FFFFFF using #3D3D3D (Plan 2/baseline), #28A197 (Plan 5), #12436D (selected option), #F46A25 (accent sparingly). Preserve the sortable Visual Bar Table for degree-subject comparisons.\n5. Plain-English register: remove unexplained acronyms from visible labels and keep the illustrative modelling / non-advice disclaimer clear.\n\nVerification:\n- Run npm run check && npm run build (must exit 0).\n- Visually verify zero horizontal overflow and clean hierarchy at 1440x900 and 390x844 viewports.\n- Report git diff --stat (stage explicit paths only if committing; never git add -A)."
+    },
+    {
+      "id": "WEB-03",
+      "title": "Persuasive copy, statutory timeline, and MP/union CTAs on /tools/plan2-threshold-freeze",
+      "branch": "feat/plan2-threshold-freeze-explainer",
+      "area": "Plan 2 Freeze",
+      "priority": "P0",
+      "status": "done",
+      "verify_paths": [
+        "docs/DESIGN_SYSTEM.md",
+        "src/pages/tools/plan2-threshold-freeze.astro",
+        "src/styles/plan2-freeze.css"
+      ],
+      "done_criteria": [
+        "Prominent Policy-Attribution Separation notice (AGENTS.md) stays unmistakable: SI 2026/1175 is UK Government law/policy and NOT a Project DELTA proposal",
+        "Copy uses plain everyday English, active verbs, and concrete £/year graduate impact framing with zero unexplained acronyms",
+        "Clear statutory timeline covers Autumn Budget 2025, SI 2026/1175 laying, scheduled 6 April 2027 freeze start, and the 2027–2030 freeze window",
+        "Actionable, non-partisan MP / trade union / representative CTA block included (e.g., WriteToThem / Parliament MP lookup + copyable plain-English constituent summary grounded in locked Model v0.6.0 figures)",
+        "Visual layout, card density cap (<=2 headline numbers + <=15-word sub-line), typography, and single-axis UK Analysis Function charts align with docs/DESIGN_SYSTEM.md",
+        "Zero alterations to locked model figures; npm run check and npm run build pass with 0 errors"
+      ],
+      "prompt_text": "Task WEB-03: Upgrade persuasive plain-English copy, statutory timeline, and MP/union CTAs on /tools/plan2-threshold-freeze in project-delta.\n\nStrict guardrails:\n- Work on branch feat/plan2-threshold-freeze-explainer (do NOT push to main).\n- Read docs/DESIGN_SYSTEM.md and AGENTS.md before editing.\n- Preserve Data & Number Integrity: do NOT alter locked Model v0.6.0 figures or touch delta-antigravity-engine.\n- Preserve and strengthen Policy-Attribution Separation (AGENTS.md): keep an unmistakable notice that the April 2027–2030 Plan 2 threshold freeze (SI 2026/1175) is enacted UK Government policy and NOT a Project DELTA proposal.\n- Edit src/pages/tools/plan2-threshold-freeze.astro and src/styles/plan2-freeze.css.\n\nRequired improvements:\n1. Editorial polish per docs/DESIGN_SYSTEM.md: pure #FFFFFF canvas, 1040px single column, 48px–64px section rhythm, 24px–32px card padding, soft #F8FAFC / #F3F4F6 surfaces, dynamic 20px–22px takeaway headlines above each chart, and KPI cards capped at <=2 headline numbers + 1 short sub-line (<=15 words), with technical public-accounts notes inside closed-by-default <details>.\n2. Plain-English persuasive register: rewrite dense or bureaucratic phrasing into crisp, active-verb everyday English explaining what happens to graduate payslips, with zero unexplained acronyms.\n3. Statutory timeline section: add a clean editorial timeline tracing the original 2010 AWE commitment, Autumn Budget 2025 announcement, SI 2026/1175 statutory instrument, scheduled 6 April 2027 start, and the 2027–2030 three-year freeze window.\n4. MP & union engagement CTAs: add a clear, non-partisan 'What you can do' action block with links to find/contact your MP (e.g., Parliament Find Your MP / WriteToThem), guidance for sharing with trade union reps (UCU, NEU, BMA, RCN, etc.), and a 1-click copyable plain-English briefing snippet citing the locked figures.\n5. Charts & palette: keep single-axis Chart.js on #FFFFFF using #3D3D3D (baseline), #28A197 (pure repayment freeze), #12436D (combined impact), and #F46A25 (interest-taper accent only).\n\nVerification:\n- Run npm run check && npm run build (must exit 0).\n- Check layout at 1440x900 and 390x844 for zero horizontal overflow.\n- Print git diff --stat (stage explicit paths only if committing; never git add -A)."
+    },
+    {
+      "id": "WEB-04",
+      "title": "Mobile (390x844) & Lighthouse accessibility sweep across both tools",
+      "branch": "feat/plan2-threshold-freeze-explainer",
+      "area": "QA & Accessibility",
+      "priority": "P1",
+      "status": "done",
+      "verify_paths": [
+        "src/pages/tools/student-loans-ready-reckoner/index.astro",
+        "src/pages/tools/plan2-threshold-freeze.astro",
+        "src/styles/ready-reckoner.css",
+        "src/styles/plan2-freeze.css"
+      ],
+      "done_criteria": [
+        "Zero horizontal overflow (document.documentElement.scrollWidth <= window.innerWidth) at 390x844 mobile and 1440x900 desktop on both /tools/student-loans-ready-reckoner/ and /tools/plan2-threshold-freeze/",
+        "Every interactive control (buttons, tabs, select/range inputs, details summaries, sortable table headers) has accessible names, >=44px touch targets on mobile where practical, and visible :focus-visible rings",
+        "WCAG 2.1 AA contrast (>=4.5:1 text, >=3:1 UI/chart elements) verified across both tools, with no sub-12px copy",
+        "Lighthouse Accessibility score >=95 and Best Practices >=95 on local preview build for both tool routes",
+        "Chart.js canvases resize cleanly on orientation/viewport change without label clipping or overlapping axes",
+        "npm run check and npm run build pass with 0 errors"
+      ],
+      "prompt_text": "Task WEB-04: Mobile (390x844) and Lighthouse accessibility QA sweep across both student-loan tools in project-delta.\n\nScope:\n- Routes to audit: /tools/student-loans-ready-reckoner/ and /tools/plan2-threshold-freeze/.\n- Read docs/DESIGN_SYSTEM.md and AGENTS.md before making fixes.\n- Do NOT alter locked Model v0.6.0 JSON data or push to main.\n\nAudit & fix checklist:\n1. Build and serve locally (npm run build && npm run preview).\n2. Inspect both routes at 390x844 (mobile) and 1440x900 (desktop):\n   - Confirm zero horizontal overflow (scrollWidth <= innerWidth) across every state, expanded <details> drawer, and sortable Visual Bar Table.\n   - Check Chart.js canvas height, tick labels, legends, and dynamic 20px–22px takeaway headlines for wrapping/clipping.\n   - Confirm no text renders below 12px and vertical section spacing remains legible.\n3. Accessibility & Lighthouse audit:\n   - Verify heading hierarchy (single h1, sequential h2/h3), landmark regions, ARIA labels on charts/tables/status notices, keyboard tab order, and :focus-visible outlines.\n   - Verify WCAG 2.1 AA colour contrast against #FFFFFF and #F8FAFC / #F3F4F6 surfaces.\n   - Run Lighthouse (Accessibility, Best Practices, SEO) against both preview URLs and fix any issues preventing >=95 Accessibility.\n4. Fix all issues in src/pages/tools/* and src/styles/{ready-reckoner,plan2-freeze}.css.\n\nVerification:\n- Re-run npm run check && npm run build (0 errors).\n- Re-verify 390x844 and 1440x900 overflow checks and report before/after Lighthouse scores and git diff --stat."
+    },
+    {
+      "id": "WEB-05",
+      "title": "Merge feat/student-loans-ready-reckoner + feat/plan2-threshold-freeze-explainer into main for v1.1 launch",
+      "branch": "main",
+      "area": "Release",
+      "priority": "P1",
+      "status": "queued",
+      "verify_paths": [
+        "docs/DESIGN_SYSTEM.md",
+        "docs/PROMPT_TASKS.md",
+        "src/pages/tools/student-loans-ready-reckoner/index.astro",
+        "src/pages/tools/plan2-threshold-freeze.astro"
+      ],
+      "done_criteria": [
+        "WEB-01, WEB-02, WEB-03, and WEB-04 are complete and verified clean on their respective branches",
+        "No macOS iCloud duplicate files (* 2.*) or ignored docs/internal/ artifacts are staged or committed",
+        "feat/student-loans-ready-reckoner (WEB-02) and feat/plan2-threshold-freeze-explainer (WEB-01, WEB-03, WEB-04) merge cleanly into main with zero unresolved conflicts",
+        "docs/prompt_tasks.json updated to mark completed tasks done and npm run board refreshed so docs/PROMPT_TASKS.md reflects v1.1 launch state",
+        "Final npm run check and npm run build pass on main with 0 errors and all tool links, sitemaps, and attribution notices intact",
+        "Push to origin/main ONLY after explicit user sign-off"
+      ],
+      "prompt_text": "Task WEB-05: Integrate feat/student-loans-ready-reckoner and feat/plan2-threshold-freeze-explainer into main for the project-delta v1.1 launch.\n\nPre-flight checks:\n1. Verify WEB-01 through WEB-04 are complete and clean on their branches.\n2. Run git status and inspect tracked files to ensure NO macOS iCloud duplicate files (* 2.*) and NO docs/internal/ outputs are staged (never use git add -A; follow AGENTS.md).\n3. Verify astro.config.mjs retains remarkGfm with { singleTilde: false } and locked Model v0.6.0 JSON files have zero unintended diffs.\n\nMerge & release steps:\n1. Review commits between main, feat/student-loans-ready-reckoner, and feat/plan2-threshold-freeze-explainer.\n2. Merge feat/student-loans-ready-reckoner and feat/plan2-threshold-freeze-explainer cleanly into main (resolving any conflicts carefully while preserving AGENTS.md Policy-Attribution Separation and docs/DESIGN_SYSTEM.md rules).\n3. Update docs/prompt_tasks.json statuses and run npm run board so docs/PROMPT_TASKS.md mirrors the release state.\n4. Run full verification on main: npm run check && npm run build && npm run board.\n5. Inspect git status and git log --oneline -n 10.\n6. STOP and request explicit user confirmation before pushing main to origin or tagging v1.1."
+    }
+  ]
+}

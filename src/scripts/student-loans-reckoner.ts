@@ -79,7 +79,7 @@ const PLAN2_KEY = macro.presets.live_plan2;
 const PLAN5 = macro.scenarios[PLAN5_KEY];
 const PLAN2 = macro.scenarios[PLAN2_KEY];
 
-// UK Government Analysis Function Accessible Categorical Palette (Plan 2 -> Plan 5 -> Selected)
+// UK Government Analysis Function Accessible Palette (Plan 2 -> Plan 5 -> Selected)
 const COL = {
   plan2: '#3D3D3D',
   plan2Hover: '#262626',
@@ -87,19 +87,19 @@ const COL = {
   plan5Hover: '#1D7A72',
   selected: '#12436D',
   selectedHover: '#0B2D4B',
-  grid: '#E5E7EB',
+  grid: '#F1F5F9',
   ink: '#0F172A',
 };
 
 const PRESETS: PresetDef[] = [
   {
     id: 'plan5',
-    label: 'Plan 5 (Current Law)',
+    label: 'Current Law (Plan 5)',
     params: { ir: 'plan5_rpi', rep: 'flat_9', term: '40', idx: 'rpi', bs: 'plan5_private', gc: 'default', r2: '1000' },
   },
   {
     id: 'delta',
-    label: 'DELTA Benchmark',
+    label: 'Lower Debt (DELTA)',
     params: { ir: 'pes_245', rep: 'flat_9', term: '40', idx: 'rpi', bs: 'spts_net_trac', gc: 'default', r2: '1000' },
   },
   {
@@ -109,17 +109,17 @@ const PRESETS: PresetDef[] = [
   },
   {
     id: 'boe4',
-    label: '4.0% BoE Rate',
+    label: 'Higher Interest (4%)',
     params: { ir: 'boe_base_400', rep: 'flat_9', term: '40', idx: 'rpi', bs: 'spts_net_trac', gc: 'default', r2: '1000' },
   },
   {
     id: 'prog',
-    label: 'Progressive 6% / 12%',
+    label: 'Lower Rate for Mid-Earners (6% / 12%)',
     params: { ir: 'pes_245', rep: 'prog_6_12', term: '40', idx: 'rpi', bs: 'spts_net_trac', gc: 'default', r2: '1000' },
   },
   {
     id: 'awe',
-    label: 'AWE Indexation',
+    label: 'Wages-Linked Threshold',
     params: { ir: 'pes_245', rep: 'flat_9', term: '40', idx: 'awe_real_12', bs: 'spts_net_trac', gc: 'default', r2: '1000' },
   },
 ];
@@ -163,39 +163,39 @@ const expandedSubjects = new Set<string>();
 const DECILE_AVG_ANNUAL_K = macro.decile_mean_43yr_earnings_gbp.map((tot) => Math.round(tot / 43 / 1000));
 
 const IR_LABELS: Record<string, string> = {
-  zero_nominal: '0% nominal',
-  cpi_200: '2.0% CPI',
-  pes_245: '2.45% PES',
-  plan5_rpi: 'Plan 5 RPI',
-  boe_base_400: '4.0% BoE rate',
+  zero_nominal: '0% interest',
+  cpi_200: '2.0% interest (CPI)',
+  pes_245: '2.45% interest',
+  plan5_rpi: 'Plan 5 RPI interest',
+  boe_base_400: '4.0% interest',
 };
 const REP_LABELS: Record<string, string> = {
   flat_8: '8% rate',
   flat_9: '9% rate',
   flat_10: '10% rate',
-  prog_6_12: '6% / 12% progressive',
+  prog_6_12: '6% / 12% stepped rate',
 };
 const TERM_LABELS: Record<string, string> = {
-  '35': '35 yrs',
-  '40': '40 yrs',
-  spa_68: 'SPA 68',
+  '35': '35-year term',
+  '40': '40-year term',
+  spa_68: 'write-off at age 68',
 };
 const IDX_LABELS: Record<string, string> = {
-  rpi: 'RPI threshold',
-  awe_real_12: 'AWE +1.2% real threshold',
+  rpi: 'inflation-linked threshold',
+  awe_real_12: 'wages-linked threshold',
 };
 
 function getActiveSpecLine(s: ExplorerState): string {
   const fundingLabel =
     s.bs === 'plan5_private'
-      ? '£9,790 fee cap + private maintenance'
+      ? '£9,790 fee cap + private rent loans'
       : s.bs === 'spts_cap_fee'
-        ? 'SPTSA + £9,790 fee cap'
+        ? 'Public Trust housing + £9,790 fee cap'
         : s.bs === 'spts_net_trac'
-          ? 'SPTSA + Audited Net TRAC'
+          ? 'Public Trust housing + targeted grants'
           : s.gc === 'capped_fees_only'
-            ? 'SPTSA + Capped fees only'
-            : 'SPTSA + Full 14-subject grants';
+            ? 'Public Trust housing + capped fees only'
+            : 'Public Trust housing + full 14-subject grants';
   const parts = [
     IR_LABELS[s.ir] || s.ir,
     REP_LABELS[s.rep] || s.rep,
@@ -204,9 +204,9 @@ function getActiveSpecLine(s: ExplorerState): string {
     fundingLabel,
   ];
   if (s.bs !== 'plan5_private') {
-    parts.push(`£${Number(getEffectiveR2(s)).toLocaleString('en-GB')} Rail 2 cap`);
+    parts.push(`£${Number(getEffectiveR2(s)).toLocaleString('en-GB')} study-essentials cap`);
   }
-  return `Active settings: ${parts.join(' · ')}`;
+  return `Active: ${parts.join(' · ')}`;
 }
 
 // Formatters
@@ -323,30 +323,27 @@ const nw = (s: string) => `<span class="sle-nowrap">${s}</span>`;
 function getTakeawayHtml(m: ComputedScenario): string {
   const deltaStr = nw(fmtSignedBn(m.roundedDeltaVsPlan5Bn));
   if (m.matchedPreset?.id === 'plan5') {
-    return `Current Law (Plan 5) holds ${nw('£9,790')} fee caps and private-rent maintenance loans at ${nw('£7.42bn')} total taxpayer subsidy, while leaving a ${nw('−£1.67bn')} domestic university TRAC deficit and a ${nw('−2.03pp')} DfE–ONS accounting gap.`;
+    return `Current Plan 5 rules hold total taxpayer subsidy at ${nw('£7.42bn')}, while leaving a ${nw('−£1.67bn')} university teaching funding gap.`;
   }
   if (m.matchedPreset?.id === 'delta') {
-    return `Lower starting debt reduces expected repayments for middle- and upper-earning deciles while targeted teaching grants increase total taxpayer subsidy by ${deltaStr} and close the domestic university TRAC deficit.`;
+    return `Lower starting debt cuts lifetime repayments for middle and higher earners, while raising taxpayer subsidy by ${deltaStr} to close university funding gaps.`;
   }
   if (m.matchedPreset?.id === 'zero') {
-    return `Removing interest reduces lifetime repayments most in upper-middle and top earnings deciles (D6–D10), while raising total taxpayer subsidy by ${deltaStr} via present-value discounting (${nw('−26.65pp')} DfE–ONS gap).`;
+    return `Zero interest cuts lifetime repayments for higher earners, while raising taxpayer subsidy by ${deltaStr}.`;
   }
   if (m.matchedPreset?.id === 'boe4') {
-    return `Charging a constant ${nw('4.0%')} rate increases lifetime repayments in upper-middle deciles (D6–D10) and lowers DfE-measured subsidy by ${nw(fmtBn(Math.abs(m.roundedDeltaVsPlan5Bn)))}, while widening ONS D.99 write-offs to ${nw('36.6%')} (${nw('+20.83pp')} accounting gap).`;
+    return `A ${nw('4%')} interest rate increases lifetime repayments for upper-middle earners and reduces measured taxpayer subsidy by ${nw(fmtBn(Math.abs(m.roundedDeltaVsPlan5Bn)))}.`;
   }
   if (m.matchedPreset?.id === 'prog') {
-    return `A ${nw('6% / 12%')} progressive rate lowers lifetime repayments for lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
+    return `A ${nw('6% / 12%')} repayment rate lowers lifetime repayments for lower and middle earners, while raising taxpayer subsidy by ${deltaStr} versus Plan 5.`;
   }
   if (m.matchedPreset?.id === 'awe') {
-    return `Indexing the ${nw('£25,000')} threshold to average earnings (${nw('+1.2%')} real) reduces lifetime repayments across lower- and middle-earning deciles (D1–D6) while raising total taxpayer subsidy by ${deltaStr} versus Plan 5.`;
+    return `Linking the ${nw('£25,000')} threshold to wage growth lowers bills for lower and middle earners, while raising taxpayer subsidy by ${deltaStr} versus Plan 5.`;
   }
   if (m.deficitBn < -0.004) {
-    return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5) and mean debt at ${nw(fmtGBP(m.meanDebt))}, while leaving ${nw(fmtBn(m.deficitBn))} in unpaid domestic university TRAC deficit.`;
+    return `These custom rules set taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5) and typical debt at ${nw(fmtGBP(m.meanDebt))}, leaving a ${nw(fmtBn(m.deficitBn))} university funding gap.`;
   }
-  if (Math.abs(m.gap) >= 0.005) {
-    return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5) and mean debt at ${nw(fmtGBP(m.meanDebt))}, with an ONS D.99 write-off of ${nw(m.onsD99.toFixed(1) + '%')} (${nw(fmtGap(m.gap))} DfE–ONS gap).`;
-  }
-  return `These illustrative settings set total taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5), mean starting debt at ${nw(fmtGBP(m.meanDebt))}, and full repayment at ${nw(m.fullRepay.toFixed(1) + '%')} with zero unpaid domestic TRAC deficit.`;
+  return `These custom rules set taxpayer subsidy at ${nw(fmtBn(m.totalSubsidyBn))} (${deltaStr} vs. Plan 5), with typical debt of ${nw(fmtGBP(m.meanDebt))} and ${nw(m.fullRepay.toFixed(1) + '%')} repaying in full.`;
 }
 
 function buildPermalink(): string {
@@ -481,11 +478,11 @@ function syncControls(m: ComputedScenario): void {
   }
   if (r2Note) {
     if (isPrivate) {
-      r2Note.textContent = 'Applies only to Public Trust SPTSA accommodation settings.';
+      r2Note.textContent = 'Applies only to Public Trust housing settings.';
     } else if (!r2FullGrid) {
-      r2Note.textContent = '£0 and £750 sensitivities are pre-computed on Audited Net TRAC (40 yrs, RPI); showing £1,000.';
+      r2Note.textContent = '£0 and £750 options are pre-computed on Audited Net TRAC (40-year term, inflation-linked); showing £1,000.';
     } else {
-      r2Note.textContent = 'Optional study-essentials loan cap (60% take-up) on SPTSA settings.';
+      r2Note.textContent = 'Optional study-essentials loan cap (60% take-up) on Public Trust housing settings.';
     }
   }
 
@@ -507,7 +504,7 @@ function syncControls(m: ComputedScenario): void {
   if (canvasWrap) canvasWrap.hidden = isSubject;
   if (tableWrap) tableWrap.hidden = !isSubject;
 
-  // Quick Win 3: 1-line active settings summary
+  // 1-line active settings summary
   const specEl = document.getElementById('sle-active-spec');
   if (specEl) specEl.textContent = getActiveSpecLine(state);
 }
@@ -518,53 +515,72 @@ function updateFiscalStrip(m: ComputedScenario): void {
     if (el) el.textContent = text;
   };
 
-  setText('sle-sel-label', `Selected · ${m.label}`);
+  // Card 3 headline & 2nd line
   setText('sle-sel-subsidy', fmtBn(m.totalSubsidyBn));
-  setText(
-    'sle-sel-cbg',
-    `Loan RAB (RAME): ${fmtBn(m.rabOutlayBn)} (${m.dfeRab.toFixed(1)}%) + Grants (RDEL): ${fmtBn(m.grantsBn)}`
-  );
-  setText('sle-sel-foot', `Mean starting debt: ${fmtGBP(m.meanDebt)} · Full repayers: ${m.fullRepay.toFixed(1)}%`);
+  setText('sle-sel-foot', `Typical debt: ${fmtGBP(m.meanDebt)} · Repay in full: ${m.fullRepay.toFixed(1)}%`);
 
   const deltaEl = document.getElementById('sle-sel-delta');
   if (deltaEl) {
     if (Math.abs(m.roundedDeltaVsPlan5Bn) < 0.005) {
-      deltaEl.textContent = 'Baseline (£0.00bn)';
+      deltaEl.textContent = '£0.00bn vs. Plan 5';
       deltaEl.className = 'sle-delta-pill is-neutral';
     } else if (m.roundedDeltaVsPlan5Bn > 0) {
-      deltaEl.textContent = `${fmtSignedBn(m.roundedDeltaVsPlan5Bn)} vs. Plan 5`;
+      deltaEl.textContent = fmtSignedBn(m.roundedDeltaVsPlan5Bn);
       deltaEl.className = 'sle-delta-pill is-higher';
     } else {
-      deltaEl.textContent = `${fmtSignedBn(m.roundedDeltaVsPlan5Bn)} vs. Plan 5`;
+      deltaEl.textContent = fmtSignedBn(m.roundedDeltaVsPlan5Bn);
       deltaEl.className = 'sle-delta-pill is-lower';
     }
+    deltaEl.title = `${fmtSignedBn(m.roundedDeltaVsPlan5Bn)} compared with Current Law (Plan 5)`;
   }
 
-  // Conditional ONS D.99 accounting note (shown ONLY when DfE–ONS gap != 0)
-  const onsEl = document.getElementById('sle-sel-ons-note');
-  if (onsEl) {
-    if (Math.abs(m.gap) >= 0.005) {
-      onsEl.hidden = false;
-      onsEl.textContent = `ONS D.99 write-off: ${m.onsD99.toFixed(1)}% (DfE–ONS accounting gap: ${fmtGap(m.gap)})`;
-    } else {
-      onsEl.hidden = true;
-      onsEl.textContent = '';
-    }
-  }
+  // Public-accounts disclosure (pinned Plan 2 & Plan 5 from locked JSON + selected option)
+  setText('sle-acc-p2-rame', `${fmtBn(PLAN2.cohort_rab_outlay_bn)} (${PLAN2.dfe_frem_rab_pct.toFixed(1)}%)`);
+  setText('sle-acc-p2-rdel', fmtBn(PLAN2.direct_uni_grants_bn));
+  setText('sle-acc-p2-ons', `${PLAN2.ons_d99_pct.toFixed(1)}% (${fmtGap(PLAN2.dfe_ons_gap_pp)} gap)`);
+  setText(
+    'sle-acc-p2-deficit',
+    PLAN2.unpaid_trac_deficit_bn < -0.004 ? fmtBn(PLAN2.unpaid_trac_deficit_bn) : '£0.00bn (closed)'
+  );
 
-  // Conditional unpaid university TRAC deficit tag (shown ONLY when deficit < 0)
-  const defEl = document.getElementById('sle-sel-deficit-tag');
-  if (defEl) {
+  setText('sle-acc-p5-rame', `${fmtBn(PLAN5.cohort_rab_outlay_bn)} (${PLAN5.dfe_frem_rab_pct.toFixed(1)}%)`);
+  setText('sle-acc-p5-rdel', fmtBn(PLAN5.direct_uni_grants_bn));
+  setText('sle-acc-p5-ons', `${PLAN5.ons_d99_pct.toFixed(1)}% (${fmtGap(PLAN5.dfe_ons_gap_pp)} gap)`);
+  setText(
+    'sle-acc-p5-deficit',
+    PLAN5.unpaid_trac_deficit_bn < -0.004 ? fmtBn(PLAN5.unpaid_trac_deficit_bn) : '£0.00bn (closed)'
+  );
+
+  setText('sle-acc-sel-title', `Selected: ${m.label}`);
+  setText('sle-acc-sel-rame', `${fmtBn(m.rabOutlayBn)} (${m.dfeRab.toFixed(1)}%)`);
+  setText('sle-acc-sel-rdel', fmtBn(m.grantsBn));
+  setText('sle-acc-sel-ons', `${m.onsD99.toFixed(1)}% (${fmtGap(m.gap)} gap)`);
+
+  const selDefEl = document.getElementById('sle-acc-sel-deficit');
+  if (selDefEl) {
     if (m.deficitBn < -0.004) {
-      defEl.hidden = false;
-      defEl.textContent = `${fmtBn(m.deficitBn)} unpaid domestic university TRAC deficit`;
+      selDefEl.textContent = `${fmtBn(m.deficitBn)} unpaid`;
+      selDefEl.classList.add('is-deficit');
     } else {
-      defEl.hidden = true;
-      defEl.textContent = '';
+      selDefEl.textContent = '£0.00bn (closed)';
+      selDefEl.classList.remove('is-deficit');
     }
   }
 
-  setText('sle-legend-selected', m.label);
+  // Auto-show small amber badge on closed disclosure ONLY if an unpaid TRAC deficit is active
+  const tracBadge = document.getElementById('sle-trac-badge');
+  if (tracBadge) {
+    if (m.deficitBn < -0.004) {
+      tracBadge.hidden = false;
+      tracBadge.textContent = `Unpaid TRAC deficit: ${fmtBn(m.deficitBn)}`;
+    } else {
+      tracBadge.hidden = true;
+      tracBadge.textContent = '';
+    }
+  }
+
+  // Chart legend & FT/IFS takeaway headline above the chart
+  setText('sle-legend-selected', 'Selected');
   setText('sle-legend-selected-subj', m.label);
   const takeawayEl = document.getElementById('sle-takeaway');
   if (takeawayEl) takeawayEl.innerHTML = getTakeawayHtml(m);
@@ -578,19 +594,22 @@ function renderDecileChart(m: ComputedScenario): void {
   wrap.className = 'sle-canvas-wrap is-decile';
   if (activeChart) activeChart.destroy();
 
-  // Quick Win 2: Subtle salary anchors on D1, D5, and D10 directly from Model v0.6.0
-  const labels: (string | string[])[] = [
-    ['D1', `~£${DECILE_AVG_ANNUAL_K[0]}k/yr`],
-    'D2',
-    'D3',
-    'D4',
-    ['D5', `~£${DECILE_AVG_ANNUAL_K[4]}k/yr`],
-    'D6',
-    'D7',
-    'D8',
-    'D9',
-    ['D10', `~£${DECILE_AVG_ANNUAL_K[9]}k/yr`],
-  ];
+  // Salary anchors on D1, D5, and D10 directly from Model v0.6.0 (compact D1–D10 on narrow mobile to prevent label overlap)
+  const isNarrow = window.innerWidth < 480;
+  const labels: (string | string[])[] = isNarrow
+    ? ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10']
+    : [
+        ['D1', `~£${DECILE_AVG_ANNUAL_K[0]}k/yr`],
+        'D2',
+        'D3',
+        'D4',
+        ['D5', `~£${DECILE_AVG_ANNUAL_K[4]}k/yr`],
+        'D6',
+        'D7',
+        'D8',
+        'D9',
+        ['D10', `~£${DECILE_AVG_ANNUAL_K[9]}k/yr`],
+      ];
   const plan2Data = PLAN2.decile_mean_lifetime_repaid_gbp;
   const plan5Data = PLAN5.decile_mean_lifetime_repaid_gbp;
   const selectedData = m.raw.decile_mean_lifetime_repaid_gbp;
@@ -598,27 +617,27 @@ function renderDecileChart(m: ComputedScenario): void {
   const datasets: ChartDataset<'bar', number[]>[] = [
     {
       type: 'bar',
-      label: 'Live Plan 2',
+      label: 'Plan 2',
       data: plan2Data,
       backgroundColor: COL.plan2,
       hoverBackgroundColor: COL.plan2Hover,
       borderColor: '#FFFFFF',
       borderWidth: 1,
       borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
+      categoryPercentage: 0.74,
+      barPercentage: 0.84,
     },
     {
       type: 'bar',
-      label: 'Current Law (Plan 5)',
+      label: 'Plan 5',
       data: plan5Data,
       backgroundColor: COL.plan5,
       hoverBackgroundColor: COL.plan5Hover,
       borderColor: '#FFFFFF',
       borderWidth: 1,
       borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
+      categoryPercentage: 0.74,
+      barPercentage: 0.84,
     },
     {
       type: 'bar',
@@ -629,8 +648,8 @@ function renderDecileChart(m: ComputedScenario): void {
       borderColor: '#FFFFFF',
       borderWidth: 1,
       borderRadius: 2,
-      categoryPercentage: 0.78,
-      barPercentage: 0.86,
+      categoryPercentage: 0.74,
+      barPercentage: 0.84,
     },
   ];
 
@@ -647,12 +666,12 @@ function renderDecileChart(m: ComputedScenario): void {
       maintainAspectRatio: false,
       animation: false,
       interaction: { mode: 'index', intersect: false },
-      layout: { padding: { top: 10, right: 12, left: 4, bottom: 2 } },
+      layout: { padding: { top: 12, right: 8, left: 2, bottom: 4 } },
       plugins: {
         legend: { display: false },
         tooltip: {
           backgroundColor: COL.ink,
-          padding: 10,
+          padding: 12,
           callbacks: {
             title: (items) => {
               const i = items[0]?.dataIndex ?? 0;
@@ -673,23 +692,38 @@ function renderDecileChart(m: ComputedScenario): void {
       scales: {
         x: {
           grid: { display: false },
+          border: { color: '#E2E8F0' },
+          ticks: {
+            autoSkip: false,
+            maxRotation: 0,
+            color: '#475569',
+            font: { size: 12, weight: 500 },
+          },
           title: {
             display: true,
-            text: 'Lifetime graduate earnings decile (43-yr average annual pay shown for D1, D5, D10)',
+            text: isNarrow
+              ? 'Lifetime graduate earnings decile (D1 lowest to D10 highest)'
+              : 'Lifetime graduate earnings decile (43-yr average annual pay shown for D1, D5, D10)',
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
+            padding: { top: 10 },
           },
         },
         y: {
           beginAtZero: true,
+          border: { display: false },
           grid: { color: COL.grid },
           title: {
             display: true,
             text: 'Expected lifetime repayment (£)',
             color: '#475569',
-            font: { size: 11.5, weight: 600 },
+            font: { size: 13, weight: 600 },
+            padding: { bottom: 8 },
           },
           ticks: {
+            color: '#475569',
+            font: { size: 12 },
+            padding: 8,
             callback: (val) => {
               const n = Number(val);
               return n === 0 ? '£0' : `£${Math.round(n / 1000)}k`;
@@ -704,7 +738,7 @@ function renderDecileChart(m: ComputedScenario): void {
 function getTierBadge(tier: string): { label: string; cls: string } {
   if (tier.includes('NHS')) return { label: 'NHS', cls: 'is-nhs' };
   if (tier.includes('Priority')) return { label: 'STEM', cls: 'is-stem' };
-  return { label: 'Full-TRAC', cls: 'is-trac' };
+  return { label: 'Standard', cls: 'is-trac' };
 }
 
 function renderSubjectVisualTable(m: ComputedScenario, data: SubjectMatrix): void {
@@ -741,23 +775,21 @@ function renderSubjectVisualTable(m: ComputedScenario, data: SubjectMatrix): voi
       return (a.meanDebt - b.meanDebt) * subjectSortDir;
     }
     if (subjectSortKey === 'delta') {
-      // Ascending delta puts largest negative saving (-£12k) first when dir = 1
       return (a.deltaVsPlan5 - b.deltaVsPlan5) * subjectSortDir;
     }
     return (a.selectedRepaid - b.selectedRepaid) * subjectSortDir;
   });
 
-  // Scale track cleanly to nearest £10k above the maximum Selected or Plan 5 repayment
   const rawMax = Math.max(
     ...rows.map((r) => Math.max(r.selectedRepaid, r.plan5Repaid)),
     60000
   );
   const scaleMax = Math.ceil(rawMax / 10000) * 10000;
 
-  // Update sort headers and mobile pills
   document.querySelectorAll<HTMLButtonElement>('.sle-vbt-th[data-vbt-sort]').forEach((th) => {
     const active = th.dataset.vbtSort === subjectSortKey;
     th.classList.toggle('is-sorted', active);
+    th.setAttribute('aria-pressed', active ? 'true' : 'false');
     const arrow = th.querySelector('.sle-sort-arrow');
     if (arrow) {
       if (!active) arrow.textContent = '';
@@ -809,25 +841,25 @@ function renderSubjectVisualTable(m: ComputedScenario, data: SubjectMatrix): voi
               <span class="sle-vbt-pill ${pillClass}">${deltaLabel}</span>
             </span>
 
-            <span class="sle-vbt-mob-meta">Starting debt: ${fmtGBP(r.meanDebt)} &middot; Plan 5: ${fmtGBP(r.plan5Repaid)} &middot; Tap for details</span>
+            <span class="sle-vbt-mob-meta">Typical debt: ${fmtGBP(r.meanDebt)} &middot; Plan 5: ${fmtGBP(r.plan5Repaid)} &middot; Tap for details</span>
           </button>
 
           <div id="${detailId}" class="sle-vbt-detail" ${isOpen ? '' : 'hidden'}>
             <div class="sle-vbt-detail-grid">
               <div class="sle-vbt-metric">
-                <span>Live Plan 2 Repaid</span>
+                <span>Plan 2 Repaid</span>
                 <strong>${fmtGBP(r.plan2Repaid)}</strong>
               </div>
               <div class="sle-vbt-metric">
-                <span>Current Law (Plan 5) Repaid</span>
+                <span>Plan 5 Repaid</span>
                 <strong>${fmtGBP(r.plan5Repaid)}</strong>
               </div>
               <div class="sle-vbt-metric">
-                <span>Direct University Grant</span>
+                <span>Direct Teaching Grant</span>
                 <strong>${fmtGBP(r.directUniGrant)}</strong>
               </div>
               <div class="sle-vbt-metric">
-                <span>Share Repaying in Full</span>
+                <span>Repay in Full</span>
                 <strong>${r.fullRepayPct.toFixed(1)}%</strong>
               </div>
             </div>
@@ -903,7 +935,7 @@ function downloadChartPng(): void {
   ctx.fillStyle = '#0F172A';
   ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
   const m = computeScenario(state);
-  const viewLabel = state.view === 'subject' ? 'By Degree Subject (14)' : 'By Earnings Decile (D1–D10)';
+  const viewLabel = state.view === 'subject' ? 'By Degree Subject' : 'By Earnings Decile';
   ctx.fillText(`UK Student Loans Explorer — ${m.label} (${viewLabel}, £ 2026 prices)`, 16, 24);
   ctx.drawImage(src, 0, padTop);
 
@@ -1044,13 +1076,24 @@ function bindEvents(): void {
         subjectSortDir = subjectSortDir === -1 ? 1 : -1;
       } else {
         subjectSortKey = key;
-        // Default: Repaid & Debt high-to-low (-1); Saving vs. Plan 5 largest saving first (1); Name A–Z (1)
         subjectSortDir = key === 'name' || key === 'delta' ? 1 : -1;
       }
       if (subjectData) {
         renderSubjectVisualTable(computeScenario(state), subjectData);
       }
     });
+  });
+
+  // Re-render decile axis labels cleanly when crossing narrow mobile threshold
+  let lastNarrow = window.innerWidth < 480;
+  window.addEventListener('resize', () => {
+    const nowNarrow = window.innerWidth < 480;
+    if (nowNarrow !== lastNarrow) {
+      lastNarrow = nowNarrow;
+      if (state.view === 'decile') {
+        renderDecileChart(computeScenario(state));
+      }
+    }
   });
 }
 

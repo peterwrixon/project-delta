@@ -11,14 +11,14 @@ import {
 } from '../../config';
 import '../../styles/plan2-freeze.css';
 
-const pageTitle = 'The Plan 2 Threshold Freeze (2027–2030) — Project DELTA';
+const pageTitle = 'The Plan 2 Threshold Freeze: How Successive Governments Rewrote the Rules — Project DELTA';
 const pageDescription =
-  'How active post-uptake changes to Plan 2 repayment and interest thresholds reduce graduate take-home pay across earnings deciles and degree subjects (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).';
+  'Independent impact analysis of the UK Government’s scheduled April 2027–2030 Plan 2 student loan threshold freeze (SI 2026/1175) — not a Project DELTA policy proposal (Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).';
 
 const breadcrumbs = [
   { name: 'Project DELTA Overview', path: '/' },
   { name: 'Pillar 2: Higher Education', path: '/higher-education/' },
-  { name: 'Plan 2 Threshold Freeze', path: '/tools/plan2-threshold-freeze/' },
+  { name: 'Plan 2 Threshold Freeze Analysis', path: '/tools/plan2-threshold-freeze/' },
 ];
 
 const freezeDocsUrl = `${MODEL_REPO_URL}/blob/main/docs/models/plan2_threshold_freeze.md`;
@@ -27,7 +27,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'The Plan 2 Threshold Freeze (2027–2030)',
+    headline: 'The Plan 2 Threshold Freeze: How Successive Governments Rewrote the Rules After Students Signed Up',
     description: pageDescription,
     author: DATASET_CREATOR,
     datePublished: '2026-12',
@@ -94,7 +94,7 @@ const jsonLd = [
 >
   <article class="p2f-page">
     <div class="p2f-container">
-      <!-- SECTION 1: HEADER & KEY-FACTS STRIP -->
+      <!-- SECTION 1: EDITORIAL HEADER, ATTRIBUTION NOTICE & 3-CARD KEY-IMPACT STRIP -->
       <header class="p2f-header" aria-labelledby="p2f-heading">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href={withBase('/')}>Project DELTA Overview</a>
@@ -104,128 +104,157 @@ const jsonLd = [
           <span aria-current="page">Plan 2 Threshold Freeze</span>
         </nav>
 
-        <h1 id="p2f-heading" class="p2f-title">The Plan 2 Threshold Freeze (2027–2030)</h1>
-        <p class="p2f-subtitle">
-          How active post-uptake changes to Plan 2 repayment and interest thresholds reduce graduate take-home pay across earnings deciles and degree subjects (Project DELTA Model v0.6.0, 75,000-borrower cohort, constant 2026 prices).
+        <span class="p2f-status-badge">Independent Impact Analysis &middot; Scheduled UK Government Policy (SI 2026/1175)</span>
+
+        <h1 id="p2f-heading" class="p2f-title">
+          The Plan 2 Threshold Freeze: How Successive Governments Rewrote the Rules After Students Signed Up
+        </h1>
+
+        <p class="p2f-lead">
+          When Plan 2 student loans launched in 2012, students were promised the repayment threshold would rise every year in line with average earnings. Across the 14 repayment years from 2016 to 2030, governments will have actively frozen it for 8 years&mdash;and raised it with average earnings for just 3. From 6 April 2027, a fresh three-year freeze (<code>SI 2026/1175</code>) cuts the real threshold by 8.5% permanently&mdash;taking an extra <span class="p2f-nowrap">£224</span> a year from earners above <span class="p2f-nowrap">£29,385</span> and leaving middle-earning graduates and nurses carrying the heaviest permanent bill.
         </p>
+
+        <div class="p2f-policy-notice" role="note" aria-label="Policy attribution notice">
+          <strong>Scheduled UK Government Change &mdash; Not a Project DELTA Proposal:</strong> This explainer analyses an enacted UK Government measure (<em>Autumn Budget 2025</em> and <code>SI 2026/1175</code>, laid 11 November 2026) scheduled to take effect from 6 April 2027. <strong>Project DELTA does not recommend, propose, or endorse this threshold freeze.</strong> For Project DELTA&rsquo;s own worked higher education options, see{' '}
+          <a href={withBase('/higher-education/')}>Pillar 2: Higher Education</a> and the{' '}
+          <a href={withBase('/tools/student-loans-ready-reckoner/')}>UK Student Loans Explorer</a>.
+        </div>
 
         <div class="p2f-kpi-strip" aria-label="Key facts summary">
           <section class="p2f-kpi-card is-grey">
-            <div class="p2f-kpi-eyebrow">Real Threshold Cut (2027–30)</div>
-            <div class="p2f-kpi-value"><span class="p2f-nowrap">−8.49%</span> permanent</div>
-            <p class="p2f-kpi-body">
-              Repayment threshold falls from <span class="p2f-nowrap">£29,385</span> to <span class="p2f-nowrap">£26,891</span> in constant 2026 prices (upper interest threshold <span class="p2f-nowrap">£52,885</span> to <span class="p2f-nowrap">£48,397</span>), resuming RPI uprating from 6 April 2030 without catch-up.
+            <div class="p2f-kpi-eyebrow">14-Year Policy Record (2016–2030)</div>
+            <div class="p2f-kpi-value">8 of 14 years frozen</div>
+            <p class="p2f-kpi-sub">
+              Only 3 years uprated by average earnings (<code>EARN01</code>) as promised in 2010.
             </p>
           </section>
 
           <section class="p2f-kpi-card is-teal">
-            <div class="p2f-kpi-eyebrow">Statutory Annual Payslip Hit (2029–30)</div>
-            <div class="p2f-kpi-value"><span class="p2f-nowrap">+£224/yr</span> vs. RPI</div>
-            <p class="p2f-kpi-body">
-              <span class="p2f-nowrap">+£453</span> cumulative over 3 years versus unfrozen RPI, or <span class="p2f-nowrap">+£321/yr</span> (<span class="p2f-nowrap">+£645</span> over 3 years, rising to <span class="p2f-nowrap">+£524/yr</span> by 2035–36) versus 2010 AWE for any borrower earning above threshold throughout.
+            <div class="p2f-kpi-eyebrow">April 2027–2030 Freeze</div>
+            <div class="p2f-kpi-value"><span class="p2f-nowrap">−8.5%</span> permanent cut</div>
+            <p class="p2f-kpi-sub">
+              Threshold drops from <span class="p2f-nowrap">£29,385</span> to <span class="p2f-nowrap">£26,891</span> (2026 prices); <span class="p2f-nowrap">+£224/yr</span> extra PAYE by 2029–30.
             </p>
           </section>
 
           <section class="p2f-kpi-card is-navy">
-            <div class="p2f-kpi-eyebrow">14-Year Policy Record (2016–17 to 2029–30)</div>
-            <div class="p2f-kpi-value">8 of 14 years frozen</div>
-            <p class="p2f-kpi-body">
-              Only <strong>3 years</strong> uprated by Average Weekly Earnings as originally advertised (2019–22), <strong>2 years</strong> by RPI (2025–27), and <strong>1</strong> discretionary reset (2018–19).
+            <div class="p2f-kpi-eyebrow">Hardest-Hit Profession</div>
+            <div class="p2f-kpi-value"><span class="p2f-nowrap">+£3,525</span> to <span class="p2f-nowrap">+£11,807</span></div>
+            <p class="p2f-kpi-sub">
+              Extra lifetime bill for Nursing &amp; Midwifery graduates&mdash;the hardest-hit profession.
             </p>
           </section>
         </div>
       </header>
 
-      <!-- SECTION 2: STATUTORY RECORD & ONS INDICES -->
+      <!-- SECTION 2: ACTIVE LEGISLATIVE RECORD & STATUTORY TIMELINE -->
       <section class="p2f-section" aria-labelledby="p2f-statutory-heading">
         <h2 id="p2f-statutory-heading" class="p2f-section-title">
-          How Successive Governments Actively Altered Plan 2 After Borrowers Signed Up
+          How Successive Governments Rewrote Plan 2 Terms in Law
         </h2>
 
-        <div class="p2f-prose">
-          <p>
-            Unlike commercial loan contracts, Plan 2 student loan terms are governed by statute rather than fixed credit agreements. Under <strong>Section 22 of the Teaching and Higher Education Act 1998</strong>, ministers amend <em>The Education (Student Loans) (Repayment) Regulations 2009 (SI 2009/470)</em> through <strong>negative-resolution Statutory Instruments</strong>—making active, retrospective changes to repayment and interest thresholds for existing borrowers without requiring an affirmative House of Commons vote.
-          </p>
-          <p>
-            Three distinct Office for National Statistics (ONS) measures explain why the index chosen in those regulations matters permanently over a 30-year loan term:
-          </p>
-          <ul class="p2f-index-list">
+        <div class="p2f-callout-box" role="region" aria-labelledby="p2f-active-leg-heading">
+          <h3 id="p2f-active-leg-heading" class="p2f-callout-title">
+            Why This Is Active Legislation, Not Passive Drift
+          </h3>
+          <ul class="p2f-callout-list">
             <li>
-              <strong>ONS Average Weekly Earnings (<code>EARN01</code>):</strong> Tracks nominal wage growth (inflation plus real earnings growth). Indexing thresholds to AWE keeps the share of typical graduate pay protected from deductions roughly stable over time.
+              <strong>Retrospective rule changes without a binding Commons vote:</strong> Negative-resolution Statutory Instruments (<code>SI 2012/1309</code>, <code>SI 2018/284</code>, <code>SI 2022/301</code>, <code>SI 2022/1335</code>, <code>SI 2026/1175</code>) under Section 22 of the <em>Teaching and Higher Education Act 1998</em> rewrite existing borrowers&rsquo; terms automatically after students have already signed up.
             </li>
             <li>
-              <strong>ONS Retail Prices Index (<code>RPI</code>, March-on-March annual rate <code>CZBH</code>):</strong> Tracks consumer prices only. Whenever wages grow faster than prices, RPI-only uprating steadily pulls a larger slice of each graduate&rsquo;s pay above the threshold.
+              <strong>Cross-party tightening from earnings to inflation to freeze:</strong> Conservative ministers permanently scrapped <strong>ONS Average Weekly Earnings (<code>EARN01</code>)</strong> for <strong>ONS Retail Prices Index (<code>CZBH</code>)</strong> in 2022; Labour ministers retained that RPI-only rule in November 2025/2026 and froze even RPI for three more years (2027–30), after which ONS aligns RPI with <strong>CPIH</strong> (Consumer Prices Index including housing costs) in February 2030.
             </li>
             <li>
-              <strong>February 2030 ONS alignment of RPI with <code>CPIH</code>:</strong> From February 2030, ONS brings the methods and data sources of RPI into line with the Consumer Prices Index including owner occupiers&rsquo; housing costs (CPIH). Because CPIH historically runs around 0.9 percentage points below legacy RPI, the post-April 2030 uprating measure grows more slowly still.
+              <strong>Formal parliamentary scrutiny warnings:</strong> The House of Lords Secondary Legislation Scrutiny Committee formally flagged both <code>SI 2022/1335</code> and <code>SI 2026/1175</code> for their retrospective impact on existing borrowers.
             </li>
           </ul>
         </div>
 
         <div class="p2f-table-card">
           <div class="p2f-table-header">
-            <h3>Chronological Statutory Timeline (2010–2030)</h3>
+            <h3 id="p2f-timeline-title">Chronological Statutory Timeline (2010–2030)</h3>
             <span class="p2f-table-sub">Active legislative changes to Plan 2 thresholds across successive UK governments</span>
           </div>
-          <div class="p2f-table-scroll">
+          <div class="p2f-table-scroll" tabindex="0" role="region" aria-labelledby="p2f-timeline-title">
             <table class="p2f-table">
               <thead>
                 <tr>
-                  <th scope="col">Date &amp; Administration</th>
-                  <th scope="col">Statutory Instrument / Source</th>
+                  <th scope="col">Date &amp; Government</th>
+                  <th scope="col">Statutory Instrument</th>
                   <th scope="col">Action Taken on Plan 2 Thresholds</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>2010–2012</strong><br /><span class="p2f-muted">Coalition</span></td>
-                  <td><code>SI 2012/1309</code> &amp; 2011 Higher Education White Paper</td>
+                  <td><code>SI 2012/1309</code> &amp; 2011 White Paper</td>
                   <td>Launched Plan 2 at <span class="p2f-nowrap">£21,000</span> repayment / <span class="p2f-nowrap">£41,000</span> upper interest threshold, with stated policy to rise annually with <strong>average earnings</strong> from April 2016/2017.</td>
                 </tr>
                 <tr>
-                  <td><strong>November 2015</strong><br /><span class="p2f-muted">Conservative (Cameron)</span></td>
+                  <td><strong>Nov 2015</strong><br /><span class="p2f-muted">Conservative</span></td>
                   <td>Autumn Statement 2015 (<em>Freeze #1</em>)</td>
-                  <td>Actively froze <span class="p2f-nowrap">£21,000</span> / <span class="p2f-nowrap">£41,000</span> retrospectively for 5 years (intended to April 2021), abandoning the 2010 earnings-uprating commitment before the first cohort entered repayment.</td>
+                  <td>Actively froze <span class="p2f-nowrap">£21,000</span> / <span class="p2f-nowrap">£41,000</span> retrospectively for 5 years (intended to April 2021), abandoning the 2010 earnings-uprating promise before the first cohort entered repayment.</td>
                 </tr>
                 <tr>
-                  <td><strong>February–April 2018</strong><br /><span class="p2f-muted">Conservative (May)</span></td>
+                  <td><strong>Feb–Apr 2018</strong><br /><span class="p2f-muted">Conservative</span></td>
                   <td><code>SI 2018/284</code></td>
                   <td>Reversed Freeze #1, reset thresholds to <span class="p2f-nowrap">£25,000</span> / <span class="p2f-nowrap">£45,000</span>, and wrote automatic annual <strong>ONS AWE (<code>EARN01</code>)</strong> uprating into law (<span class="p2f-nowrap">£25,725</span> in 2019–20, <span class="p2f-nowrap">£26,575</span> in 2020–21, <span class="p2f-nowrap">£27,295</span> in 2021–22).</td>
                 </tr>
                 <tr>
-                  <td><strong>March &amp; December 2022</strong><br /><span class="p2f-muted">Conservative (Johnson / Sunak)</span></td>
-                  <td><code>SI 2022/301</code> &amp; <code>SI 2022/1335</code> (<em>Freeze #2 + Permanent Index Downgrade</em>)</td>
-                  <td>Froze <span class="p2f-nowrap">£27,295</span> / <span class="p2f-nowrap">£49,130</span> for 3 years (2022–23 to 2024–25; 4 tax years total at <span class="p2f-nowrap">£27,295</span>) and <strong>permanently abolished ONS AWE (<code>EARN01</code>) uprating</strong>, replacing it with <strong>ONS RPI (<code>CZBH</code>)</strong> from April 2025 onward (flagged by the House of Lords Secondary Legislation Scrutiny Committee).</td>
+                  <td><strong>Mar &amp; Dec 2022</strong><br /><span class="p2f-muted">Conservative</span></td>
+                  <td><code>SI 2022/301</code> &amp; <code>SI 2022/1335</code> (<em>Freeze #2</em>)</td>
+                  <td>Froze <span class="p2f-nowrap">£27,295</span> / <span class="p2f-nowrap">£49,130</span> for 3 years (2022–23 to 2024–25) and <strong>permanently abolished ONS AWE (<code>EARN01</code>)</strong>, replacing it with <strong>ONS RPI (<code>CZBH</code>)</strong> from April 2025 onward. Flagged by the Lords Secondary Legislation Scrutiny Committee.</td>
                 </tr>
                 <tr>
-                  <td><strong>November 2025 / November 2026</strong><br /><span class="p2f-muted">Labour (Starmer)</span></td>
-                  <td>Autumn Budget 2025 &amp; <code>SI 2026/1175</code> (<em>Freeze #3</em>)</td>
-                  <td>Retained the 2022 RPI-only mechanism and actively suspended even RPI uprating across all three thresholds (<span class="p2f-nowrap">£29,385</span> repayment, <span class="p2f-nowrap">£29,385</span> lower interest, <span class="p2f-nowrap">£52,885</span> upper interest) for 3 years (2027–28 to 2029–30; 4 tax years total at <span class="p2f-nowrap">£29,385</span>), resuming RPI—aligned with <strong>CPIH</strong> from February 2030—on 6 April 2030. Drawn to the special attention of the Lords Secondary Legislation Scrutiny Committee on 26 November 2026.</td>
+                  <td><strong>Nov 2025 / Nov 2026</strong><br /><span class="p2f-muted">Labour</span></td>
+                  <td>Autumn Budget 2025 &amp; <code>SI 2026/1175</code> (<em>Freeze #3</em>, laid 11 Nov 2026)</td>
+                  <td>Retained the 2022 RPI-only rule and froze all three thresholds (<span class="p2f-nowrap">£29,385</span> repayment, <span class="p2f-nowrap">£29,385</span> lower interest, <span class="p2f-nowrap">£52,885</span> upper interest) for 3 more years (2027–28 to 2029–30), resuming RPI&mdash;aligned with <strong>CPIH</strong> from February 2030&mdash;on 6 April 2030. Flagged by the Lords Scrutiny Committee on 26 November 2026.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+
+        <details class="p2f-glossary-disclosure">
+          <summary class="p2f-glossary-summary">
+            Why the ONS inflation index matters (EARN01 vs. RPI CZBH vs. 2030 CPIH alignment)
+            <span class="p2f-caret" aria-hidden="true">&#9656;</span>
+          </summary>
+          <ul class="p2f-index-list">
+            <li>
+              <strong>ONS Average Weekly Earnings (<code>EARN01</code>):</strong> Tracks nominal wage growth (inflation plus real earnings growth), keeping the protected slice of typical graduate pay stable over time.
+            </li>
+            <li>
+              <strong>ONS Retail Prices Index (<code>RPI</code>, March rate <code>CZBH</code>):</strong> Tracks prices only. Whenever wages outpace prices, RPI-only uprating steadily pulls a larger share of graduate pay above the threshold.
+            </li>
+            <li>
+              <strong>February 2030 ONS alignment with <code>CPIH</code>:</strong> From February 2030, ONS aligns RPI methods with CPIH (Consumer Prices Index including owner occupiers&rsquo; housing costs), which historically runs around 0.9 percentage points below legacy RPI&mdash;slowing future threshold rises further.
+            </li>
+          </ul>
+        </details>
       </section>
 
       <!-- SECTION 3: INTERACTIVE IMPACT EXPLORER -->
       <section class="p2f-section" aria-labelledby="p2f-explorer-heading">
         <h2 id="p2f-explorer-heading" class="p2f-section-title">
-          Interactive Impact Explorer (Model v0.6.0)
+          What the Freeze Costs Graduates (Model v0.6.0)
         </h2>
+        <p class="p2f-section-intro">
+          Explore the impact across a 75,000-borrower cohort in constant 2026 prices (illustrative cohort modelling; not personal financial advice or an official DfE/OBR forecast).
+        </p>
 
         <!-- Cohort Switcher -->
         <div class="p2f-cohort-bar" role="group" aria-label="Select borrower cohort">
-          <span class="p2f-cohort-label">Borrower cohort:</span>
+          <span class="p2f-cohort-label">Cohort</span>
           <div class="p2f-cohort-pills">
             <button type="button" class="p2f-pill-btn" data-cohort="midcareer_22yr_45k" aria-pressed="true">
-              Mid-Career Borrower (22 yrs left, £45k balance)
+              Mid-Career (22 yrs left, £45k balance)
             </button>
             <button type="button" class="p2f-pill-btn" data-cohort="midcareer_22yr_52k" aria-pressed="false">
-              Mid-Career Borrower (22 yrs left, £52k balance)
+              Mid-Career (22 yrs left, £52k balance)
             </button>
             <button type="button" class="p2f-pill-btn" data-cohort="fresh_30yr" aria-pressed="false">
-              Fresh Graduate Cohort (30-yr term, £52k mean debt)
+              Fresh Graduate (30-yr term, £52k debt)
             </button>
           </div>
         </div>
@@ -233,47 +262,48 @@ const jsonLd = [
         <!-- 3-Metric Dynamic Cohort Banner -->
         <div class="p2f-banner-grid" aria-live="polite">
           <div class="p2f-banner-card is-teal">
-            <div class="p2f-banner-label">Mean Extra Lifetime Repayment vs. RPI (<span class="p2f-nowrap">S1 − S2</span>)</div>
+            <div class="p2f-banner-label">Extra Lifetime Bill vs. Unfrozen RPI</div>
             <strong class="p2f-banner-val" id="p2f-stat-s2"><span class="p2f-nowrap">+£1,924</span></strong>
-            <span class="p2f-banner-sub" id="p2f-stat-s2-sub">Pure 2027–30 freeze impact (22 yrs left, £45k balance)</span>
+            <span class="p2f-banner-sub" id="p2f-stat-s2-sub">Pure 2027–30 freeze (Mid-Career £45k)</span>
           </div>
 
           <div class="p2f-banner-card is-navy">
-            <div class="p2f-banner-label">Mean Extra Lifetime Repayment vs. 2010 AWE (<span class="p2f-nowrap">S1 − S3</span>)</div>
+            <div class="p2f-banner-label">Extra Lifetime Bill vs. 2010 Earnings Promise</div>
             <strong class="p2f-banner-val" id="p2f-stat-s3"><span class="p2f-nowrap">+£5,308</span></strong>
-            <span class="p2f-banner-sub" id="p2f-stat-s3-sub">Combined 2027–30 freeze + abandonment of 2010 AWE uprating</span>
+            <span class="p2f-banner-sub" id="p2f-stat-s3-sub">2027–30 freeze plus scrapping average-earnings uprating</span>
           </div>
 
           <div class="p2f-banner-card is-grey">
-            <div class="p2f-banner-label">Mean 3-Year Cash Squeeze (2027–30)</div>
+            <div class="p2f-banner-label">Immediate 3-Year Cash Hit (2027–30)</div>
             <strong class="p2f-banner-val" id="p2f-stat-3yr"><span class="p2f-nowrap">+£236</span> <small class="p2f-banner-alt">vs. RPI (<span class="p2f-nowrap">+£331</span> vs. AWE)</small></strong>
-            <span class="p2f-banner-sub" id="p2f-stat-3yr-sub">Mean real extra PAYE collected across FY 2027–28 to 2029–30</span>
+            <span class="p2f-banner-sub" id="p2f-stat-3yr-sub">Average extra PAYE taken across 2027–28 to 2029–30</span>
           </div>
         </div>
 
         <!-- CHART 1: REAL REPAYMENT THRESHOLD PATH -->
-        <article class="p2f-chart-card">
-          <div class="p2f-chart-head">
-            <div>
-              <h3 class="p2f-chart-title">
-                1. Real Repayment Threshold Path (2026–27 to 2035–36, Constant 2026 £)
-              </h3>
-              <p class="p2f-chart-sub">
-                Hover any tax year to compare real thresholds and implied annual statutory PAYE increases for an above-threshold earner.
-              </p>
-            </div>
+        <article class="p2f-chart-block">
+          <div class="p2f-chart-header">
+            <h3 class="p2f-chart-takeaway">
+              Freezing £29,385 until 2030 permanently lowers the threshold&mdash;because inflation uprating never catches up.
+            </h3>
+            <p class="p2f-chart-sub">
+              Real Plan 2 repayment threshold path, 2026–27 to 2035–36 (constant 2026 prices). Hover any year for exact PAYE impact.
+            </p>
+          </div>
+
+          <div class="p2f-chart-controls">
             <div class="p2f-legend" aria-label="Threshold path legend">
               <span class="p2f-legend-item">
                 <span class="p2f-line-swatch is-s1" aria-hidden="true"></span>
-                <span>S1: Enacted Freeze</span>
+                <span>UK Gov. Enacted Freeze (S1)</span>
               </span>
               <span class="p2f-legend-item">
                 <span class="p2f-line-swatch is-s2" aria-hidden="true"></span>
-                <span>S2: Unfrozen RPI</span>
+                <span>Unfrozen RPI (S2)</span>
               </span>
               <span class="p2f-legend-item">
                 <span class="p2f-line-swatch is-s3" aria-hidden="true"></span>
-                <span>S3: Original 2010 AWE</span>
+                <span>Original 2010 Earnings Promise (S3)</span>
               </span>
             </div>
           </div>
@@ -288,23 +318,27 @@ const jsonLd = [
         </article>
 
         <!-- CHART 2: EARNINGS DECILES D1-D10 -->
-        <article class="p2f-chart-card">
-          <div class="p2f-chart-head">
-            <div>
-              <h3 class="p2f-chart-title">
-                2. Impact Across Lifetime Earnings Deciles (D1–D10, Constant 2026 £)
-              </h3>
-              <div class="p2f-view-switch" role="group" aria-label="Decile chart view">
-                <button type="button" class="p2f-seg-btn" data-decile-view="lifetime" aria-pressed="true">
-                  Lifetime Extra Repayment (£)
-                </button>
-                <button type="button" class="p2f-seg-btn" data-decile-view="cash3yr" aria-pressed="false">
-                  Immediate 3-Yr Cash Squeeze (2027–30, £)
-                </button>
-                <button type="button" class="p2f-seg-btn" data-decile-view="split" aria-pressed="false">
-                  Repayment vs. Interest Freeze Split (S1 − S2)
-                </button>
-              </div>
+        <article class="p2f-chart-block">
+          <div class="p2f-chart-header">
+            <h3 class="p2f-chart-takeaway">
+              Every decile pays more in 2027–30 cash, middle earners pay thousands more over a lifetime&mdash;while the top 10% can end up paying less.
+            </h3>
+            <p class="p2f-chart-sub">
+              Extra graduate repayments across lifetime earnings deciles D1 (lowest) to D10 (highest), constant 2026 prices.
+            </p>
+          </div>
+
+          <div class="p2f-chart-controls">
+            <div class="p2f-view-switch" role="group" aria-label="Decile chart view">
+              <button type="button" class="p2f-seg-btn" data-decile-view="lifetime" aria-pressed="true">
+                Lifetime Extra Bill (£)
+              </button>
+              <button type="button" class="p2f-seg-btn" data-decile-view="cash3yr" aria-pressed="false">
+                3-Yr Cash Squeeze (2027–30)
+              </button>
+              <button type="button" class="p2f-seg-btn" data-decile-view="split" aria-pressed="false">
+                Threshold vs. Interest Split
+              </button>
             </div>
 
             <div class="p2f-chart-tools">
@@ -315,11 +349,11 @@ const jsonLd = [
                 </span>
                 <span class="p2f-legend-item">
                   <span class="p2f-bar-swatch is-navy" id="p2f-dleg-2-swatch" aria-hidden="true"></span>
-                  <span id="p2f-dleg-2">Freeze + AWE Abandonment (S1 − S3)</span>
+                  <span id="p2f-dleg-2">Freeze + AWE Scrapped (S1 − S3)</span>
                 </span>
               </div>
-              <button type="button" id="p2f-download-png" class="p2f-util-btn">Download PNG</button>
-              <button type="button" id="p2f-download-csv" class="p2f-util-btn">Download CSV</button>
+              <button type="button" id="p2f-download-png" class="p2f-ghost-btn">PNG</button>
+              <button type="button" id="p2f-download-csv" class="p2f-ghost-btn">CSV</button>
             </div>
           </div>
 
@@ -331,20 +365,21 @@ const jsonLd = [
             ></canvas>
           </div>
 
-          <p id="p2f-decile-takeaway" class="p2f-takeaway" aria-live="polite"></p>
+          <p id="p2f-decile-takeaway" class="p2f-chart-footnote" aria-live="polite"></p>
         </article>
 
         <!-- CHART 3: 14 DEGREE SUBJECTS -->
-        <article class="p2f-chart-card">
-          <div class="p2f-chart-head">
-            <div>
-              <h3 class="p2f-chart-title" id="p2f-subj-title">
-                3. Lifetime Extra Repayment Across All 14 Degree Subjects (Mid-Career £45k Balance, Constant 2026 £)
-              </h3>
-              <p class="p2f-chart-sub" id="p2f-subj-sub">
-                Sorted descending by combined freeze + 2010 AWE abandonment impact (S1 − S3). Hover any subject for exact 3-year cash squeeze and full-repayment share.
-              </p>
-            </div>
+        <article class="p2f-chart-block">
+          <div class="p2f-chart-header">
+            <h3 class="p2f-chart-takeaway">
+              Nurses, social scientists, and allied health graduates take the steepest permanent hit; Economics graduates are hit least.
+            </h3>
+            <p class="p2f-chart-sub" id="p2f-subj-title">
+              Extra lifetime repayment across all 14 degree subjects (Mid-Career £45k balance, constant 2026 prices), sorted by combined impact.
+            </p>
+          </div>
+
+          <div class="p2f-chart-controls">
             <div class="p2f-legend" aria-label="Degree subject chart legend">
               <span class="p2f-legend-item">
                 <span class="p2f-bar-swatch is-teal" aria-hidden="true"></span>
@@ -352,13 +387,13 @@ const jsonLd = [
               </span>
               <span class="p2f-legend-item">
                 <span class="p2f-bar-swatch is-navy" aria-hidden="true"></span>
-                <span>Freeze + AWE Abandonment (S1 − S3)</span>
+                <span>Freeze + AWE Scrapped (S1 − S3)</span>
               </span>
             </div>
           </div>
 
           <p id="p2f-subj-52k-note" class="p2f-inline-note" hidden>
-            Note: Subject-level mid-career bars reflect the £45,000 remaining-balance sensitivity (cohort-wide decile impacts for the £52,000 balance are shown in Chart 2 above).
+            Note: Subject-level mid-career bars reflect the £45,000 remaining-balance sensitivity (cohort-wide decile impacts for the £52,000 balance are shown in the decile chart above).
           </p>
 
           <div class="p2f-canvas-wrap is-subject">
@@ -369,24 +404,96 @@ const jsonLd = [
             ></canvas>
           </div>
 
-          <p class="p2f-takeaway">
-            <strong>Nursing &amp; Midwifery</strong> (<span class="p2f-nowrap">+£3,525</span> fresh / <span class="p2f-nowrap">+£2,701</span> mid-career vs. RPI; <span class="p2f-nowrap">+£11,807</span> vs. AWE), <strong>Social Sciences &amp; Psychology</strong>, and <strong>Allied Health</strong> take the heaviest permanent hit because graduates earn above threshold for decades without clearing their balance, whereas <strong>Economics</strong> (<span class="p2f-nowrap">+£1,009</span> vs. RPI / <span class="p2f-nowrap">+£3,748</span> vs. AWE) is least affected because high early earnings clear balances quickly.
+          <p class="p2f-chart-footnote">
+            <strong>Nursing &amp; Midwifery</strong> (<span class="p2f-nowrap">+£3,525</span> fresh / <span class="p2f-nowrap">+£2,701</span> mid-career vs. RPI; <span class="p2f-nowrap">+£11,807</span> vs. 2010 AWE), <strong>Social Sciences &amp; Psychology</strong>, and <strong>Allied Health</strong> take the steepest hit because graduates earn above threshold for decades without clearing their balance. <strong>Economics</strong> (<span class="p2f-nowrap">+£1,009</span> vs. RPI / <span class="p2f-nowrap">+£3,748</span> vs. AWE) is least affected because high early pay clears loans faster.
           </p>
         </article>
       </section>
 
-      <!-- SECTION 4: EXTERNAL BENCHMARKING, CAVEATS & OPEN METHODOLOGY -->
+      <!-- SECTION 4: WHAT YOU CAN DO BEFORE 6 APRIL 2027 (CTAs) -->
+      <section class="p2f-section p2f-action-section" aria-labelledby="p2f-action-heading">
+        <h2 id="p2f-action-heading" class="p2f-section-title">
+          What You Can Do Before 6 April 2027
+        </h2>
+        <p class="p2f-section-intro">
+          <code>SI 2026/1175</code> takes effect on 6 April 2027 unless Parliament intervenes or ministers reverse course. Use the verified figures above to raise the retrospective rule changes with your representatives.
+        </p>
+
+        <div class="p2f-action-grid">
+          <!-- Action 1: Write to Your MP -->
+          <article class="p2f-action-card">
+            <div class="p2f-action-eyebrow">Action 1 &middot; Parliament</div>
+            <h3 class="p2f-action-title">Write to Your MP</h3>
+            <p class="p2f-action-body">
+              Copy a calm, factual three-paragraph constituent letter citing <code>SI 2026/1175</code>, the 8-of-14-years freeze record, and the Lords Scrutiny Committee warning, then send it via WriteToThem.
+            </p>
+            <div class="p2f-action-buttons">
+              <button type="button" id="p2f-copy-mp" class="p2f-btn-primary">
+                Copy MP letter template
+              </button>
+              <a
+                href="https://www.writetothem.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2f-btn-secondary"
+              >
+                Open WriteToThem &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Action 2: Share With Colleagues, Unions & Journalists -->
+          <article class="p2f-action-card">
+            <div class="p2f-action-eyebrow">Action 2 &middot; Workplaces &amp; Unions</div>
+            <h3 class="p2f-action-title">Share With Colleagues, Unions &amp; Journalists</h3>
+            <p class="p2f-action-body">
+              Copy a concise four-bullet briefing grounded in Model v0.6.0 figures&mdash;ready for RCN, BMA, NEU, or UCU branch reps, workplace chats, or social posts.
+            </p>
+            <div class="p2f-action-buttons">
+              <button type="button" id="p2f-copy-stats" class="p2f-btn-primary">
+                Copy key stats summary
+              </button>
+            </div>
+          </article>
+
+          <!-- Action 3: Check & Download the Open Evidence -->
+          <article class="p2f-action-card">
+            <div class="p2f-action-eyebrow">Action 3 &middot; Open Evidence</div>
+            <h3 class="p2f-action-title">Check &amp; Download the Open Evidence</h3>
+            <p class="p2f-action-body">
+              Audit every figure yourself: export the active cohort&rsquo;s decile and 14-subject tables to CSV or inspect the open model specification on GitHub.
+            </p>
+            <div class="p2f-action-buttons">
+              <button type="button" id="p2f-action-csv" class="p2f-btn-primary">
+                Download CSV
+              </button>
+              <a
+                href={freezeDocsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2f-btn-secondary"
+              >
+                Read GitHub spec &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p id="p2f-action-status" class="p2f-sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- SECTION 5: EXTERNAL BENCHMARKING & KEY CAVEATS -->
       <section class="p2f-section" aria-labelledby="p2f-bench-heading">
         <h2 id="p2f-bench-heading" class="p2f-section-title">
-          External Benchmarking, Key Caveats &amp; Open Methodology
+          External Benchmarking &amp; Key Caveats
         </h2>
 
         <div class="p2f-table-card">
           <div class="p2f-table-header">
-            <h3>Comparison Against IFS (February 2026) Plan 2 Freeze Analysis</h3>
+            <h3 id="p2f-ifs-title">Comparison Against IFS (February 2026) Plan 2 Freeze Analysis</h3>
             <span class="p2f-table-sub">Model-to-model sense check on central magnitudes and distributional shape</span>
           </div>
-          <div class="p2f-table-scroll">
+          <div class="p2f-table-scroll" tabindex="0" role="region" aria-labelledby="p2f-ifs-title">
             <table class="p2f-table">
               <thead>
                 <tr>
@@ -430,7 +537,7 @@ const jsonLd = [
           <h3>Key Caveats</h3>
           <ul>
             <li>
-              <strong>Forward-looking from FY 2026–27 (<code>£29,385</code>):</strong> All scenarios start from the enacted 2026–27 threshold of <span class="p2f-nowrap">£29,385</span>. Real threshold erosion already imposed during the 2021–25 freeze (Freeze #2) is treated as sunk and excluded from the figures above—meaning cumulative losses since Plan 2&rsquo;s 2012 launch are larger than the forward 2027–30 totals shown here.
+              <strong>Forward-looking from FY 2026–27 (<code>£29,385</code>):</strong> All scenarios start from the enacted 2026–27 threshold of <span class="p2f-nowrap">£29,385</span>. Real threshold erosion already imposed during the 2021–25 freeze (Freeze #2) is treated as sunk and excluded from the figures above&mdash;meaning cumulative losses since Plan 2&rsquo;s 2012 launch are larger than the forward 2027–30 totals shown here.
             </li>
             <li>
               <strong>Why lifetime peaks sit in D6–D8 rather than IFS&rsquo;s D3–D4:</strong> Model v0.6.0 assigns a permanent binary low-attachment state in lower deciles (calibrated to match DfE Table 9 tail repayments), which concentrates borrowers who earn steadily above threshold without clearing their balance into deciles D5–D8 rather than D3–D4.
@@ -445,7 +552,7 @@ const jsonLd = [
         </div>
       </section>
 
-      <!-- QUIET 1-LINE PROVENANCE FOOTER (ZERO DUPLICATE COMMISSION NOTICE) -->
+      <!-- QUIET 1-LINE PROVENANCE FOOTER -->
       <p class="p2f-provenance">
         Document Suite v1.1 &bull; Model v0.6.0 (75,000-borrower cohort, constant 2026 prices) &bull; Full methodology and parameter audit in{' '}
         <a href={freezeDocsUrl} target="_blank" rel="noopener noreferrer">GitHub docs/models/plan2_threshold_freeze.md</a> &bull; Compare Plan 2 against Plan 5 and worked design options in the{' '}
