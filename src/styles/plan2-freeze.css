@@ -6,6 +6,14 @@
   display: none !important;
 }
 
+.p2f-page button:focus-visible,
+.p2f-page summary:focus-visible,
+.p2f-page a:focus-visible,
+.p2f-table-scroll:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .p2f-page {
   background: #FFFFFF;
   padding: 2.5rem 0 4rem;
@@ -798,7 +806,16 @@
 
   .p2f-pill-btn {
     font-size: 0.8125rem;
-    padding: 0.45rem 0.85rem;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+  }
+
+  .p2f-ghost-btn,
+  .p2f-glossary-summary,
+  .p2f-btn-primary,
+  .p2f-btn-secondary {
+    min-height: 44px;
+    min-width: 44px;
   }
 
   .p2f-view-switch {
@@ -811,6 +828,8 @@
     width: 100%;
     text-align: left;
     white-space: normal;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
   }
 
   .p2f-canvas-wrap.is-threshold {

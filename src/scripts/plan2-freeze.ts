@@ -301,6 +301,8 @@ function renderThresholdChart(): void {
           grid: { display: false },
           border: { color: '#E2E8F0' },
           ticks: {
+            maxRotation: 45,
+            autoSkipPadding: 8,
             color: '#475569',
             font: { size: 12 },
           },
@@ -468,6 +470,8 @@ function renderDecileChart(): void {
           grid: { display: false },
           border: { color: '#E2E8F0' },
           ticks: {
+            autoSkip: false,
+            maxRotation: 0,
             color: '#475569',
             font: { size: 12, weight: 500 },
           },

@@ -75,7 +75,7 @@
       "branch": "feat/plan2-threshold-freeze-explainer",
       "area": "QA & Accessibility",
       "priority": "P1",
-      "status": "queued",
+      "status": "done",
       "verify_paths": [
         "src/pages/tools/student-loans-ready-reckoner/index.astro",
         "src/pages/tools/plan2-threshold-freeze.astro",

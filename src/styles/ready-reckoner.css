@@ -6,6 +6,26 @@
   display: none !important;
 }
 
+.sle-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sle-page button:focus-visible,
+.sle-page summary:focus-visible,
+.sle-page select:focus-visible,
+.sle-page a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .sle-page {
   background: #FFFFFF;
   padding: 2.5rem 0 4rem;
@@ -1081,7 +1101,21 @@
 
   .sle-preset-btn {
     font-size: 0.8125rem;
-    padding: 0.5rem 0.8125rem;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+  }
+
+  .sle-ghost-btn,
+  .sle-opt-btn,
+  .sle-vbt-sort-pill,
+  .sle-select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sle-accounts-summary {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
   }
 
   .sle-params-drawer {
@@ -1104,7 +1138,8 @@
     flex: 1;
     text-align: center;
     font-size: 0.8125rem;
-    padding: 0.4375rem 0.5rem;
+    padding: 0.625rem 0.5rem;
+    min-height: 44px;
   }
 
   .sle-canvas-wrap.is-decile {

@@ -594,19 +594,22 @@ function renderDecileChart(m: ComputedScenario): void {
   wrap.className = 'sle-canvas-wrap is-decile';
   if (activeChart) activeChart.destroy();
 
-  // Salary anchors on D1, D5, and D10 directly from Model v0.6.0
-  const labels: (string | string[])[] = [
-    ['D1', `~£${DECILE_AVG_ANNUAL_K[0]}k/yr`],
-    'D2',
-    'D3',
-    'D4',
-    ['D5', `~£${DECILE_AVG_ANNUAL_K[4]}k/yr`],
-    'D6',
-    'D7',
-    'D8',
-    'D9',
-    ['D10', `~£${DECILE_AVG_ANNUAL_K[9]}k/yr`],
-  ];
+  // Salary anchors on D1, D5, and D10 directly from Model v0.6.0 (compact D1–D10 on narrow mobile to prevent label overlap)
+  const isNarrow = window.innerWidth < 480;
+  const labels: (string | string[])[] = isNarrow
+    ? ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10']
+    : [
+        ['D1', `~£${DECILE_AVG_ANNUAL_K[0]}k/yr`],
+        'D2',
+        'D3',
+        'D4',
+        ['D5', `~£${DECILE_AVG_ANNUAL_K[4]}k/yr`],
+        'D6',
+        'D7',
+        'D8',
+        'D9',
+        ['D10', `~£${DECILE_AVG_ANNUAL_K[9]}k/yr`],
+      ];
   const plan2Data = PLAN2.decile_mean_lifetime_repaid_gbp;
   const plan5Data = PLAN5.decile_mean_lifetime_repaid_gbp;
   const selectedData = m.raw.decile_mean_lifetime_repaid_gbp;
@@ -691,12 +694,16 @@ function renderDecileChart(m: ComputedScenario): void {
           grid: { display: false },
           border: { color: '#E2E8F0' },
           ticks: {
+            autoSkip: false,
+            maxRotation: 0,
             color: '#475569',
             font: { size: 12, weight: 500 },
           },
           title: {
             display: true,
-            text: 'Lifetime graduate earnings decile (43-yr average annual pay shown for D1, D5, D10)',
+            text: isNarrow
+              ? 'Lifetime graduate earnings decile (D1 lowest to D10 highest)'
+              : 'Lifetime graduate earnings decile (43-yr average annual pay shown for D1, D5, D10)',
             color: '#475569',
             font: { size: 13, weight: 600 },
             padding: { top: 10 },
@@ -782,6 +789,7 @@ function renderSubjectVisualTable(m: ComputedScenario, data: SubjectMatrix): voi
   document.querySelectorAll<HTMLButtonElement>('.sle-vbt-th[data-vbt-sort]').forEach((th) => {
     const active = th.dataset.vbtSort === subjectSortKey;
     th.classList.toggle('is-sorted', active);
+    th.setAttribute('aria-pressed', active ? 'true' : 'false');
     const arrow = th.querySelector('.sle-sort-arrow');
     if (arrow) {
       if (!active) arrow.textContent = '';
@@ -1074,6 +1082,18 @@ function bindEvents(): void {
         renderSubjectVisualTable(computeScenario(state), subjectData);
       }
     });
+  });
+
+  // Re-render decile axis labels cleanly when crossing narrow mobile threshold
+  let lastNarrow = window.innerWidth < 480;
+  window.addEventListener('resize', () => {
+    const nowNarrow = window.innerWidth < 480;
+    if (nowNarrow !== lastNarrow) {
+      lastNarrow = nowNarrow;
+      if (state.view === 'decile') {
+        renderDecileChart(computeScenario(state));
+      }
+    }
   });
 }
 

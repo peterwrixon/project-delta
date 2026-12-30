@@ -241,7 +241,8 @@ const jsonLd = [
       </section>
 
       <!-- 3. SIMPLIFIED PINNED 3-COLUMN COMPARISON STRIP (2 CLEAN LINES ONLY) -->
-      <section class="sle-summary-section" aria-label="Pinned taxpayer subsidy comparison">
+      <section class="sle-summary-section" aria-labelledby="sle-summary-heading">
+        <h2 id="sle-summary-heading" class="sle-sr-only">Pinned taxpayer subsidy comparison</h2>
         <div class="sle-fiscal-strip">
           <!-- Card 1: Pinned Plan 2 -->
           <article class="sle-fiscal-col is-plan2">
@@ -413,20 +414,20 @@ const jsonLd = [
             <button type="button" class="sle-vbt-sort-pill" data-vbt-sort="name" aria-pressed="false">A–Z</button>
           </div>
 
-          <div class="sle-vbt-head" role="row">
-            <button type="button" class="sle-vbt-th is-subj" data-vbt-sort="name">
+          <div class="sle-vbt-head" role="group" aria-label="Sort degree subjects">
+            <button type="button" class="sle-vbt-th is-subj" data-vbt-sort="name" aria-pressed="false">
               <span>Subject</span>
               <span class="sle-sort-arrow" aria-hidden="true"></span>
             </button>
-            <button type="button" class="sle-vbt-th is-debt" data-vbt-sort="debt">
+            <button type="button" class="sle-vbt-th is-debt" data-vbt-sort="debt" aria-pressed="false">
               <span>Typical Debt</span>
               <span class="sle-sort-arrow" aria-hidden="true"></span>
             </button>
-            <button type="button" class="sle-vbt-th is-bar is-sorted" data-vbt-sort="repaid">
+            <button type="button" class="sle-vbt-th is-bar is-sorted" data-vbt-sort="repaid" aria-pressed="true">
               <span>Expected Lifetime Repaid</span>
               <span class="sle-sort-arrow" aria-hidden="true">&#9662;</span>
             </button>
-            <button type="button" class="sle-vbt-th is-delta" data-vbt-sort="delta">
+            <button type="button" class="sle-vbt-th is-delta" data-vbt-sort="delta" aria-pressed="false">
               <span>vs. Plan 5</span>
               <span class="sle-sort-arrow" aria-hidden="true"></span>
             </button>

@@ -3,9 +3,9 @@
 # Project DELTA — Web Tool & v1.1 Launch Prompt Board
 
 - **Branch:** `feat/plan2-threshold-freeze-explainer`
-- **Working tree:** 10 uncommitted changes
-- **Progress:** 3/5 done (60%)
-- **Last rendered:** 2026-12-29 21:30 UTC
+- **Working tree:** 8 uncommitted changes
+- **Progress:** 4/5 done (80%)
+- **Last rendered:** 2026-12-30 02:22 UTC
 - **Refresh:** `npm run board` (also renders local gitignored Kanban board at `docs/internal/PROMPT_BOARD.html`)
 
 ## Summary
@@ -15,7 +15,7 @@
 | `WEB-01` | **P0** | Done | Design System | `feat/plan2-threshold-freeze-explainer` | Design system (docs/DESIGN_SYSTEM.md) + Prompt Board renderer | ✓ 5/5 |
 | `WEB-02` | **P0** | Done | Ready Reckoner | `feat/student-loans-ready-reckoner` | Visual-only simplification of /tools/student-loans-ready-reckoner following docs/DESIGN_SYSTEM.md | ✓ 3/3 |
 | `WEB-03` | **P0** | Done | Plan 2 Freeze | `feat/plan2-threshold-freeze-explainer` | Persuasive copy, statutory timeline, and MP/union CTAs on /tools/plan2-threshold-freeze | ✓ 3/3 |
-| `WEB-04` | **P1** | Queued | QA & Accessibility | `feat/plan2-threshold-freeze-explainer` | Mobile (390x844) & Lighthouse accessibility sweep across both tools | ✓ 4/4 |
+| `WEB-04` | **P1** | Done | QA & Accessibility | `feat/plan2-threshold-freeze-explainer` | Mobile (390x844) & Lighthouse accessibility sweep across both tools | ✓ 4/4 |
 | `WEB-05` | **P1** | Queued | Release | `main` | Merge feat/student-loans-ready-reckoner + feat/plan2-threshold-freeze-explainer into main for v1.1 launch | ✓ 4/4 |
 
 ## Task Checklists & Prompts
@@ -126,16 +126,16 @@ Verification:
 
 ### WEB-04 — Mobile (390x844) & Lighthouse accessibility sweep across both tools
 
-- **Status:** Queued · **Priority:** P1 · **Area:** QA & Accessibility · **Branch:** `feat/plan2-threshold-freeze-explainer`
+- **Status:** Done · **Priority:** P1 · **Area:** QA & Accessibility · **Branch:** `feat/plan2-threshold-freeze-explainer`
 - **Verify paths:** ✓ `src/pages/tools/student-loans-ready-reckoner/index.astro`, ✓ `src/pages/tools/plan2-threshold-freeze.astro`, ✓ `src/styles/ready-reckoner.css`, ✓ `src/styles/plan2-freeze.css`
 
 **Done criteria:**
-- [ ] Zero horizontal overflow (document.documentElement.scrollWidth <= window.innerWidth) at 390x844 mobile and 1440x900 desktop on both /tools/student-loans-ready-reckoner/ and /tools/plan2-threshold-freeze/
-- [ ] Every interactive control (buttons, tabs, select/range inputs, details summaries, sortable table headers) has accessible names, >=44px touch targets on mobile where practical, and visible :focus-visible rings
-- [ ] WCAG 2.1 AA contrast (>=4.5:1 text, >=3:1 UI/chart elements) verified across both tools, with no sub-12px copy
-- [ ] Lighthouse Accessibility score >=95 and Best Practices >=95 on local preview build for both tool routes
-- [ ] Chart.js canvases resize cleanly on orientation/viewport change without label clipping or overlapping axes
-- [ ] npm run check and npm run build pass with 0 errors
+- [x] Zero horizontal overflow (document.documentElement.scrollWidth <= window.innerWidth) at 390x844 mobile and 1440x900 desktop on both /tools/student-loans-ready-reckoner/ and /tools/plan2-threshold-freeze/
+- [x] Every interactive control (buttons, tabs, select/range inputs, details summaries, sortable table headers) has accessible names, >=44px touch targets on mobile where practical, and visible :focus-visible rings
+- [x] WCAG 2.1 AA contrast (>=4.5:1 text, >=3:1 UI/chart elements) verified across both tools, with no sub-12px copy
+- [x] Lighthouse Accessibility score >=95 and Best Practices >=95 on local preview build for both tool routes
+- [x] Chart.js canvases resize cleanly on orientation/viewport change without label clipping or overlapping axes
+- [x] npm run check and npm run build pass with 0 errors
 
 <details>
 <summary>Copy-paste prompt</summary>
