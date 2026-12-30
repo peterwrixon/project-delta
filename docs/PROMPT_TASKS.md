@@ -2,10 +2,10 @@
 
 # Project DELTA — Web Tool & v1.1 Launch Prompt Board
 
-- **Branch:** `feat/plan2-threshold-freeze-explainer`
-- **Working tree:** 8 uncommitted changes
-- **Progress:** 4/5 done (80%)
-- **Last rendered:** 2026-12-30 02:22 UTC
+- **Branch:** `main`
+- **Working tree:** 1 uncommitted change
+- **Progress:** 5/5 done (100%)
+- **Last rendered:** 2026-12-30 02:47 UTC
 - **Refresh:** `npm run board` (also renders local gitignored Kanban board at `docs/internal/PROMPT_BOARD.html`)
 
 ## Summary
@@ -16,7 +16,7 @@
 | `WEB-02` | **P0** | Done | Ready Reckoner | `feat/student-loans-ready-reckoner` | Visual-only simplification of /tools/student-loans-ready-reckoner following docs/DESIGN_SYSTEM.md | ✓ 3/3 |
 | `WEB-03` | **P0** | Done | Plan 2 Freeze | `feat/plan2-threshold-freeze-explainer` | Persuasive copy, statutory timeline, and MP/union CTAs on /tools/plan2-threshold-freeze | ✓ 3/3 |
 | `WEB-04` | **P1** | Done | QA & Accessibility | `feat/plan2-threshold-freeze-explainer` | Mobile (390x844) & Lighthouse accessibility sweep across both tools | ✓ 4/4 |
-| `WEB-05` | **P1** | Queued | Release | `main` | Merge feat/student-loans-ready-reckoner + feat/plan2-threshold-freeze-explainer into main for v1.1 launch | ✓ 4/4 |
+| `WEB-05` | **P1** | Done | Release | `main` | Merge feat/student-loans-ready-reckoner + feat/plan2-threshold-freeze-explainer into main for v1.1 launch | ✓ 4/4 |
 
 ## Task Checklists & Prompts
 
@@ -169,16 +169,16 @@ Verification:
 
 ### WEB-05 — Merge feat/student-loans-ready-reckoner + feat/plan2-threshold-freeze-explainer into main for v1.1 launch
 
-- **Status:** Queued · **Priority:** P1 · **Area:** Release · **Branch:** `main`
+- **Status:** Done · **Priority:** P1 · **Area:** Release · **Branch:** `main`
 - **Verify paths:** ✓ `docs/DESIGN_SYSTEM.md`, ✓ `docs/PROMPT_TASKS.md`, ✓ `src/pages/tools/student-loans-ready-reckoner/index.astro`, ✓ `src/pages/tools/plan2-threshold-freeze.astro`
 
 **Done criteria:**
-- [ ] WEB-01, WEB-02, WEB-03, and WEB-04 are complete and verified clean on their respective branches
-- [ ] No macOS iCloud duplicate files (* 2.*) or ignored docs/internal/ artifacts are staged or committed
-- [ ] feat/student-loans-ready-reckoner (WEB-02) and feat/plan2-threshold-freeze-explainer (WEB-01, WEB-03, WEB-04) merge cleanly into main with zero unresolved conflicts
-- [ ] docs/prompt_tasks.json updated to mark completed tasks done and npm run board refreshed so docs/PROMPT_TASKS.md reflects v1.1 launch state
-- [ ] Final npm run check and npm run build pass on main with 0 errors and all tool links, sitemaps, and attribution notices intact
-- [ ] Push to origin/main ONLY after explicit user sign-off
+- [x] WEB-01, WEB-02, WEB-03, and WEB-04 are complete and verified clean on their respective branches
+- [x] No macOS iCloud duplicate files (* 2.*) or ignored docs/internal/ artifacts are staged or committed
+- [x] feat/student-loans-ready-reckoner (WEB-02) and feat/plan2-threshold-freeze-explainer (WEB-01, WEB-03, WEB-04) merge cleanly into main with zero unresolved conflicts
+- [x] docs/prompt_tasks.json updated to mark completed tasks done and npm run board refreshed so docs/PROMPT_TASKS.md reflects v1.1 launch state
+- [x] Final npm run check and npm run build pass on main with 0 errors and all tool links, sitemaps, and attribution notices intact
+- [x] Push to origin/main ONLY after explicit user sign-off
 
 <details>
 <summary>Copy-paste prompt</summary>

@@ -98,7 +98,7 @@
       "branch": "main",
       "area": "Release",
       "priority": "P1",
-      "status": "queued",
+      "status": "done",
       "verify_paths": [
         "docs/DESIGN_SYSTEM.md",
         "docs/PROMPT_TASKS.md",
