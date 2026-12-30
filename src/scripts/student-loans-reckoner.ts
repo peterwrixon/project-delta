@@ -476,7 +476,7 @@ function syncControls(m: ComputedScenario): void {
   const progNote = document.getElementById('sle-prog-note');
   if (progNote) progNote.hidden = state.rep !== 'prog_6_12';
 
-  // Rail 2 cap enablement (active on SPTSA settings; disabled on plan5_private)
+  // Rail 2 cap enablement (clickable on all Public Trust SPTSA settings; clearly disabled on Current Law Plan 5)
   const r2Fieldset = document.getElementById('sle-rail2-fieldset');
   const r2Note = document.getElementById('sle-rail2-note');
   const isPrivate = state.bs === 'plan5_private';
@@ -484,16 +484,26 @@ function syncControls(m: ComputedScenario): void {
   if (r2Fieldset) {
     r2Fieldset.classList.toggle('is-disabled', isPrivate);
     r2Fieldset.querySelectorAll<HTMLButtonElement>('button[data-lever="r2"]').forEach((btn) => {
-      btn.disabled = isPrivate || (!r2FullGrid && btn.dataset.value !== '1000');
+      btn.disabled = isPrivate;
+      if (isPrivate) {
+        btn.title = 'Applies only to Public Trust housing settings';
+      } else if (!r2FullGrid && btn.dataset.value !== '1000') {
+        btn.title = 'Switches to Audited Net TRAC (40-year term, RPI-linked) to compare this cap';
+      } else {
+        btn.removeAttribute('title');
+      }
     });
   }
   if (r2Note) {
     if (isPrivate) {
-      r2Note.textContent = 'Applies only to Public Trust housing settings.';
+      r2Note.textContent =
+        'Not applicable under Current Law (Plan 5). Choose any Public Trust housing option to compare £0, £750, and £1,000 caps.';
     } else if (!r2FullGrid) {
-      r2Note.textContent = '£0 and £750 options are pre-computed on Audited Net TRAC (40-year term, inflation-linked); showing £1,000.';
+      r2Note.textContent =
+        'Showing £1,000 cap here. Clicking £0 or £750 switches to Audited Net TRAC (40-year term, RPI-linked) where those caps are pre-computed.';
     } else {
-      r2Note.textContent = 'Optional study-essentials loan cap (60% take-up) on Public Trust housing settings.';
+      r2Note.textContent =
+        'Optional study-essentials loan cap (60% take-up) on Public Trust housing settings.';
     }
   }
 
@@ -1046,6 +1056,19 @@ function bindEvents(): void {
       const lever = leverBtn.dataset.lever as keyof Omit<ExplorerState, 'view'>;
       const val = leverBtn.dataset.value;
       if (!val) return;
+      if (lever === 'r2' && val !== '1000') {
+        const needsSnap =
+          state.bs !== 'spts_net_trac' || state.term !== '40' || state.idx !== 'rpi';
+        if (needsSnap) {
+          state.bs = 'spts_net_trac';
+          state.gc = 'default';
+          state.term = '40';
+          state.idx = 'rpi';
+          setStatusMessage(
+            `Switched to Audited Net TRAC (40-yr, RPI) for £${Number(val).toLocaleString('en-GB')} cap`
+          );
+        }
+      }
       (state[lever] as string) = val;
       void renderAll();
       return;

@@ -355,6 +355,10 @@
 }
 
 .sle-opt-btn:disabled {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #94A3B8;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
