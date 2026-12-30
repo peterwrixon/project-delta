@@ -143,15 +143,22 @@ const jsonLd = [
         </div>
 
         <div class="sle-secondary-row">
-          <p id="sle-active-spec" class="sle-active-spec" aria-live="polite">
-            Active: 2.45% interest &middot; 9% rate &middot; 40-year term &middot; inflation-linked threshold
-          </p>
+          <div id="sle-active-spec" class="sle-active-spec" aria-live="polite">
+            <span class="sle-spec-heading">Active policy levers:</span>
+            <ul class="sle-spec-list">
+              <li><strong>Interest:</strong> 2.45% HMT FReM rate (PES 2025 09: &minus;0.55% real to Feb 2030 at ~3.0% RPI; +0.35% real post-2030 at ~2.1% RPI/CPIH)</li>
+              <li><strong>Repayment rate:</strong> 9% repayment rate (above &pound;25,000)</li>
+              <li><strong>Repayment term:</strong> 40-year repayment term</li>
+              <li><strong>Threshold uprating:</strong> RPI-linked threshold (~3.0%/yr medium term to Feb 2030; ~2.1%/yr OBR long-run post-2030 after RPI&rarr;CPIH alignment; CPI 2.0%)</li>
+              <li><strong>Funding &amp; housing:</strong> Public Trust housing (SPTSA) + targeted Net TRAC grants (&pound;1,000/yr optional essentials cap)</li>
+            </ul>
+          </div>
 
           <div class="sle-utility-group">
             <button
               type="button"
               id="sle-toggle-params"
-              class="sle-ghost-btn sle-params-toggle"
+              class="sle-action-btn sle-params-toggle"
               aria-expanded="false"
               aria-controls="sle-params-drawer"
             >
@@ -159,11 +166,14 @@ const jsonLd = [
               <span id="sle-custom-dot" class="sle-custom-dot" hidden title="Custom parameter settings active"></span>
               <span class="sle-chevron" aria-hidden="true">&#9662;</span>
             </button>
-            <button type="button" id="sle-share-link" class="sle-ghost-btn">Share link</button>
-            <button type="button" id="sle-download-csv" class="sle-ghost-btn">CSV</button>
+            <button type="button" id="sle-share-link" class="sle-action-btn">Share link</button>
+            <button type="button" id="sle-download-csv" class="sle-action-btn">Download CSV</button>
             <span id="sle-action-status" class="sle-status-msg" role="status" aria-live="polite"></span>
           </div>
         </div>
+        <noscript>
+          <p class="sle-noscript-msg">JavaScript is required to switch scenarios, customise parameters, and render the interactive charts.</p>
+        </noscript>
 
         <!-- Collapsible Parameter Drawer (Closed by Default) -->
         <div id="sle-params-drawer" class="sle-params-drawer" hidden>
@@ -186,11 +196,13 @@ const jsonLd = [
               <div class="sle-pill-row">
                 <button type="button" class="sle-opt-btn" data-lever="ir" data-value="zero_nominal" aria-pressed="false">0%</button>
                 <button type="button" class="sle-opt-btn" data-lever="ir" data-value="cpi_200" aria-pressed="false">2.0% CPI</button>
-                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="pes_245" aria-pressed="true">2.45% PES</button>
+                <button type="button" class="sle-opt-btn" data-lever="ir" data-value="pes_245" aria-pressed="true">2.45% FReM</button>
                 <button type="button" class="sle-opt-btn" data-lever="ir" data-value="plan5_rpi" aria-pressed="false">Plan 5 RPI</button>
                 <button type="button" class="sle-opt-btn" data-lever="ir" data-value="boe_base_400" aria-pressed="false">4.0% BoE</button>
               </div>
-              <p class="sle-lever-note">Fixed rates (0%, 2.0%, 4.0%) illustrate loan mechanics rather than interest forecasts.</p>
+              <p class="sle-lever-note">
+                2.45% FReM (HMT PES 2025 09) is &minus;0.55% real to Feb 2030 (~3.0% RPI) and +0.35% real post-2030 (~2.1% RPI/CPIH). Plan 5 RPI tracks ~3.0% nominal to 2030 then ~2.1%.
+              </p>
             </fieldset>
 
             <!-- Control 3: Repayment Rate -->
@@ -217,11 +229,14 @@ const jsonLd = [
 
             <!-- Control 5: Threshold Uprating -->
             <fieldset class="sle-lever">
-              <legend class="sle-lever-label">Threshold uprating</legend>
+              <legend class="sle-lever-label">Threshold uprating (from £25,000)</legend>
               <div class="sle-pill-row">
                 <button type="button" class="sle-opt-btn" data-lever="idx" data-value="rpi" aria-pressed="true">Inflation (RPI)</button>
                 <button type="button" class="sle-opt-btn" data-lever="idx" data-value="awe_real_12" aria-pressed="false">Wages (AWE +1.2%)</button>
               </div>
+              <p class="sle-lever-note">
+                RPI: ~3.0%/yr medium term to Feb 2030, ~2.1%/yr OBR long-run post-2030 (RPI&rarr;CPIH alignment; CPI steady state 2.0%). AWE (ONS EARN01 KAI9): ~4.2%/yr to 2030, ~3.3%/yr long-run (+1.2% real).
+              </p>
             </fieldset>
 
             <!-- Control 6: Optional Study-Essentials Cap -->
@@ -381,7 +396,7 @@ const jsonLd = [
               </span>
             </div>
 
-            <button type="button" id="sle-download-png" class="sle-ghost-btn sle-png-btn" aria-label="Download chart as PNG">
+            <button type="button" id="sle-download-png" class="sle-action-btn sle-png-btn" aria-label="Download chart as PNG">
               <svg class="sle-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M2.5 12.5h11" stroke-linecap="round" stroke-linejoin="round" />
               </svg>

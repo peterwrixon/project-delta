@@ -163,50 +163,61 @@ const expandedSubjects = new Set<string>();
 const DECILE_AVG_ANNUAL_K = macro.decile_mean_43yr_earnings_gbp.map((tot) => Math.round(tot / 43 / 1000));
 
 const IR_LABELS: Record<string, string> = {
-  zero_nominal: '0% interest',
-  cpi_200: '2.0% interest (CPI)',
-  pes_245: '2.45% interest',
-  plan5_rpi: 'Plan 5 RPI interest',
-  boe_base_400: '4.0% interest',
+  zero_nominal: '0.00% nominal interest (real balance falls with inflation)',
+  cpi_200: '2.00% nominal fixed (OBR long-run CPI steady-state target)',
+  pes_245:
+    '2.45% HMT FReM rate (PES 2025 09: −0.55% real to Feb 2030 at ~3.0% RPI; +0.35% real post-2030 at ~2.1% RPI/CPIH)',
+  plan5_rpi:
+    'Plan 5 RPI interest (~3.0% nominal medium term to Feb 2030; ~2.1% nominal OBR long-run post-2030 after RPI→CPIH alignment; 0% real vs. RPI)',
+  boe_base_400: '4.00% nominal illustrative rate (~1.0% real to Feb 2030; ~1.9% real post-2030)',
 };
 const REP_LABELS: Record<string, string> = {
-  flat_8: '8% rate',
-  flat_9: '9% rate',
-  flat_10: '10% rate',
-  prog_6_12: '6% / 12% stepped rate',
+  flat_8: '8% repayment rate (above £25,000)',
+  flat_9: '9% repayment rate (above £25,000)',
+  flat_10: '10% repayment rate (above £25,000)',
+  prog_6_12: '6% / 12% stepped repayment rate (6% from £25,000–£50,270; 12% above £50,270)',
 };
 const TERM_LABELS: Record<string, string> = {
-  '35': '35-year term',
-  '40': '40-year term',
-  spa_68: 'write-off at age 68',
+  '35': '35-year repayment term',
+  '40': '40-year repayment term',
+  spa_68: 'Repayment term to State Pension Age (age 68)',
 };
 const IDX_LABELS: Record<string, string> = {
-  rpi: 'inflation-linked threshold',
-  awe_real_12: 'wages-linked threshold',
+  rpi: 'RPI-linked threshold (~3.0%/yr medium term to Feb 2030; ~2.1%/yr OBR long-run post-2030 after RPI→CPIH alignment; CPI 2.0%)',
+  awe_real_12:
+    'AWE wages-linked threshold (ONS EARN01 KAI9: ~4.2%/yr nominal to 2030; ~3.3%/yr OBR long-run = +1.2%/yr real)',
 };
 
-function getActiveSpecLine(s: ExplorerState): string {
-  const fundingLabel =
+function getActiveSpecHtml(s: ExplorerState): string {
+  const fundingBase =
     s.bs === 'plan5_private'
-      ? '£9,790 fee cap + private rent loans'
+      ? '£9,790 fee cap + private rent maintenance loans'
       : s.bs === 'spts_cap_fee'
-        ? 'Public Trust housing + £9,790 fee cap'
+        ? 'Public Trust housing (SPTSA) + £9,790 fee cap'
         : s.bs === 'spts_net_trac'
-          ? 'Public Trust housing + targeted grants'
+          ? 'Public Trust housing (SPTSA) + targeted Net TRAC grants'
           : s.gc === 'capped_fees_only'
-            ? 'Public Trust housing + capped fees only'
-            : 'Public Trust housing + full 14-subject grants';
-  const parts = [
-    IR_LABELS[s.ir] || s.ir,
-    REP_LABELS[s.rep] || s.rep,
-    TERM_LABELS[s.term] || s.term,
-    IDX_LABELS[s.idx] || s.idx,
-    fundingLabel,
+            ? 'Public Trust housing (SPTSA) + capped fees only'
+            : 'Public Trust housing (SPTSA) + full 14-subject grants';
+  const fundingLabel =
+    s.bs !== 'plan5_private'
+      ? `${fundingBase} (£${Number(getEffectiveR2(s)).toLocaleString('en-GB')}/yr optional essentials cap)`
+      : fundingBase;
+
+  const items: Array<[string, string]> = [
+    ['Interest', IR_LABELS[s.ir] || s.ir],
+    ['Repayment rate', REP_LABELS[s.rep] || s.rep],
+    ['Repayment term', TERM_LABELS[s.term] || s.term],
+    ['Threshold uprating', IDX_LABELS[s.idx] || s.idx],
+    ['Funding & housing', fundingLabel],
   ];
-  if (s.bs !== 'plan5_private') {
-    parts.push(`£${Number(getEffectiveR2(s)).toLocaleString('en-GB')} study-essentials cap`);
-  }
-  return `Active: ${parts.join(' · ')}`;
+
+  return (
+    `<span class="sle-spec-heading">Active policy levers:</span>` +
+    `<ul class="sle-spec-list">` +
+    items.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('') +
+    `</ul>`
+  );
 }
 
 // Formatters
@@ -504,9 +515,9 @@ function syncControls(m: ComputedScenario): void {
   if (canvasWrap) canvasWrap.hidden = isSubject;
   if (tableWrap) tableWrap.hidden = !isSubject;
 
-  // 1-line active settings summary
+  // Structured active policy levers summary
   const specEl = document.getElementById('sle-active-spec');
-  if (specEl) specEl.textContent = getActiveSpecLine(state);
+  if (specEl) specEl.innerHTML = getActiveSpecHtml(state);
 }
 
 function updateFiscalStrip(m: ComputedScenario): void {
@@ -657,7 +668,8 @@ function renderDecileChart(m: ComputedScenario): void {
   canvas.dataset.seriesLabels = datasets.map((d) => d.label || '').join('|');
   canvas.dataset.selectedD10 = String(selectedData[9]);
 
-  activeChart = new Chart<'bar', number[], string | string[]>(canvas, {
+  try {
+    activeChart = new Chart<'bar', number[], string | string[]>(canvas, {
     type: 'bar',
     data: { labels, datasets },
     options: {
@@ -733,6 +745,14 @@ function renderDecileChart(m: ComputedScenario): void {
       },
     },
   });
+  } catch (err) {
+    console.error('[Student Loans Explorer] Chart render error:', err);
+    const loadingEl = document.getElementById('sle-chart-loading');
+    if (loadingEl) {
+      loadingEl.hidden = false;
+      loadingEl.textContent = 'Interactive chart could not initialise in this browser view. Try refreshing the page.';
+    }
+  }
 }
 
 function getTierBadge(tier: string): { label: string; cls: string } {
@@ -993,24 +1013,91 @@ function downloadCsv(): void {
 }
 
 function bindEvents(): void {
-  // 6 Preset buttons
-  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const preset = PRESETS.find((p) => p.id === btn.dataset.preset);
+  const root = document.querySelector<HTMLElement>('.sle-page');
+  if (!root || root.dataset.sleBound === 'true') return;
+  root.dataset.sleBound = 'true';
+
+  // Delegated click handler so button clicks (including inner spans/icons) always fire reliably
+  root.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+
+    const presetBtn = target.closest<HTMLButtonElement>('[data-preset]');
+    if (presetBtn) {
+      const preset = PRESETS.find((p) => p.id === presetBtn.dataset.preset);
       if (!preset) return;
       Object.assign(state, preset.params);
       void renderAll();
-    });
-  });
+      return;
+    }
 
-  // Customise parameters toggle
-  const toggleBtn = document.getElementById('sle-toggle-params');
-  const drawer = document.getElementById('sle-params-drawer');
-  toggleBtn?.addEventListener('click', () => {
-    if (!drawer) return;
-    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-    toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-    drawer.hidden = isOpen;
+    const toggleBtn = target.closest<HTMLButtonElement>('#sle-toggle-params');
+    if (toggleBtn) {
+      const drawer = document.getElementById('sle-params-drawer');
+      if (!drawer) return;
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      drawer.hidden = isOpen;
+      return;
+    }
+
+    const leverBtn = target.closest<HTMLButtonElement>('[data-lever]');
+    if (leverBtn && !leverBtn.disabled) {
+      const lever = leverBtn.dataset.lever as keyof Omit<ExplorerState, 'view'>;
+      const val = leverBtn.dataset.value;
+      if (!val) return;
+      (state[lever] as string) = val;
+      void renderAll();
+      return;
+    }
+
+    const viewBtn = target.closest<HTMLButtonElement>('[data-view]');
+    if (viewBtn) {
+      const next = viewBtn.dataset.view as ChartView;
+      if (next !== 'decile' && next !== 'subject') return;
+      state.view = next;
+      void renderAll();
+      return;
+    }
+
+    if (target.closest('#sle-share-link')) {
+      const url = buildPermalink();
+      window.history.replaceState({}, '', url);
+      void (async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          setStatusMessage('Link copied');
+        } catch {
+          setStatusMessage('URL updated');
+        }
+      })();
+      return;
+    }
+
+    if (target.closest('#sle-download-csv')) {
+      downloadCsv();
+      return;
+    }
+
+    if (target.closest('#sle-download-png')) {
+      downloadChartPng();
+      return;
+    }
+
+    const sortBtn = target.closest<HTMLButtonElement>('[data-vbt-sort]');
+    if (sortBtn) {
+      const key = sortBtn.dataset.vbtSort as SubjectSortKey;
+      if (!key) return;
+      if (subjectSortKey === key) {
+        subjectSortDir = subjectSortDir === -1 ? 1 : -1;
+      } else {
+        subjectSortKey = key;
+        subjectSortDir = key === 'name' || key === 'delta' ? 1 : -1;
+      }
+      if (subjectData) {
+        renderSubjectVisualTable(computeScenario(state), subjectData);
+      }
+    }
   });
 
   // Funding dropdown
@@ -1028,60 +1115,6 @@ function bindEvents(): void {
       state.gc = 'default';
     }
     void renderAll();
-  });
-
-  // Parameter pill buttons
-  document.querySelectorAll<HTMLButtonElement>('[data-lever]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lever = btn.dataset.lever as keyof Omit<ExplorerState, 'view'>;
-      const val = btn.dataset.value;
-      if (!val) return;
-      (state[lever] as string) = val;
-      void renderAll();
-    });
-  });
-
-  // 2-way chart view switch
-  document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.view as ChartView;
-      if (next !== 'decile' && next !== 'subject') return;
-      state.view = next;
-      void renderAll();
-    });
-  });
-
-  // Share link
-  document.getElementById('sle-share-link')?.addEventListener('click', async () => {
-    const url = buildPermalink();
-    window.history.replaceState({}, '', url);
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatusMessage('Link copied');
-    } catch {
-      setStatusMessage('URL updated');
-    }
-  });
-
-  // CSV & PNG exports
-  document.getElementById('sle-download-csv')?.addEventListener('click', downloadCsv);
-  document.getElementById('sle-download-png')?.addEventListener('click', downloadChartPng);
-
-  // Subject Visual Bar Table sorting (both desktop header buttons & mobile pills)
-  document.querySelectorAll<HTMLButtonElement>('[data-vbt-sort]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.vbtSort as SubjectSortKey;
-      if (!key) return;
-      if (subjectSortKey === key) {
-        subjectSortDir = subjectSortDir === -1 ? 1 : -1;
-      } else {
-        subjectSortKey = key;
-        subjectSortDir = key === 'name' || key === 'delta' ? 1 : -1;
-      }
-      if (subjectData) {
-        renderSubjectVisualTable(computeScenario(state), subjectData);
-      }
-    });
   });
 
   // Re-render decile axis labels cleanly when crossing narrow mobile threshold
@@ -1108,3 +1141,4 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+document.addEventListener('astro:page-load', init);
